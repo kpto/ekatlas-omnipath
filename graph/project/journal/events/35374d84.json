@@ -1,0 +1,48 @@
+{
+ "code": "EV-38",
+ "created_time": "2026-11-30T19:49:48.911786Z",
+ "evaluated_revision": "df07042d",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "35374d84",
+ "references": [],
+ "result": {
+  "breadth": "35 of 199 available sources",
+  "capability": "declared qualify predicate, because a window function cannot stand in a WHERE clause",
+  "cross_build_differential": "absent",
+  "edges": 3361245,
+  "nodes": 4879783,
+  "ontology_terms": {
+   "after": 21631,
+   "before": 5909,
+   "meddra": 19973,
+   "psi_mi": 1658
+  },
+  "predicates": 14,
+  "record_kinds": 7,
+  "source_relations": 35,
+  "stated_annotation_terms": 4251,
+  "unresolved": 0,
+  "verification": {
+   "OBO:C0000768": "Congenital anomaly",
+   "OBO:C0001403": "Addisons disease",
+   "OBO:C0001622": "Hyperadrenalism"
+  },
+  "vocabulary": {
+   "concepts": 19973,
+   "concepts_with_several_preferred_names": 320,
+   "preferred_term_rows": 20307,
+   "rows": 95912,
+   "rule": "among a concepts preferred-term rows keep the row with the lowest numeric code"
+  }
+ },
+ "subject": "B-49",
+ "title": "The vocabulary file is read, with a declared rule for its multi-name concepts"
+}

@@ -83,6 +83,7 @@ class HeaderedTextPlanner:
                         "strict_mode": _property(table, "strict_mode"),
                         "null_padding": _property(table, "null_padding"),
                         "where": _property(table, "where"),
+                        "qualify": _property(table, "qualify"),
                         "compression": _property(table, "compression"),
                         "quote": _property(table, "quote"),
                         "escape": _property(table, "escape"),
@@ -195,13 +196,18 @@ class HeaderedTextExecutor:
         # source whose file mixes species or record kinds can be read as the
         # part the graph's scope names without changing the file.
         predicate = str(payload.get("where") or "").strip()
-        if predicate:
-            query = (
-                f"SELECT * FROM (SELECT {select} FROM {scan}) "
-                f"WHERE ({predicate})"
-            )
+        # A declared qualify predicate may use window functions, which a WHERE
+        # clause cannot, so the source is wrapped before either is applied.
+        qualify = str(payload.get("qualify") or "").strip()
+        base = f"SELECT {select} FROM {scan}"
+        if predicate or qualify:
+            query = f"SELECT * FROM ({base})"
+            if predicate:
+                query += f" WHERE ({predicate})"
+            if qualify:
+                query += f" QUALIFY ({qualify})"
         else:
-            query = f"SELECT {select} FROM {scan}"
+            query = base
         relation = relations.view(str(payload["relation"]), query)
         return succeeded(context, relation)
 

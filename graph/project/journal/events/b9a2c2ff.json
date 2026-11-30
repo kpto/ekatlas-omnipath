@@ -1,0 +1,19 @@
+{
+ "based_revision": "f63e5eb2",
+ "change": null,
+ "code": "P-49",
+ "created_time": "2026-11-30T19:49:47.896631Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "b9a2c2ff",
+ "rationale": "The vocabulary file was left unread because 320 of its concepts state several preferred names. Rather than leave the whole vocabulary out, the asset declares the rule it uses: among a concept's preferred-term rows the graph keeps the one with the lowest numeric code, a code the vocabulary assigns in order. The rule needs a window function, which a row predicate cannot state, so the reader gains a declared qualify predicate; a WHERE and a QUALIFY are both general SQL restrictions on the rows read, not changes to the file.",
+ "references": [],
+ "subject": "the meddra source relation, its declared rule for multi-name concepts and its term binding",
+ "title": "Publish the side-effect vocabulary file"
+}
