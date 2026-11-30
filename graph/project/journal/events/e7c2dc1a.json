@@ -1,0 +1,19 @@
+{
+ "code": "F-17",
+ "created_time": "2026-11-30T17:54:40.740808Z",
+ "event_type": "finding.created",
+ "evidence": "Four probes: class R(a,b) OK; class R(a1,a2) fails naming a1; class R(prot1,prot2) fails naming prot1; class R(a,pdb_id) OK; class R(a,evidence_kind) OK; identical bodies with class names R8, I3d, I3ds, I3dR, i3d all OK, so the class name is not the trigger. Probes live in /tmp/opencode/probe_identity.py and probe2-4.py.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "e7c2dc1a",
+ "metric": null,
+ "observation": "Declaring a source relation field whose attribute name ends in a digit makes the declaration fail with 'definition identity names unknown output ...' because the framework does not collect that field. The failure is not about the identity, the class name, the field named type, or the name= override: a field called a1 or prot1 is dropped, while pdb_id and evidence_kind are collected. The error names the first identity member, which made it look like the identity was wrong.",
+ "references": [],
+ "subject": "F-17",
+ "title": "A source relation field whose attribute ends in a digit is not collected"
+}

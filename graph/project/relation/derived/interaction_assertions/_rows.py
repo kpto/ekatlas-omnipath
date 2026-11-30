@@ -12,11 +12,13 @@ from ekatlas import (
 from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
+from project.relation.source.i3d.interactions import I3dInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
 
 biogrid = BinaryInteractions.row_source()
 pathway_commons = PwCommonsInteractions.row_source()
+structures = I3dInteractions.row_source()
 
 
 class BiogridAssertionRows(Stage(biogrid)):
@@ -85,3 +87,32 @@ class PathwayCommonsAssertionRows(Stage(pathway_commons)):
     asserted_by = computed_field(
         value_expression("PathwayCommons"), meaning=Omitted
     )
+
+
+class StructureAssertionRows(Stage(structures)):
+    options = StageOptions(
+        name="structure_assertion_rows",
+        definition=Definition(
+            grain="one row per structure-derived pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        structures.shape.prot_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(structures.shape.prot_b.alter_rows().drop_null())
+        .append("::")
+        .append(structures.shape.pdb_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("UNIPROT:").append(structures.shape.prot_a.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("UNIPROT:").append(structures.shape.prot_b.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(value_expression("i3d"), meaning=Omitted)

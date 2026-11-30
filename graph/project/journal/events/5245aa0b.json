@@ -1,0 +1,19 @@
+{
+ "based_revision": "6ca710bc",
+ "change": null,
+ "code": "P-35",
+ "created_time": "2026-11-30T17:57:18.021926Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "5245aa0b",
+ "rationale": "A structure-derived interaction resource was unread. Declare it with positional columns, because its own header names end in digits, which a declaration cannot use as attributes; the declared names are then free and the reads use them. It projects onto the neutral assertion shape so the consensus counts it, with the resource as the asserting source.",
+ "references": [],
+ "subject": "the i3d source relation and its assertion stage",
+ "title": "Add the structure-derived interaction source"
+}

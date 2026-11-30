@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "5245aa0b"
+ ],
+ "code": "B-35",
+ "created_time": "2026-11-30T17:57:18.524800Z",
+ "description": {
+  "message": "Added the I3d asset and source relation (positional columns, header skipped) and a fourth assertion stage unioned into interaction_assertions. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 3,284,246 nodes / 2,847,766 edges, 0 duplicate keys, 0 orphan edges; consensus records 902,058 -> 924,242."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "e34a1d74",
+ "references": [],
+ "subject": "the structure-derived interaction source",
+ "title": "Added the I3d asset and source relation (positional columns, header skipped) and a fourth assertion stage unioned into interaction_assertions. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 3,284,246 nodes / 2,847,766 edges, 0 duplicate keys, 0 orphan edges; consensus records 902,058 -> 924,242."
+}
