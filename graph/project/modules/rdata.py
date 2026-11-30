@@ -190,6 +190,12 @@ def data_frame(path: str) -> tuple[list[str], list[list[str]]]:
         reader.integer()
 
     value = _read_object(reader)
+    # A saved workspace is a pairlist of name to object; the table is the one
+    # object it binds.
+    while isinstance(value, dict) and "__items__" not in value:
+        if len(value) != 1:
+            raise ValueError("the file does not hold one object")
+        value = next(iter(value.values()))
     if not isinstance(value, dict) or "__items__" not in value:
         raise ValueError("the file does not hold one named object")
     items = value["__items__"]

@@ -1,0 +1,19 @@
+{
+ "based_revision": "b3694ffe",
+ "change": null,
+ "code": "P-29",
+ "created_time": "2026-11-30T17:33:22.348267Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "10e156ec",
+ "rationale": "Three resources in scope ship as R data files and no adapter could read them. Complete the decoder written earlier: the container is sniffed, the RDX2/RDX3 XDR stream is read, and a saved workspace - a pairlist binding one name to one object - is descended into so the named data frame is reassembled as rows. Compose it, and read a curated ligand-receptor resource as a third source for that layer; its approved symbols are in the same gene system, and where it records no location the binding states unstated.",
+ "references": [],
+ "subject": "the rdata adapter and the talklr source",
+ "title": "Read R data files as a declared format, and a third ligand-receptor source"
+}

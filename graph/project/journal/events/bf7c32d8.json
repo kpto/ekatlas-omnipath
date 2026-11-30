@@ -1,0 +1,44 @@
+{
+ "code": "EV-18",
+ "created_time": "2026-11-30T17:33:23.352052Z",
+ "evaluated_revision": "139cf68b",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "bf7c32d8",
+ "references": [],
+ "result": {
+  "adapters": [
+   "headered-text",
+   "mitab",
+   "xlsx",
+   "obo",
+   "rdata"
+  ],
+  "available_sources": 199,
+  "cross_build_differential": "absent",
+  "edges": 1017893,
+  "formats_readable": 5,
+  "identity_restriction": "still open (F-12/F-13)",
+  "ligand_receptor_edges": {
+   "connectomedb": 2293,
+   "embrace": 1710,
+   "talklr": 2422,
+   "total": 6425
+  },
+  "nodes": 1367548,
+  "predicates": 12,
+  "rdata_files_in_scope": 3,
+  "rdata_files_read": 1,
+  "source_relations": 17,
+  "vocabulary_linking": "absent (EV-17)"
+ },
+ "subject": "B-29",
+ "title": "The R data format: a fifth format and a third ligand-receptor source"
+}

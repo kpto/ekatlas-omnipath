@@ -13,6 +13,7 @@ from ekatlas import (
 
 from project.graph.molecule.ligand_receptor__molecule import LigandReceptorEdge
 from project.relation.source.embrace.pairs import EmbracePairs
+from project.relation.source.talklr.pairs import TalklrPairs
 from project.relation.source.connectomedb2020.ligand_receptor import (
     ConnectomeDbPairs,
 )
@@ -101,6 +102,47 @@ workbook_ligand_receptor_binding = edge_binding(
                 ),
             ),
             claims=(Claim("One workbook row produces one edge."),),
+        ),
+    ),
+)
+
+
+talklr_pairs = TalklrPairs.row_source()
+
+
+talklr_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=talklr_pairs,
+    bind=lambda row: EdgeValues(
+        build_key=row.ligand_approvedsymbol.alter_rows()
+        .drop_null()
+        .append("::LIGAND_RECEPTOR::")
+        .append(row.receptor_approvedsymbol.alter_rows().drop_null()),
+        source_build_key=value_expression("HGNC:").append(
+            row.ligand_approvedsymbol.alter_rows().drop_null()
+        ),
+        target_build_key=value_expression("HGNC:").append(
+            row.receptor_approvedsymbol.alter_rows().drop_null()
+        ),
+        properties=LigandReceptorEdge(ligand_location=value_expression("unstated")),
+    ),
+    name="talklr_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The talklr_pairs relation fulfils the LIGAND_RECEPTOR use as the "
+                "link from a ligand to the receptor the resource pairs it with: each "
+                "row supplies one edge, keyed by the two approved symbols, "
+                "covering every pair the resource states, and carrying unstated for the "
+                "location because the resource records none.",
+                limitations=(
+                    Limitation(
+                        "A row whose ligand or receptor symbol is absent supplies no "
+                        "edge; the resource's support columns and reference are not read."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
         ),
     ),
 )

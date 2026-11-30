@@ -9,3 +9,6 @@ __pycache__/
 
 # Generated build artifacts (the build is reproducible from the declarations)
 graph/build/
+
+# Exported static viewer sites (generated; re-export to publish)
+graph/exports/

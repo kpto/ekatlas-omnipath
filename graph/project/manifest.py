@@ -39,6 +39,7 @@ from project.modules.headered_text import (
 )
 from project.modules.pair_support import PairSupportEmitter
 from project.modules.obo import OboExecutor, OboPlanner
+from project.modules.rdata import RdataExecutor, RdataPlanner
 from project.modules.split_text_emitter import SplitTextEmitter
 from project.modules.xlsx import XlsxExecutor, XlsxPlanner
 
@@ -61,6 +62,7 @@ toolchain = default_toolchain(
         HeaderedTextPlanner(),
         XlsxPlanner(),
         OboPlanner(),
+        RdataPlanner(),
         # A guard, not a stage: several source rows can produce one record key, so
         # every bound record component is reduced to its distinct rows.
         DeduplicationPlanner(),
@@ -71,6 +73,7 @@ toolchain = default_toolchain(
         HeaderedTextExecutor(),
         XlsxExecutor(),
         OboExecutor(),
+        RdataExecutor(),
     ),
     engine=engine,
 )
