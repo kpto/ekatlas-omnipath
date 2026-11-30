@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "013b491f"
+ ],
+ "code": "B-58",
+ "created_time": "2026-11-30T21:06:58.056058Z",
+ "description": {
+  "message": "Added an asserted_by slot to the MODIFIES edge and stated it in the existing binding; added the Depod asset (human protein substrates) and phosphatase_substrates relation, its edge binding and molecule sides; added the Nrf2ome asset and protein_pairs relation and its assertion stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 50 source relations, 125 derived relations, 48 bindings; ekatlas run 6,026,919 nodes / 4,564,216 edges, 0 duplicate keys, 0 orphan edges; modifies edges 22,069 -> 22,578; consensus 2,037,934 -> 2,038,018."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "33308073",
+ "references": [],
+ "subject": "a modification source and a pair network",
+ "title": "Added an asserted_by slot to the MODIFIES edge and stated it in the existing binding; added the Depod asset (human protein substrates) and phosphatase_substrates relation, its edge binding and molecule sides; added the Nrf2ome asset and protein_pairs relation and its assertion stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 50 source relations, 125 derived relations, 48 bindings; ekatlas run 6,026,919 nodes / 4,564,216 edges, 0 duplicate keys, 0 orphan edges; modifies edges 22,069 -> 22,578; consensus 2,037,934 -> 2,038,018."
+}

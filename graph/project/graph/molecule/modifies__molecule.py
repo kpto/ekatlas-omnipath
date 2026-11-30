@@ -60,3 +60,9 @@ class ModifiesEdge(Edge[MoleculeNode, MoleculeNode]):
             ),
         ),
     )
+
+    asserted_by: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(Claim("The resource that states the modification."),),
+        ),
+    )

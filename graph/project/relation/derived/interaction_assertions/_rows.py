@@ -23,6 +23,7 @@ from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.i3d.interactions import I3dInteractions
 from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.matrixdb.interactions import MatrixDbInteractions
+from project.relation.source.nrf2ome.pairs import Nrf2omePairs
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
 
@@ -32,6 +33,7 @@ structures = I3dInteractions.row_source()
 matrix = MatrixDbInteractions.row_source()
 physical = IntactInteractions.row_source()
 curated_pairs = DipInteractions.row_source()
+network_pairs = Nrf2omePairs.row_source()
 scored_pairs = StringPairs.row_source()
 literature = HidInteractions.row_source()
 curated = HprdInteractions.row_source()
@@ -373,3 +375,36 @@ class StringAssertionRows(Stage(scored_pairs)):
     left_key = computed_field(scored_pairs.shape.left_key, meaning=Omitted)
     right_key = computed_field(scored_pairs.shape.right_key, meaning=Omitted)
     asserted_by = computed_field(value_expression("STRING"), meaning=Omitted)
+
+
+class Nrf2omeAssertionRows(Stage(network_pairs)):
+    options = StageOptions(
+        name="nrf2ome_assertion_rows",
+        definition=Definition(
+            grain="one row per curated protein pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        network_pairs.shape.protein_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(network_pairs.shape.protein_b.alter_rows().drop_null())
+        .append("::")
+        .append(network_pairs.shape.pubmed_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("UNIPROT:").append(
+            network_pairs.shape.protein_a.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("UNIPROT:").append(
+            network_pairs.shape.protein_b.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(value_expression("Nrf2ome"), meaning=Omitted)

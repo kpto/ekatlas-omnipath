@@ -39,6 +39,7 @@ modifies_binding = edge_binding(
         properties=ModifiesEdge(
             residue=row.sub_mod_rsd,
             organism=row.sub_organism,
+            asserted_by=value_expression("PhosphoSitePlus"),
         ),
     ),
     name="psite_kinase_substrates",
