@@ -58,15 +58,28 @@ def _open(path: str):
 
 
 def attribute_rows(
-    path: str, element: str, attributes: Sequence[str]
+    path: str,
+    element: str,
+    attributes: Sequence[str],
+    children: Sequence[tuple[str, str]] = (),
 ) -> list[list[str]]:
-    """The declared attributes of every occurrence of one element, in order."""
+    """The declared attributes of every occurrence of one element, in order.
+
+    ``children`` names a child element and one of its attributes, e.g.
+    ``("ProteinA", "ref")``, so a record that states a reference in a child
+    element is read as one row. Only the declared element is cleared, so its
+    children are still present when it ends.
+    """
     rows: list[list[str]] = []
     with _open(path) as stream:
         for _, node in ElementTree.iterparse(stream, events=("end",)):
             if node.tag != element:
                 continue
-            rows.append([node.get(name, "") for name in attributes])
+            row = [node.get(name, "") for name in attributes]
+            for child, attribute in children:
+                found = node.find(child)
+                row.append("" if found is None else found.get(attribute, ""))
+            rows.append(row)
             node.clear()
     return rows
 
@@ -93,6 +106,7 @@ class XmlAttributesPlanner:
                         "location": _location(table),
                         "element": _property(table, "element"),
                         "attributes": _property(table, "attributes"),
+                        "children": _property(table, "children"),
                         "member": _property(table, "member"),
                         "columns": [column.name for column in table.columns],
                     },
@@ -134,7 +148,13 @@ class XmlAttributesExecutor:
         if not element or not attributes:
             raise ValueError("an xml step requires an element and its attributes")
 
-        rows = attribute_rows(location, element, attributes)
+        children = []
+        for part in str(payload.get("children") or "").split(","):
+            if ":" not in part:
+                continue
+            child, attribute = part.split(":", 1)
+            children.append((child.strip(), attribute.strip()))
+        rows = attribute_rows(location, element, attributes, tuple(children))
         if not rows:
             raise RuntimeError(
                 f"the document at '{location}' states no '{element}' element"
@@ -142,7 +162,9 @@ class XmlAttributesExecutor:
         destination = Path(mkdtemp(prefix="ekatlas-xml-")) / "attributes.tsv"
         with destination.open("w", newline="", encoding="utf-8") as sink:
             writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(attributes)
+            writer.writerow(
+                list(attributes) + [child for child, _ in children]
+            )
             writer.writerows(rows)
 
         relations = context.resources.get(DuckDbService).relations

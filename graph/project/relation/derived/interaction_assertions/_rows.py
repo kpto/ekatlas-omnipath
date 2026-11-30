@@ -25,6 +25,7 @@ from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.nrf2ome.pairs import Nrf2omePairs
 from project.relation.source.scconnect.pairs import ScconnectPairs
+from project.relation.derived.spike_pairs.relation import SpikePairs
 from project.relation.source.signalink.interactions import SignalinkInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
@@ -38,6 +39,7 @@ curated_pairs = DipInteractions.row_source()
 network_pairs = Nrf2omePairs.row_source()
 signalling_pairs = SignalinkInteractions.row_source()
 scconnect_pairs = ScconnectPairs.row_source()
+spike_pairs = SpikePairs.row_source()
 scored_pairs = StringPairs.row_source()
 literature = HidInteractions.row_source()
 curated = HprdInteractions.row_source()
@@ -478,3 +480,18 @@ class ScconnectAssertionRows(Stage(scconnect_pairs)):
         meaning=Omitted,
     )
     asserted_by = computed_field(value_expression("Scconnect"), meaning=Omitted)
+
+
+class SpikeAssertionRows(Stage(spike_pairs)):
+    options = StageOptions(
+        name="spike_assertion_rows",
+        definition=Definition(
+            grain="one row per curated interaction resolved to gene names, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(spike_pairs.shape.spike_accession, meaning=Omitted)
+    left_key = computed_field(spike_pairs.shape.left_key, meaning=Omitted)
+    right_key = computed_field(spike_pairs.shape.right_key, meaning=Omitted)
+    asserted_by = computed_field(value_expression("SPIKE"), meaning=Omitted)

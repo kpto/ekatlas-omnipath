@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "f36a72cc"
+ ],
+ "code": "B-67",
+ "created_time": "2026-11-30T22:27:17.720149Z",
+ "description": {
+  "message": "Added child-reference support to modules/xml_attributes.py, the SpikeInteractions asset and relation (Interaction elements with ProteinA/ProteinB references), the spike_left_mapped and spike_pairs derived relations resolving each side through the gene entries, and an assertion stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 61 source relations, 151 derived relations, 58 bindings; ekatlas run 6,315,201 nodes / 4,748,172 edges, 0 duplicate keys, 0 orphan edges; consensus 2,056,743 -> 2,061,328; multi-source pairs 383,962 -> 391,836."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "fd2158e6",
+ "references": [],
+ "subject": "nested XML references",
+ "title": "Added child-reference support to modules/xml_attributes.py, the SpikeInteractions asset and relation (Interaction elements with ProteinA/ProteinB references), the spike_left_mapped and spike_pairs derived relations resolving each side through the gene entries, and an assertion stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 61 source relations, 151 derived relations, 58 bindings; ekatlas run 6,315,201 nodes / 4,748,172 edges, 0 duplicate keys, 0 orphan edges; consensus 2,056,743 -> 2,061,328; multi-source pairs 383,962 -> 391,836."
+}

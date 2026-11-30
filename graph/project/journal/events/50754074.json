@@ -1,0 +1,53 @@
+{
+ "code": "EV-56",
+ "created_time": "2026-11-30T22:27:18.230917Z",
+ "evaluated_revision": "fd2158e6",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "50754074",
+ "references": [],
+ "result": {
+  "breadth": "61 of 199 available sources",
+  "capability": "declared child references in the XML decoder",
+  "consensus": {
+   "multi_source_total": {
+    "after": 391836,
+    "before": 383962
+   },
+   "records": {
+    "after": 2061328,
+    "before": 2056743
+   },
+   "support": {
+    "1": 1669492,
+    "2": 295102,
+    "3": 70861,
+    "4": 16576,
+    "5": 6671,
+    "6": 2513,
+    "7": 113
+   }
+  },
+  "cross_build_differential": "present for revisions (B-60), absent against an independent export",
+  "edges": 4748172,
+  "nodes": 6315201,
+  "observation": "only 4,585 pairs were new: the resource overlaps the symbol-space sources heavily, so its effect is mostly support, with 2,363 pairs reaching six sources and 113 reaching seven",
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 61,
+  "spike": {
+   "distinct_gene_pairs": 34984,
+   "interactions": 35250,
+   "resolved": 34984
+  }
+ },
+ "subject": "B-67",
+ "title": "Nested references: 34,984 interactions resolved, and most were already known"
+}
