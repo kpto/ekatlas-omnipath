@@ -19,6 +19,7 @@ from project.relation.source.hprd.interactions import HprdInteractions
 from project.relation.source.hiii14.interactions import Hiii14Interactions
 from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.i3d.interactions import I3dInteractions
+from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
@@ -27,6 +28,7 @@ biogrid = BinaryInteractions.row_source()
 pathway_commons = PwCommonsInteractions.row_source()
 structures = I3dInteractions.row_source()
 matrix = MatrixDbInteractions.row_source()
+physical = IntactInteractions.row_source()
 literature = HidInteractions.row_source()
 curated = HprdInteractions.row_source()
 signalling = HsnSignalling.row_source()
@@ -290,3 +292,23 @@ class MatrixAssertionRows(Stage(matrix)):
     left_key = computed_field(_key(matrix.shape.id_s_interactor_a), meaning=Omitted)
     right_key = computed_field(_key(matrix.shape.id_s_interactor_b), meaning=Omitted)
     asserted_by = computed_field(value_expression("MatrixDB"), meaning=Omitted)
+
+
+class IntactAssertionRows(Stage(physical)):
+    options = StageOptions(
+        name="intact_assertion_rows",
+        definition=Definition(
+            grain="one row per human interaction record, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        _key(physical.shape.id_s_interactor_a)
+        .append("::")
+        .append(_key(physical.shape.id_s_interactor_b)),
+        meaning=Omitted,
+    )
+    left_key = computed_field(_key(physical.shape.id_s_interactor_a), meaning=Omitted)
+    right_key = computed_field(_key(physical.shape.id_s_interactor_b), meaning=Omitted)
+    asserted_by = computed_field(value_expression("IntAct"), meaning=Omitted)

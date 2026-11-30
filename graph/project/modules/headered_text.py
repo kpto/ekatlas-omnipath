@@ -11,6 +11,7 @@ one underscore). It selects no rows, joins nothing and changes no value.
 
 from collections.abc import Sequence
 from pathlib import Path
+from shutil import copyfileobj
 from tempfile import mkdtemp
 from zipfile import ZipFile
 
@@ -274,8 +275,10 @@ def _extracted(archive: str, member: str) -> str:
                 f"it holds {', '.join(sorted(map(repr, names)))}"
             )
         target = directory / Path(chosen).name
-        with bundle.open(chosen) as source:
-            target.write_bytes(source.read())
+        # Stream the member: an exchange-format archive can hold a table larger
+        # than memory, and the copy is the adapter's own scratch step.
+        with bundle.open(chosen) as source, target.open("wb") as sink:
+            copyfileobj(source, sink, 1024 * 1024)
     return str(target)
 
 

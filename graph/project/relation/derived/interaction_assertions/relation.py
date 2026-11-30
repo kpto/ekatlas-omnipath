@@ -20,6 +20,7 @@ from ekatlas.distribution.languages.data import RowSource
 from project.relation.derived.interaction_assertions._rows import (
     BiogridAssertionRows,
     HprdAssertionRows,
+    IntactAssertionRows,
     LiteratureAssertionRows,
     MatrixAssertionRows,
     PathwayCommonsAssertionRows,
@@ -52,6 +53,9 @@ rows = (
     .union(cast(RowSource[BiogridAssertionRows], ScreenAssertionRows.row_source()))
     .union(
         cast(RowSource[BiogridAssertionRows], MatrixAssertionRows.row_source())
+    )
+    .union(
+        cast(RowSource[BiogridAssertionRows], IntactAssertionRows.row_source())
     )
     .distinct()
 )

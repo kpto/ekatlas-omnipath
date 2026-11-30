@@ -22,6 +22,7 @@ from project.relation.source.hiii14.interactions import Hiii14Interactions
 from project.expression.regex_capture import regex_capture
 from project.expression.upper import upper
 from project.relation.source.hsn.signalling import HsnSignalling
+from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.htri.regulations import HtriRegulations
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
@@ -35,6 +36,7 @@ signalling = HsnSignalling.row_source()
 screened = Hiii14Interactions.row_source()
 regulated = HtriRegulations.row_source()
 matrix = MatrixDbInteractions.row_source()
+physical = IntactInteractions.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -355,6 +357,92 @@ class MatrixPartnerSymbolToAccessionRows(Stage(matrix)):
     canonical_symbol = computed_field(
         value_expression("UNIPROT:").append(
             _matrix_accession(matrix.shape.id_s_interactor_b)
+        ),
+        meaning=Omitted,
+    )
+
+
+_PHYSICAL_UNIPROT = value_expression(r'^uniprotkb:([^"|()]+)')
+_PHYSICAL_GENE = value_expression(r'uniprotkb:"?([^"()]+)"?\(gene name\)')
+
+
+def _physical_symbol(alias):
+    return regex_capture(alias.default_to(""), _PHYSICAL_GENE)
+
+
+def _physical_accession(identifier):
+    return regex_capture(identifier.default_to(""), _PHYSICAL_UNIPROT)
+
+
+class IntactSymbolToAccessionRows(Stage(physical)):
+    options = StageOptions(
+        name="intact_symbol_to_accession_rows",
+        definition=Definition(
+            grain="one row per interaction record's first participant symbol and accession",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        _physical_accession(physical.shape.id_s_interactor_a)
+        .append("::")
+        .append(_physical_symbol(physical.shape.alias_es_interactor_a))
+        .alter_rows()
+        .drop_if(
+            lambda key: cast(Selection[str], key)
+            .before_separator("::")
+            .equals("")
+            .not_()
+            .and_(cast(Selection[str], key).after_separator("::").equals("").not_())
+        ),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HGNC:").append(
+            upper(_physical_symbol(physical.shape.alias_es_interactor_a))
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            _physical_accession(physical.shape.id_s_interactor_a)
+        ),
+        meaning=Omitted,
+    )
+
+
+class IntactPartnerSymbolToAccessionRows(Stage(physical)):
+    options = StageOptions(
+        name="intact_partner_symbol_to_accession_rows",
+        definition=Definition(
+            grain="one row per interaction record's second participant symbol and accession",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        _physical_accession(physical.shape.id_s_interactor_b)
+        .append("::")
+        .append(_physical_symbol(physical.shape.alias_es_interactor_b))
+        .alter_rows()
+        .drop_if(
+            lambda key: cast(Selection[str], key)
+            .before_separator("::")
+            .equals("")
+            .not_()
+            .and_(cast(Selection[str], key).after_separator("::").equals("").not_())
+        ),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HGNC:").append(
+            upper(_physical_symbol(physical.shape.alias_es_interactor_b))
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            _physical_accession(physical.shape.id_s_interactor_b)
         ),
         meaning=Omitted,
     )
