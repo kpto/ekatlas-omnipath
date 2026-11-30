@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "51b50259"
+ ],
+ "code": "B-69",
+ "created_time": "2026-11-30T23:24:37.179006Z",
+ "description": {
+  "message": "Added the ElmClass and ElmInst assets (declared skip and padding), their relations, a term binding, an annotation binding, a HAS_ANNOTATION edge binding and the elm_molecules relation. Gates: pyright 0; pytest 10; check 64 source relations; run 6,326,965 nodes / 4,761,341 edges, 0 duplicate keys, 0 orphan edges; terms 214,690; stated terms 77,527 all resolving."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "084f4823",
+ "references": [],
+ "subject": "the motif layer",
+ "title": "Added the ElmClass and ElmInst assets (declared skip and padding), their relations, a term binding, an annotation binding, a HAS_ANNOTATION edge binding and the elm_molecules relation. Gates: pyright 0; pytest 10; check 64 source relations; run 6,326,965 nodes / 4,761,341 edges, 0 duplicate keys, 0 orphan edges; terms 214,690; stated terms 77,527 all resolving."
+}

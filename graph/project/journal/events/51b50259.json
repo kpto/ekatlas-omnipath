@@ -1,0 +1,19 @@
+{
+ "based_revision": "64ad3fa5",
+ "change": null,
+ "code": "P-68",
+ "created_time": "2026-11-30T23:24:25.903722Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "51b50259",
+ "rationale": "One resource states a vocabulary of motif classes and the instances of those classes in proteins. The classes become term records so identifiers resolve; the instances become annotations about the proteins. Both files carry metadata lines before the header, so the assets declare the skip and padding, and the declared fields use the reader's normalised names.",
+ "references": [],
+ "subject": "the elm class and instance sources",
+ "title": "Open the motif layer"
+}

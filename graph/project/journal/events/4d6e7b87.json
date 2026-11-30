@@ -1,0 +1,39 @@
+{
+ "code": "EV-58",
+ "created_time": "2026-11-30T23:24:40.776772Z",
+ "evaluated_revision": "084f4823",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "4d6e7b87",
+ "references": [],
+ "result": {
+  "annotations": 3407,
+  "breadth": "64 of 199 available sources",
+  "cross_build_differential": "present for revisions (B-60), absent against an independent export",
+  "edges": 4761341,
+  "elm_classes": 353,
+  "elm_instances": 4277,
+  "nodes": 6326965,
+  "ontology_terms": {
+   "after": 214690,
+   "before": 214337
+  },
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 64,
+  "stated_terms": {
+   "after": 77527,
+   "before": 77186,
+   "missing": 0
+  }
+ },
+ "subject": "B-69",
+ "title": "The motif layer: classes and the proteins that carry them"
+}
