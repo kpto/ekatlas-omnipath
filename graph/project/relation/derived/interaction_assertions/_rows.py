@@ -12,6 +12,7 @@ from ekatlas import (
 from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
+from project.relation.source.hid.interactions import HidInteractions
 from project.relation.source.i3d.interactions import I3dInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
@@ -19,6 +20,7 @@ from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 biogrid = BinaryInteractions.row_source()
 pathway_commons = PwCommonsInteractions.row_source()
 structures = I3dInteractions.row_source()
+literature = HidInteractions.row_source()
 
 
 class BiogridAssertionRows(Stage(biogrid)):
@@ -116,3 +118,30 @@ class StructureAssertionRows(Stage(structures)):
         meaning=Omitted,
     )
     asserted_by = computed_field(value_expression("i3d"), meaning=Omitted)
+
+
+class LiteratureAssertionRows(Stage(literature)):
+    options = StageOptions(
+        name="literature_assertion_rows",
+        definition=Definition(
+            grain="one row per literature-derived pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        literature.shape.gene_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(literature.shape.gene_b.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("ENSEMBL:").append(literature.shape.gene_a.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("ENSEMBL:").append(literature.shape.gene_b.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(value_expression("Lit-BM"), meaning=Omitted)
