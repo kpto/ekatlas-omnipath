@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "090063a5"
+ ],
+ "code": "B-55",
+ "created_time": "2026-11-30T20:43:28.566961Z",
+ "description": {
+  "message": "Added an asserted_by slot to the LIGAND_RECEPTOR edge and stated it in the three existing bindings, the Lrdb and Cellinker assets and their source relations, their edge bindings, and four molecule side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 44 source relations, 114 derived relations, 42 bindings; ekatlas run 5,687,291 nodes / 4,269,651 edges, 0 duplicate keys, 0 orphan edges; ligand_receptor edges 6,425 -> 13,408."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "79e21d98",
+ "references": [],
+ "subject": "two curated ligand-receptor sources",
+ "title": "Added an asserted_by slot to the LIGAND_RECEPTOR edge and stated it in the three existing bindings, the Lrdb and Cellinker assets and their source relations, their edge bindings, and four molecule side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 44 source relations, 114 derived relations, 42 bindings; ekatlas run 5,687,291 nodes / 4,269,651 edges, 0 duplicate keys, 0 orphan edges; ligand_receptor edges 6,425 -> 13,408."
+}

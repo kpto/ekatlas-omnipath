@@ -1,0 +1,19 @@
+{
+ "based_revision": "5d8fd964",
+ "change": null,
+ "code": "P-55",
+ "created_time": "2026-11-30T20:43:28.054642Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "090063a5",
+ "rationale": "The ligand-receptor layer was fed by three resources that record a pair and little else, and the edge did not say which resource stated the pair. Two more curated pair resources are read the same way, and the edge gains the source it is asserted by, because a layer that merges five resources must say which one makes each claim. The cellinker resource also records the ligand's location, which the edge already carries.",
+ "references": [],
+ "subject": "the lrdb and cellinker sources, their edge bindings and their molecule sides",
+ "title": "Add two curated ligand-receptor sources"
+}

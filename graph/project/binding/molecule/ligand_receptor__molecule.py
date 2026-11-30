@@ -12,7 +12,9 @@ from ekatlas import (
 )
 
 from project.graph.molecule.ligand_receptor__molecule import LigandReceptorEdge
+from project.relation.source.cellinker.pairs import CellinkerPairs
 from project.relation.source.embrace.pairs import EmbracePairs
+from project.relation.source.lrdb.pairs import LrdbPairs
 from project.relation.source.talklr.pairs import TalklrPairs
 from project.relation.source.connectomedb2020.ligand_receptor import (
     ConnectomeDbPairs,
@@ -29,7 +31,8 @@ ligand_receptor_binding = edge_binding(
         build_key=row.ligand_gene_symbol.alter_rows()
         .drop_null()
         .append("::LIGAND_RECEPTOR::")
-        .append(row.receptor_gene_symbol.alter_rows().drop_null()),
+        .append(row.receptor_gene_symbol.alter_rows().drop_null())
+        .append("::ConnectomeDB"),
         source_build_key=value_expression("HGNC:").append(
             row.ligand_gene_symbol.alter_rows().drop_null()
         ),
@@ -38,6 +41,7 @@ ligand_receptor_binding = edge_binding(
         ),
         properties=LigandReceptorEdge(
             ligand_location=row.ligand_location,
+            asserted_by=value_expression("ConnectomeDB"),
         ),
     ),
     name="connectomedb_ligand_receptor",
@@ -75,14 +79,18 @@ workbook_ligand_receptor_binding = edge_binding(
         build_key=row.ligand_symbol.alter_rows()
         .drop_null()
         .append("::LIGAND_RECEPTOR::")
-        .append(row.receptor_symbol.alter_rows().drop_null()),
+        .append(row.receptor_symbol.alter_rows().drop_null())
+        .append("::EMBRACE"),
         source_build_key=value_expression("HGNC:").append(
             row.ligand_symbol.alter_rows().drop_null()
         ),
         target_build_key=value_expression("HGNC:").append(
             row.receptor_symbol.alter_rows().drop_null()
         ),
-        properties=LigandReceptorEdge(ligand_location=value_expression("unstated")),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("EMBRACE"),
+        ),
     ),
     name="embrace_ligand_receptor",
     options=BindingOptions(
@@ -117,14 +125,18 @@ talklr_ligand_receptor_binding = edge_binding(
         build_key=row.ligand_approvedsymbol.alter_rows()
         .drop_null()
         .append("::LIGAND_RECEPTOR::")
-        .append(row.receptor_approvedsymbol.alter_rows().drop_null()),
+        .append(row.receptor_approvedsymbol.alter_rows().drop_null())
+        .append("::TalkLR"),
         source_build_key=value_expression("HGNC:").append(
             row.ligand_approvedsymbol.alter_rows().drop_null()
         ),
         target_build_key=value_expression("HGNC:").append(
             row.receptor_approvedsymbol.alter_rows().drop_null()
         ),
-        properties=LigandReceptorEdge(ligand_location=value_expression("unstated")),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("TalkLR"),
+        ),
     ),
     name="talklr_ligand_receptor",
     options=BindingOptions(
@@ -139,6 +151,96 @@ talklr_ligand_receptor_binding = edge_binding(
                     Limitation(
                         "A row whose ligand or receptor symbol is absent supplies no "
                         "edge; the resource's support columns and reference are not read."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+lrdb_pairs = LrdbPairs.row_source()
+
+
+lrdb_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=lrdb_pairs,
+    bind=lambda row: EdgeValues(
+        build_key=row.ligand.alter_rows()
+        .drop_null()
+        .append("::LIGAND_RECEPTOR::")
+        .append(row.receptor.alter_rows().drop_null())
+        .append("::LRdb"),
+        source_build_key=value_expression("HGNC:").append(
+            row.ligand.alter_rows().drop_null()
+        ),
+        target_build_key=value_expression("HGNC:").append(
+            row.receptor.alter_rows().drop_null()
+        ),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("LRdb"),
+        ),
+    ),
+    name="lrdb_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The lrdb_pairs relation fulfils the LIGAND_RECEPTOR use as "
+                "the link from a ligand to the receptor the resource pairs it with: "
+                "each row supplies one edge, keyed by the two symbols and the source, "
+                "covering every pair the resource states, and carrying unstated for the "
+                "location because the resource records none.",
+                limitations=(
+                    Limitation(
+                        "The edge carries no reference, because the resource states "
+                        "them in a column the graph does not read."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+cellinker_pairs = CellinkerPairs.row_source()
+
+
+cellinker_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=cellinker_pairs,
+    bind=lambda row: EdgeValues(
+        build_key=row.ligand_symbol.alter_rows()
+        .drop_null()
+        .append("::LIGAND_RECEPTOR::")
+        .append(row.receptor_symbol.alter_rows().drop_null())
+        .append("::Cellinker"),
+        source_build_key=value_expression("HGNC:").append(
+            row.ligand_symbol.alter_rows().drop_null()
+        ),
+        target_build_key=value_expression("HGNC:").append(
+            row.receptor_symbol.alter_rows().drop_null()
+        ),
+        properties=LigandReceptorEdge(
+            ligand_location=row.ligand_location,
+            asserted_by=value_expression("Cellinker"),
+        ),
+    ),
+    name="cellinker_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The cellinker_pairs relation fulfils the LIGAND_RECEPTOR use as "
+                "the link from a ligand to the receptor the resource pairs it with: "
+                "each row supplies one edge, keyed by the two symbols and the source, "
+                "covering every pair the resource states and carrying the location it "
+                "records for the ligand.",
+                limitations=(
+                    Limitation(
+                        "The edge carries no interaction type and no reference, because "
+                        "the graph reads neither."
                     ),
                 ),
             ),
