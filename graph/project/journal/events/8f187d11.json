@@ -1,0 +1,19 @@
+{
+ "based_revision": "32613612",
+ "change": null,
+ "code": "P-47",
+ "created_time": "2026-11-30T19:36:21.480748Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "8f187d11",
+ "rationale": "No source in the graph records what is known about a marketed drug beyond its targets. A label-derived resource states, per drug and preferred term, the side effects recorded for it. Reuse the annotation record for the statement, because a side effect is a thing asserted about a molecule, and attach it with the existing annotation edge; the drug becomes a molecule keyed in the PubChem system, the format the graph already uses for another compound source. The resource states each effect as a low-level term and as a preferred term, so the asset declares that only preferred terms are read.",
+ "references": [],
+ "subject": "the sider source relation, its annotation binding, its edge and its drugs",
+ "title": "Open the side-effect layer"
+}

@@ -1,0 +1,47 @@
+{
+ "code": "EV-36",
+ "created_time": "2026-11-30T19:36:22.491252Z",
+ "evaluated_revision": "b3fe25c5",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "eb79b526",
+ "references": [],
+ "result": {
+  "annotations": {
+   "after": 1330250,
+   "before": 1184929
+  },
+  "breadth": "34 of 199 available sources",
+  "consensus": {
+   "reason": "a side effect is an annotation about a drug, not an interaction claim",
+   "records": 2037934,
+   "unchanged": true
+  },
+  "cross_build_differential": "absent",
+  "drug_keys": "PUBCHEM:CID:<number>, the format the graph already uses for another compound source; the resource states the identifier as one token, so the prefix is split out",
+  "edges": 3361245,
+  "has_annotation_edges": {
+   "after": 227067,
+   "before": 81746
+  },
+  "identity_edges": 358376,
+  "nodes": 4859810,
+  "predicates": 14,
+  "record_kinds": 7,
+  "sider": {
+   "drugs": 1430,
+   "preferred_term_rows": 145321,
+   "rows": 309849
+  },
+  "source_relations": 34
+ },
+ "subject": "B-47",
+ "title": "The side-effect layer: annotations about drugs"
+}

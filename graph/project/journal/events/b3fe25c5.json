@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "8f187d11"
+ ],
+ "code": "B-47",
+ "created_time": "2026-11-30T19:36:21.982970Z",
+ "description": {
+  "message": "Added the Sider asset (preferred-term scope) and side_effects source relation, the sider_molecules derived relation, an annotation binding and a HAS_ANNOTATION edge binding, and united the drugs into the molecules relation. Drug keys follow the graph's PubChem convention. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 34 source relations, 96 derived relations, 30 bindings; ekatlas run 4,859,810 nodes / 3,361,245 edges, 0 duplicate keys, 0 orphan edges; annotations 1,184,929 -> 1,330,250; has_annotation edges 81,746 -> 227,067."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b3fe25c5",
+ "references": [],
+ "subject": "the side-effect layer",
+ "title": "Added the Sider asset (preferred-term scope) and side_effects source relation, the sider_molecules derived relation, an annotation binding and a HAS_ANNOTATION edge binding, and united the drugs into the molecules relation. Drug keys follow the graph's PubChem convention. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 34 source relations, 96 derived relations, 30 bindings; ekatlas run 4,859,810 nodes / 3,361,245 edges, 0 duplicate keys, 0 orphan edges; annotations 1,184,929 -> 1,330,250; has_annotation edges 81,746 -> 227,067."
+}
