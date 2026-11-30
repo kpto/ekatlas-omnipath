@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "cabb41cf"
+ ],
+ "code": "B-30",
+ "created_time": "2026-11-30T17:37:20.690148Z",
+ "description": {
+  "message": "Added the exchange_interactions relation with a private stage that extracts the detection-method and interaction-type identifiers from the source's cells, switched the exchange-format binding to read it, added the detection_method_term property to the edge, and extended tests/test_project.py to fail when a stated identifier names no published term. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,367,548 nodes / 1,017,893 edges; 17,720 rows state a term identifier and 97 of 97 distinct identifiers resolve to a published term."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "2474b3df",
+ "references": [],
+ "subject": "row-to-vocabulary linking",
+ "title": "Added the exchange_interactions relation with a private stage that extracts the detection-method and interaction-type identifiers from the source's cells, switched the exchange-format binding to read it, added the detection_method_term property to the edge, and extended tests/test_project.py to fail when a stated identifier names no published term. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,367,548 nodes / 1,017,893 edges; 17,720 rows state a term identifier and 97 of 97 distinct identifiers resolve to a published term."
+}

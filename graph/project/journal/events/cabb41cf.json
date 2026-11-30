@@ -1,0 +1,19 @@
+{
+ "based_revision": "139cf68b",
+ "change": null,
+ "code": "P-30",
+ "created_time": "2026-11-30T17:37:20.183934Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "cabb41cf",
+ "rationale": "The graph published vocabulary terms as records while interaction rows carried a label such as psi-mi MI:0007 anti tag coimmunoprecipitation as one string, so a consumer could not read what the method is. Extract the identifier the cell states beside its label in a declared stage, publish it, and state it on the edge as the term the row denotes; the term record is keyed OBO plus that identifier. A row whose source states no identifier carries unstated, so the absence is stated rather than defaulted. Add a test that every stated identifier resolves to a published term, so the link is a gate.",
+ "references": [],
+ "subject": "the exchange interaction relation and the detection-method term",
+ "title": "Link interaction rows to the vocabulary that defines their method"
+}

@@ -56,3 +56,20 @@ def test_the_graph_builds_and_publishes_a_connected_graph(tmp_path) -> None:
         edge["target_build_key"] for edge in edges
     }
     assert endpoints <= nodes, "an edge names a molecule the graph does not publish"
+
+    # A row that states a vocabulary identifier must reach the term record that
+    # defines it, or the identifier is a bare string the graph cannot interpret.
+    published_terms = {
+        key.removeprefix("OBO:") for key in nodes if key.startswith("OBO:")
+    }
+    stated_terms = {
+        edge["detection_method_term"]
+        for edge in edges
+        if edge.get("detection_method_term")
+        and edge["detection_method_term"] != "unstated"
+    }
+    assert stated_terms, "no interaction row states a detection-method term"
+    assert stated_terms <= published_terms, (
+        "an interaction row states a detection-method term the graph does not "
+        f"publish: {sorted(stated_terms - published_terms)}"
+    )

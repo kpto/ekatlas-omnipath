@@ -15,7 +15,9 @@ from project.graph.molecule.interacts_with__molecule import InteractsWithEdge
 from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
-from project.relation.source.innatedb.ppi import InnateDbInteractions
+from project.relation.derived.exchange_interactions.relation import (
+    ExchangeInteractions,
+)
 
 
 interactions = BinaryInteractions.row_source()
@@ -40,6 +42,7 @@ interacts_with_binding = edge_binding(
         properties=InteractsWithEdge(
             detection_method=row.experimental_system,
             interaction_kind=row.experimental_system_type,
+            detection_method_term=value_expression("unstated"),
             asserted_by=row.source_database,
             reference=row.pubmed_id,
         ),
@@ -68,7 +71,7 @@ interacts_with_binding = edge_binding(
 )
 
 
-exchange_interactions = InnateDbInteractions.row_source()
+exchange_interactions = ExchangeInteractions.row_source()
 
 
 exchange_interacts_with_binding = edge_binding(
@@ -86,6 +89,7 @@ exchange_interacts_with_binding = edge_binding(
         properties=InteractsWithEdge(
             detection_method=row.interaction_detection_method,
             interaction_kind=row.interaction_type,
+            detection_method_term=row.detection_method_id,
             asserted_by=row.source_database,
             reference=row.pmid,
         ),
@@ -94,8 +98,9 @@ exchange_interacts_with_binding = edge_binding(
     options=BindingOptions(
         meaning=Meaning(
             purpose=Purpose(
-                "The physical relation fulfils the INTERACTS_WITH use as the link "
-                "between two molecules the resource records as physically interacting: "
+                "The exchange_interactions relation fulfils the INTERACTS_WITH use as "
+                "the link between two molecules the resource records as physically "
+                "interacting, and names the vocabulary term of the detection method: "
                 "each row supplies one edge, keyed by the resource's two participant "
                 "identifiers and the publication, covering every record it states and "
                 "carrying the detection method, the interaction type, the throughput "

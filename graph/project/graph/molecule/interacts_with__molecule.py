@@ -50,6 +50,18 @@ class InteractsWithEdge(Edge[MoleculeNode, MoleculeNode]):
         ),
     )
 
+    detection_method_term: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(
+                Claim(
+                    "The vocabulary identifier the source states for the detection "
+                    "method, which denotes the ontology_term record keyed OBO: plus "
+                    "that identifier; a source that states none carries unstated."
+                ),
+            ),
+        ),
+    )
+
     interaction_kind: PropertySlot[str | None] = property(
         meaning=Meaning(
             claims=(
