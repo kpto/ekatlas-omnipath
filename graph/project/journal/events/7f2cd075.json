@@ -1,0 +1,19 @@
+{
+ "code": "F-24",
+ "created_time": "2026-11-30T19:44:33.728778Z",
+ "event_type": "finding.created",
+ "evidence": "Counts read from the two files: 19,973 concepts and 20,307 preferred-term rows in the vocabulary, 320 concepts with more than one; 4,251 concepts used by the side-effect rows, each with exactly one name. A build that published the vocabulary file produced 320 duplicate ontology-term keys; the row-derived vocabulary publishes 4,251 terms and every stated identifier resolves.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "7f2cd075",
+ "metric": null,
+ "observation": "The side-effect vocabulary file states 20,307 preferred-term rows for 19,973 concepts: 320 concepts carry two or more preferred names (C0000768 is both Congenital anomaly and Foetal malformation; C0001622 has three). Publishing one term record per concept identifier therefore collides, because the records differ in name, and the graph has no rule for choosing between them. The side-effect rows themselves state exactly one name per concept they use, so the graph publishes the terms those rows state and leaves the vocabulary file unread until a revision decides how a concept with several preferred names should be represented.",
+ "references": [],
+ "subject": "F-24",
+ "title": "A vocabulary that states several preferred names for one concept"
+}

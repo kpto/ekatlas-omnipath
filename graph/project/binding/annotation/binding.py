@@ -1,6 +1,8 @@
 """Bind the association rows to the annotation record."""
 
 from ekatlas import (
+    STR,
+    NullableType,
     BindingOptions,
     Claim,
     Limitation,
@@ -32,6 +34,7 @@ annotation_binding = node_binding(
             label=value_expression("disease"),
             value=row.diseasename,
             source=row.source,
+            term=value_expression(None, logical_type=NullableType(STR)),
         ),
     ),
     name="disgenet_disease_annotation",

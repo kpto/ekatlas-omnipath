@@ -1,0 +1,19 @@
+{
+ "based_revision": "b3fe25c5",
+ "change": null,
+ "code": "P-48",
+ "created_time": "2026-11-30T19:44:37.233146Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "964c71c8",
+ "rationale": "A side-effect record carried a vocabulary identifier only inside its key, so a consumer could not read what the identifier meant and no test could check it. Giving the annotation a term slot states the identifier as data; publishing the terms the side-effect rows name makes every stated identifier resolve; and the existing vocabulary test is widened to cover annotations, so a future source that states an identifier the graph does not publish fails the gate. The vocabulary file itself is left unread because 320 of its concepts state several preferred names and the graph has no rule for choosing, which is recorded as F-24.",
+ "references": [],
+ "subject": "the annotation term slot, the term relation and the resolution test",
+ "title": "Make the side-effect identifiers resolve"
+}

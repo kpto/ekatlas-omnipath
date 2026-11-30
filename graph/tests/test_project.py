@@ -73,3 +73,18 @@ def test_the_graph_builds_and_publishes_a_connected_graph(tmp_path) -> None:
         "an interaction row states a detection-method term the graph does not "
         f"publish: {sorted(stated_terms - published_terms)}"
     )
+
+    # An annotation that states a vocabulary identifier must reach the term record
+    # that defines it, the same way an interaction's method does.
+    stated_annotation_terms = {
+        record["term"]
+        for record in records
+        if record["kind"] == "node"
+        and record["type"] == "annotation"
+        and record.get("term")
+    }
+    assert stated_annotation_terms, "no annotation states a vocabulary term"
+    assert stated_annotation_terms <= published_terms, (
+        "an annotation states a term the graph does not publish: "
+        f"{sorted(stated_annotation_terms - published_terms)}"
+    )

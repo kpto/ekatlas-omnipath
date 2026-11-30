@@ -30,6 +30,7 @@ side_effect_binding = node_binding(
             label=value_expression("side effect"),
             value=row.side_effect_name,
             source=value_expression("SIDER"),
+            term=row.meddra_id.alter_rows().drop_null(),
         ),
     ),
     name="sider_side_effect_annotation",

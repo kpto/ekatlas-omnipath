@@ -60,3 +60,14 @@ class AnnotationNode(Node):
             ),
         ),
     )
+
+    term: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(
+                Claim(
+                    "The vocabulary identifier the annotation's value is stated in, so "
+                    "a consumer can read what the statement means."
+                ),
+            ),
+        ),
+    )

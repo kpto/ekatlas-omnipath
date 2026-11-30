@@ -1,6 +1,8 @@
 """Bind the expression rows to the annotation record."""
 
 from ekatlas import (
+    STR,
+    NullableType,
     BindingOptions, Claim, Limitation, Meaning, NodeValues, Purpose,
     node_binding, value_expression,
 )
@@ -26,6 +28,7 @@ expression_annotation_binding = node_binding(
             label=value_expression("expression"),
             value=row.tissue,
             source=value_expression("ProteinAtlas"),
+            term=value_expression(None, logical_type=NullableType(STR)),
         ),
     ),
     name="proteinatlas_expression_annotation",
