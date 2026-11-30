@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "f6b9d12a"
+ ],
+ "code": "B-60",
+ "created_time": "2026-11-30T21:18:52.304971Z",
+ "description": {
+  "message": "Added graph/scripts/differential.py, which compares two published graph files by record key. Ran it against a build of commit 4eb0c81 (3,262,062 nodes / 2,847,766 edges) and the current build: 0 keys removed, 2,783,359 added, per-layer counts identical where the revisions did not touch the layer. Searching the workspace for a second export remains impossible; this is a cross-revision differential, not a differential against an independent OmniPath export."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "43c8947c",
+ "references": [],
+ "subject": "the cross-revision differential tool",
+ "title": "Added graph/scripts/differential.py, which compares two published graph files by record key. Ran it against a build of commit 4eb0c81 (3,262,062 nodes / 2,847,766 edges) and the current build: 0 keys removed, 2,783,359 added, per-layer counts identical where the revisions did not touch the layer. Searching the workspace for a second export remains impossible; this is a cross-revision differential, not a differential against an independent OmniPath export."
+}
