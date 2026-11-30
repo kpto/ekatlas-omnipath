@@ -1,0 +1,52 @@
+{
+ "code": "EV-39",
+ "created_time": "2026-11-30T19:59:55.841452Z",
+ "evaluated_revision": "95322533",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "addb3de8",
+ "references": [],
+ "result": {
+  "annotations": {
+   "after": 1664233,
+   "before": 1330250
+  },
+  "breadth": "37 of 199 available sources",
+  "consensus": {
+   "records": 2037934,
+   "unchanged": true
+  },
+  "cross_build_differential": "absent",
+  "edges": 3695228,
+  "has_annotation_edges": {
+   "after": 561050,
+   "before": 227067
+  },
+  "hpo": {
+   "annotation_rows": 333983,
+   "gene_phenotype_pairs": 274064,
+   "genes": 5283
+  },
+  "molecules_added": 11,
+  "nodes": 5234259,
+  "ontology_terms": {
+   "after": 42113,
+   "before": 21631,
+   "hpo": 20482
+  },
+  "predicates": 14,
+  "record_kinds": 7,
+  "source_relations": 37,
+  "stated_annotation_terms": 14814,
+  "unresolved": 0
+ },
+ "subject": "B-50",
+ "title": "The phenotype layer: genes, phenotypes and the vocabulary between them"
+}

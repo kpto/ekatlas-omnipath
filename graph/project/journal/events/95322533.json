@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "3e621ae1"
+ ],
+ "code": "B-50",
+ "created_time": "2026-11-30T19:59:55.334233Z",
+ "description": {
+  "message": "Added the HpoGenes and HpoOntology assets and their source relations, the hpo_molecules derived relation, an annotation binding and a HAS_ANNOTATION edge binding, and an ontology-term binding for the phenotype vocabulary; united the genes into the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 37 source relations, 98 derived relations, 34 bindings; ekatlas run 5,234,259 nodes / 3,695,228 edges, 0 duplicate keys, 0 orphan edges; annotations 1,330,250 -> 1,664,233; ontology terms 21,631 -> 42,113."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "95322533",
+ "references": [],
+ "subject": "the phenotype layer",
+ "title": "Added the HpoGenes and HpoOntology assets and their source relations, the hpo_molecules derived relation, an annotation binding and a HAS_ANNOTATION edge binding, and an ontology-term binding for the phenotype vocabulary; united the genes into the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 37 source relations, 98 derived relations, 34 bindings; ekatlas run 5,234,259 nodes / 3,695,228 edges, 0 duplicate keys, 0 orphan edges; annotations 1,330,250 -> 1,664,233; ontology terms 21,631 -> 42,113."
+}
