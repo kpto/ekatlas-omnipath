@@ -1,0 +1,19 @@
+{
+ "code": "F-25",
+ "created_time": "2026-11-30T20:21:00.295520Z",
+ "event_type": "finding.created",
+ "evidence": "Build failure trace from source.reported_effects: Conversion Error: Could not convert string 'PRR' to DOUBLE when casting from source column prr. The same read without a predicate exposes the header as names and the first row as data, so the file and the declared header are correct; only the pushed-down predicate sees the header.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "83a0ea2c",
+ "metric": null,
+ "observation": "Reading a gzipped CSV with all_varchar and a declared predicate that casts a column fails on the file's header cell ('Could not convert string PRR to DOUBLE'), because the reader pushes the filter into the scan and evaluates it on the header row before removing it. TRY_CAST fixes the predicate: the header cell becomes null, the comparison fails, and the header row is dropped by the comparison rather than by the header rule. The same shape will recur in any delimited file whose scope predicate casts a numeric column.",
+ "references": [],
+ "subject": "F-25",
+ "title": "A row filter pushed into a CSV scan sees the header row"
+}

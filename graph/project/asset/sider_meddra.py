@@ -35,6 +35,8 @@ class SiderMeddra(Asset):
             properties={
                 "delimiter": "\t",
                 "header": "false",
+                # Identifiers stay text so they join the resources that state them.
+                "all_varchar": "true",
                 # The file states each concept as a low-level term and as a preferred
                 # term; the side-effect rows state preferred terms, so the graph
                 # publishes those.

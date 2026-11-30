@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "2450197e"
+ ],
+ "code": "B-53",
+ "created_time": "2026-11-30T20:21:04.482547Z",
+ "description": {
+  "message": "Added the Offsides asset (signal-criterion scope, identifiers as text), the reported_effects source relation, the offsides_pairs derived relation bridging numeric codes to vocabulary concepts, the offsides_molecules derived relation, an annotation binding and a HAS_ANNOTATION edge binding, and the molecules union. Made the side-effect vocabulary's identifiers text so they join. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 40 source relations, 105 derived relations, 37 bindings; ekatlas run 5,632,046 nodes / 4,245,513 edges, 0 duplicate keys, 0 orphan edges; annotations 1,664,233 -> 2,042,838; stated terms 14,814 -> 20,894, all resolving."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "80b10437",
+ "references": [],
+ "subject": "the reported side-effect statistics",
+ "title": "Added the Offsides asset (signal-criterion scope, identifiers as text), the reported_effects source relation, the offsides_pairs derived relation bridging numeric codes to vocabulary concepts, the offsides_molecules derived relation, an annotation binding and a HAS_ANNOTATION edge binding, and the molecules union. Made the side-effect vocabulary's identifiers text so they join. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 40 source relations, 105 derived relations, 37 bindings; ekatlas run 5,632,046 nodes / 4,245,513 edges, 0 duplicate keys, 0 orphan edges; annotations 1,664,233 -> 2,042,838; stated terms 14,814 -> 20,894, all resolving."
+}

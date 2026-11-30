@@ -44,6 +44,7 @@ from project.relation.derived.regulation_molecules.relation import (
 )
 from project.relation.derived.ddinter_molecules.relation import DdinterMolecules
 from project.relation.derived.hpo_molecules.relation import HpoMolecules
+from project.relation.derived.offsides_molecules.relation import OffsidesMolecules
 from project.relation.derived.role_molecules.relation import RoleMolecules
 from project.relation.derived.sider_molecules.relation import SiderMolecules
 from project.relation.derived.structure_molecules.relation import (
@@ -81,6 +82,7 @@ sources = (
     .union(cast(RowSource[RegulationMolecules], SiderMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], HpoMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], DdinterMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], OffsidesMolecules.row_source()))
 )
 
 molecules = sources.group_by(

@@ -1,0 +1,19 @@
+{
+ "based_revision": "4bddc763",
+ "change": null,
+ "code": "P-53",
+ "created_time": "2026-11-30T20:21:03.978055Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "2450197e",
+ "rationale": "A spontaneous-reporting resource states, per drug and event, the counts and a disproportionality score computed from reports. The graph reads the pairs that meet the published signal criterion, so the scope is a stated rule rather than an arbitrary subset, and it resolves the resource's numeric event codes through the side-effect vocabulary before publishing an annotation: an annotation whose term does not resolve would be a bare identifier. The drug keeps the resource's own identifier, because the rows state no other system.",
+ "references": [],
+ "subject": "the offsides source relation, the vocabulary bridge and its bindings",
+ "title": "Add the reported side-effect statistics"
+}
