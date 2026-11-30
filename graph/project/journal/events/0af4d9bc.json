@@ -1,0 +1,19 @@
+{
+ "based_revision": "084f4823",
+ "change": null,
+ "code": "P-69",
+ "created_time": "2026-11-30T23:54:08.788524Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "0af4d9bc",
+ "rationale": "The census found the identifiers in the property table, not the synonym table: chem_source_id states values like hmdb:HMDB0000001 and chebi:10041. One query reads the HMDB and ChEBI ones, and one identity stage connects the resource key to the identifier as stated, which also joins the graph's existing HMDB metabolite keys. The gzipped database container needed the decoder option added earlier, and the member is now optional when the container is the database itself.",
+ "references": [],
+ "subject": "the ramp source and its identity link",
+ "title": "Read the metabolite database identifiers"
+}

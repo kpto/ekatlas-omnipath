@@ -31,6 +31,7 @@ from project.relation.source.uniprot_gene_names.rows import GeneNameRows
 from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.htri.regulations import HtriRegulations
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
+from project.relation.source.ramp.identifiers import RampIdentifiers
 from project.relation.source.signor.actions import SignorActions
 from project.relation.source.spike.genes import SpikeGeneRows
 
@@ -48,6 +49,7 @@ genes = GeneIdRows.row_source()
 curated_pairs = DipInteractions.row_source()
 spike_genes = SpikeGeneRows.row_source()
 chembl_targets = ChemblTargetRows.row_source()
+ramp_identifiers = RampIdentifiers.row_source()
 polymer_rows = BindingDbPolymers.row_source()
 
 
@@ -717,5 +719,32 @@ class ChemblTargetToAccessionRows(Stage(chembl_targets)):
         value_expression("UNIPROT:").append(
             chembl_targets.shape.accession.alter_rows().drop_null()
         ),
+        meaning=Omitted,
+    )
+
+
+class RampIdentifierToChemicalRows(Stage(ramp_identifiers)):
+    options = StageOptions(
+        name="ramp_identifier_to_chemical_rows",
+        definition=Definition(
+            grain="one row per metabolite and chemical identifier",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        ramp_identifiers.shape.ramp_id.alter_rows().drop_null()
+        .append("::")
+        .append(ramp_identifiers.shape.identifier.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("RAMP:").append(
+            ramp_identifiers.shape.ramp_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        upper(ramp_identifiers.shape.identifier.alter_rows().drop_null()),
         meaning=Omitted,
     )

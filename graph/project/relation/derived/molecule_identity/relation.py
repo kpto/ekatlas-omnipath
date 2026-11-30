@@ -22,6 +22,7 @@ from project.relation.derived.molecule_identity._links import (
     EntrezToSymbolRows,
     BindingDbPolymerToAccessionRows,
     ChemblTargetToAccessionRows,
+    RampIdentifierToChemicalRows,
     DipIdentifierToAccessionRows,
     DipPartnerIdentifierToAccessionRows,
     IdmapGeneToAccessionRows,
@@ -126,6 +127,9 @@ links = (
     )
     .union(
         cast(RowSource[EntrezToSymbolRows], ChemblTargetToAccessionRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], RampIdentifierToChemicalRows.row_source())
     )
     .union(
         cast(RowSource[EntrezToSymbolRows], IdmapSymbolToAccessionRows.row_source())

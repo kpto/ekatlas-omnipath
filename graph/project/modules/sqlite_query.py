@@ -145,8 +145,8 @@ class SqliteQueryExecutor:
         if not isinstance(declared, list):
             raise ValueError("a sqlite step requires a column list")
         columns = [str(column) for column in declared]
-        if not member or not query:
-            raise ValueError("a sqlite step requires a member and a query")
+        if not query:
+            raise ValueError("a sqlite step requires a query")
 
         path = database_path(archive, member)
         connection = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
