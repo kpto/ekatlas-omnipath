@@ -31,6 +31,7 @@ from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.htri.regulations import HtriRegulations
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
 from project.relation.source.signor.actions import SignorActions
+from project.relation.source.spike.genes import SpikeGeneRows
 
 
 diseases = DisgenetAssociations.row_source()
@@ -44,6 +45,7 @@ physical = IntactInteractions.row_source()
 names = GeneNameRows.row_source()
 genes = GeneIdRows.row_source()
 curated_pairs = DipInteractions.row_source()
+spike_genes = SpikeGeneRows.row_source()
 polymer_rows = BindingDbPolymers.row_source()
 
 
@@ -628,5 +630,61 @@ class BindingDbPolymerToAccessionRows(Stage(polymer_rows)):
         value_expression("UNIPROT:").append(
             polymer_rows.shape.uniprot.alter_rows().drop_null()
         ),
+        meaning=Omitted,
+    )
+
+
+class SpikeIdentifierToSymbolRows(Stage(spike_genes)):
+    options = StageOptions(
+        name="spike_identifier_to_symbol_rows",
+        definition=Definition(
+            grain="one row per gene identifier and the name stated with it",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        spike_genes.shape.id.alter_rows().drop_null()
+        .append("::")
+        .append(spike_genes.shape.name.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("ENTREZ:").append(spike_genes.shape.id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("HGNC:").append(
+            upper(spike_genes.shape.name.alter_rows().drop_null())
+        ),
+        meaning=Omitted,
+    )
+
+
+class SpikeAccessionToIdentifierRows(Stage(spike_genes)):
+    options = StageOptions(
+        name="spike_accession_to_identifier_rows",
+        definition=Definition(
+            grain="one row per database accession and the gene identifier stated with it",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        spike_genes.shape.spike_accession.alter_rows().drop_null()
+        .append("::")
+        .append(spike_genes.shape.id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("SPIKE:").append(
+            spike_genes.shape.spike_accession.alter_rows()
+            .drop_null()
+            .after_separator(":")
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("ENTREZ:").append(spike_genes.shape.id.alter_rows().drop_null()),
         meaning=Omitted,
     )

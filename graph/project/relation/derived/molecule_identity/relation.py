@@ -34,6 +34,8 @@ from project.relation.derived.molecule_identity._links import (
     RegulatorIdentifierToSymbolRows,
     ScreenIdentifierToSymbolRows,
     ScreenPartnerIdentifierToSymbolRows,
+    SpikeAccessionToIdentifierRows,
+    SpikeIdentifierToSymbolRows,
     SymbolToAccessionRows,
 )
 
@@ -62,6 +64,15 @@ links = (
         cast(
             RowSource[EntrezToSymbolRows],
             ScreenPartnerIdentifierToSymbolRows.row_source(),
+        )
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], SpikeIdentifierToSymbolRows.row_source())
+    )
+    .union(
+        cast(
+            RowSource[EntrezToSymbolRows],
+            SpikeAccessionToIdentifierRows.row_source(),
         )
     )
     .union(

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "71ca97d2"
+ ],
+ "code": "B-65",
+ "created_time": "2026-11-30T22:00:59.887202Z",
+ "description": {
+  "message": "Added zip-member support to modules/xml_attributes.py, the Spike asset (Gene elements) and its spike_genes relation, and two identity stages mapping the stated identifier to its name and the database accession to the identifier. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 58 source relations, 145 derived relations, 56 bindings; ekatlas run 6,310,596 nodes / 4,746,427 edges, 0 duplicate keys, 0 orphan edges; identity edges 383,942 -> 417,737."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "4883f8e1",
+ "references": [],
+ "subject": "the curated database's gene entries",
+ "title": "Added zip-member support to modules/xml_attributes.py, the Spike asset (Gene elements) and its spike_genes relation, and two identity stages mapping the stated identifier to its name and the database accession to the identifier. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 58 source relations, 145 derived relations, 56 bindings; ekatlas run 6,310,596 nodes / 4,746,427 edges, 0 duplicate keys, 0 orphan edges; identity edges 383,942 -> 417,737."
+}

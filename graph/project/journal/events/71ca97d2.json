@@ -1,0 +1,19 @@
+{
+ "based_revision": "0a714df9",
+ "change": null,
+ "code": "P-64",
+ "created_time": "2026-11-30T22:00:59.379859Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "71ca97d2",
+ "rationale": "The XML decoder reads an element's attributes, so a database that states one element per gene with the gene's identifier, name and its own accession becomes a table without a script. Each row states two cross-references in one place, so the identity map gains both: the gene identifier beside the name, and the database's accession beside the identifier. The database's interactions remain unread because pairing them needs the element's children, which the decoder does not read; the asset says so rather than implying the resource is fully covered.",
+ "references": [],
+ "subject": "the spike source relation and its two identity links",
+ "title": "Read the curated database's gene entries through the XML decoder"
+}

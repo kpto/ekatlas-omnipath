@@ -15,8 +15,10 @@ import gzip
 import lzma
 from collections.abc import Sequence
 from pathlib import Path
+from shutil import copyfileobj
 from tempfile import mkdtemp
 from xml.etree import ElementTree
+from zipfile import ZipFile
 
 from ekatlas.distribution import GraphBlueprint
 from ekatlas.distribution.model.public.artifacts import CoreArtifactTypes
@@ -91,6 +93,7 @@ class XmlAttributesPlanner:
                         "location": _location(table),
                         "element": _property(table, "element"),
                         "attributes": _property(table, "attributes"),
+                        "member": _property(table, "member"),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -115,6 +118,9 @@ class XmlAttributesExecutor:
             return skipped(context)
         payload = instruction_payload(instruction)
         location = str(payload["location"])
+        member = str(payload.get("member") or "").strip()
+        if member:
+            location = _extracted(location, member)
         element = str(payload.get("element") or "").strip()
         attributes = [
             part.strip()
@@ -158,6 +164,25 @@ class XmlAttributesExecutor:
             str(payload["relation"]), f"SELECT {select} FROM {scan}"
         )
         return succeeded(context, relation)
+
+
+def _extracted(archive: str, member: str) -> str:
+    """Copy one member of a zip archive to a scratch file and return its path."""
+    directory = Path(mkdtemp(prefix="ekatlas-xml-"))
+    with ZipFile(archive) as bundle:
+        names = bundle.namelist()
+        chosen = member if member in names else next(
+            (name for name in names if name.endswith(member)), ""
+        )
+        if not chosen:
+            raise RuntimeError(
+                f"the archive at '{archive}' has no member matching {member!r}; "
+                f"it holds {', '.join(sorted(map(repr, names)))}"
+            )
+        target = directory / Path(chosen).name
+        with bundle.open(chosen) as source, target.open("wb") as sink:
+            copyfileobj(source, sink, 1024 * 1024)
+    return str(target)
 
 
 def _handles(table: AssetTable) -> bool:

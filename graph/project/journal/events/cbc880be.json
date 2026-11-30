@@ -1,0 +1,43 @@
+{
+ "code": "EV-54",
+ "created_time": "2026-11-30T22:01:00.394355Z",
+ "evaluated_revision": "4883f8e1",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "cbc880be",
+ "references": [],
+ "result": {
+  "breadth": "58 of 199 available sources",
+  "cross_build_differential": "present for revisions (B-60), absent against an independent export",
+  "edges": 4746427,
+  "identity_edges": {
+   "after": 417737,
+   "before": 383942
+  },
+  "molecule_systems": {
+   "added": "SPIKE",
+   "keys": 23961
+  },
+  "nodes": 6310596,
+  "not_read": "the database interactions, because pairing them needs nested element children the decoder does not read",
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 58,
+  "spike": {
+   "gene_elements": 23961,
+   "identity_links": {
+    "accession_to_identifier": 23955,
+    "identifier_to_name": 23961
+   }
+  }
+ },
+ "subject": "B-65",
+ "title": "The XML decoder with a zip member: a database's gene entries"
+}
