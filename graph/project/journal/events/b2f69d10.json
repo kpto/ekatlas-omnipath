@@ -1,0 +1,40 @@
+{
+ "code": "EV-52",
+ "created_time": "2026-11-30T21:39:38.090813Z",
+ "evaluated_revision": "951b6fc5",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "b2f69d10",
+ "references": [],
+ "result": {
+  "breadth": "55 of 199 available sources",
+  "cross_build_differential": "present for revisions (B-60), absent against an independent export",
+  "edges": 4649885,
+  "ligand_receptor_edges": {
+   "after": 19315,
+   "before": 18099,
+   "by_source": {
+    "MetaChatDB": 1216
+   }
+  },
+  "metachatdb": {
+   "metabolites": 313,
+   "rows": 1216,
+   "sensors": 1216
+  },
+  "new_molecule_system": "HMDB, stated by the rows; 313 keys, none merged with a protein key",
+  "nodes": 6143782,
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 55
+ },
+ "subject": "B-63",
+ "title": "A new kind of molecule in the graph: metabolites as ligands"
+}

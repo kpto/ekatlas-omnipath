@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "112fafc5"
+ ],
+ "code": "B-63",
+ "created_time": "2026-11-30T21:39:37.582499Z",
+ "description": {
+  "message": "Added the Metachatdb asset and metabolite_sensors relation, a LIGAND_RECEPTOR edge binding carrying its source, and the metachatdb_molecules relation with two side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 55 source relations, 140 derived relations, 53 bindings; ekatlas run 6,143,782 nodes / 4,649,885 edges, 0 duplicate keys, 0 orphan edges; ligand_receptor edges 18,099 -> 19,315; 313 metabolite keys."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "951b6fc5",
+ "references": [],
+ "subject": "the metabolite-sensor layer",
+ "title": "Added the Metachatdb asset and metabolite_sensors relation, a LIGAND_RECEPTOR edge binding carrying its source, and the metachatdb_molecules relation with two side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 55 source relations, 140 derived relations, 53 bindings; ekatlas run 6,143,782 nodes / 4,649,885 edges, 0 duplicate keys, 0 orphan edges; ligand_receptor edges 18,099 -> 19,315; 313 metabolite keys."
+}

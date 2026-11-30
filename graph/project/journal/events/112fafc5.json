@@ -1,0 +1,19 @@
+{
+ "based_revision": "3b87e67c",
+ "change": null,
+ "code": "P-62",
+ "created_time": "2026-11-30T21:39:37.072275Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "112fafc5",
+ "rationale": "Every molecule in the graph so far is a protein, a gene, a drug or a complex. A curated resource states which small molecules a protein senses, with the metabolite's database identifier and name on each row. The pairs join the ligand-receptor layer as metabolite-to-sensor claims, each carrying its source, because a small molecule binding a protein is what that layer already means. The metabolite enters as its own identifier system, not as a protein key it does not have.",
+ "references": [],
+ "subject": "the metachatdb source, its edge binding and its sides",
+ "title": "Add the metabolite-sensor pairs"
+}
