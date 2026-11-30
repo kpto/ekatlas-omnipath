@@ -1,0 +1,19 @@
+{
+ "based_revision": "43c8947c",
+ "change": null,
+ "code": "P-60",
+ "created_time": "2026-11-30T21:25:22.254511Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "20a1e290",
+ "rationale": "Two more catalogued resources state pairs by a shape the graph already reads. One states ligand and target genes, so its human gene-gene rows join the interaction assertions in the symbol space; the other states enzyme-substrate modifications, so its rows join the modification layer, with the enzyme as the row writes it (a symbol) and the substrate as it writes it (an accession). Both are small, and both declare the scope that keeps them inside the graph's species and shape.",
+ "references": [],
+ "subject": "the scconnect and dbptm sources, their bindings and sides",
+ "title": "Batch two small pair resources"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "20a1e290"
+ ],
+ "code": "B-61",
+ "created_time": "2026-11-30T21:25:22.756460Z",
+ "description": {
+  "message": "Added the Scconnect asset (human gene-gene rows) and its signalling_pairs relation with an assertion stage, the Dbptm asset (rows stating an enzyme) and its enzyme_substrates relation with a MODIFIES binding, and the molecule sides for both. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 53 source relations, 133 derived relations, 49 bindings; ekatlas run 6,046,017 nodes / 4,566,063 edges, 0 duplicate keys, 0 orphan edges; modifies 22,578 -> 24,425; consensus 2,056,520 -> 2,056,743."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "68d7fa70",
+ "references": [],
+ "subject": "two small pair resources",
+ "title": "Added the Scconnect asset (human gene-gene rows) and its signalling_pairs relation with an assertion stage, the Dbptm asset (rows stating an enzyme) and its enzyme_substrates relation with a MODIFIES binding, and the molecule sides for both. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 53 source relations, 133 derived relations, 49 bindings; ekatlas run 6,046,017 nodes / 4,566,063 edges, 0 duplicate keys, 0 orphan edges; modifies 22,578 -> 24,425; consensus 2,056,520 -> 2,056,743."
+}

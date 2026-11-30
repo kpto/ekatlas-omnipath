@@ -24,6 +24,7 @@ from project.relation.source.i3d.interactions import I3dInteractions
 from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.nrf2ome.pairs import Nrf2omePairs
+from project.relation.source.scconnect.pairs import ScconnectPairs
 from project.relation.source.signalink.interactions import SignalinkInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
@@ -36,6 +37,7 @@ physical = IntactInteractions.row_source()
 curated_pairs = DipInteractions.row_source()
 network_pairs = Nrf2omePairs.row_source()
 signalling_pairs = SignalinkInteractions.row_source()
+scconnect_pairs = ScconnectPairs.row_source()
 scored_pairs = StringPairs.row_source()
 literature = HidInteractions.row_source()
 curated = HprdInteractions.row_source()
@@ -445,3 +447,34 @@ class SignalinkAssertionRows(Stage(signalling_pairs)):
         meaning=Omitted,
     )
     asserted_by = computed_field(value_expression("SignaLink3"), meaning=Omitted)
+
+
+class ScconnectAssertionRows(Stage(scconnect_pairs)):
+    options = StageOptions(
+        name="scconnect_assertion_rows",
+        definition=Definition(
+            grain="one row per curated ligand-target pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        scconnect_pairs.shape.ligand_gene_symbol.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(scconnect_pairs.shape.target_gene_symbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("HGNC:").append(
+            scconnect_pairs.shape.ligand_gene_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("HGNC:").append(
+            scconnect_pairs.shape.target_gene_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(value_expression("Scconnect"), meaning=Omitted)
