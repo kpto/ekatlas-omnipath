@@ -24,6 +24,7 @@ from project.relation.source.i3d.interactions import I3dInteractions
 from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.nrf2ome.pairs import Nrf2omePairs
+from project.relation.source.signalink.interactions import SignalinkInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
 
@@ -34,6 +35,7 @@ matrix = MatrixDbInteractions.row_source()
 physical = IntactInteractions.row_source()
 curated_pairs = DipInteractions.row_source()
 network_pairs = Nrf2omePairs.row_source()
+signalling_pairs = SignalinkInteractions.row_source()
 scored_pairs = StringPairs.row_source()
 literature = HidInteractions.row_source()
 curated = HprdInteractions.row_source()
@@ -408,3 +410,38 @@ class Nrf2omeAssertionRows(Stage(network_pairs)):
         meaning=Omitted,
     )
     asserted_by = computed_field(value_expression("Nrf2ome"), meaning=Omitted)
+
+
+class SignalinkAssertionRows(Stage(signalling_pairs)):
+    options = StageOptions(
+        name="signalink_assertion_rows",
+        definition=Definition(
+            grain="one row per curated signalling pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        signalling_pairs.shape.interactor_a_node_name.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(signalling_pairs.shape.interactor_b_node_name.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("UNIPROT:").append(
+            signalling_pairs.shape.interactor_a_node_name.alter_rows()
+            .drop_null()
+            .after_separator(":")
+        ),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("UNIPROT:").append(
+            signalling_pairs.shape.interactor_b_node_name.alter_rows()
+            .drop_null()
+            .after_separator(":")
+        ),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(value_expression("SignaLink3"), meaning=Omitted)

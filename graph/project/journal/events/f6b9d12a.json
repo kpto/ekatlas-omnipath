@@ -1,0 +1,19 @@
+{
+ "based_revision": "33308073",
+ "change": null,
+ "code": "P-59",
+ "created_time": "2026-11-30T21:15:42.894311Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "f6b9d12a",
+ "rationale": "The interaction layer had many symbol-keyed sources and three accession-keyed ones. A curated signalling resource states 21,743 protein pairs by accession, so its rows join the accession space the curated physical sources already use, where support is measured. The asset declares the file's real delimiter, which its extension does not.",
+ "references": [],
+ "subject": "the signalink source relation and its assertion stage",
+ "title": "Add the curated signalling resource"
+}

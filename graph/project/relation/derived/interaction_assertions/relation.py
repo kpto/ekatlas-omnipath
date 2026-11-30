@@ -27,6 +27,7 @@ from project.relation.derived.interaction_assertions._rows import (
     Nrf2omeAssertionRows,
     PathwayCommonsAssertionRows,
     ScreenAssertionRows,
+    SignalinkAssertionRows,
     SignallingAssertionRows,
     StringAssertionRows,
     StructureAssertionRows,
@@ -62,6 +63,7 @@ rows = (
     )
     .union(cast(RowSource[BiogridAssertionRows], DipAssertionRows.row_source()))
     .union(cast(RowSource[BiogridAssertionRows], Nrf2omeAssertionRows.row_source()))
+    .union(cast(RowSource[BiogridAssertionRows], SignalinkAssertionRows.row_source()))
     .union(cast(RowSource[BiogridAssertionRows], StringAssertionRows.row_source()))
     .distinct()
 )
