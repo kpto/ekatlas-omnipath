@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "255ae3d3"
+ ],
+ "code": "B-32",
+ "created_time": "2026-11-30T17:44:52.828131Z",
+ "description": {
+  "message": "Added the PdbChains asset and source relation, the structure_molecules derived relation and its private stage, the StructureNode record, the HAS_STRUCTURE edge and both bindings; declared strict_mode and null_padding options in the headered-text adapter. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 2,444,706 nodes / 2,054,889 edges over 13 predicates, 0 duplicate keys, 0 orphan edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "c177e327",
+ "references": [],
+ "subject": "the structure family",
+ "title": "Added the PdbChains asset and source relation, the structure_molecules derived relation and its private stage, the StructureNode record, the HAS_STRUCTURE edge and both bindings; declared strict_mode and null_padding options in the headered-text adapter. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 2,444,706 nodes / 2,054,889 edges over 13 predicates, 0 duplicate keys, 0 orphan edges."
+}

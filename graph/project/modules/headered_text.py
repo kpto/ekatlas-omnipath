@@ -78,6 +78,8 @@ class HeaderedTextPlanner:
                         "nullstr": _property(table, "nullstr"),
                         "header": _property(table, "header"),
                         "filename": _property(table, "filename"),
+                        "strict_mode": _property(table, "strict_mode"),
+                        "null_padding": _property(table, "null_padding"),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -118,6 +120,10 @@ class HeaderedTextExecutor:
             options += ", all_varchar = true"
         if str(payload.get("filename", "")).strip().lower() in {"true", "1", "yes"}:
             options += ", filename = true"
+        if str(payload.get("strict_mode", "")).strip().lower() in {"false", "0", "no"}:
+            options += ", strict_mode = false"
+        if str(payload.get("null_padding", "")).strip().lower() in {"true", "1", "yes"}:
+            options += ", null_padding = true"
         nullstr = str(payload.get("nullstr", "")).replace("'", "''")
         if nullstr:
             options += f", nullstr = '{nullstr}'"

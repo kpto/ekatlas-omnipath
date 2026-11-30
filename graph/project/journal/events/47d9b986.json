@@ -1,0 +1,45 @@
+{
+ "code": "EV-21",
+ "created_time": "2026-11-30T17:44:53.336134Z",
+ "evaluated_revision": "c177e327",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "47d9b986",
+ "references": [],
+ "result": {
+  "available_sources": 199,
+  "cross_build_differential": "absent",
+  "edges": 2054889,
+  "families_read": [
+   "interaction",
+   "ligand-receptor",
+   "pathway",
+   "complex",
+   "annotation",
+   "role",
+   "compound",
+   "structure"
+  ],
+  "families_unread": [
+   "expression",
+   "disease (beyond annotations)"
+  ],
+  "formats_readable": 5,
+  "has_structure_edges": 1019493,
+  "identity_restriction": "still open (F-12/F-13)",
+  "nodes": 2444706,
+  "predicates": 13,
+  "record_kinds": 7,
+  "source_relations": 19,
+  "structures": 1009067
+ },
+ "subject": "B-32",
+ "title": "The structure family: seven record kinds, thirteen predicates"
+}

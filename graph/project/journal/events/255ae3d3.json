@@ -1,0 +1,19 @@
+{
+ "based_revision": "9eb1c7a0",
+ "change": null,
+ "code": "P-32",
+ "created_time": "2026-11-30T17:44:52.323407Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "255ae3d3",
+ "rationale": "The structure family was unread. The mapping table states which protein a structure chain resolves to, so give it a Structure record keyed by entry and chain, an edge from the molecule to each chain that maps to it, and its own molecule relation so the proteins it names exist. The table is large and ragged, so its asset declares the scan options the engine needs rather than changing the data.",
+ "references": [],
+ "subject": "the structure-chain source, record, edge and bindings",
+ "title": "Open the structure family"
+}

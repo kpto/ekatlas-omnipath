@@ -40,6 +40,9 @@ from project.relation.derived.regulation_molecules.relation import (
     RegulationMolecules,
 )
 from project.relation.derived.role_molecules.relation import RoleMolecules
+from project.relation.derived.structure_molecules.relation import (
+    StructureMolecules,
+)
 from project.relation.derived.target_molecules.relation import TargetMolecules
 
 
@@ -67,6 +70,7 @@ sources = (
         cast(RowSource[RegulationMolecules], MicroRnaTargetMolecules.row_source())
     )
     .union(cast(RowSource[RegulationMolecules], IdentityMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], StructureMolecules.row_source()))
 )
 
 molecules = sources.group_by(
