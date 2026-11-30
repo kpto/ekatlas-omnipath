@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "9a7a8fd8"
+ ],
+ "code": "B-64",
+ "created_time": "2026-11-30T21:53:36.633193Z",
+ "description": {
+  "message": "Added modules/xml_attributes.py (declared element and attributes, compression sniffed from bytes) and registered it in the manifest; added the InterproEntries asset and relation (XML) and its term binding, the InterproAnnotations asset and relation (human rows), the interpro_pairs derived relation joining regions to entries, and the annotation, edge and molecule bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 57 source relations, 143 derived relations, 56 bindings; ekatlas run 6,265,388 nodes / 4,698,511 edges, 0 duplicate keys, 0 orphan edges; interpro annotations 48,626; stated annotation terms 61,738 -> 77,186, all resolving."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "0a714df9",
+ "references": [],
+ "subject": "an XML decoder and the family layer",
+ "title": "Added modules/xml_attributes.py (declared element and attributes, compression sniffed from bytes) and registered it in the manifest; added the InterproEntries asset and relation (XML) and its term binding, the InterproAnnotations asset and relation (human rows), the interpro_pairs derived relation joining regions to entries, and the annotation, edge and molecule bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 57 source relations, 143 derived relations, 56 bindings; ekatlas run 6,265,388 nodes / 4,698,511 edges, 0 duplicate keys, 0 orphan edges; interpro annotations 48,626; stated annotation terms 61,738 -> 77,186, all resolving."
+}

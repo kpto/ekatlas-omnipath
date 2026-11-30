@@ -1,0 +1,19 @@
+{
+ "based_revision": "951b6fc5",
+ "change": null,
+ "code": "P-63",
+ "created_time": "2026-11-30T21:53:36.124324Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "9a7a8fd8",
+ "rationale": "One catalogue family states its records as XML: an element per entry, values in attributes. A decoder that reads a declared element and its declared attributes turns that into a table without a format-specific script, so the asset declares what it wants and the reader does the rest. With it, the protein-family vocabulary and the region annotations are read; the annotations resolve through the vocabulary, and a pair whose family the vocabulary does not define is absent rather than published as a bare identifier.",
+ "references": [],
+ "subject": "the xml_attributes decoder and the interpro sources",
+ "title": "Read an XML catalogue through a declared element"
+}

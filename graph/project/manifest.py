@@ -45,6 +45,10 @@ from project.modules.rdata import RdataExecutor, RdataPlanner
 from project.modules.regex_capture_emitter import RegexCaptureEmitter
 from project.modules.split_text_emitter import SplitTextEmitter
 from project.modules.upper_emitter import UpperEmitter
+from project.modules.xml_attributes import (
+    XmlAttributesExecutor,
+    XmlAttributesPlanner,
+)
 from project.modules.xlsx import XlsxExecutor, XlsxPlanner
 
 ROOT = Path(__file__).parent
@@ -71,6 +75,7 @@ toolchain = default_toolchain(
         XlsxPlanner(),
         OboPlanner(),
         RdataPlanner(),
+        XmlAttributesPlanner(),
         # A guard, not a stage: several source rows can produce one record key, so
         # every bound record component is reduced to its distinct rows.
         DeduplicationPlanner(),
@@ -82,6 +87,7 @@ toolchain = default_toolchain(
         XlsxExecutor(),
         OboExecutor(),
         RdataExecutor(),
+        XmlAttributesExecutor(),
     ),
     engine=engine,
 )

@@ -1,0 +1,46 @@
+{
+ "code": "EV-53",
+ "created_time": "2026-11-30T21:53:37.142650Z",
+ "evaluated_revision": "0a714df9",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "709abf27",
+ "references": [],
+ "result": {
+  "breadth": "57 of 199 available sources",
+  "cross_build_differential": "present for revisions (B-60), absent against an independent export",
+  "decoder": {
+   "compression": "sniffed from the file bytes",
+   "declares": "element and attributes",
+   "name": "xml_attributes",
+   "reusable_for": "any catalogue XML whose records are elements with attributes"
+  },
+  "edges": 4698511,
+  "interpro_annotations": 48626,
+  "interpro_entries": 72944,
+  "nodes": 6265388,
+  "note": "the annotations state 131 family identifiers the vocabulary does not define; the join drops them rather than publishing bare identifiers",
+  "ontology_terms": {
+   "after": 214337,
+   "before": 141393,
+   "interpro": 72944
+  },
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 57,
+  "stated_annotation_terms": {
+   "after": 77186,
+   "before": 61738,
+   "missing": 0
+  }
+ },
+ "subject": "B-64",
+ "title": "An XML decoder, and the family layer it unlocked"
+}
