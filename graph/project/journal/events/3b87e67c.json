@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "05866066"
+ ],
+ "code": "B-62",
+ "created_time": "2026-11-30T21:33:20.384146Z",
+ "description": {
+  "message": "Added the PfamPdb asset (declared scan options, text columns) and its domain_rows relation, the pfam_terms and pfam_annotations derived relations, the pfam_molecules relation, an ontology-term binding for the domain vocabulary, an annotation binding and a HAS_ANNOTATION edge binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 54 source relations, 137 derived relations, 52 bindings; ekatlas run 6,143,469 nodes / 4,648,669 edges, 0 duplicate keys, 0 orphan edges; ontology terms 126,547 -> 141,393; stated terms 46,892 -> 61,738, all resolving."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3b87e67c",
+ "references": [],
+ "subject": "the domain layer",
+ "title": "Added the PfamPdb asset (declared scan options, text columns) and its domain_rows relation, the pfam_terms and pfam_annotations derived relations, the pfam_molecules relation, an ontology-term binding for the domain vocabulary, an annotation binding and a HAS_ANNOTATION edge binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 54 source relations, 137 derived relations, 52 bindings; ekatlas run 6,143,469 nodes / 4,648,669 edges, 0 duplicate keys, 0 orphan edges; ontology terms 126,547 -> 141,393; stated terms 46,892 -> 61,738, all resolving."
+}

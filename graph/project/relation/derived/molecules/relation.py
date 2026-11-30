@@ -49,6 +49,7 @@ from project.relation.derived.depod_molecules.relation import DepodMolecules
 from project.relation.derived.goa_molecules.relation import GoaMolecules
 from project.relation.derived.hpo_molecules.relation import HpoMolecules
 from project.relation.derived.offsides_molecules.relation import OffsidesMolecules
+from project.relation.derived.pfam_molecules.relation import PfamMolecules
 from project.relation.derived.role_molecules.relation import RoleMolecules
 from project.relation.derived.scconnect_molecules.relation import (
     ScconnectMolecules,
@@ -95,6 +96,7 @@ sources = (
     .union(cast(RowSource[RegulationMolecules], DepodMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], DbptmMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], ScconnectMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], PfamMolecules.row_source()))
 )
 
 molecules = sources.group_by(

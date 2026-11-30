@@ -1,0 +1,19 @@
+{
+ "based_revision": "68d7fa70",
+ "change": null,
+ "code": "P-61",
+ "created_time": "2026-11-30T21:33:19.876520Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "05866066",
+ "rationale": "The graph could say what a protein does but not what it is made of. A mapping table states, per structure chain and region, which domain family a protein region belongs to, and it states the family's name beside its accession, so the vocabulary can be published from the same rows the annotations use and every identifier resolves. The table is ragged and large, so the asset declares the scan options the reader needs; the numeric columns are read as text so accessions and positions stay as written.",
+ "references": [],
+ "subject": "the pfam_pdb source, its domain vocabulary and its annotations",
+ "title": "Open the domain layer"
+}

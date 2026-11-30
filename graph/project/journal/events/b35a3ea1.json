@@ -1,0 +1,48 @@
+{
+ "code": "EV-51",
+ "created_time": "2026-11-30T21:33:20.888736Z",
+ "evaluated_revision": "3b87e67c",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "b35a3ea1",
+ "references": [],
+ "result": {
+  "annotations": {
+   "after": 2431964,
+   "before": 2349358
+  },
+  "breadth": "54 of 199 available sources",
+  "capability": "the vocabulary is derived from the same rows as the annotations, so resolution is guaranteed by construction",
+  "cross_build_differential": "present for revisions (B-60), absent against an independent export",
+  "edges": 4648669,
+  "nodes": 6143469,
+  "ontology_terms": {
+   "after": 141393,
+   "before": 126547,
+   "pfam": 14846
+  },
+  "pfam_pdb": {
+   "annotations": 82606,
+   "domains": 14846,
+   "proteins": 55362,
+   "rows": 1357047
+  },
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 54,
+  "stated_annotation_terms": {
+   "after": 61738,
+   "before": 46892,
+   "missing": 0
+  }
+ },
+ "subject": "B-62",
+ "title": "The domain layer: a vocabulary published from the rows that use it"
+}
