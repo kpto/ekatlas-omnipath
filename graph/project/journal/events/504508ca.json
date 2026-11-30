@@ -1,0 +1,19 @@
+{
+ "based_revision": "c177e327",
+ "change": null,
+ "code": "P-33",
+ "created_time": "2026-11-30T17:48:27.795189Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "504508ca",
+ "rationale": "The expression family was unread. An atlas states, per gene, tissue and cell type, whether an antibody stained it. Reuse the annotation record for the statement and give it an edge from the molecule, because the atlas states a level in words and the existing annotation edge carries a numeric score the atlas does not have. The row's level and reliability are deliberately not read, and the asset says so.",
+ "references": [],
+ "subject": "the expression source, edge and bindings",
+ "title": "Open the expression family"
+}

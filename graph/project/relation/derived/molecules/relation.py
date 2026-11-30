@@ -24,6 +24,9 @@ from project.relation.derived.annotation_molecules.relation import (
     AnnotationMolecules,
 )
 from project.relation.derived.complex_molecules.relation import ComplexMolecules
+from project.relation.derived.expression_molecules.relation import (
+    ExpressionMolecules,
+)
 from project.relation.derived.identity_molecules.relation import IdentityMolecules
 from project.relation.derived.interaction_molecules.relation import (
     InteractionMolecules,
@@ -71,6 +74,7 @@ sources = (
     )
     .union(cast(RowSource[RegulationMolecules], IdentityMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], StructureMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], ExpressionMolecules.row_source()))
 )
 
 molecules = sources.group_by(
