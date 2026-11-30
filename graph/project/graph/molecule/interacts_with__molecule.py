@@ -83,6 +83,18 @@ class InteractsWithEdge(Edge[MoleculeNode, MoleculeNode]):
         ),
     )
 
+    interaction_type_term: PropertySlot[str | None] = property(
+        meaning=Meaning(
+            claims=(
+                Claim(
+                    "The vocabulary identifier the source states for the interaction "
+                    "type, which denotes the ontology_term record keyed OBO: plus that "
+                    "identifier; a source that states none carries unstated."
+                ),
+            ),
+        ),
+    )
+
     reference: PropertySlot[str | None] = property(
         meaning=Meaning(
             claims=(

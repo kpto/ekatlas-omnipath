@@ -63,10 +63,10 @@ def test_the_graph_builds_and_publishes_a_connected_graph(tmp_path) -> None:
         key.removeprefix("OBO:") for key in nodes if key.startswith("OBO:")
     }
     stated_terms = {
-        edge["detection_method_term"]
+        edge[field]
         for edge in edges
-        if edge.get("detection_method_term")
-        and edge["detection_method_term"] != "unstated"
+        for field in ("detection_method_term", "interaction_type_term")
+        if edge.get(field) and edge[field] != "unstated"
     }
     assert stated_terms, "no interaction row states a detection-method term"
     assert stated_terms <= published_terms, (

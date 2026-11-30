@@ -1,0 +1,19 @@
+{
+ "based_revision": "2474b3df",
+ "change": null,
+ "code": "P-31",
+ "created_time": "2026-11-30T17:40:46.211609Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "0bc9154c",
+ "rationale": "The interaction-type identifier was extracted but not stated where a consumer reads it, so state it on the edge with the same mechanism as the detection method and widen the gate to both. Then read a drug-target resource: it is a compound-to-protein family the graph had not touched, it states the target's accession in a system the graph already uses and the drug in its own, and it fills the existing targets predicate with the action, the measured value and its own identity as the asserting database.",
+ "references": [],
+ "subject": "the interaction edge's type term and the drug-target source",
+ "title": "State the interaction-type term, and read the compound family"
+}

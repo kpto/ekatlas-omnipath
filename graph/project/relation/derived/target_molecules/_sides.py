@@ -10,9 +10,13 @@ from ekatlas import (
 )
 
 from project.relation.source.dgidb.interactions import DgidbInteractions
+from project.relation.source.drugcentral.interactions import (
+    DrugCentralInteractions,
+)
 
 
 interactions = DgidbInteractions.row_source()
+drug_targets = DrugCentralInteractions.row_source()
 
 
 class GeneSideRows(Stage(interactions)):
@@ -73,3 +77,57 @@ class DrugSideRows(Stage(interactions)):
         .before_separator(":"),
         meaning=Omitted,
     )
+
+
+class DrugCentralDrugRows(Stage(drug_targets)):
+    options = StageOptions(
+        name="drugcentral_drug_rows",
+        definition=Definition(
+            grain="one row per drug, target and activity, naming the drug",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        drug_targets.shape.struct_id.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(drug_targets.shape.accession.alter_rows().drop_null())
+        .append("::")
+        .append(drug_targets.shape.act_type.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("DRUGCENTRAL:").append(
+            drug_targets.shape.struct_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("DRUGCENTRAL"), meaning=Omitted)
+
+
+class DrugCentralTargetRows(Stage(drug_targets)):
+    options = StageOptions(
+        name="drugcentral_target_rows",
+        definition=Definition(
+            grain="one row per drug, target and activity, naming the target",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        drug_targets.shape.struct_id.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(drug_targets.shape.accession.alter_rows().drop_null())
+        .append("::")
+        .append(drug_targets.shape.act_type.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            drug_targets.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

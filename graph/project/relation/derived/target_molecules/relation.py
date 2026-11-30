@@ -20,6 +20,8 @@ from ekatlas import (
 from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.target_molecules._sides import (
+    DrugCentralDrugRows,
+    DrugCentralTargetRows,
     DrugSideRows,
     GeneSideRows,
 )
@@ -32,8 +34,11 @@ class TargetMoleculeKey(Shape):
 
 # The two side stages publish the same fields with the same types, so the union
 # of their rows is well formed; the cast states that shared read contract.
-sides = GeneSideRows.row_source().union(
-    cast(RowSource[GeneSideRows], DrugSideRows.row_source())
+sides = (
+    GeneSideRows.row_source()
+    .union(cast(RowSource[GeneSideRows], DrugSideRows.row_source()))
+    .union(cast(RowSource[GeneSideRows], DrugCentralDrugRows.row_source()))
+    .union(cast(RowSource[GeneSideRows], DrugCentralTargetRows.row_source()))
 )
 
 molecules = sides.group_by(

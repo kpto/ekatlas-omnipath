@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "0bc9154c"
+ ],
+ "code": "B-31",
+ "created_time": "2026-11-30T17:40:46.711559Z",
+ "description": {
+  "message": "Added interaction_type_term to the INTERACTS_WITH edge and assigned it in both bindings; widened the vocabulary gate to both term fields. Added the DrugCentral asset and source relation, two molecule stages in target_molecules, and a third binding of the TARGETS edge. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,370,859 nodes / 1,035,396 edges; 108 stated vocabulary identifiers, all resolving to published terms."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "9eb1c7a0",
+ "references": [],
+ "subject": "the interaction-type term and the compound family",
+ "title": "Added interaction_type_term to the INTERACTS_WITH edge and assigned it in both bindings; widened the vocabulary gate to both term fields. Added the DrugCentral asset and source relation, two molecule stages in target_molecules, and a third binding of the TARGETS edge. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,370,859 nodes / 1,035,396 edges; 108 stated vocabulary identifiers, all resolving to published terms."
+}

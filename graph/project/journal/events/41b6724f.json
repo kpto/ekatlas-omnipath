@@ -1,0 +1,48 @@
+{
+ "code": "EV-20",
+ "created_time": "2026-11-30T17:40:47.216794Z",
+ "evaluated_revision": "9eb1c7a0",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "41b6724f",
+ "references": [],
+ "result": {
+  "available_sources": 199,
+  "cross_build_differential": "absent",
+  "edges": 1035396,
+  "families_read": [
+   "interaction",
+   "ligand-receptor",
+   "pathway",
+   "complex",
+   "annotation",
+   "role",
+   "compound (drug-target)"
+  ],
+  "identity_restriction": "still open (F-12/F-13)",
+  "nodes": 1370859,
+  "predicates": 12,
+  "resolved_term_ids": 108,
+  "source_relations": 18,
+  "stated_term_ids": 108,
+  "targets_edges": {
+   "dgidb": 80413,
+   "drugcentral": 17503,
+   "total": 97916
+  },
+  "term_fields": [
+   "detection_method_term",
+   "interaction_type_term"
+  ],
+  "unresolved": []
+ },
+ "subject": "B-31",
+ "title": "Two term fields linked, and the compound family opened"
+}
