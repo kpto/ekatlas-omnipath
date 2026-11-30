@@ -74,6 +74,7 @@ class HeaderedTextPlanner:
                         "delimiter": _delimiter(table),
                         "skip": _skip(table),
                         "member": _member(table),
+                        "tar_member": _property(table, "tar_member"),
                         "all_varchar": _property(table, "all_varchar"),
                         "nullstr": _property(table, "nullstr"),
                         "header": _property(table, "header"),
@@ -108,6 +109,9 @@ class HeaderedTextExecutor:
         member = payload.get("member")
         if isinstance(member, str) and member:
             location = _extracted(location, member)
+        tar_member = payload.get("tar_member")
+        if isinstance(tar_member, str) and tar_member:
+            location = _from_tar(location, tar_member)
         location = location.replace("'", "''")
         delimiter = str(payload["delimiter"]).replace("'", "''")
         skip = int(str(payload.get("skip", 0)) or 0)
@@ -217,6 +221,29 @@ def _property(table: AssetTable, name: str) -> str:
     if layout is None:
         return ""
     return str(layout.properties.get(name, ""))
+
+
+def _from_tar(archive: str, member: str) -> str:
+    """Copy one member of a tar archive to a scratch file and return its path."""
+    from tarfile import open as open_tar
+
+    directory = Path(mkdtemp(prefix="ekatlas-decode-"))
+    with open_tar(archive) as bundle:
+        names = [entry.name for entry in bundle.getmembers() if entry.isfile()]
+        chosen = member if member in names else next(
+            (name for name in names if name.endswith(member)), ""
+        )
+        if not chosen:
+            raise RuntimeError(
+                f"the archive at '{archive}' has no member matching {member!r}; "
+                f"it holds {', '.join(sorted(map(repr, names)))}"
+            )
+        source = bundle.extractfile(chosen)
+        if source is None:
+            raise RuntimeError(f"the member {chosen!r} cannot be read")
+        target = directory / Path(chosen).name
+        target.write_bytes(source.read())
+    return str(target)
 
 
 def _extracted(archive: str, member: str) -> str:

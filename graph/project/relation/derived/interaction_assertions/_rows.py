@@ -13,6 +13,7 @@ from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
 from project.relation.source.hid.interactions import HidInteractions
+from project.relation.source.hprd.interactions import HprdInteractions
 from project.relation.source.i3d.interactions import I3dInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
@@ -21,6 +22,7 @@ biogrid = BinaryInteractions.row_source()
 pathway_commons = PwCommonsInteractions.row_source()
 structures = I3dInteractions.row_source()
 literature = HidInteractions.row_source()
+curated = HprdInteractions.row_source()
 
 
 class BiogridAssertionRows(Stage(biogrid)):
@@ -145,3 +147,32 @@ class LiteratureAssertionRows(Stage(literature)):
         meaning=Omitted,
     )
     asserted_by = computed_field(value_expression("Lit-BM"), meaning=Omitted)
+
+
+class HprdAssertionRows(Stage(curated)):
+    options = StageOptions(
+        name="hprd_assertion_rows",
+        definition=Definition(
+            grain="one row per curated pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        curated.shape.symbol_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(curated.shape.symbol_b.alter_rows().drop_null())
+        .append("::")
+        .append(curated.shape.references.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("HGNC:").append(curated.shape.symbol_a.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("HGNC:").append(curated.shape.symbol_b.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(value_expression("HPRD"), meaning=Omitted)

@@ -1,0 +1,19 @@
+{
+ "based_revision": "de24e117",
+ "change": null,
+ "code": "P-37",
+ "created_time": "2026-11-30T18:11:07.946236Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "9e1e4a67",
+ "rationale": "Multi-source support is gated by key-space overlap, and every recent source stated a system of its own. This curated resource names its molecules by gene symbol, the system the two consensus-sharing sources use, so its pairs overlap and support can rise. The file ships inside a tar archive with a sibling nonprotein file whose name is a prefix of the target's, so the member is matched exactly; the archive member read is a declared asset option, not a decoder special case.",
+ "references": [],
+ "subject": "the hprd source relation and its assertion stage",
+ "title": "Add a curated interaction source in the shared key system"
+}
