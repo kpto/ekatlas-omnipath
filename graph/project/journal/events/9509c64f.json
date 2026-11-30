@@ -1,0 +1,19 @@
+{
+ "code": "F-19",
+ "created_time": "2026-11-30T18:02:09.748272Z",
+ "event_type": "finding.created",
+ "evidence": "Two builds either side of the change: symbol-keyed consensus 924,242 records with support {1: 853665, 2: 70577}; canonical consensus 352,638 records with support {1: 310298, 2: 42340}. The canonical path was reverted; the measurement stands.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "9509c64f",
+ "metric": null,
+ "observation": "Computing the interaction consensus over pairs whose two keys both resolve through the identity relation does not increase multi-source support: it reduces the published pairs from 924,242 to 352,638 and the pairs with two asserting sources from 70,577 to 42,340. The identity map links only a fraction of the molecules each source names, so a canonical pair exists only where both keys resolve, and a pair that matched at symbol level often loses one side.",
+ "references": [],
+ "subject": "F-19",
+ "title": "Canonicalising the consensus through a partial identity map narrows it"
+}

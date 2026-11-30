@@ -1,0 +1,19 @@
+{
+ "code": "F-18",
+ "created_time": "2026-11-30T18:02:09.237000Z",
+ "event_type": "finding.created",
+ "evidence": "Probe: TargetMolecules joined to MoleculeIdentity on symbol = source_symbol, inner, published 2,991 records; identity has 17,762 rows and the left side fewer than that, so the join matched rather than crossed. Probe files were removed after the measurement.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "d0d507bb",
+ "metric": null,
+ "observation": "An inner join written in a declaration does restrict to the keys its two sides match. A disposable probe joined a small molecule relation to the identity relation on symbol equals source key and published 2,991 matched rows against 17,762 identity rows, so the join filtered as declared. The earlier finding that joins do not restrict was an inference from a row count whose denominator I had mis-estimated, not an observation of the join's behaviour.",
+ "references": [],
+ "subject": "F-18",
+ "title": "A declared join does restrict: the earlier conclusion was wrong"
+}
