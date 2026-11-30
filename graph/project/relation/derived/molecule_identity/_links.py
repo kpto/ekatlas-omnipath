@@ -5,11 +5,24 @@ itself, so the link needs no other table and no join: the row is the evidence.
 Each stage reads one such source and emits its pair on the shared shape.
 """
 
-from ekatlas import Definition, Omitted, Stage, StageOptions, computed_field, value_expression
+from typing import cast
+
+from ekatlas import (
+    Definition,
+    Omitted,
+    Selection,
+    Stage,
+    StageOptions,
+    computed_field,
+    value_expression,
+)
 
 from project.relation.source.disgenet.gene_disease import DisgenetAssociations
 from project.relation.source.hiii14.interactions import Hiii14Interactions
+from project.expression.regex_capture import regex_capture
+from project.expression.upper import upper
 from project.relation.source.hsn.signalling import HsnSignalling
+from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.htri.regulations import HtriRegulations
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
 from project.relation.source.signor.actions import SignorActions
@@ -21,6 +34,7 @@ actions = SignorActions.row_source()
 signalling = HsnSignalling.row_source()
 screened = Hiii14Interactions.row_source()
 regulated = HtriRegulations.row_source()
+matrix = MatrixDbInteractions.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -248,6 +262,99 @@ class RegulatedIdentifierToSymbolRows(Stage(regulated)):
     canonical_symbol = computed_field(
         value_expression("HGNC:").append(
             regulated.shape.symbol_tg.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+_MATRIX_TAXID = value_expression(r"^taxid:([0-9]+)")
+_MATRIX_UNIPROT = value_expression(r'^uniprotkb:([^"|()]+)')
+_MATRIX_GENE = value_expression(r'uniprotkb:"?([^"()]+)"?\(gene name\)')
+
+
+def _matrix_human(taxid):
+    return regex_capture(taxid.default_to(""), _MATRIX_TAXID).equals("9606")
+
+
+def _matrix_symbol(alias):
+    return regex_capture(alias.default_to(""), _MATRIX_GENE)
+
+
+def _matrix_accession(identifier):
+    return regex_capture(identifier.default_to(""), _MATRIX_UNIPROT)
+
+
+class MatrixSymbolToAccessionRows(Stage(matrix)):
+    options = StageOptions(
+        name="matrix_symbol_to_accession_rows",
+        definition=Definition(
+            grain="one row per matrix participant's symbol and accession",
+            identity=("link_key",),
+        ),
+    )
+
+    # A row whose alias states no gene name, or whose identifier is not an
+    # accession, supplies no link: the key's own value decides the drop.
+    link_key = computed_field(
+        _matrix_accession(matrix.shape.id_s_interactor_a)
+        .append("::")
+        .append(_matrix_symbol(matrix.shape.alias_es_interactor_a))
+        .alter_rows()
+        .drop_if(
+            lambda key: cast(Selection[str], key)
+            .before_separator("::")
+            .equals("")
+            .not_()
+            .and_(cast(Selection[str], key).after_separator("::").equals("").not_())
+        ),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HGNC:").append(
+            upper(_matrix_symbol(matrix.shape.alias_es_interactor_a))
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            _matrix_accession(matrix.shape.id_s_interactor_a)
+        ),
+        meaning=Omitted,
+    )
+
+
+class MatrixPartnerSymbolToAccessionRows(Stage(matrix)):
+    options = StageOptions(
+        name="matrix_partner_symbol_to_accession_rows",
+        definition=Definition(
+            grain="one row per matrix partner's symbol and accession",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        _matrix_accession(matrix.shape.id_s_interactor_b)
+        .append("::")
+        .append(_matrix_symbol(matrix.shape.alias_es_interactor_b))
+        .alter_rows()
+        .drop_if(
+            lambda key: cast(Selection[str], key)
+            .before_separator("::")
+            .equals("")
+            .not_()
+            .and_(cast(Selection[str], key).after_separator("::").equals("").not_())
+        ),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HGNC:").append(
+            upper(_matrix_symbol(matrix.shape.alias_es_interactor_b))
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            _matrix_accession(matrix.shape.id_s_interactor_b)
         ),
         meaning=Omitted,
     )

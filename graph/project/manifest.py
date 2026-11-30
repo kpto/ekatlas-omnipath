@@ -32,7 +32,9 @@ from ekatlas.distribution import (
     FilePlanner,
 )
 
+from project.expression.regex_capture import REGEX_CAPTURE
 from project.expression.split_text import SPLIT_TEXT
+from project.expression.upper import UPPER
 from project.modules.headered_text import (
     HeaderedTextExecutor,
     HeaderedTextPlanner,
@@ -40,12 +42,16 @@ from project.modules.headered_text import (
 from project.modules.pair_support import PairSupportEmitter
 from project.modules.obo import OboExecutor, OboPlanner
 from project.modules.rdata import RdataExecutor, RdataPlanner
+from project.modules.regex_capture_emitter import RegexCaptureEmitter
 from project.modules.split_text_emitter import SplitTextEmitter
+from project.modules.upper_emitter import UpperEmitter
 from project.modules.xlsx import XlsxExecutor, XlsxPlanner
 
 ROOT = Path(__file__).parent
 
-expressions = ExpressionsLanguage((*DEFAULT_OPERATIONS, SPLIT_TEXT))
+expressions = ExpressionsLanguage(
+    (*DEFAULT_OPERATIONS, SPLIT_TEXT, REGEX_CAPTURE, UPPER)
+)
 languages = default_languages(expressions=expressions)
 
 blueprint = Blueprint(namespace_path=ROOT, languages=languages)
@@ -53,6 +59,8 @@ blueprint = Blueprint(namespace_path=ROOT, languages=languages)
 engine = DuckDbSqlEmitter(
     instruction_emitter=DuckDbInstructionEmitter()
     .with_operators(SplitTextEmitter())
+    .with_operators(RegexCaptureEmitter())
+    .with_operators(UpperEmitter())
     .with_row_sources(PairSupportEmitter()),
 )
 

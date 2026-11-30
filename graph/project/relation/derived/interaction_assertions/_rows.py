@@ -9,6 +9,8 @@ from ekatlas import (
     value_expression,
 )
 
+from project.expression.regex_capture import regex_capture
+from project.expression.upper import upper
 from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
@@ -17,12 +19,14 @@ from project.relation.source.hprd.interactions import HprdInteractions
 from project.relation.source.hiii14.interactions import Hiii14Interactions
 from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.i3d.interactions import I3dInteractions
+from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
 
 biogrid = BinaryInteractions.row_source()
 pathway_commons = PwCommonsInteractions.row_source()
 structures = I3dInteractions.row_source()
+matrix = MatrixDbInteractions.row_source()
 literature = HidInteractions.row_source()
 curated = HprdInteractions.row_source()
 signalling = HsnSignalling.row_source()
@@ -240,3 +244,49 @@ class ScreenAssertionRows(Stage(screened)):
         meaning=Omitted,
     )
     asserted_by = computed_field(value_expression("HI-II-14"), meaning=Omitted)
+
+
+_TAXID = value_expression(r"^taxid:([0-9]+)")
+_SYSTEM = value_expression(r"^([^:]+):")
+_IDENTIFIER = value_expression(r'^[^:]+:"?(?:[A-Z]+:)?([^"]+)"?$')
+
+
+def _absent_or_human(taxid):
+    number = regex_capture(taxid.default_to(""), _TAXID)
+    return number.equals("").or_(number.equals("9606"))
+
+
+def _system(identifier):
+    return (
+        upper(regex_capture(identifier.default_to(""), _SYSTEM))
+        .replace(" ", "_")
+        .replace("UNIPROTKB", "UNIPROT")
+    )
+
+
+def _identifier(identifier):
+    return regex_capture(identifier.default_to(""), _IDENTIFIER)
+
+
+def _key(identifier):
+    return _system(identifier).append(":").append(_identifier(identifier))
+
+
+class MatrixAssertionRows(Stage(matrix)):
+    options = StageOptions(
+        name="matrix_assertion_rows",
+        definition=Definition(
+            grain="one row per matrix interaction whose stated taxa are human or absent, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        _key(matrix.shape.id_s_interactor_a)
+        .append("::")
+        .append(_key(matrix.shape.id_s_interactor_b)),
+        meaning=Omitted,
+    )
+    left_key = computed_field(_key(matrix.shape.id_s_interactor_a), meaning=Omitted)
+    right_key = computed_field(_key(matrix.shape.id_s_interactor_b), meaning=Omitted)
+    asserted_by = computed_field(value_expression("MatrixDB"), meaning=Omitted)

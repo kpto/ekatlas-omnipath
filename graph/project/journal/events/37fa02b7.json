@@ -1,0 +1,19 @@
+{
+ "based_revision": "646e4416",
+ "change": null,
+ "code": "P-41",
+ "created_time": "2026-11-30T18:35:16.246879Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "37fa02b7",
+ "rationale": "The resource ships as a zip of a standard exchange-format table whose participants may be proteins, chemicals or complexes, and whose alias column states a protein's gene name beside its accession. Two capabilities were missing: extracting a labelled value from a delimited alias list, and any way to restrict a source's rows to the species the graph's scope names. A declared row predicate on the headered-text adapter solves the second, because the file mixes organisms and the graph is human-scoped; a capture operation solves the first. The identity links use the alias only where the row states the gene name and the participant states a human taxon.",
+ "references": [],
+ "subject": "the matrixdb source relation, its assertion stage and its identity links",
+ "title": "Read a matrix interaction resource through its alias identifiers"
+}

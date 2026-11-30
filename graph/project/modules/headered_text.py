@@ -81,6 +81,7 @@ class HeaderedTextPlanner:
                         "filename": _property(table, "filename"),
                         "strict_mode": _property(table, "strict_mode"),
                         "null_padding": _property(table, "null_padding"),
+                        "where": _property(table, "where"),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -172,9 +173,18 @@ class HeaderedTextExecutor:
         select = ", ".join(
             f'"{picked[column]}" AS "{column}"' for column in columns
         )
-        relation = relations.view(
-            str(payload["relation"]), f"SELECT {select} FROM {scan}"
-        )
+        # A declared row predicate restricts the rows the asset reads, so a
+        # source whose file mixes species or record kinds can be read as the
+        # part the graph's scope names without changing the file.
+        predicate = str(payload.get("where") or "").strip()
+        if predicate:
+            query = (
+                f"SELECT * FROM (SELECT {select} FROM {scan}) "
+                f"WHERE ({predicate})"
+            )
+        else:
+            query = f"SELECT {select} FROM {scan}"
+        relation = relations.view(str(payload["relation"]), query)
         return succeeded(context, relation)
 
 
