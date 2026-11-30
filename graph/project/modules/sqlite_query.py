@@ -51,12 +51,25 @@ def _cache_key(archive: str, member: str) -> str:
     return digest.hexdigest()[:16]
 
 
-def database_path(archive: str, member: str) -> str:
-    """Extract the declared member once and return the cached database path."""
+def database_path(archive: str, member: str = "") -> str:
+    """Extract the declared member once and return the cached database path.
+
+    The container may be a tar archive holding the database, or the database
+    itself compressed with gzip.
+    """
     cache = Path(gettempdir()) / "ekatlas-sqlite"
     cache.mkdir(parents=True, exist_ok=True)
     target = cache / f"{_cache_key(archive, member)}.db"
     if target.exists():
+        return str(target)
+    if not member:
+        import gzip
+        with gzip.open(archive, "rb") as source, target.open("wb") as sink:
+            while True:
+                chunk = source.read(1024 * 1024)
+                if not chunk:
+                    break
+                sink.write(chunk)
         return str(target)
     with open_tar(archive) as bundle:
         names = [entry.name for entry in bundle.getmembers() if entry.isfile()]
