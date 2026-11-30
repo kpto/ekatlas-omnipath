@@ -1,0 +1,47 @@
+{
+ "code": "EV-41",
+ "created_time": "2026-11-30T20:10:46.443756Z",
+ "evaluated_revision": "4bddc763",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "6e9770b5",
+ "references": [],
+ "result": {
+  "breadth": "39 of 199 available sources",
+  "consensus": {
+   "reason": "a drug interaction is a statement about co-prescribing, not a physical interaction, so it does not enter the interaction consensus",
+   "records": 2037934,
+   "unchanged": true
+  },
+  "cross_build_differential": "absent",
+  "ddinter": {
+   "distinct_pairs": 160235,
+   "drugs": 1939,
+   "rows": 222383,
+   "severity": {
+    "Major": 26914,
+    "Minor": 6833,
+    "Moderate": 96675,
+    "Unknown": 29813
+   }
+  },
+  "edges": {
+   "after": 3866908,
+   "before": 3706673,
+   "drug_interacts_with": 160235
+  },
+  "nodes": 5251130,
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 39
+ },
+ "subject": "B-52",
+ "title": "A fifteenth predicate: drug-drug interactions"
+}

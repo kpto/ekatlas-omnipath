@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "5ca56450"
+ ],
+ "code": "B-52",
+ "created_time": "2026-11-30T20:10:45.937848Z",
+ "description": {
+  "message": "Added the DrugInteractsWithEdge record, the Ddinter asset (all category tables through one glob) and its drug_interactions source relation, the ddinter_molecules derived relation with its two side stages, an edge binding and the molecules union. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 39 source relations, 102 derived relations, 35 bindings; ekatlas run 5,251,130 nodes / 3,866,908 edges, 0 duplicate keys, 0 orphan edges; drug_interacts_with 0 -> 160,235."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "4bddc763",
+ "references": [],
+ "subject": "the drug-interaction layer",
+ "title": "Added the DrugInteractsWithEdge record, the Ddinter asset (all category tables through one glob) and its drug_interactions source relation, the ddinter_molecules derived relation with its two side stages, an edge binding and the molecules union. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 39 source relations, 102 derived relations, 35 bindings; ekatlas run 5,251,130 nodes / 3,866,908 edges, 0 duplicate keys, 0 orphan edges; drug_interacts_with 0 -> 160,235."
+}

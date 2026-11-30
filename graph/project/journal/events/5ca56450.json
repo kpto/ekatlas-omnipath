@@ -1,0 +1,19 @@
+{
+ "based_revision": "61e0f960",
+ "change": null,
+ "code": "P-52",
+ "created_time": "2026-11-30T20:10:45.434683Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "5ca56450",
+ "rationale": "The graph could say what a drug does to a protein but not which drugs a resource records as unsafe to give together. The resource distributes one table per category with the same columns, so one relation reads them all; the pair's severity is the claim's own and is carried on the edge. A drug interaction is not a physical interaction, so it gets its own predicate rather than joining the interaction consensus, where it would inflate a count of protein interactions with a statement about co-prescribing.",
+ "references": [],
+ "subject": "the ddinter source relation, its molecule sides and its edge",
+ "title": "Open the drug-interaction layer"
+}
