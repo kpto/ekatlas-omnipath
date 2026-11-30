@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "3fc695c4"
+ ],
+ "code": "B-66",
+ "created_time": "2026-11-30T22:17:26.663475Z",
+ "description": {
+  "message": "Added the CellphonedbGit asset (accession-pair scope) and its cellphonedb_git_pairs relation with an edge binding, and the Mebocost asset and mebocost_sensors relation with an edge binding and molecule sides. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 60 source relations, 148 derived relations, 58 bindings; ekatlas run 6,310,616 nodes / 4,748,172 edges, 0 duplicate keys, 0 orphan edges; ligand_receptor edges 19,315 -> 21,060."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "711ba593",
+ "references": [],
+ "subject": "two ligand sources",
+ "title": "Added the CellphonedbGit asset (accession-pair scope) and its cellphonedb_git_pairs relation with an edge binding, and the Mebocost asset and mebocost_sensors relation with an edge binding and molecule sides. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 60 source relations, 148 derived relations, 58 bindings; ekatlas run 6,310,616 nodes / 4,748,172 edges, 0 duplicate keys, 0 orphan edges; ligand_receptor edges 19,315 -> 21,060."
+}
