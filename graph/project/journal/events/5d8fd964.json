@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "34d83ae0"
+ ],
+ "code": "B-54",
+ "created_time": "2026-11-30T20:32:36.938384Z",
+ "description": {
+  "message": "Added a declared predicate to the OBO reader, the Mondo asset (scoped to its own vocabulary) and its terms relation and binding, the ClinVar asset (declared scope) and its variants relation, the clinvar_pairs and clinvar_gene_conditions derived relations, the clinvar_molecules relation and the annotation and edge bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 42 source relations, 110 derived relations, 40 bindings; ekatlas run 5,687,141 nodes / 4,262,668 edges, 0 duplicate keys, 0 orphan edges; ontology terms 42,113 -> 78,207; stated annotation terms 20,894 -> 29,135, all resolving."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "5d8fd964",
+ "references": [],
+ "subject": "the disease vocabulary and the variant classifications",
+ "title": "Added a declared predicate to the OBO reader, the Mondo asset (scoped to its own vocabulary) and its terms relation and binding, the ClinVar asset (declared scope) and its variants relation, the clinvar_pairs and clinvar_gene_conditions derived relations, the clinvar_molecules relation and the annotation and edge bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 42 source relations, 110 derived relations, 40 bindings; ekatlas run 5,687,141 nodes / 4,262,668 edges, 0 duplicate keys, 0 orphan edges; ontology terms 42,113 -> 78,207; stated annotation terms 20,894 -> 29,135, all resolving."
+}

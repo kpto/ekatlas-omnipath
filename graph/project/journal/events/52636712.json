@@ -1,0 +1,19 @@
+{
+ "code": "F-26",
+ "created_time": "2026-11-30T20:32:32.306829Z",
+ "event_type": "finding.created",
+ "evidence": "Counts from sources/mondo/mondo.obo__mondo.obo: 63,674 id lines, 36,096 MONDO and 4,860 HP. Build either side: 100,644 term nodes with 4,860 duplicate keys before the scope; 78,207 term nodes with 0 duplicates after it.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "52636712",
+ "metric": null,
+ "observation": "The disease ontology file's stanzas are not all disease terms: 4,860 of its 63,674 identifiers are phenotype terms (id: HP:...), which the graph already publishes from the phenotype ontology's own file. Publishing the file without a scope produced 4,860 duplicate ontology-term keys, each pair byte-identical but bound by two different bindings. The asset now declares the vocabulary it is about (term_id LIKE 'MONDO:%'), and the OBO reader gained the declared predicate that makes this expressible.",
+ "references": [],
+ "subject": "F-26",
+ "title": "A vocabulary file may define terms of another vocabulary"
+}

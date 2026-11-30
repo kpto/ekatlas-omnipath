@@ -89,6 +89,7 @@ class OboPlanner:
                     {
                         "relation": table.relation,
                         "location": _location(table),
+                        "where": _property(table, "where"),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -142,9 +143,13 @@ class OboExecutor:
                 f"{', '.join(sorted(map(repr, available)))}"
             )
         select = ", ".join(f'"{column}"' for column in columns)
-        relation = relations.view(
-            str(payload["relation"]), f"SELECT {select} FROM {scan}"
-        )
+        # A vocabulary file may define terms from another vocabulary as well as its
+        # own; a declared predicate reads the stanzas the asset is about.
+        predicate = str(payload.get("where") or "").strip()
+        query = f"SELECT {select} FROM {scan}"
+        if predicate:
+            query = f"SELECT * FROM ({query}) WHERE ({predicate})"
+        relation = relations.view(str(payload["relation"]), query)
         return succeeded(context, relation)
 
 
@@ -153,6 +158,13 @@ def _handles(table: AssetTable) -> bool:
     if layout is None:
         return False
     return layout.format == OBO_FORMAT
+
+
+def _property(table: AssetTable, name: str) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        return ""
+    return str(layout.properties.get(name, ""))
 
 
 def _location(table: AssetTable) -> str:

@@ -1,0 +1,19 @@
+{
+ "based_revision": "80b10437",
+ "change": null,
+ "code": "P-54",
+ "created_time": "2026-11-30T20:32:36.427004Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "34d83ae0",
+ "rationale": "Disease annotations in the graph state disease names but their identifiers do not resolve. The disease ontology publishes the terms, and the variant archive states those identifiers on its classifications, so the two together make a disease annotation interpretable: the archive's rows become annotations about a gene with a term identifier that resolves. The archive's file is large and mostly outside the graph's scope, so the asset declares the rows it reads (classifications with a gene and a disease-ontology identifier). The ontology file also defines phenotype terms, so its asset declares the vocabulary it is about; without that scope the same identifier is published twice.",
+ "references": [],
+ "subject": "the mondo and clinvar sources, their terms and their annotations",
+ "title": "Publish the disease vocabulary and the variant classifications"
+}

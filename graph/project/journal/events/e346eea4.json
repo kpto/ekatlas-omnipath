@@ -1,0 +1,55 @@
+{
+ "code": "EV-43",
+ "created_time": "2026-11-30T20:32:37.448516Z",
+ "evaluated_revision": "5d8fd964",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "e346eea4",
+ "references": [],
+ "result": {
+  "annotations": {
+   "after": 2059993,
+   "before": 2042838
+  },
+  "breadth": "42 of 199 available sources",
+  "clinvar": {
+   "gene_condition_pairs": 17155,
+   "rows": 9356210,
+   "rows_read": 654906
+  },
+  "cross_build_differential": "absent",
+  "edges": 4262668,
+  "has_annotation_edges": {
+   "after": 956810,
+   "before": 939655
+  },
+  "mondo": {
+   "disease_terms": 36096,
+   "id_lines": 63674,
+   "phenotype_terms_not_read": 4860
+  },
+  "nodes": 5687141,
+  "ontology_terms": {
+   "after": 78207,
+   "before": 42113,
+   "mondo": 36094
+  },
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 42,
+  "stated_annotation_terms": {
+   "after": 29135,
+   "before": 20894,
+   "missing": 0
+  }
+ },
+ "subject": "B-54",
+ "title": "Disease identifiers now resolve, from the variant archive through the ontology"
+}

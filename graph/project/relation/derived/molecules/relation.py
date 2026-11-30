@@ -42,6 +42,7 @@ from project.relation.derived.pathway_molecules.relation import PathwayMolecules
 from project.relation.derived.regulation_molecules.relation import (
     RegulationMolecules,
 )
+from project.relation.derived.clinvar_molecules.relation import ClinVarMolecules
 from project.relation.derived.ddinter_molecules.relation import DdinterMolecules
 from project.relation.derived.hpo_molecules.relation import HpoMolecules
 from project.relation.derived.offsides_molecules.relation import OffsidesMolecules
@@ -83,6 +84,7 @@ sources = (
     .union(cast(RowSource[RegulationMolecules], HpoMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], DdinterMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], OffsidesMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], ClinVarMolecules.row_source()))
 )
 
 molecules = sources.group_by(
