@@ -51,6 +51,7 @@ from project.relation.derived.hpo_molecules.relation import HpoMolecules
 from project.relation.derived.mebocost_molecules.relation import (
     MebocostMolecules,
 )
+from project.relation.derived.elm_molecules.relation import ElmMolecules
 from project.relation.derived.interpro_molecules.relation import (
     InterproMolecules,
 )
@@ -108,6 +109,7 @@ sources = (
     .union(cast(RowSource[RegulationMolecules], PfamMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], MetachatdbMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], InterproMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], ElmMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], MebocostMolecules.row_source()))
 )
 
