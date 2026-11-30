@@ -8,6 +8,7 @@ Each stage reads one such source and emits its pair on the shared shape.
 from ekatlas import Definition, Omitted, Stage, StageOptions, computed_field, value_expression
 
 from project.relation.source.disgenet.gene_disease import DisgenetAssociations
+from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
 from project.relation.source.signor.actions import SignorActions
 
@@ -15,6 +16,7 @@ from project.relation.source.signor.actions import SignorActions
 diseases = DisgenetAssociations.row_source()
 drugs = DrugCentralInteractions.row_source()
 actions = SignorActions.row_source()
+signalling = HsnSignalling.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -97,5 +99,31 @@ class ActionSymbolToAccessionRows(Stage(
     )
     canonical_symbol = computed_field(
         value_expression("UNIPROT:").append(actions.shape.ida.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+
+
+class NetworkIdentifierToSymbolRows(Stage(signalling)):
+    options = StageOptions(
+        name="network_identifier_to_symbol_rows",
+        definition=Definition(
+            grain="one row per gene identifier and the symbol it is stated with",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        signalling.shape.entrez_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(signalling.shape.sym_a.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("ENTREZ:").append(signalling.shape.entrez_a.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("HGNC:").append(signalling.shape.sym_a.alter_rows().drop_null()),
         meaning=Omitted,
     )

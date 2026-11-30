@@ -1,0 +1,19 @@
+{
+ "based_revision": "f27a3ad3",
+ "change": null,
+ "code": "P-38",
+ "created_time": "2026-11-30T18:14:05.245727Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "1b3b622d",
+ "rationale": "Support is gated by key-space overlap, and this source states both a gene identifier and its symbol in the same row. That makes it useful twice: its pairs join the shared gene-symbol space so multi-source support rises, and each row states a cross-reference the identity relation can carry without a table or a join. The file states one comment line and no header, so the columns are declared by position.",
+ "references": [],
+ "subject": "the hsn source relation, its assertion stage and its identity link",
+ "title": "Add a signalling source that states two systems in one row"
+}

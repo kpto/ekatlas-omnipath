@@ -20,6 +20,7 @@ from ekatlas.distribution.languages.data import RowSource
 from project.relation.derived.molecule_identity._links import (
     ActionSymbolToAccessionRows,
     EntrezToSymbolRows,
+    NetworkIdentifierToSymbolRows,
     SymbolToAccessionRows,
 )
 
@@ -31,6 +32,12 @@ links = (
     .union(cast(RowSource[EntrezToSymbolRows], SymbolToAccessionRows.row_source()))
     .union(
         cast(RowSource[EntrezToSymbolRows], ActionSymbolToAccessionRows.row_source())
+    )
+    .union(
+        cast(
+            RowSource[EntrezToSymbolRows],
+            NetworkIdentifierToSymbolRows.row_source(),
+        )
     )
     .distinct()
 )

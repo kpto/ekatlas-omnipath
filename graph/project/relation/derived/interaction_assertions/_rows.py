@@ -14,6 +14,7 @@ from project.relation.derived.binary_interactions.relation import (
 )
 from project.relation.source.hid.interactions import HidInteractions
 from project.relation.source.hprd.interactions import HprdInteractions
+from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.i3d.interactions import I3dInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
 
@@ -23,6 +24,7 @@ pathway_commons = PwCommonsInteractions.row_source()
 structures = I3dInteractions.row_source()
 literature = HidInteractions.row_source()
 curated = HprdInteractions.row_source()
+signalling = HsnSignalling.row_source()
 
 
 class BiogridAssertionRows(Stage(biogrid)):
@@ -176,3 +178,32 @@ class HprdAssertionRows(Stage(curated)):
         meaning=Omitted,
     )
     asserted_by = computed_field(value_expression("HPRD"), meaning=Omitted)
+
+
+class SignallingAssertionRows(Stage(signalling)):
+    options = StageOptions(
+        name="signalling_assertion_rows",
+        definition=Definition(
+            grain="one row per directed signalling pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        signalling.shape.sym_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(signalling.shape.sym_b.alter_rows().drop_null())
+        .append("::")
+        .append(signalling.shape.sign.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("HGNC:").append(signalling.shape.sym_a.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("HGNC:").append(signalling.shape.sym_b.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(value_expression("WangLab"), meaning=Omitted)
