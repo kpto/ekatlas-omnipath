@@ -1,0 +1,44 @@
+{
+ "code": "EV-45",
+ "created_time": "2026-11-30T20:51:42.140224Z",
+ "evaluated_revision": "4c8c597a",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "6dcf7d84",
+ "references": [],
+ "result": {
+  "breadth": "46 of 199 available sources",
+  "cellcall_pairs": 1141,
+  "cellcall_rows": 19144,
+  "connectomedb2025_pairs": 3550,
+  "cross_build_differential": "absent",
+  "edges": 4274342,
+  "ligand_receptor_edges": {
+   "after": 18099,
+   "before": 13408,
+   "by_source": {
+    "CellCall": 1141,
+    "Cellinker": 3744,
+    "ConnectomeDB": 2293,
+    "ConnectomeDB2025": 3550,
+    "EMBRACE": 1710,
+    "LRdb": 3239,
+    "TalkLR": 2422
+   }
+  },
+  "nodes": 5688773,
+  "note": "the later release overlaps the earlier one; both are stated, each with its own source",
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 46
+ },
+ "subject": "B-56",
+ "title": "Batch reading: two pair resources in one revision"
+}

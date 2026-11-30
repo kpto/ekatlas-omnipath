@@ -1,0 +1,19 @@
+{
+ "based_revision": "79e21d98",
+ "change": null,
+ "code": "P-56",
+ "created_time": "2026-11-30T20:51:41.121483Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "244a8c94",
+ "rationale": "The batch pattern for pair resources is now cheap: an asset declaring the file, a relation declaring its grain, one edge binding naming the source, and two molecule sides. Two more curated pair resources share that shape exactly, one a later release of a resource the graph already reads and one stating a ligand, receptor and factor triple. Both state their pairs by gene symbol, so they join the layer's key space without a bridge.",
+ "references": [],
+ "subject": "the connectomedb2025 and cellcall sources, their bindings and sides",
+ "title": "Batch two more ligand-receptor sources"
+}

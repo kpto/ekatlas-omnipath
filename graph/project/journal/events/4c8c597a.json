@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "244a8c94"
+ ],
+ "code": "B-56",
+ "created_time": "2026-11-30T20:51:41.627508Z",
+ "description": {
+  "message": "Added the ConnectomeDb2025 and Cellcall assets and source relations, their edge bindings and four molecule side stages, and the later-release limitation that its pairs may coincide with the earlier release. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 46 source relations, 118 derived relations, 44 bindings; ekatlas run 5,688,773 nodes / 4,274,342 edges, 0 duplicate keys, 0 orphan edges; ligand_receptor edges 13,408 -> 18,099."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "4c8c597a",
+ "references": [],
+ "subject": "two more ligand-receptor sources",
+ "title": "Added the ConnectomeDb2025 and Cellcall assets and source relations, their edge bindings and four molecule side stages, and the later-release limitation that its pairs may coincide with the earlier release. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 46 source relations, 118 derived relations, 44 bindings; ekatlas run 5,688,773 nodes / 4,274,342 edges, 0 duplicate keys, 0 orphan edges; ligand_receptor edges 13,408 -> 18,099."
+}

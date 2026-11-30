@@ -12,7 +12,11 @@ from ekatlas import (
 from project.relation.source.connectomedb2020.ligand_receptor import (
     ConnectomeDbPairs,
 )
+from project.relation.source.cellcall.pairs import CellcallPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
+from project.relation.source.connectomedb2025.ligand_receptor import (
+    ConnectomeDb2025Pairs,
+)
 from project.relation.source.embrace.pairs import EmbracePairs
 from project.relation.source.lrdb.pairs import LrdbPairs
 from project.relation.source.talklr.pairs import TalklrPairs
@@ -23,6 +27,8 @@ workbook = EmbracePairs.row_source()
 talklr = TalklrPairs.row_source()
 curated = LrdbPairs.row_source()
 located = CellinkerPairs.row_source()
+later = ConnectomeDb2025Pairs.row_source()
+factor_pairs = CellcallPairs.row_source()
 
 
 class LigandSideRows(Stage(pairs)):
@@ -262,6 +268,78 @@ class CellinkerReceptorRows(Stage(located)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(located.shape.receptor_symbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class LaterLigandRows(Stage(later)):
+    options = StageOptions(
+        name="connectomedb2025_ligand_rows",
+        definition=Definition(grain="one row per pair, naming the ligand", identity=("pair_key",)),
+    )
+
+    pair_key = computed_field(
+        later.shape.ligand_symbols.alter_rows().drop_null()
+        .append("::").append(later.shape.receptor_symbols.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(later.shape.ligand_symbols.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class LaterReceptorRows(Stage(later)):
+    options = StageOptions(
+        name="connectomedb2025_receptor_rows",
+        definition=Definition(grain="one row per pair, naming the receptor", identity=("pair_key",)),
+    )
+
+    pair_key = computed_field(
+        later.shape.ligand_symbols.alter_rows().drop_null()
+        .append("::").append(later.shape.receptor_symbols.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(later.shape.receptor_symbols.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class CellcallLigandRows(Stage(factor_pairs)):
+    options = StageOptions(
+        name="cellcall_ligand_rows",
+        definition=Definition(grain="one row per pair, naming the ligand", identity=("pair_key",)),
+    )
+
+    pair_key = computed_field(
+        factor_pairs.shape.ligand_symbol.alter_rows().drop_null()
+        .append("::").append(factor_pairs.shape.receptor_symbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(factor_pairs.shape.ligand_symbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class CellcallReceptorRows(Stage(factor_pairs)):
+    options = StageOptions(
+        name="cellcall_receptor_rows",
+        definition=Definition(grain="one row per pair, naming the receptor", identity=("pair_key",)),
+    )
+
+    pair_key = computed_field(
+        factor_pairs.shape.ligand_symbol.alter_rows().drop_null()
+        .append("::").append(factor_pairs.shape.receptor_symbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(factor_pairs.shape.receptor_symbol.alter_rows().drop_null()),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

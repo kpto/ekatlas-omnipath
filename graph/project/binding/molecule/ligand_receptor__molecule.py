@@ -12,7 +12,11 @@ from ekatlas import (
 )
 
 from project.graph.molecule.ligand_receptor__molecule import LigandReceptorEdge
+from project.relation.source.cellcall.pairs import CellcallPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
+from project.relation.source.connectomedb2025.ligand_receptor import (
+    ConnectomeDb2025Pairs,
+)
 from project.relation.source.embrace.pairs import EmbracePairs
 from project.relation.source.lrdb.pairs import LrdbPairs
 from project.relation.source.talklr.pairs import TalklrPairs
@@ -241,6 +245,94 @@ cellinker_ligand_receptor_binding = edge_binding(
                     Limitation(
                         "The edge carries no interaction type and no reference, because "
                         "the graph reads neither."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+later_pairs = ConnectomeDb2025Pairs.row_source()
+
+
+connectomedb2025_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=later_pairs,
+    bind=lambda row: EdgeValues(
+        build_key=row.ligand_symbols.alter_rows()
+        .drop_null()
+        .append("::LIGAND_RECEPTOR::")
+        .append(row.receptor_symbols.alter_rows().drop_null())
+        .append("::ConnectomeDB2025"),
+        source_build_key=value_expression("HGNC:").append(
+            row.ligand_symbols.alter_rows().drop_null()
+        ),
+        target_build_key=value_expression("HGNC:").append(
+            row.receptor_symbols.alter_rows().drop_null()
+        ),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("ConnectomeDB2025"),
+        ),
+    ),
+    name="connectomedb2025_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The connectomedb2025_pairs relation fulfils the LIGAND_RECEPTOR use "
+                "as the link from a ligand to the receptor the resource pairs it with: "
+                "each row supplies one edge, keyed by the two symbols and the source, "
+                "covering every pair the later release states.",
+                limitations=(
+                    Limitation(
+                        "The pairs may coincide with the earlier release the graph also "
+                        "reads; both are stated, each with its own source."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+cellcall_pairs = CellcallPairs.row_source()
+
+
+cellcall_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=cellcall_pairs,
+    bind=lambda row: EdgeValues(
+        build_key=row.ligand_symbol.alter_rows()
+        .drop_null()
+        .append("::LIGAND_RECEPTOR::")
+        .append(row.receptor_symbol.alter_rows().drop_null())
+        .append("::CellCall"),
+        source_build_key=value_expression("HGNC:").append(
+            row.ligand_symbol.alter_rows().drop_null()
+        ),
+        target_build_key=value_expression("HGNC:").append(
+            row.receptor_symbol.alter_rows().drop_null()
+        ),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("CellCall"),
+        ),
+    ),
+    name="cellcall_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The cellcall_pairs relation fulfils the LIGAND_RECEPTOR use as the "
+                "link from a ligand to the receptor the resource pairs it with: each "
+                "row supplies one edge, keyed by the two symbols and the source, "
+                "covering every pair the resource states.",
+                limitations=(
+                    Limitation(
+                        "The factor and pathway the resource states with each pair are "
+                        "not carried."
                     ),
                 ),
             ),
