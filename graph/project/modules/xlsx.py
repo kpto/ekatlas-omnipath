@@ -115,6 +115,7 @@ class XlsxPlanner:
                     {
                         "relation": table.relation,
                         "location": _location(table),
+                        "sheet": _sheet(table),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -144,7 +145,7 @@ class XlsxExecutor:
             raise ValueError("an xlsx step requires a column list")
         columns = [str(column) for column in declared]
 
-        rows = sheet_rows(location)
+        rows = sheet_rows(location, str(payload.get("sheet") or _DEFAULT_SHEET))
         if not rows:
             raise RuntimeError(f"the workbook at '{location}' holds no rows")
         header = [_normalised(cell) for cell in rows[0]]
@@ -180,6 +181,17 @@ def _handles(table: AssetTable) -> bool:
     if layout is None:
         return False
     return layout.format == XLSX_FORMAT
+
+
+_DEFAULT_SHEET = "xl/worksheets/sheet1.xml"
+
+
+def _sheet(table: AssetTable) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        return _DEFAULT_SHEET
+    declared = layout.properties.get("sheet")
+    return _DEFAULT_SHEET if declared is None else str(declared)
 
 
 def _location(table: AssetTable) -> str:

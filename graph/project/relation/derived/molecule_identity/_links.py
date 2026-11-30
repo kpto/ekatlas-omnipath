@@ -8,6 +8,7 @@ Each stage reads one such source and emits its pair on the shared shape.
 from ekatlas import Definition, Omitted, Stage, StageOptions, computed_field, value_expression
 
 from project.relation.source.disgenet.gene_disease import DisgenetAssociations
+from project.relation.source.hiii14.interactions import Hiii14Interactions
 from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
 from project.relation.source.signor.actions import SignorActions
@@ -17,6 +18,7 @@ diseases = DisgenetAssociations.row_source()
 drugs = DrugCentralInteractions.row_source()
 actions = SignorActions.row_source()
 signalling = HsnSignalling.row_source()
+screened = Hiii14Interactions.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -125,5 +127,65 @@ class NetworkIdentifierToSymbolRows(Stage(signalling)):
     )
     canonical_symbol = computed_field(
         value_expression("HGNC:").append(signalling.shape.sym_a.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+
+
+class ScreenIdentifierToSymbolRows(Stage(screened)):
+    options = StageOptions(
+        name="screen_identifier_to_symbol_rows",
+        definition=Definition(
+            grain="one row per screen participant's identifier and its symbol",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        screened.shape.entrez_gene_ida.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(screened.shape.gene_symbol_a.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            screened.shape.entrez_gene_ida.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("HGNC:").append(
+            screened.shape.gene_symbol_a.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class ScreenPartnerIdentifierToSymbolRows(Stage(screened)):
+    options = StageOptions(
+        name="screen_partner_identifier_to_symbol_rows",
+        definition=Definition(
+            grain="one row per screen partner's identifier and its symbol",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        screened.shape.entrez_gene_idb.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(screened.shape.gene_symbol_b.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            screened.shape.entrez_gene_idb.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("HGNC:").append(
+            screened.shape.gene_symbol_b.alter_rows().drop_null()
+        ),
         meaning=Omitted,
     )

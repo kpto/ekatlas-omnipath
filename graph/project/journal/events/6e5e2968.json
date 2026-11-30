@@ -1,0 +1,19 @@
+{
+ "based_revision": "d92beaca",
+ "change": null,
+ "code": "P-39",
+ "created_time": "2026-11-30T18:18:34.514523Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "6e5e2968",
+ "rationale": "The workbook holds several sheets and the pairs table is one of them, so the asset declares which sheet to read instead of assuming the first; the adapter gains that declared option, as it already has for archive members. Each row states both participants' gene identifiers and symbols, so the pair is asserted in the shared gene-symbol space where it can meet the sources the consensus already counts, and the same row states a cross-reference the identity relation can carry with no table and no join. Note the workbook's first sheet has no header row, so reading it positionally would have mislabelled every column; the declared sheet has one.",
+ "references": [],
+ "subject": "the hiii14 source relation, its assertion stage and its identity links",
+ "title": "Add a screened binary interactome in the shared key system"
+}

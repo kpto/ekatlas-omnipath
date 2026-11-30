@@ -14,6 +14,7 @@ from project.relation.derived.binary_interactions.relation import (
 )
 from project.relation.source.hid.interactions import HidInteractions
 from project.relation.source.hprd.interactions import HprdInteractions
+from project.relation.source.hiii14.interactions import Hiii14Interactions
 from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.i3d.interactions import I3dInteractions
 from project.relation.source.pwcommons.interactions import PwCommonsInteractions
@@ -25,6 +26,7 @@ structures = I3dInteractions.row_source()
 literature = HidInteractions.row_source()
 curated = HprdInteractions.row_source()
 signalling = HsnSignalling.row_source()
+screened = Hiii14Interactions.row_source()
 
 
 class BiogridAssertionRows(Stage(biogrid)):
@@ -207,3 +209,34 @@ class SignallingAssertionRows(Stage(signalling)):
         meaning=Omitted,
     )
     asserted_by = computed_field(value_expression("WangLab"), meaning=Omitted)
+
+
+class ScreenAssertionRows(Stage(screened)):
+    options = StageOptions(
+        name="screen_assertion_rows",
+        definition=Definition(
+            grain="one row per screened pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        screened.shape.entrez_gene_ida.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(screened.shape.entrez_gene_idb.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("HGNC:").append(
+            screened.shape.gene_symbol_a.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("HGNC:").append(
+            screened.shape.gene_symbol_b.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(value_expression("HI-II-14"), meaning=Omitted)
