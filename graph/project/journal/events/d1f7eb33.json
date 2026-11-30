@@ -1,0 +1,54 @@
+{
+ "code": "EV-11",
+ "created_time": "2026-11-30T01:12:14.272355Z",
+ "evaluated_revision": "3bb1d91f",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "d1f7eb33",
+ "references": [],
+ "result": {
+  "accession_systems": 18,
+  "consensus": "absent: one source per predicate",
+  "edges": {
+   "acts_on": 43972,
+   "contains": 17317,
+   "has_annotation": 81746,
+   "has_role": 1960,
+   "identified_as": 328068,
+   "interacts_with": 370209,
+   "ligand_receptor": 2293,
+   "modifies": 22069,
+   "participates_in": 4179,
+   "post_transcriptionally_regulates": 211,
+   "regulates": 43536,
+   "targets": 80413
+  },
+  "identity_cost": "the molecule set grew from 68276 to 372915 because the authority names more molecules than the graphs relations do",
+  "identity_links": 328068,
+  "identity_restriction": "absent: restricting the links to keys the graph already names needs a semi-join, and a join written in the declaration did not restrict as intended and was withdrawn",
+  "identity_systems_resolved": [
+   "GeneID to UniProt",
+   "Gene_Name to UniProt"
+  ],
+  "inference_flag": "absent: no content is inferred yet",
+  "nodes": {
+   "annotation": 81746,
+   "intercellular_role": 1960,
+   "molecule": 372915,
+   "pathway": 35
+  },
+  "predicates": 12,
+  "record_kinds": 4,
+  "row_level_differential": "now possible in principle: two builds can be lined up on canonical keys, but no comparison has been made",
+  "source_relations": 12
+ },
+ "subject": "B-17",
+ "title": "Identity slice: fragmentation resolved, and the cost of resolving it"
+}

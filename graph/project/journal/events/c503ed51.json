@@ -1,0 +1,19 @@
+{
+ "based_revision": "eb23f383",
+ "change": null,
+ "code": "P-1",
+ "created_time": "2026-11-29T22:37:08.394545Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "c503ed51",
+ "rationale": "Proposed purpose text: 'Signalling prior-knowledge review: for a molecule or molecule set a signalling or omics analyst names - a protein, gene, protein complex, miRNA or small molecule - read what the sources assert about it, namely the interactions and enzyme-PTM relationships it takes part in, the complexes and pathways that contain it, how it is annotated for function, localization, tissue and disease, and the intercellular roles it plays, each with the resource and reference that assert it and a flag for what this graph inferred rather than read.' Bounds the graph to one expected use with a named user (support a signalling hypothesis from traceable prior knowledge). Keeps the five OmniPath databases under one root because they all narrow that single use; local purposes on the record axis narrow it further. Limitations bound what the sources themselves do not carry. Rejected alternatives: a network-only purpose (drops complexes, annotations and intercellular roles the same analyst reads together); one graph per database (five roots for one use); an evidence-only purpose (a data dictionary, not a decision). Claims state the graph semantics: accession identity, per-relation provenance, sign with unknown allowed, retained contradictions, and absence meaning not-asserted.",
+ "references": [],
+ "subject": "the root Graph purpose in graph/project/graph/graph.py (currently the template placeholder)",
+ "title": "Root purpose: signalling prior-knowledge review with provenance"
+}

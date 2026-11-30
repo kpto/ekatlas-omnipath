@@ -1,0 +1,19 @@
+{
+ "based_revision": "68a6a049",
+ "change": null,
+ "code": "P-13",
+ "created_time": "2026-11-30T00:56:01.667710Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "8dbc0996",
+ "rationale": "Add a curated pathway membership source as a PARTICIPATES_IN edge from a molecule to a Pathway record. The source states a pathway by name only, so the name is the key and the limitation says so. Restore DeduplicationPlanner to the toolchain: it was dropped when the headered-text adapter was composed, and the pathway record is the first bound record kind whose rows repeat a key, which exposed the omission.",
+ "references": [],
+ "subject": "the pathway record, the membership edge and the toolchain composition",
+ "title": "Eighth slice: pathway membership, and the restored deduplication guard"
+}

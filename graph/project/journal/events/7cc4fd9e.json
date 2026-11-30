@@ -1,0 +1,19 @@
+{
+ "based_revision": "7b45ba70",
+ "change": null,
+ "code": "P-20",
+ "created_time": "2026-11-30T14:51:55.829735Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "7cc4fd9e",
+ "rationale": "A consensus over several sources needs an aggregation the shipped vocabulary lacks: it offers a global count and a group's members, but nothing that counts them. Add a project-local relation operation pair_support that reads a pair-assertion row (left key, right key, asserting source) and emits one row per unordered pair with the number of distinct sources, plus its emitter composed in the manifest. The operation is declared for a pair-assertion shape because the operation spec carries no parameters, so the columns it names are fixed.",
+ "references": [],
+ "subject": "the pair_support relation operation and its engine emitter",
+ "title": "Add the per-group distinct count the consensus needs"
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "d7b125c0",
+ "change": null,
+ "code": "P-11",
+ "created_time": "2026-11-30T00:49:01.892396Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "00cbd1d4",
+ "rationale": "Add the BioGRID multi-validated physical set as an INTERACTS_WITH edge. The member is matched by suffix because the archive names it with a version the declaration does not pin. The rows span organisms, so the scope restriction to human, mouse and rat is a declared predicate on the published relation with a stated limitation, not a hidden filter. The edge is symmetric and unsigned, and carries the experimental system, the kind of experiment, the throughput and the reference.",
+ "references": [],
+ "subject": "the asset, source relation, scope relation, edge and bindings for the binary-interaction slice",
+ "title": "Sixth slice: binary physical interactions"
+}

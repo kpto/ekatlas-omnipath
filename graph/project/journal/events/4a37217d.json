@@ -1,0 +1,19 @@
+{
+ "code": "F-6",
+ "created_time": "2026-11-30T00:38:34.596505Z",
+ "event_type": "finding.created",
+ "evidence": "DuckDB DESCRIBE of dl__download_entity.php exposes ENTITYA, TAX_ID and 26 more; the declaration's names are entitya, tax_id. modules/headered_text.py decodes the file and the build publishes 43,972 action edges.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "4a37217d",
+ "metric": null,
+ "observation": "The shipped reader addresses a source column by its declared name, quoted, and the declared name is the lowercase of the declaration's attribute. A file whose header is ENTITYA, or contains a dot, cannot be read by it. A project adapter that scans the file as delimited text and exposes each declared column under the same normalisation (lowercase, non-alphanumeric runs to one underscore) reads such files without changing any value.",
+ "references": [],
+ "subject": "F-6",
+ "title": "A delimited file whose header is not a lowercase identifier needs an adapter"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "c6df735e"
+ ],
+ "code": "B-27",
+ "created_time": "2026-11-30T15:06:59.646639Z",
+ "description": {
+  "message": "Added modules/obo.py (planner and executor over [Term] stanzas), composed it in manifest.py, added the PsiMi asset and source relation, the OntologyTermNode record and its binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,367,535 nodes / 1,015,471 edges; 1,658 vocabulary terms published."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "2f221254",
+ "references": [],
+ "subject": "the ontology format and the interaction vocabulary",
+ "title": "Added modules/obo.py (planner and executor over [Term] stanzas), composed it in manifest.py, added the PsiMi asset and source relation, the OntologyTermNode record and its binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,367,535 nodes / 1,015,471 edges; 1,658 vocabulary terms published."
+}

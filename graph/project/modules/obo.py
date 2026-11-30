@@ -1,0 +1,168 @@
+"""Read an ontology file's term stanzas as a table.
+
+An ontology file states one block per term, each a list of ``tag: value`` lines.
+This decoder reads ``[Term]`` blocks, keeps the identifier, the name and the
+first parent, writes them as a delimited table under the declared column names,
+and lets the engine scan it. It selects no term, joins nothing and changes no
+value.
+"""
+
+from __future__ import annotations
+
+import csv
+from collections.abc import Sequence
+from pathlib import Path
+from tempfile import mkdtemp
+
+from ekatlas.distribution import GraphBlueprint
+from ekatlas.distribution.model.public.artifacts import CoreArtifactTypes
+from ekatlas.distribution.modules.duckdb import DuckDbService
+from ekatlas.distribution.modules.runtime import (
+    instruction_payload,
+    skipped,
+    succeeded,
+)
+from ekatlas.distribution.service.internal import AssetTable, asset_tables
+from ekatlas.kernel import (
+    DisruptedExecutionContext,
+    ExecutionContext,
+    Instruction,
+    InstructionKind,
+    Output,
+    PlanContext,
+    Step,
+    StepOutcome,
+)
+
+OBO_KIND = InstructionKind("source_relation", "obo")
+OBO_FORMAT = "obo"
+
+
+def term_rows(path: str) -> list[tuple[str, str, str]]:
+    """Each term's identifier, name and first parent, in the file's order."""
+    terms: list[tuple[str, str, str]] = []
+    identifier = name = parent = ""
+    in_term = False
+
+    def flush() -> None:
+        nonlocal identifier, name, parent
+        if in_term and identifier:
+            terms.append((identifier, name, parent))
+        identifier = name = parent = ""
+
+    with open(path, encoding="utf-8", errors="replace") as handle:
+        for line in handle:
+            stripped = line.rstrip("\n")
+            if stripped.startswith("["):
+                flush()
+                in_term = stripped.strip() == "[Term]"
+                continue
+            if not in_term:
+                continue
+            if stripped.startswith("id: "):
+                identifier = stripped[4:].strip()
+            elif stripped.startswith("name: "):
+                name = stripped[6:].strip()
+            elif stripped.startswith("is_a: ") and not parent:
+                parent = stripped[6:].split("!")[0].strip()
+    flush()
+    return terms
+
+
+class OboPlanner:
+    """Plan one source step for each ontology table the graph reads."""
+
+    component_id = "obo"
+    version = "1"
+    runtime_fields = ()
+
+    def plan(self, model: GraphBlueprint, context: PlanContext) -> Sequence[Step]:
+        del context
+        return tuple(
+            Step(
+                component=self.component_id,
+                name=f"source.{table.relation_name}",
+                inputs=(),
+                outputs=(Output(CoreArtifactTypes.table(table.relation_name)),),
+                instruction=Instruction(
+                    OBO_KIND,
+                    {
+                        "relation": table.relation,
+                        "location": _location(table),
+                        "columns": [column.name for column in table.columns],
+                    },
+                ),
+            )
+            for table in asset_tables(model)
+            if _handles(table)
+        )
+
+
+class OboExecutor:
+    """Write the term stanzas as a table and expose the declared columns."""
+
+    kinds = (OBO_KIND,)
+    resources = (DuckDbService,)
+
+    def execute(
+        self,
+        context: ExecutionContext | DisruptedExecutionContext,
+        instruction: Instruction,
+    ) -> StepOutcome:
+        if isinstance(context, DisruptedExecutionContext):
+            return skipped(context)
+        payload = instruction_payload(instruction)
+        location = str(payload["location"])
+        declared = payload["columns"]
+        if not isinstance(declared, list):
+            raise ValueError("an obo step requires a column list")
+        columns = [str(column) for column in declared]
+
+        rows = term_rows(location)
+        if not rows:
+            raise RuntimeError(f"the ontology at '{location}' holds no term")
+        destination = Path(mkdtemp(prefix="ekatlas-obo-")) / "terms.tsv"
+        with destination.open("w", newline="", encoding="utf-8") as sink:
+            writer = csv.writer(sink, delimiter="\t")
+            writer.writerow(columns)
+            writer.writerows(rows)
+
+        relations = context.resources.get(DuckDbService).relations
+        escaped = str(destination).replace("'", "''")
+        scan = f"read_csv('{escaped}', delim='\t', header = true)"
+        available = {
+            str(entry[0])
+            for entry in relations.query(f"DESCRIBE SELECT * FROM {scan}").fetchall()
+        }
+        missing = [column for column in columns if column not in available]
+        if missing:
+            raise RuntimeError(
+                f"the ontology at '{location}' has no column for the declared "
+                f"field(s) {', '.join(repr(name) for name in missing)}; it exposes "
+                f"{', '.join(sorted(map(repr, available)))}"
+            )
+        select = ", ".join(f'"{column}"' for column in columns)
+        relation = relations.view(
+            str(payload["relation"]), f"SELECT {select} FROM {scan}"
+        )
+        return succeeded(context, relation)
+
+
+def _handles(table: AssetTable) -> bool:
+    layout = table.asset.layout
+    if layout is None:
+        return False
+    return layout.format == OBO_FORMAT
+
+
+def _location(table: AssetTable) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        raise ValueError("an obo table requires a layout")
+    member = layout.members.get(table.relation_name)
+    if member is None:
+        return str(layout.locator)
+    return f"{str(layout.locator).rstrip('/')}/{member}"
+
+
+__all__ = ["OBO_FORMAT", "OBO_KIND", "OboExecutor", "OboPlanner", "term_rows"]

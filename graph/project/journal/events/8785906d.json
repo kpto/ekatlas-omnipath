@@ -1,0 +1,19 @@
+{
+ "code": "F-9",
+ "created_time": "2026-11-30T00:49:01.544463Z",
+ "event_type": "finding.created",
+ "evidence": "The first ekatlas run of the binary-interaction slice failed with 'Could not convert string \"-\" to BIGINT' on Entrez Gene Interactor B at line 264037 of BIOGRID-MV-Physical-5.0.263.tab2.txt; with all_varchar and nullstr declared on the asset, the build publishes 370,209 interaction edges.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "8785906d",
+ "metric": null,
+ "observation": "A tab-delimited source that writes an absent value as a dash defeats type inference: a column that is numeric in the sample becomes BIGINT and the build fails on the first dash. Reading the declared columns as text and declaring the dash as a null string decodes the file without changing a value, and the dash then behaves as the absence the source means.",
+ "references": [],
+ "subject": "F-9",
+ "title": "A curated text source may write absence as a dash"
+}

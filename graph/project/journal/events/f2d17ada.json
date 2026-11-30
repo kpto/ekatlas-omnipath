@@ -1,0 +1,19 @@
+{
+ "code": "F-4",
+ "created_time": "2026-11-30T00:32:16.832610Z",
+ "event_type": "finding.created",
+ "evidence": "ekatlas run raised 'no materialised relation for: targets.sign' for a field declared field(name='sign.decision'); ekatlas check accepted the same declaration once the field was no longer referenced.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "f2d17ada",
+ "metric": null,
+ "observation": "The plan keys a source relation's fields by the physical column name, while a field read in a binding uses the declared attribute name. A field declared with an alias whose name differs from the attribute cannot be read; a source column that is not a valid Python identifier, such as a dotted header, must be declared and left unused, so the graph can only read dot-free columns.",
+ "references": [],
+ "subject": "F-4",
+ "title": "A source column is read by its name, not its declared alias"
+}

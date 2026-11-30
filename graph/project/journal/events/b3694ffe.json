@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "370c7c22"
+ ],
+ "code": "B-28",
+ "created_time": "2026-11-30T15:11:39.104094Z",
+ "description": {
+  "message": "Added modules/rdata.py: container sniffing for gzip, bzip2, xz and plain files; the RDX2/RDX3 XDR header; a reader for the nil, symbol, character, logical, integer, real, raw, string, list and vector node types with attribute pairlists and references; and the data-frame reassembly that turns a named list of atomic vectors into rows and writes a delimited table. The decoder is not composed in the manifest: it reads the container and header and stops at the saved workspace's top-level shape. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,367,535 nodes / 1,015,471 edges, 0 duplicate keys, 0 orphan edges, 0 unresolved failures."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b3694ffe",
+ "references": [],
+ "subject": "the R data decoder, uncomposed",
+ "title": "Added modules/rdata.py: container sniffing for gzip, bzip2, xz and plain files; the RDX2/RDX3 XDR header; a reader for the nil, symbol, character, logical, integer, real, raw, string, list and vector node types with attribute pairlists and references; and the data-frame reassembly that turns a named list of atomic vectors into rows and writes a delimited table. The decoder is not composed in the manifest: it reads the container and header and stops at the saved workspace's top-level shape. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,367,535 nodes / 1,015,471 edges, 0 duplicate keys, 0 orphan edges, 0 unresolved failures."
+}

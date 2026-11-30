@@ -1,0 +1,61 @@
+{
+ "code": "EV-6",
+ "created_time": "2026-11-30T00:56:14.190402Z",
+ "evaluated_revision": "1a4ca029",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "04f52f5a",
+ "references": [],
+ "result": {
+  "accession_systems": 9,
+  "consensus": "absent: one source per predicate",
+  "declared_source_fields": 97,
+  "defect_found_and_fixed": "the pathway record published 4179 nodes for 35 distinct names because DeduplicationPlanner had been dropped from the manifest; restoring it reduced the record to 35 nodes and 0 duplicate keys across 129051 nodes",
+  "edges": {
+   "acts_on": 43972,
+   "contains": 17317,
+   "has_annotation": 81746,
+   "interacts_with": 370209,
+   "ligand_receptor": 2293,
+   "modifies": 22069,
+   "participates_in": 4179,
+   "regulates": 43536
+  },
+  "identity_resolution": "absent: one molecule under two accession systems is two nodes",
+  "inference_flag": "absent: no content is inferred yet",
+  "layers_covered": [
+   "binary physical interaction",
+   "ligand-receptor pairing",
+   "transcriptional regulation",
+   "curated causal action",
+   "enzyme-substrate modification",
+   "complex membership",
+   "pathway membership",
+   "disease annotation"
+  ],
+  "layers_missing": [
+   "post-transcriptional interaction",
+   "small-molecule interaction",
+   "intercellular role"
+  ],
+  "nodes": {
+   "annotation": 81746,
+   "molecule": 47270,
+   "pathway": 35
+  },
+  "read_source_fields": 49,
+  "resources_available": 199,
+  "resources_unavailable": 28,
+  "source_relations": 8,
+  "unread_source_fields": 48
+ },
+ "subject": "B-13",
+ "title": "Scope coverage after the pathway-membership slice"
+}

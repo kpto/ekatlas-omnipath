@@ -1,0 +1,43 @@
+{
+ "code": "EV-15",
+ "created_time": "2026-11-30T15:01:35.363291Z",
+ "evaluated_revision": "8ee00bda",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "b35750d0",
+ "references": [],
+ "result": {
+  "available_sources": 199,
+  "consensus": {
+   "pairs": 902058,
+   "supported_by_one_source": 831481,
+   "supported_by_two_sources": 70577
+  },
+  "cross_build_differential": "absent: no second export in the workspace",
+  "edges": 1013761,
+  "identity_restriction": "still open (F-12/F-13)",
+  "member_exports_read": 15,
+  "missing_adapters": [
+   "R rda/rds",
+   "xlsx",
+   "obo"
+  ],
+  "nodes": 1365127,
+  "predicates": 12,
+  "previous": {
+   "pairs": 361018,
+   "supported_by_two_sources": 36052
+  },
+  "record_kinds": 5,
+  "source_relations": 14
+ },
+ "subject": "B-25",
+ "title": "Breadth and consensus after reading every member export"
+}

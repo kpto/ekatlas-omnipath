@@ -1,0 +1,65 @@
+{
+ "code": "EV-9",
+ "created_time": "2026-11-30T01:01:29.703272Z",
+ "evaluated_revision": "b9b3004a",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "ec273953",
+ "references": [],
+ "result": {
+  "accession_systems": 18,
+  "accession_systems_spelling_split": [
+   "DRUGBANK and drugbank"
+  ],
+  "consensus": "absent: one source per predicate",
+  "correction": "EV-8 listed thirteen accession systems; the published graph carries eighteen.",
+  "edges": {
+   "acts_on": 43972,
+   "contains": 17317,
+   "has_annotation": 81746,
+   "has_role": 1960,
+   "interacts_with": 370209,
+   "ligand_receptor": 2293,
+   "modifies": 22069,
+   "participates_in": 4179,
+   "regulates": 43536,
+   "targets": 80413
+  },
+  "identity_resolution": "absent: one molecule under two accession systems is two nodes, and one system under two spellings is two systems",
+  "inference_flag": "absent: no content is inferred yet",
+  "layers_covered": [
+   "binary physical interaction",
+   "ligand-receptor pairing",
+   "transcriptional regulation",
+   "curated causal action",
+   "enzyme-substrate modification",
+   "complex membership",
+   "pathway membership",
+   "disease annotation",
+   "intercellular role",
+   "small-molecule targeting"
+  ],
+  "layers_missing": [
+   "post-transcriptional interaction"
+  ],
+  "nodes": {
+   "annotation": 81746,
+   "intercellular_role": 1960,
+   "molecule": 68167,
+   "pathway": 35
+  },
+  "predicates": 10,
+  "record_kinds": 4,
+  "row_level_differential": "absent: no comparison against another build export",
+  "source_relations": 10
+ },
+ "subject": "B-15",
+ "title": "Scope coverage after the small-molecule slice, corrected accession-system count"
+}

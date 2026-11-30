@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "8c83149e"
+ ],
+ "code": "B-2",
+ "created_time": "2026-11-29T23:57:34.055930Z",
+ "description": {
+  "message": "Revised the root Meaning in project/graph/graph.py to stand on its own: no reference to the external product anywhere in the design. Purpose states one use with a named user; scope is a claim naming the signalling layers and the organisms human/mouse/rat; pathway membership restored; eight limitations including confidence-is-not-significance and the moved prohibitions; five claims. Renamed the graph to signalling and the declaration class. ekatlas check reads the argument back with no product reference; pyright 0 errors; pytest 9 passed, 1 failed on START-HERE sections 2-5 which remain placeholders."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "dd188219",
+ "references": [],
+ "subject": "the root purpose and graph semantics of the signalling graph",
+ "title": "Revised the root Meaning in project/graph/graph.py to stand on its own: no reference to the external product anywhere in the design. Purpose states one use with a named user; scope is a claim naming the signalling layers and the organisms human/mouse/rat; pathway membership restored; eight limitations including confidence-is-not-significance and the moved prohibitions; five claims. Renamed the graph to signalling and the declaration class. ekatlas check reads the argument back with no product reference; pyright 0 errors; pytest 9 passed, 1 failed on START-HERE sections 2-5 which remain placeholders."
+}

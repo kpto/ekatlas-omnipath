@@ -1,0 +1,64 @@
+{
+ "code": "EV-7",
+ "created_time": "2026-11-30T00:58:38.132644Z",
+ "evaluated_revision": "9ba4c04b",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "6aa4419e",
+ "references": [],
+ "result": {
+  "accession_systems": 9,
+  "consensus": "absent: one source per predicate",
+  "declared_source_fields": 101,
+  "edges": {
+   "acts_on": 43972,
+   "contains": 17317,
+   "has_annotation": 81746,
+   "has_role": 1960,
+   "interacts_with": 370209,
+   "ligand_receptor": 2293,
+   "modifies": 22069,
+   "participates_in": 4179,
+   "regulates": 43536
+  },
+  "identity_resolution": "absent: one molecule under two accession systems is two nodes",
+  "inference_flag": "absent: the role aspect is a stated reading, not a flagged inference",
+  "layers_covered": [
+   "binary physical interaction",
+   "ligand-receptor pairing",
+   "transcriptional regulation",
+   "curated causal action",
+   "enzyme-substrate modification",
+   "complex membership",
+   "pathway membership",
+   "disease annotation",
+   "intercellular role"
+  ],
+  "layers_missing": [
+   "post-transcriptional interaction",
+   "small-molecule interaction"
+  ],
+  "nodes": {
+   "annotation": 81746,
+   "intercellular_role": 1960,
+   "molecule": 47535,
+   "pathway": 35
+  },
+  "read_source_fields": 53,
+  "record_kinds": 4,
+  "resources_available": 199,
+  "resources_unavailable": 28,
+  "row_level_differential": "absent: no comparison against another build export",
+  "source_relations": 9,
+  "unread_source_fields": 48
+ },
+ "subject": "B-14",
+ "title": "Scope coverage after the intercellular-role slice"
+}

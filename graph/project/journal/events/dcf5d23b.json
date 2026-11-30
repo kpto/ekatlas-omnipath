@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "493d122f"
+ ],
+ "code": "B-9",
+ "created_time": "2026-11-30T00:44:21.640899Z",
+ "description": {
+  "message": "Added the Disgenet asset and source relation, the annotation_molecules derived relation and its private stage, the AnnotationNode record, the HAS_ANNOTATION edge with score, and both bindings. Extended the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 37,226 molecules and 81,746 annotations as nodes, 208,640 edges over five predicates, no dangling endpoint."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "dcf5d23b",
+ "references": [],
+ "subject": "the molecule annotation slice",
+ "title": "Added the Disgenet asset and source relation, the annotation_molecules derived relation and its private stage, the AnnotationNode record, the HAS_ANNOTATION edge with score, and both bindings. Extended the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 37,226 molecules and 81,746 annotations as nodes, 208,640 edges over five predicates, no dangling endpoint."
+}

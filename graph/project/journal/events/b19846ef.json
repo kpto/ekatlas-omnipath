@@ -1,0 +1,40 @@
+{
+ "code": "EV-17",
+ "created_time": "2026-11-30T15:07:02.911113Z",
+ "evaluated_revision": "2f221254",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "b19846ef",
+ "references": [],
+ "result": {
+  "adapters": [
+   "headered-text",
+   "mitab",
+   "xlsx",
+   "obo"
+  ],
+  "available_sources": 199,
+  "cross_build_differential": "absent",
+  "edges": 1015471,
+  "formats_readable": 4,
+  "identity_restriction": "still open (F-12/F-13)",
+  "missing_adapters": [
+   "R rda/rds"
+  ],
+  "nodes": 1367535,
+  "ontology_terms": 1658,
+  "predicates": 12,
+  "record_kinds": 6,
+  "source_relations": 16,
+  "vocabulary_resolution": "terms are published as records; the interaction rows still carry the bare identifier and linking a row to its term is the next step"
+ },
+ "subject": "B-27",
+ "title": "The ontology format: the interaction vocabulary is now records"
+}

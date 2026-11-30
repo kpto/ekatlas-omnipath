@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "cf4ee7fc"
+ ],
+ "code": "B-25",
+ "created_time": "2026-11-30T15:01:34.864260Z",
+ "description": {
+  "message": "Turned the pathway-commons asset into one glob over every member export, added the scan's filename column to the source relation and the filename option to the headered-text adapter, and set the asserting source to the re-export family. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,365,127 nodes / 1,013,761 edges, 0 duplicate keys, 0 orphan edges; consensus records rose from 361,018 to 902,058 and two-source pairs from 36,052 to 70,577."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "8ee00bda",
+ "references": [],
+ "subject": "the pathway-commons member exports",
+ "title": "Turned the pathway-commons asset into one glob over every member export, added the scan's filename column to the source relation and the filename option to the headered-text adapter, and set the asserting source to the re-export family. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,365,127 nodes / 1,013,761 edges, 0 duplicate keys, 0 orphan edges; consensus records rose from 361,018 to 902,058 and two-source pairs from 36,052 to 70,577."
+}

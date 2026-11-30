@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "3e24579d"
+ ],
+ "code": "B-21",
+ "created_time": "2026-11-30T14:53:08.201605Z",
+ "description": {
+  "message": "Added source_database to the binary_interactions relation, asserted_by to the INTERACTS_WITH edge, and its assignment in both the BioGRID and the InnateDB bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 463,069 nodes / 1,013,761 edges; published edges carry asserted_by BIOGRID."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "75eeefdc",
+ "references": [],
+ "subject": "the asserting database on the interaction layer",
+ "title": "Added source_database to the binary_interactions relation, asserted_by to the INTERACTS_WITH edge, and its assignment in both the BioGRID and the InnateDB bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 463,069 nodes / 1,013,761 edges; published edges carry asserted_by BIOGRID."
+}

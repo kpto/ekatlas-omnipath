@@ -1,0 +1,131 @@
+"""Every molecule the graph's relations name, one row each."""
+
+from typing import cast
+
+from ekatlas import (
+    Claim,
+    Contract,
+    Definition,
+    DerivedRelation,
+    DerivedRelationOptions,
+    FieldDefinition,
+    Limitation,
+    Meaning,
+    Omitted,
+    Purpose,
+    Selection,
+    Shape,
+    computed_field,
+)
+from ekatlas.distribution.languages.data import RowSource
+
+from project.relation.derived.action_molecules.relation import ActionMolecules
+from project.relation.derived.annotation_molecules.relation import (
+    AnnotationMolecules,
+)
+from project.relation.derived.complex_molecules.relation import ComplexMolecules
+from project.relation.derived.identity_molecules.relation import IdentityMolecules
+from project.relation.derived.interaction_molecules.relation import (
+    InteractionMolecules,
+)
+from project.relation.derived.ligand_receptor_molecules.relation import (
+    LigandReceptorMolecules,
+)
+from project.relation.derived.microrna_target_molecules.relation import (
+    MicroRnaTargetMolecules,
+)
+from project.relation.derived.modified_molecules.relation import ModifiedMolecules
+from project.relation.derived.pathway_molecules.relation import PathwayMolecules
+from project.relation.derived.regulation_molecules.relation import (
+    RegulationMolecules,
+)
+from project.relation.derived.role_molecules.relation import RoleMolecules
+from project.relation.derived.target_molecules.relation import TargetMolecules
+
+
+class MoleculeIdentityKey(Shape):
+    symbol: Selection[str]
+    namespace: Selection[str]
+
+
+# Every per-source molecule relation publishes the same two fields in the same
+# order, so their rows stack; the casts state that one shared read contract.
+sources = (
+    RegulationMolecules.row_source()
+    .union(cast(RowSource[RegulationMolecules], ActionMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], ModifiedMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], ComplexMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], AnnotationMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], InteractionMolecules.row_source()))
+    .union(
+        cast(RowSource[RegulationMolecules], LigandReceptorMolecules.row_source())
+    )
+    .union(cast(RowSource[RegulationMolecules], PathwayMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], RoleMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], TargetMolecules.row_source()))
+    .union(
+        cast(RowSource[RegulationMolecules], MicroRnaTargetMolecules.row_source())
+    )
+    .union(cast(RowSource[RegulationMolecules], IdentityMolecules.row_source()))
+)
+
+molecules = sources.group_by(
+    keys=MoleculeIdentityKey,
+    by=lambda row: {"symbol": row.symbol, "namespace": row.namespace},
+)
+
+molecule_identity = molecules.shape.by
+
+
+class Molecules(DerivedRelation(molecules)):
+    options = DerivedRelationOptions(
+        name="molecules",
+        contract=Contract(
+            definition=Definition(
+                grain="one row per molecule any relation of this graph names",
+                identity=("symbol",),
+            ),
+            meaning=Meaning(
+                purpose=Purpose(
+                    "Read every molecule the graph's relations name, one row each, so "
+                    "a consumer can start from a molecule and reach everything "
+                    "asserted about it.",
+                    limitations=(
+                        Limitation(
+                            "A molecule is keyed by the accession and system a source "
+                            "states; the same molecule catalogued under two systems "
+                            "appears once per system. The molecule_identity relation "
+                            "states which keys denote one molecule."
+                        ),
+                        Limitation(
+                            "Most molecules the identity relation names carry only "
+                            "their identity; a consumer must read the identity edge "
+                            "before treating one as carrying prior knowledge."
+                        ),
+                    ),
+                ),
+                claims=(
+                    Claim(
+                        "One row is one molecule named by at least one relation of this "
+                        "graph."
+                    ),
+                ),
+            ),
+        ),
+    )
+
+    symbol = computed_field(
+        molecule_identity.extract(lambda key: key.symbol),
+        definition=FieldDefinition(
+            "The molecule's accession with its accession system, as the source "
+            "states them."
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(
+        molecule_identity.extract(lambda key: key.namespace),
+        definition=FieldDefinition(
+            "The accession system the molecule's accession belongs to."
+        ),
+        meaning=Omitted,
+    )

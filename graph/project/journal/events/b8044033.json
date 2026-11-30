@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "c503ed51"
+ ],
+ "code": "B-1",
+ "created_time": "2026-11-29T22:38:14.070588Z",
+ "description": {
+  "message": "Declared the root Meaning in project/graph/graph.py: one expected use (signalling prior-knowledge review for a named molecule set), six limitations drawn from OmniPath's own stated caveats, and four claims fixing graph semantics (accession identity, per-relation provenance, sign with unknown allowed, absence means not-asserted). Answered START-HERE.md section 1. ekatlas check reads the argument back; pyright clean; pytest 9 passed, 1 failed on START-HERE sections 2-5 which remain placeholders."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b8044033",
+ "references": [],
+ "subject": "the root purpose and graph semantics of the OmniPath port",
+ "title": "Declared the root Meaning in project/graph/graph.py: one expected use (signalling prior-knowledge review for a named molecule set), six limitations drawn from OmniPath's own stated caveats, and four claims fixing graph semantics (accession identity, per-relation provenance, sign with unknown allowed, absence means not-asserted). Answered START-HERE.md section 1. ekatlas check reads the argument back; pyright clean; pytest 9 passed, 1 failed on START-HERE sections 2-5 which remain placeholders."
+}

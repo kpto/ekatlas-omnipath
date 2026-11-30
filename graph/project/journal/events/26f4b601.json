@@ -1,0 +1,55 @@
+{
+ "code": "EV-12",
+ "created_time": "2026-11-30T01:21:26.215466Z",
+ "evaluated_revision": "97fcc629",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "26f4b601",
+ "references": [],
+ "result": {
+  "adapters": [
+   "headered-text: awkward headers, metadata lines, zip members, positional columns, declared scan options",
+   "mitab: the same adapter under a declared exchange-format name"
+  ],
+  "available_sources": 199,
+  "consensus": "now reachable: two sources assert the interaction layer, so a consensus step can be declared",
+  "edges": {
+   "acts_on": 43972,
+   "contains": 17317,
+   "has_annotation": 81746,
+   "has_role": 1960,
+   "identified_as": 328068,
+   "interacts_with": 387929,
+   "ligand_receptor": 2293,
+   "modifies": 22069,
+   "participates_in": 4179,
+   "post_transcriptionally_regulates": 211,
+   "regulates": 43536,
+   "targets": 80413
+  },
+  "exchange_format_sources": 1,
+  "identity_restriction": "absent: the semi-join is still not available",
+  "inference_flag": "absent",
+  "interaction_layer_sources": 2,
+  "nodes": {
+   "annotation": 81746,
+   "intercellular_role": 1960,
+   "molecule": 379361,
+   "pathway": 35
+  },
+  "predicates": 12,
+  "row_level_differential": "absent",
+  "source_relations": 13,
+  "source_relations_against_catalogue": "13 of 199 available resources",
+  "unavailable_sources": 28
+ },
+ "subject": "B-18",
+ "title": "Exchange-format slice: a second source for the interaction layer"
+}

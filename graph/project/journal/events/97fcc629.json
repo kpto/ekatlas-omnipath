@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "0dd2f887"
+ ],
+ "code": "B-18",
+ "created_time": "2026-11-30T01:21:25.869531Z",
+ "description": {
+  "message": "Declared the mitab format in modules/headered_text.py and accepted it in the planner. Added the InnateDb asset and source relation, a second binding of the INTERACTS_WITH edge over it, and two more molecule side stages unioned into interaction_molecules. Removed the throughput property from the edge because the exchange format states none. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 463,102 nodes / 1,013,693 edges over twelve predicates, 0 duplicate keys, 0 orphan edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "97fcc629",
+ "references": [],
+ "subject": "the exchange-format interaction slice",
+ "title": "Declared the mitab format in modules/headered_text.py and accepted it in the planner. Added the InnateDb asset and source relation, a second binding of the INTERACTS_WITH edge over it, and two more molecule side stages unioned into interaction_molecules. Removed the throughput property from the edge because the exchange format states none. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 463,102 nodes / 1,013,693 edges over twelve predicates, 0 duplicate keys, 0 orphan edges."
+}

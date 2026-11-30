@@ -1,0 +1,19 @@
+{
+ "code": "F-8",
+ "created_time": "2026-11-30T00:44:39.475932Z",
+ "event_type": "finding.created",
+ "evidence": "Cross-referencing project/relation/source/** field declarations against project/binding/** and project/relation/derived/**: 43 unread, concentrated in the action (18), disease-association (10) and modification (9) relations.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "b41295fc",
+ "metric": null,
+ "observation": "A source relation declares the file's columns as the file states them, which reproduces its schema faithfully, but only the fields a binding or derived relation reads carry a use. Of 76 declared source fields, 33 are read and 43 are declared with no consumer, so a reader cannot tell a deliberate omission from an unfinished one.",
+ "references": [],
+ "subject": "F-8",
+ "title": "Declaring a source's full schema leaves many fields unread"
+}

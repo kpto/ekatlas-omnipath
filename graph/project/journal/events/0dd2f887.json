@@ -1,0 +1,19 @@
+{
+ "based_revision": "3bb1d91f",
+ "change": null,
+ "code": "P-18",
+ "created_time": "2026-11-30T01:21:25.523002Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "0dd2f887",
+ "rationale": "Declare the standard interaction exchange format as a format the headered-text adapter handles, so a MITAB source is read by a declared format rather than by a project-specific hack; the adapter already normalises a header whose names contain spaces, parentheses and a leading hash. Add a second physical interaction source in that format and bind it to the same INTERACTS_WITH edge: its edges carry the resource's own identifier in the key, so it does not duplicate the first source's edges, and its molecules join the same molecule relation and dedupe by key. The throughput property is removed from the edge because the second source states none and the value vocabulary has no null literal to assign.",
+ "references": [],
+ "subject": "the adapter format, the asset, the source relation, the second binding and the molecules",
+ "title": "Thirteenth slice: the exchange-format adapter and the second interaction source"
+}

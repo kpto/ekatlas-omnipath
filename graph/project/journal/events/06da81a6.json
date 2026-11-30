@@ -1,0 +1,19 @@
+{
+ "code": "F-7",
+ "created_time": "2026-11-30T00:40:33.850426Z",
+ "event_type": "finding.created",
+ "evidence": "With the modification source added, a separate molecule binding would have republished every UNIPROT accession the action source already named; the stacked molecules relation publishes 20,954 nodes with 0 duplicate keys across 7 accession systems.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "06da81a6",
+ "metric": null,
+ "observation": "Molecule keys are the accession plus its system, so two sources that state the same system produce overlapping keys. Several bindings to one record kind then publish overlapping records, because deduplication is per binding component. A single molecules relation that stacks every source's molecule rows and collapses them by key keeps one record per molecule.",
+ "references": [],
+ "subject": "F-7",
+ "title": "One molecule record needs one relation over all sources"
+}

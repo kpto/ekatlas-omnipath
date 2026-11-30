@@ -1,0 +1,19 @@
+{
+ "code": "F-1",
+ "created_time": "2026-11-29T22:37:00.073806Z",
+ "event_type": "finding.created",
+ "evidence": "omnipathdb.org 'What is OmniPath?'; pypath README.rst:90-156; omnipath client _constants.py:87-98; workspace README.md and CATALOG.tsv (199 available sources, 343 files, 64 GB, ~15 formats).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "782e174b",
+ "metric": null,
+ "observation": "OmniPath is not one database but five integrated databases (signalling interactions, enzyme-PTM relationships, protein complexes, protein annotations, intercellular roles) merged from roughly 200 heterogeneous resources; the workspace holds only the raw upstream source data, so a port must re-declare the integration itself rather than re-serve a pre-built product.",
+ "references": [],
+ "subject": "F-1",
+ "title": "OmniPath is five integrated databases, not one"
+}

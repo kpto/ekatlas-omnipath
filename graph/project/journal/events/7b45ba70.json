@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "d323776c"
+ ],
+ "code": "B-19",
+ "created_time": "2026-11-30T14:50:33.003960Z",
+ "description": {
+  "message": "Rekeyed the BioGRID binding and its two molecule stages from the gene identifier to the gene symbol in the HGNC system. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 463,069 nodes / 1,013,761 edges, 0 duplicate keys, 0 orphan edges; the interaction layer's first source now shares the graph's dominant gene key space."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "7b45ba70",
+ "references": [],
+ "subject": "the binary interaction key space",
+ "title": "Rekeyed the BioGRID binding and its two molecule stages from the gene identifier to the gene symbol in the HGNC system. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 463,069 nodes / 1,013,761 edges, 0 duplicate keys, 0 orphan edges; the interaction layer's first source now shares the graph's dominant gene key space."
+}

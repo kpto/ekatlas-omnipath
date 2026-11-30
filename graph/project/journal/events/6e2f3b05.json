@@ -1,0 +1,19 @@
+{
+ "code": "F-14",
+ "created_time": "2026-11-30T14:50:37.052782Z",
+ "event_type": "finding.created",
+ "evidence": "The shipped row operations declare one operation, count_rows, with grain one_total; group_by publishes GroupedShape with by and members selections and no aggregate. The interaction layer now has two sources after the rekey, so the consensus is the next declarable step once the count exists.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "6e2f3b05",
+ "metric": null,
+ "observation": "Stating how many distinct asserting databases support one pair is an aggregation over the rows grouped by pair. The shipped data vocabulary offers a global row count and a group_by that exposes each group's members as an array, but no operation turns that array into a count, so a consensus relation cannot be declared from the shipped set alone. It needs a project-local relation operation with a per-group distinct count, which is the ordinary extension lane, not a framework gap.",
+ "references": [],
+ "subject": "F-14",
+ "title": "A pair-level consensus needs a per-group count the shipped vocabulary does not have"
+}

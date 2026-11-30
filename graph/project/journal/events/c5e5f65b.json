@@ -1,0 +1,19 @@
+{
+ "based_revision": "dd188219",
+ "change": null,
+ "code": "P-3",
+ "created_time": "2026-11-30T00:14:01.797409Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "c5e5f65b",
+ "rationale": "The scope claim fixes the domain range but not the fidelity commitment that makes the range data-wise recoverable. Add two self-existing claims, stated source-wise with no reference to any external product: (1) each source relation is the rows its source states at the source's grain, identity and absence; (2) every derived relation names the computation and the inputs that produced it, so each value traces to a source statement or to a declared step. Together they make a decoder-diff and a derived-diff meaningful inside the argument.",
+ "references": [],
+ "subject": "the claims of the root Meaning in project/graph/graph.py",
+ "title": "State decoder fidelity and derivation traceability as graph claims"
+}

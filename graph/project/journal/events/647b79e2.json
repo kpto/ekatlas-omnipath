@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "d7e9f15e"
+ ],
+ "code": "B-6",
+ "created_time": "2026-11-30T00:38:35.290105Z",
+ "description": {
+  "message": "Added the SIGNOR asset and source relation (28 columns as the file states them), the action_molecules derived relation and its two private side stages, the ACTS_ON edge with effect, mechanism, residue and reference, and the action-molecule binding. Added modules/headered_text.py and composed it in the manifest; switched both assets to the headered-text format so the CollecTRI sign and category columns are read. Prefixes molecule keys with the accession system. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 18,275 nodes / 87,508 edges, 0 duplicate keys, 0 orphan edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "647b79e2",
+ "references": [],
+ "subject": "the curated causal action slice and the headered-text adapter",
+ "title": "Added the SIGNOR asset and source relation (28 columns as the file states them), the action_molecules derived relation and its two private side stages, the ACTS_ON edge with effect, mechanism, residue and reference, and the action-molecule binding. Added modules/headered_text.py and composed it in the manifest; switched both assets to the headered-text format so the CollecTRI sign and category columns are read. Prefixes molecule keys with the accession system. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 18,275 nodes / 87,508 edges, 0 duplicate keys, 0 orphan edges."
+}

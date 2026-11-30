@@ -1,0 +1,19 @@
+{
+ "code": "F-2",
+ "created_time": "2026-11-29T22:37:00.082261Z",
+ "event_type": "finding.created",
+ "evidence": "omnipathdb.org FAQ (tissue, confidence, errors); omnipath/_core/requests/_request.py:462-485 (PTM sign inferred from the network); _annotations.py:83-86 (complex annotation inherited from members); pypath/webservice.rst:40-49 (rodent homologs).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "edb6700f",
+ "metric": null,
+ "observation": "OmniPath states its own epistemic limits: no tissue, cell-type or condition specificity; confidence scores express likelihood the data is correct, not biological significance; errors are unavoidable; PTM effect signs and most complex annotations are inferred rather than sourced; rodent coverage is homology-translated and thinner.",
+ "references": [],
+ "subject": "F-2",
+ "title": "OmniPath states its own epistemic limits"
+}

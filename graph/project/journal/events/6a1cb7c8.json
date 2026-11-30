@@ -1,0 +1,19 @@
+{
+ "based_revision": "355cd92c",
+ "change": null,
+ "code": "P-12",
+ "created_time": "2026-11-30T00:51:08.399603Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "6a1cb7c8",
+ "rationale": "Add a curated cell-cell communication source as a LIGAND_RECEPTOR edge from a ligand to the receptor it is paired with, carrying the location the source records for the ligand. The source states its accessions and references inside HTML markup, so the relation declares only the columns the graph reads and the asset's limitation states the deliberate omission, rather than declaring unread columns. The pair's two gene symbols are already in the graph's HGNC convention, so the molecules join the existing molecule records.",
+ "references": [],
+ "subject": "the asset, source relation, derived molecules, edge and binding for the ligand-receptor slice",
+ "title": "Seventh slice: ligand-receptor pairs"
+}

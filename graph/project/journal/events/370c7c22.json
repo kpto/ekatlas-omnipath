@@ -1,0 +1,19 @@
+{
+ "based_revision": "2f221254",
+ "change": null,
+ "code": "P-28",
+ "created_time": "2026-11-30T15:11:38.589552Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "370c7c22",
+ "rationale": "Several resources in scope ship as R data files and no adapter could read them. Add the decoder as a declared format: it sniffs the container (gzip, bzip2, xz or plain), checks the serialisation header, and walks the standard's object tree, reassembling a data frame as rows. The container, header and object reader are written and pass the type checker; the top-level shape a saved workspace uses is not yet reassembled, so the format is not composed in the manifest and no source reads through it. Composing it and adding a source is the next step.",
+ "references": [],
+ "subject": "modules/rdata.py",
+ "title": "Add the R data decoder as a declared format, not yet composed"
+}

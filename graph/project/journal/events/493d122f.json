@@ -1,0 +1,19 @@
+{
+ "based_revision": "beee1b35",
+ "change": null,
+ "code": "P-9",
+ "created_time": "2026-11-30T00:44:21.300584Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "493d122f",
+ "rationale": "Add a curated gene-disease association source as a HAS_ANNOTATION edge from a molecule to an Annotation record. The record carries the kind of assertion, what the source states and the curation it came from, so a consumer reads what is known about a molecule beyond its relations. The molecules the associations are about join the molecules relation.",
+ "references": [],
+ "subject": "the annotation record, its edge and the association source relation",
+ "title": "Fifth slice: molecule annotations"
+}

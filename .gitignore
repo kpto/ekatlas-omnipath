@@ -1,0 +1,11 @@
+# Upstream source data: referenced by CATALOG.tsv, not part of the design.
+sources/
+
+# Environments and caches
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Generated build artifacts (the build is reproducible from the declarations)
+graph/build/

@@ -1,0 +1,19 @@
+{
+ "based_revision": "22ef6ec9",
+ "change": null,
+ "code": "P-21",
+ "created_time": "2026-11-30T14:53:07.694037Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "3e24579d",
+ "rationale": "A consensus must count the distinct sources behind a pair, so the interaction rows have to carry the asserting database. Project the source database into the binary interaction relation and declare it on the INTERACTS_WITH edge, assigned by both sources' bindings. This is the prerequisite the pair_support operation needs before a neutral pair-assertion relation can be published and counted.",
+ "references": [],
+ "subject": "the interaction relation and edge properties",
+ "title": "State the asserting database on the interaction rows"
+}

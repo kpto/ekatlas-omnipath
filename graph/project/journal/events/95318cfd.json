@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "efe1aec4"
+ ],
+ "code": "B-23",
+ "created_time": "2026-11-30T14:56:09.125018Z",
+ "description": {
+  "message": "Added the PwCommons asset and source relation (headerless three-column SIF), the interaction_assertions relation with two source stages, the interaction_consensus relation over the pair_support operation, the InteractionConsensusNode record and its binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 824,087 nodes / 1,013,761 edges, 0 duplicate keys, 0 orphan edges; 36,052 pairs are asserted by two distinct sources."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "95318cfd",
+ "references": [],
+ "subject": "the interaction consensus slice",
+ "title": "Added the PwCommons asset and source relation (headerless three-column SIF), the interaction_assertions relation with two source stages, the interaction_consensus relation over the pair_support operation, the InteractionConsensusNode record and its binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 824,087 nodes / 1,013,761 edges, 0 duplicate keys, 0 orphan edges; 36,052 pairs are asserted by two distinct sources."
+}

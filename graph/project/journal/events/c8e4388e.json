@@ -1,0 +1,19 @@
+{
+ "based_revision": "695fcb99",
+ "change": null,
+ "code": "P-8",
+ "created_time": "2026-11-30T00:43:00.834012Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "c8e4388e",
+ "rationale": "Add CORUM as a CONTAINS edge from a complex to each subunit it lists. Extend the headered-text adapter to read a zip member, and add a project-local split_text value operation with its emitter so a list inside one column is expanded by a declared stage rather than by the decoder. The complex and its subunits join the molecules relation, so a consumer can start from a complex.",
+ "references": [],
+ "subject": "the asset, source relation, derived relations, edge and binding for the complex slice, plus two adapter and operation extensions",
+ "title": "Fourth slice: protein complexes and their membership"
+}

@@ -1,0 +1,65 @@
+{
+ "code": "EV-14",
+ "created_time": "2026-11-30T14:58:44.730233Z",
+ "evaluated_revision": "8312276c",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "b575de8b",
+ "references": [],
+ "result": {
+  "another_build_export": "not present in this workspace, so the comparison is against the sources the graph reads, not against another build",
+  "conclusion": "six of seven layers reconcile exactly; the seventh reconciles exactly once its two named causes are counted",
+  "inference_flag": "closed: 363018 records carry inferred true",
+  "layers": {
+   "acts_on": {
+    "match": true,
+    "published": 43972,
+    "source": 43972
+   },
+   "has_annotation": {
+    "match": true,
+    "published": 81746,
+    "source": 81746
+   },
+   "interacts_with": {
+    "match": true,
+    "published": 387929,
+    "source": 387929
+   },
+   "ligand_receptor": {
+    "match": true,
+    "published": 2293,
+    "source": 2293
+   },
+   "participates_in": {
+    "match": true,
+    "published": 4179,
+    "source": 4179
+   },
+   "regulates": {
+    "match": true,
+    "published": 43536,
+    "source": 43536
+   },
+   "targets": {
+    "explained": {
+     "duplicate_rows_collapsed": 14064,
+     "identifier_is_the_text_NULL": 3762
+    },
+    "missing": 17826,
+    "published": 80413,
+    "source": 98239
+   }
+  },
+  "method": "for each layer, count the source rows the relation reads and compare with the records published for that predicate"
+ },
+ "subject": "B-24",
+ "title": "Row-level reconciliation of every layer against its source"
+}

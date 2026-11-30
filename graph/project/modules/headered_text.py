@@ -1,0 +1,247 @@
+"""Read a delimited text file whose columns are not lowercase identifiers.
+
+The shipped reader addresses a source column by its declared name, quoted, so a
+file whose header is ``ENTITYA`` or ``sign.decision`` cannot be read by it. This
+adapter decodes such a file as it is: it scans the file as delimited text with
+the layout's delimiter, and exposes every declared column under its declared
+name, taken from the file's own header after the same normalisation the
+declaration uses (lowercase, every run of non-alphanumeric characters becomes
+one underscore). It selects no rows, joins nothing and changes no value.
+"""
+
+from collections.abc import Sequence
+from pathlib import Path
+from tempfile import mkdtemp
+from zipfile import ZipFile
+
+from ekatlas.distribution import GraphBlueprint
+from ekatlas.distribution.model.public.artifacts import CoreArtifactTypes
+from ekatlas.distribution.modules.duckdb import DuckDbService
+from ekatlas.distribution.modules.runtime import (
+    instruction_payload,
+    skipped,
+    succeeded,
+)
+from ekatlas.distribution.service.internal import AssetTable, asset_tables
+from ekatlas.kernel import (
+    DisruptedExecutionContext,
+    ExecutionContext,
+    Instruction,
+    InstructionKind,
+    Output,
+    PlanContext,
+    Step,
+    StepOutcome,
+)
+
+HEADERED_TEXT_KIND = InstructionKind("source_relation", "headered_text")
+HEADERED_TEXT_FORMAT = "headered-text"
+MITAB_FORMAT = "mitab"
+ACCEPTED_FORMATS = (HEADERED_TEXT_FORMAT, MITAB_FORMAT)
+
+
+def normalised(name: str) -> str:
+    """The declared name for a source column, from the column's own header."""
+    runs: list[str] = []
+    for character in name:
+        if character.isalnum():
+            runs.append(character.lower())
+        elif runs and runs[-1] != "_":
+            runs.append("_")
+    return "".join(runs).strip("_")
+
+
+class HeaderedTextPlanner:
+    """Plan one source step for each headered-text table the graph reads."""
+
+    component_id = "headered_text"
+    version = "1"
+    runtime_fields = ()
+
+    def plan(self, model: GraphBlueprint, context: PlanContext) -> Sequence[Step]:
+        del context
+        return tuple(
+            Step(
+                component=self.component_id,
+                name=f"source.{table.relation_name}",
+                inputs=(),
+                outputs=(Output(CoreArtifactTypes.table(table.relation_name)),),
+                instruction=Instruction(
+                    HEADERED_TEXT_KIND,
+                    {
+                        "relation": table.relation,
+                        "location": _location(table),
+                        "delimiter": _delimiter(table),
+                        "skip": _skip(table),
+                        "member": _member(table),
+                        "all_varchar": _property(table, "all_varchar"),
+                        "nullstr": _property(table, "nullstr"),
+                        "header": _property(table, "header"),
+                        "filename": _property(table, "filename"),
+                        "columns": [column.name for column in table.columns],
+                    },
+                ),
+            )
+            for table in asset_tables(model)
+            if _handles(table)
+        )
+
+
+class HeaderedTextExecutor:
+    """Expose the file's declared columns under their declared names."""
+
+    kinds = (HEADERED_TEXT_KIND,)
+    resources = (DuckDbService,)
+
+    def execute(
+        self,
+        context: ExecutionContext | DisruptedExecutionContext,
+        instruction: Instruction,
+    ) -> StepOutcome:
+        if isinstance(context, DisruptedExecutionContext):
+            return skipped(context)
+        payload = instruction_payload(instruction)
+        relations = context.resources.get(DuckDbService).relations
+        location = str(payload["location"])
+        member = payload.get("member")
+        if isinstance(member, str) and member:
+            location = _extracted(location, member)
+        location = location.replace("'", "''")
+        delimiter = str(payload["delimiter"]).replace("'", "''")
+        skip = int(str(payload.get("skip", 0)) or 0)
+        options = ""
+        if str(payload.get("all_varchar", "")).strip().lower() in {
+            "true",
+            "1",
+            "yes",
+        }:
+            options += ", all_varchar = true"
+        if str(payload.get("filename", "")).strip().lower() in {"true", "1", "yes"}:
+            options += ", filename = true"
+        nullstr = str(payload.get("nullstr", "")).replace("'", "''")
+        if nullstr:
+            options += f", nullstr = '{nullstr}'"
+        has_header = str(payload.get("header", "")).strip().lower() not in {
+            "false",
+            "0",
+            "no",
+        }
+        scan = (
+            f"read_csv('{location}', delim='{delimiter}', "
+            f"header = {str(has_header).lower()}, skip = {skip}{options})"
+        )
+
+        declared = payload["columns"]
+        if not isinstance(declared, list):
+            raise ValueError("a headered-text step requires a column list")
+        columns = [str(column) for column in declared]
+        described = list(
+            relations.query(f"DESCRIBE SELECT * FROM {scan}").fetchall()
+        )
+        if has_header:
+            by_name = {normalised(str(row[0])): str(row[0]) for row in described}
+            picked = {column: by_name.get(column) for column in columns}
+        else:
+            positional = [str(row[0]) for row in described]
+            picked = {
+                column: (
+                    positional[position]
+                    if position < len(positional)
+                    else None
+                )
+                for position, column in enumerate(columns)
+            }
+        missing = [column for column, source in picked.items() if source is None]
+        if missing:
+            exposed = ", ".join(sorted(map(repr, (str(row[0]) for row in described))))
+            raise RuntimeError(
+                f"the source at '{payload['location']}' has no column for the "
+                f"declared field(s) {', '.join(repr(name) for name in missing)}; "
+                f"it exposes {exposed}"
+            )
+        select = ", ".join(
+            f'"{picked[column]}" AS "{column}"' for column in columns
+        )
+        relation = relations.view(
+            str(payload["relation"]), f"SELECT {select} FROM {scan}"
+        )
+        return succeeded(context, relation)
+
+
+def _handles(table: AssetTable) -> bool:
+    layout = table.asset.layout
+    if layout is None:
+        return False
+    return layout.format in ACCEPTED_FORMATS
+
+
+def _location(table: AssetTable) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        raise ValueError("a headered-text table requires a layout")
+    member = layout.members.get(table.relation_name)
+    if member is None:
+        return str(layout.locator)
+    return f"{str(layout.locator).rstrip('/')}/{member}"
+
+
+def _delimiter(table: AssetTable) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        return "\t"
+    return str(layout.properties.get("delimiter", "\t"))
+
+
+def _skip(table: AssetTable) -> int:
+    layout = table.asset.layout
+    if layout is None:
+        return 0
+    return int(str(layout.properties.get("skip", 0)) or 0)
+
+
+def _member(table: AssetTable) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        return ""
+    return str(layout.properties.get("member", ""))
+
+
+def _property(table: AssetTable, name: str) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        return ""
+    return str(layout.properties.get(name, ""))
+
+
+def _extracted(archive: str, member: str) -> str:
+    """Copy the named member of a zip archive to a scratch file and return its path.
+
+    The member is matched exactly, or by suffix when an archive names its member
+    with a version the declaration does not pin.
+    """
+    directory = Path(mkdtemp(prefix="ekatlas-decode-"))
+    with ZipFile(archive) as bundle:
+        names = bundle.namelist()
+        chosen = member if member in names else next(
+            (name for name in names if name.endswith(member)), ""
+        )
+        if not chosen:
+            raise RuntimeError(
+                f"the archive at '{archive}' has no member matching {member!r}; "
+                f"it holds {', '.join(sorted(map(repr, names)))}"
+            )
+        target = directory / Path(chosen).name
+        with bundle.open(chosen) as source:
+            target.write_bytes(source.read())
+    return str(target)
+
+
+__all__ = [
+    "ACCEPTED_FORMATS",
+    "HEADERED_TEXT_FORMAT",
+    "HEADERED_TEXT_KIND",
+    "MITAB_FORMAT",
+    "HeaderedTextExecutor",
+    "HeaderedTextPlanner",
+    "normalised",
+]

@@ -1,0 +1,82 @@
+"""Each molecule key the graph can resolve onto a canonical molecule key."""
+
+from typing import cast
+
+from ekatlas import (
+    Claim,
+    Contract,
+    Definition,
+    DerivedRelation,
+    DerivedRelationOptions,
+    FieldDefinition,
+    Limitation,
+    Meaning,
+    Omitted,
+    Purpose,
+    computed_field,
+)
+from ekatlas.distribution.languages.data import RowSource
+
+from project.relation.derived.molecule_identity._links import (
+    EntrezLinkRows,
+    GeneSymbolLinkRows,
+)
+
+
+# The two link stages publish the same three fields with the same types, so their
+# rows stack; the cast states that one shared read contract.
+links = EntrezLinkRows.row_source().union(
+    cast(RowSource[EntrezLinkRows], GeneSymbolLinkRows.row_source())
+).distinct()
+
+
+class MoleculeIdentity(DerivedRelation(links)):
+    options = DerivedRelationOptions(
+        name="molecule_identity",
+        contract=Contract(
+            definition=Definition(
+                grain="one row per molecule key and the canonical key it resolves to",
+                identity=("source_symbol", "canonical_symbol"),
+            ),
+            meaning=Meaning(
+                purpose=Purpose(
+                    "Read which molecule keys denote one molecule, so a consumer can "
+                    "treat two accessions of one molecule as one and a differential "
+                    "comparison can line two builds up.",
+                    limitations=(
+                        Limitation(
+                            "Only the systems the authority maps are resolved: a molecule "
+                            "whose systems the authority does not cross-reference is "
+                            "left as its own key."
+                        ),
+                        Limitation(
+                            "The canonical form is the accession system, so a molecule "
+                            "the authority states no accession for has no canonical "
+                            "form and is absent here."
+                        ),
+                    ),
+                ),
+                claims=(
+                    Claim(
+                        "One row states that one molecule key and one canonical key "
+                        "denote one molecule, as the authority cross-references them."
+                    ),
+                ),
+            ),
+        ),
+    )
+
+    source_symbol = computed_field(
+        links.shape.source_symbol,
+        definition=FieldDefinition(
+            "The molecule key as the graph publishes it."
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        links.shape.canonical_symbol,
+        definition=FieldDefinition(
+            "The canonical molecule key the published key resolves to."
+        ),
+        meaning=Omitted,
+    )

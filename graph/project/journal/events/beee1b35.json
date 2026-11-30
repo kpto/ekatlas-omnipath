@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "c8e4388e"
+ ],
+ "code": "B-8",
+ "created_time": "2026-11-30T00:43:01.182217Z",
+ "description": {
+  "message": "Added the Corum asset and source relation, the complex_members derived relation with its private expansion stage, the complex_molecules derived relation and its two side stages, the CONTAINS edge with complex_name and reference, and its binding. Added expression/split_text.py, modules/split_text_emitter.py and the zip-member and skip support in modules/headered_text.py. Extended the molecules relation to stack the complex molecules too. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 27,813 nodes / 126,894 edges (4 predicates), 0 duplicate keys, 0 orphan edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "beee1b35",
+ "references": [],
+ "subject": "the complex membership slice",
+ "title": "Added the Corum asset and source relation, the complex_members derived relation with its private expansion stage, the complex_molecules derived relation and its two side stages, the CONTAINS edge with complex_name and reference, and its binding. Added expression/split_text.py, modules/split_text_emitter.py and the zip-member and skip support in modules/headered_text.py. Extended the molecules relation to stack the complex molecules too. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 27,813 nodes / 126,894 edges (4 predicates), 0 duplicate keys, 0 orphan edges."
+}

@@ -1,0 +1,42 @@
+{
+ "code": "EV-16",
+ "created_time": "2026-11-30T15:04:10.760702Z",
+ "evaluated_revision": "0d812627",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "7777c159",
+ "references": [],
+ "result": {
+  "adapters": [
+   "headered-text (awkward headers, metadata lines, zip members, positional columns, declared scan options, glob + filename)",
+   "mitab",
+   "xlsx (shared strings, first sheet)"
+  ],
+  "available_sources": 199,
+  "cross_build_differential": "absent",
+  "edges": 1015471,
+  "formats_readable": 3,
+  "identity_restriction": "still open (F-12/F-13)",
+  "ligand_receptor_edges": {
+   "connectomedb": 2293,
+   "total": 4003,
+   "workbook": 1710
+  },
+  "missing_adapters": [
+   "R rda/rds",
+   "obo"
+  ],
+  "nodes": 1365877,
+  "predicates": 12,
+  "source_relations": 15
+ },
+ "subject": "B-26",
+ "title": "The workbook format: a new class of resource is readable"
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "e728f2dd",
+ "change": null,
+ "code": "P-4",
+ "created_time": "2026-11-30T00:15:47.418596Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "1f30440b",
+ "rationale": "The raw sources are a snapshot and 28 resources are unavailable (CATALOG.tsv: mirbase, mirtarbase, nichenet, panther, pathbank, nci-pid, hippie, brenda, foodb, ...). Without a limitation a consumer could read the graph as complete for a layer whose sources are absent. Add a limitation in the graph's own terms, with no reference to any external product: coverage is bounded by the source data in scope, and an absent resource or a snapshot at another time is a stated gap. Complete reproduction is not the target; the evaluation attributes divergence to a missing source, a version drift, a semantics drift or an omitted meaning.",
+ "references": [],
+ "subject": "the limitations of the root Meaning",
+ "title": "Bound coverage by the source data actually in scope"
+}

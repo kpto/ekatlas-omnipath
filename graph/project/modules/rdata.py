@@ -1,0 +1,345 @@
+"""Read an R data file's data frame as a table.
+
+An R data file is a compressed container around one serialised object. This
+decoder sniffs the container (gzip, bzip2, xz or plain), reads the serialisation
+header and the object tree the standard defines, and reassembles a data frame -
+a named list whose columns are atomic vectors - as rows. It selects no row,
+joins nothing and changes no value.
+"""
+
+from __future__ import annotations
+
+import bz2
+import csv
+import gzip
+import lzma
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from struct import unpack
+from tempfile import mkdtemp
+
+from ekatlas.distribution import GraphBlueprint
+from ekatlas.distribution.model.public.artifacts import CoreArtifactTypes
+from ekatlas.distribution.modules.duckdb import DuckDbService
+from ekatlas.distribution.modules.runtime import (
+    instruction_payload,
+    skipped,
+    succeeded,
+)
+from ekatlas.distribution.service.internal import AssetTable, asset_tables
+from ekatlas.kernel import (
+    DisruptedExecutionContext,
+    ExecutionContext,
+    Instruction,
+    InstructionKind,
+    Output,
+    PlanContext,
+    Step,
+    StepOutcome,
+)
+
+RDATA_KIND = InstructionKind("source_relation", "rdata")
+RDATA_FORMAT = "rdata"
+
+NILSXP = 0
+SYMSXP = 1
+LISTSXP = 2
+CHARSXP = 9
+LGLSXP = 10
+INTSXP = 13
+REALSXP = 14
+STRSXP = 16
+VECSXP = 19
+RAWSXP = 24
+REFSXP = 255
+NILVALUE_SXP = 254
+GLOBALENV_SXP = 253
+UNBOUNDVALUE_SXP = 252
+MISSINGARG_SXP = 251
+BASENAMESPACE_SXP = 250
+EMPTYENV_SXP = 242
+BASEENV_SXP = 241
+ATTRLANGSXP = 240
+ATTRLISTSXP = 239
+
+HAS_ATTR = 1 << 9
+HAS_TAG = 1 << 10
+
+
+def _container(path: str) -> bytes:
+    raw = Path(path).read_bytes()
+    if raw[:2] == b"\x1f\x8b":
+        return gzip.decompress(raw)
+    if raw[:3] == b"BZh":
+        return bz2.decompress(raw)
+    if raw[:6] == b"\xfd7zXZ\x00":
+        return lzma.decompress(raw)
+    return raw
+
+
+@dataclass
+class _Reader:
+    data: bytes
+    position: int = 0
+    refs: list[object] = field(default_factory=list)
+
+    def integer(self) -> int:
+        value = unpack(">i", self.data[self.position : self.position + 4])[0]
+        self.position += 4
+        return value
+
+    def double(self) -> float:
+        value = unpack(">d", self.data[self.position : self.position + 8])[0]
+        self.position += 8
+        return value
+
+    def chunk(self, size: int) -> bytes:
+        value = self.data[self.position : self.position + size]
+        self.position += size
+        return value
+
+    def text(self) -> str:
+        size = self.integer()
+        if size == -1:
+            return ""
+        return self.chunk(size).decode("utf-8", "replace")
+
+
+def _attributes(reader: _Reader) -> dict[str, object]:
+    """Read the attribute pairlist that follows an object's payload."""
+    found: dict[str, object] = {}
+    while True:
+        flags = reader.integer()
+        kind = flags & 0xFF
+        if kind == NILVALUE_SXP:
+            return found
+        if kind not in (LISTSXP, ATTRLISTSXP):
+            raise ValueError(f"unexpected attribute node type {kind}")
+        tag = _read_object(reader)
+        value = _read_object(reader)
+        if isinstance(tag, str):
+            found[tag] = value
+
+
+def _read_object(reader: _Reader) -> object:
+    flags = reader.integer()
+    kind = flags & 0xFF
+
+    if kind == NILVALUE_SXP:
+        return None
+    if kind in (GLOBALENV_SXP, EMPTYENV_SXP, BASEENV_SXP, BASENAMESPACE_SXP):
+        return None
+    if kind in (UNBOUNDVALUE_SXP, MISSINGARG_SXP):
+        return None
+    if kind == REFSXP:
+        index = flags >> 8
+        return reader.refs[index - 1]
+    if kind == SYMSXP:
+        return _read_object(reader)
+    if kind == CHARSXP:
+        return reader.text()
+    if kind in (LISTSXP, ATTRLISTSXP):
+        node: dict[str, object] = {}
+        while True:
+            tag = _read_object(reader) if flags & HAS_TAG else None
+            value = _read_object(reader)
+            if isinstance(tag, str):
+                node[tag] = value
+            if flags & HAS_ATTR:
+                _attributes(reader)
+            flags = reader.integer()
+            sub = flags & 0xFF
+            if sub == NILVALUE_SXP:
+                return node
+            if sub not in (LISTSXP, ATTRLISTSXP):
+                raise ValueError(f"unexpected pairlist node type {sub}")
+    if kind == LGLSXP or kind == INTSXP:
+        length = reader.integer()
+        return [reader.integer() for _ in range(length)]
+    if kind == REALSXP:
+        length = reader.integer()
+        return [reader.double() for _ in range(length)]
+    if kind == RAWSXP:
+        length = reader.integer()
+        return list(reader.chunk(length))
+    if kind == STRSXP:
+        length = reader.integer()
+        return [_read_object(reader) for _ in range(length)]
+    if kind == VECSXP:
+        length = reader.integer()
+        items = [_read_object(reader) for _ in range(length)]
+        attributes = _attributes(reader) if flags & HAS_ATTR else {}
+        reader.refs.append(items)
+        if attributes:
+            items_attrs = attributes
+            return {"__items__": items, "__attrs__": items_attrs}
+        return items
+    raise ValueError(f"unreadable object type {kind}")
+
+
+def data_frame(path: str) -> tuple[list[str], list[list[str]]]:
+    """The first data frame the file holds, as column names and rows."""
+    reader = _Reader(_container(path))
+    magic = reader.chunk(5)
+    if magic not in (b"RDX3\n", b"RDX2\n"):
+        raise ValueError(f"not an R data file: header {magic!r}")
+    if reader.chunk(2) != b"X\n":
+        raise ValueError("the file is not in the XDR serialisation")
+    for _ in range(3):
+        reader.integer()
+
+    value = _read_object(reader)
+    if not isinstance(value, dict) or "__items__" not in value:
+        raise ValueError("the file does not hold one named object")
+    items = value["__items__"]
+    attrs = value["__attrs__"]
+    if not isinstance(items, list) or not isinstance(attrs, dict):
+        raise ValueError("the object is not a named list")
+    names = attrs.get("names")
+    if not isinstance(names, list):
+        raise ValueError("the object states no column names")
+
+    columns: list[list[object]] = []
+    for item in items:
+        if isinstance(item, dict) and "__items__" in item:
+            inner = item["__items__"]
+            columns.append(inner if isinstance(inner, list) else [])
+        elif isinstance(item, list):
+            columns.append(item)
+        else:
+            columns.append([item])
+
+    length = max((len(column) for column in columns), default=0)
+    rows: list[list[str]] = []
+    for index in range(length):
+        row: list[str] = []
+        for column in columns:
+            value_at = column[index] if index < len(column) else ""
+            if isinstance(value_at, float):
+                row.append("" if value_at != value_at else repr(value_at))
+            elif isinstance(value_at, int):
+                row.append("" if value_at == -2147483648 else str(value_at))
+            else:
+                row.append(str(value_at) if value_at is not None else "")
+        rows.append(row)
+    return [str(name) for name in names], rows
+
+
+def _normalised(name: str) -> str:
+    runs: list[str] = []
+    for character in name:
+        if character.isalnum():
+            runs.append(character.lower())
+        elif runs and runs[-1] != "_":
+            runs.append("_")
+    return "".join(runs).strip("_")
+
+
+class RdataPlanner:
+    """Plan one source step for each R data table the graph reads."""
+
+    component_id = "rdata"
+    version = "1"
+    runtime_fields = ()
+
+    def plan(self, model: GraphBlueprint, context: PlanContext) -> Sequence[Step]:
+        del context
+        return tuple(
+            Step(
+                component=self.component_id,
+                name=f"source.{table.relation_name}",
+                inputs=(),
+                outputs=(Output(CoreArtifactTypes.table(table.relation_name)),),
+                instruction=Instruction(
+                    RDATA_KIND,
+                    {
+                        "relation": table.relation,
+                        "location": _location(table),
+                        "columns": [column.name for column in table.columns],
+                    },
+                ),
+            )
+            for table in asset_tables(model)
+            if _handles(table)
+        )
+
+
+class RdataExecutor:
+    """Write the data frame as a table and expose the declared columns."""
+
+    kinds = (RDATA_KIND,)
+    resources = (DuckDbService,)
+
+    def execute(
+        self,
+        context: ExecutionContext | DisruptedExecutionContext,
+        instruction: Instruction,
+    ) -> StepOutcome:
+        if isinstance(context, DisruptedExecutionContext):
+            return skipped(context)
+        payload = instruction_payload(instruction)
+        location = str(payload["location"])
+        declared = payload["columns"]
+        if not isinstance(declared, list):
+            raise ValueError("an rdata step requires a column list")
+        columns = [str(column) for column in declared]
+
+        names, rows = data_frame(location)
+        by_name = {_normalised(name): name for name in names}
+        picked: list[int] = []
+        missing: list[str] = []
+        for column in columns:
+            source = by_name.get(column)
+            if source is None:
+                missing.append(column)
+            else:
+                picked.append(names.index(source))
+        if missing:
+            raise RuntimeError(
+                f"the R data file at '{location}' has no column for the declared "
+                f"field(s) {', '.join(repr(name) for name in missing)}; it exposes "
+                f"{', '.join(sorted(map(repr, names)))}"
+            )
+
+        destination = Path(mkdtemp(prefix="ekatlas-rdata-")) / "frame.tsv"
+        with destination.open("w", newline="", encoding="utf-8") as sink:
+            writer = csv.writer(sink, delimiter="\t")
+            writer.writerow(columns)
+            for row in rows:
+                writer.writerow([row[index] for index in picked])
+
+        relations = context.resources.get(DuckDbService).relations
+        escaped = str(destination).replace("'", "''")
+        scan = f"read_csv('{escaped}', delim='\\t', header = true)"
+        select = ", ".join(f'"{column}"' for column in columns)
+        relation = relations.view(
+            str(payload["relation"]), f"SELECT {select} FROM {scan}"
+        )
+        return succeeded(context, relation)
+
+
+def _handles(table: AssetTable) -> bool:
+    layout = table.asset.layout
+    if layout is None:
+        return False
+    return layout.format == RDATA_FORMAT
+
+
+def _location(table: AssetTable) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        raise ValueError("an rdata table requires a layout")
+    member = layout.members.get(table.relation_name)
+    if member is None:
+        return str(layout.locator)
+    return f"{str(layout.locator).rstrip('/')}/{member}"
+
+
+__all__ = [
+    "RDATA_FORMAT",
+    "RDATA_KIND",
+    "RdataExecutor",
+    "RdataPlanner",
+    "data_frame",
+]

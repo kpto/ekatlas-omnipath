@@ -1,0 +1,19 @@
+{
+ "based_revision": "dcf5d23b",
+ "change": null,
+ "code": "P-10",
+ "created_time": "2026-11-30T00:45:23.484985Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "71cae7c2",
+ "rationale": "The root claim named a consensus the graph does not yet derive and a limitation described it; the graph has one source per predicate, so no consensus exists. Reword both to what is true: each relation is one assertion by the source that states it and keeps conflicting assertions rather than resolving them. Update START-HERE to the record kinds, edges, adapters and operations the graph now has, and record the coverage evaluation.",
+ "references": [],
+ "subject": "the root Meaning claims and the design record",
+ "title": "Consolidate the record: honest root claims and the design record"
+}

@@ -1,0 +1,57 @@
+{
+ "code": "EV-10",
+ "created_time": "2026-11-30T01:03:52.428551Z",
+ "evaluated_revision": "3b6fc817",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "0a973da2",
+ "references": [],
+ "result": {
+  "accession_systems": 18,
+  "breadth": "each layer is read from one or two sources where the scope names many; the resource catalogues 227 sources, 199 available and 28 unavailable",
+  "consensus": "absent: one source per predicate",
+  "declared_source_fields": 111,
+  "dependency_depth": {
+   "post_transcriptional": "thin: 211 rows, because the usual large sources for the layer are unavailable"
+  },
+  "edges": {
+   "acts_on": 43972,
+   "contains": 17317,
+   "has_annotation": 81746,
+   "has_role": 1960,
+   "interacts_with": 370209,
+   "ligand_receptor": 2293,
+   "modifies": 22069,
+   "participates_in": 4179,
+   "post_transcriptionally_regulates": 211,
+   "regulates": 43536,
+   "targets": 80413
+  },
+  "identity_resolution": "absent: one molecule under two accession systems is two nodes, and one system under two spellings is two systems",
+  "inference_flag": "absent: no content is inferred yet",
+  "layers_missing": [],
+  "layers_named_in_scope": 11,
+  "layers_with_a_declared_relation": 11,
+  "nodes": {
+   "annotation": 81746,
+   "intercellular_role": 1960,
+   "molecule": 68276,
+   "pathway": 35
+  },
+  "predicates": 11,
+  "read_source_fields": 64,
+  "record_kinds": 4,
+  "row_level_differential": "absent: no comparison against another build export",
+  "source_relations": 11,
+  "unread_source_fields": 47
+ },
+ "subject": "B-16",
+ "title": "Scope coverage after the post-transcriptional slice: every named layer has a relation"
+}

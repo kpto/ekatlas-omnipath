@@ -1,0 +1,19 @@
+{
+ "based_revision": "9ba4c04b",
+ "change": null,
+ "code": "P-15",
+ "created_time": "2026-11-30T01:00:56.418825Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "f5813cbe",
+ "rationale": "Add a merged drug-gene interaction resource as a TARGETS edge from a small molecule to the molecule a database reports it acting on, carrying the reported action, the score and the asserting database. The gene side is keyed by the symbol in the graph's HGNC convention so it joins the gene molecules already published; the drug side is keyed by the identifier and system the resource states, and the namespace is read from that identifier by the before_separator operation. The source writes an absent action as the text NULL, so the asset declares it as a null string rather than carrying it as a value.",
+ "references": [],
+ "subject": "the asset, source relation, derived molecules, edge and binding for the small-molecule slice",
+ "title": "Tenth slice: small-molecule interactions"
+}

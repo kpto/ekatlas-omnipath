@@ -1,0 +1,19 @@
+{
+ "based_revision": "1a4ca029",
+ "change": null,
+ "code": "P-14",
+ "created_time": "2026-11-30T00:58:37.438487Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "9126d1a6",
+ "rationale": "Add a communication resource's per-molecule role flags as an IntercellularRole record with a HAS_ROLE edge. The source states its roles as wide boolean columns, so three private stages each filter one flag and set the category and the graph's reading of the flag's aspect, and the union of the three is published as one relation. The role record carries only what the source states plus the graph's stated reading of the aspect, and the asset names the remaining role columns the graph does not read.",
+ "references": [],
+ "subject": "the role record, its edge and the role-flag source relation",
+ "title": "Ninth slice: intercellular roles"
+}

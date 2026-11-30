@@ -1,0 +1,19 @@
+{
+ "based_revision": "3b6fc817",
+ "change": null,
+ "code": "P-17",
+ "created_time": "2026-11-30T01:12:13.580475Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "fca34cee",
+ "rationale": "Add the accession authority's cross-reference file as an identity relation resolving gene symbols and gene identifiers onto the accession system, and bind it as an IDENTIFIED_AS edge so a consumer can follow a molecule key to its canonical key. The file has no header, so the adapter gained positional aliasing declared on the asset. The identity relation is bound rather than left unbound because the framework refuses to assemble a workflow with an unconsumed relation; the cost, that most of the molecules it names carry only their identity, is stated in the relation, the edge and the evaluation.",
+ "references": [],
+ "subject": "the cross-reference source relation, the identity relation and its binding",
+ "title": "Twelfth slice: molecule identity"
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "8e710948",
+ "change": null,
+ "code": "P-23",
+ "created_time": "2026-11-30T14:56:08.624340Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "efe1aec4",
+ "rationale": "The interaction layer had one source in the shared gene key space, so a pair-level consensus was impossible and the InnateDB rekey needed an extraction whose re-pairing the framework's join would not support. A pathway database's simple-interaction re-export states single-valued gene symbols in three columns, so it joins the shared space with no extraction at all. Project both sources onto one neutral assertion shape, count the distinct asserting sources per unordered pair with the pair_support operation, and publish the count as a record so the relation is consumed and the workflow assembles.",
+ "references": [],
+ "subject": "the second HGNC-keyed interaction source and the consensus record",
+ "title": "Fourteenth slice: the interaction consensus"
+}

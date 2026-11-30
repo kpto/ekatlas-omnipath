@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "738c22cd"
+ ],
+ "code": "B-16",
+ "created_time": "2026-11-30T01:03:44.949989Z",
+ "description": {
+  "message": "Added the MirDeathDb asset and source relation (named mirna_target_pairs), the microrna_targets scope relation with its declared organism predicate, the microrna_target_molecules derived relation and its two side stages, the POST_TRANSCRIPTIONALLY_REGULATES edge with effect and reference, and its binding. Extended the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 152,017 nodes / 667,905 edges over eleven predicates, 0 duplicate node keys, 0 orphan edges. All eleven layer families the root scope names now have a declared relation."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3b6fc817",
+ "references": [],
+ "subject": "the post-transcriptional slice",
+ "title": "Added the MirDeathDb asset and source relation (named mirna_target_pairs), the microrna_targets scope relation with its declared organism predicate, the microrna_target_molecules derived relation and its two side stages, the POST_TRANSCRIPTIONALLY_REGULATES edge with effect and reference, and its binding. Extended the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 152,017 nodes / 667,905 edges over eleven predicates, 0 duplicate node keys, 0 orphan edges. All eleven layer families the root scope names now have a declared relation."
+}

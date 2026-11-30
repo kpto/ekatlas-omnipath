@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "7cc4fd9e"
+ ],
+ "code": "B-20",
+ "created_time": "2026-11-30T14:51:56.330149Z",
+ "description": {
+  "message": "Added modules/pair_support.py with RelationOperationSpec, the typed handle, the PairSupport output shape and PairSupportEmitter, and composed the emitter in manifest.py beside the value-operation emitter. Gates: pyright 0 errors; pytest 10 passed; ekatlas run unchanged at 463,069 nodes / 1,013,761 edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "22ef6ec9",
+ "references": [],
+ "subject": "the pair-support relation operation",
+ "title": "Added modules/pair_support.py with RelationOperationSpec, the typed handle, the PairSupport output shape and PairSupportEmitter, and composed the emitter in manifest.py beside the value-operation emitter. Gates: pyright 0 errors; pytest 10 passed; ekatlas run unchanged at 463,069 nodes / 1,013,761 edges."
+}

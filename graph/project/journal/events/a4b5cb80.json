@@ -1,0 +1,19 @@
+{
+ "based_revision": "2c1b8f38",
+ "change": null,
+ "code": "P-5",
+ "created_time": "2026-11-30T00:32:20.654328Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "a4b5cb80",
+ "rationale": "Declare the molecule record, the regulation edge, one source relation over a transcriptional regulation file, and the derived relation that collapses a regulation onto its two molecules. Design decisions: one concrete molecule record rather than a category (the kinds share one use); the collapsing of two sides to one row per molecule is mechanical and stays in private stages under one published relation; the two side stages union under one stated read contract; the source's own weight and set list are carried on the edge unchanged. Outcome: ekatlas check reads the argument, pyright is clean, pytest 10 passed, ekatlas run publishes 7,105 molecules and 43,536 regulations with no dangling endpoint.",
+ "references": [],
+ "subject": "the graph, relation and binding declarations for the first slice",
+ "title": "First slice: molecule record and regulation edge"
+}

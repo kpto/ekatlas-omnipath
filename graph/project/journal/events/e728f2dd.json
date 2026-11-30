@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "c5e5f65b"
+ ],
+ "code": "B-3",
+ "created_time": "2026-11-30T00:14:02.142057Z",
+ "description": {
+  "message": "Added two fidelity and traceability claims to the root Meaning: source relations reproduce their source's rows at the source's grain, identity and absence, and every derived relation names its computation and inputs so each value traces to a source statement or a declared step. The declaration remains self-existing: a grep of the design for the external product or for equivalence/reproduction wording returns nothing. pyright 0 errors; pytest 9 passed, 1 failed on START-HERE sections 2-5 which remain placeholders."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "e728f2dd",
+ "references": [],
+ "subject": "the claims of the signalling graph",
+ "title": "Added two fidelity and traceability claims to the root Meaning: source relations reproduce their source's rows at the source's grain, identity and absence, and every derived relation names its computation and inputs so each value traces to a source statement or a declared step. The declaration remains self-existing: a grep of the design for the external product or for equivalence/reproduction wording returns nothing. pyright 0 errors; pytest 9 passed, 1 failed on START-HERE sections 2-5 which remain placeholders."
+}

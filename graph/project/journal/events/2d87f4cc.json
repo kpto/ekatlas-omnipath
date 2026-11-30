@@ -1,0 +1,19 @@
+{
+ "code": "F-13",
+ "created_time": "2026-11-30T14:48:06.354479Z",
+ "event_type": "finding.created",
+ "evidence": "Attempt one: 172,353 identity rows, 140,880 matching gene symbols no relation names. Attempt two: 'default_to requires a nullable selection', proving the join keys were already both present. Reverting to the direct relation restores 463,102 nodes / 1,013,693 edges, 0 duplicate keys, 0 orphan edges, pytest 10 passed.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "2d87f4cc",
+ "metric": null,
+ "observation": "Joining the cross-reference links to the molecules the graph already names, declared as an inner join on the two keys, published 172,353 links where at most 68,276 are possible, so most matched keys are not molecules the graph names. A second attempt made the right key present with default_to, which failed because the key was already present, so the key type was not the cause. Without a working restriction, binding the links publishes a molecule for every key the authority names, and leaving the relation unbound prevents the workflow from assembling because every relation must be consumed. The restriction is therefore open, and the graph publishes 379,361 molecules where 68,276 carry relations.",
+ "references": [],
+ "subject": "F-13",
+ "title": "A join declared to restrict the identity links did not restrict, twice, for different reasons"
+}

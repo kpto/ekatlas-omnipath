@@ -1,0 +1,19 @@
+{
+ "code": "F-3",
+ "created_time": "2026-11-29T23:57:32.065867Z",
+ "event_type": "finding.created",
+ "evidence": "User directive (this session); the previous root purpose and scope claim named the external product's integrated knowledge and the organisms it serves.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "bd29142b",
+ "metric": null,
+ "observation": "Referencing an external product inside the design installs that product as the criterion the design is judged against, so fidelity to it silently becomes part of the argument. Scope must be stated positively in domain terms, and the product's provenance kept outside the declarations.",
+ "references": [],
+ "subject": "F-3",
+ "title": "A design must not reference the product it reimagines"
+}

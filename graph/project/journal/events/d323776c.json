@@ -1,0 +1,19 @@
+{
+ "based_revision": "97fcc629",
+ "change": null,
+ "code": "P-19",
+ "created_time": "2026-11-30T14:50:32.501911Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "d323776c",
+ "rationale": "Key BioGRID's participants by the gene symbol the source states rather than by its gene identifier, so the interaction layer shares a key space with the regulations, ligand-receptor, microRNA and drug-layer molecules and a pair-level consensus becomes declarable. The source writes a dash for an absent symbol, which the asset already declares as a null string, so an interaction with no symbol supplies no edge.",
+ "references": [],
+ "subject": "the BioGRID binding and its molecule side stages",
+ "title": "Rekey the binary interaction layer onto the graph's gene system"
+}

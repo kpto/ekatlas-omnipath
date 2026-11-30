@@ -1,0 +1,60 @@
+{
+ "code": "EV-13",
+ "created_time": "2026-11-30T14:56:09.634659Z",
+ "evaluated_revision": "95318cfd",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "c4e71169",
+ "references": [],
+ "result": {
+  "available_sources": 199,
+  "consensus": {
+   "pairs": 361018,
+   "supported_by_one_source": 324966,
+   "supported_by_two_sources": 36052
+  },
+  "consensus_gap": "closed",
+  "edges": {
+   "acts_on": 43972,
+   "contains": 17317,
+   "has_annotation": 81746,
+   "has_role": 1960,
+   "identified_as": 328068,
+   "interacts_with": 387929,
+   "ligand_receptor": 2293,
+   "modifies": 22069,
+   "participates_in": 4179,
+   "post_transcriptionally_regulates": 211,
+   "regulates": 43536,
+   "targets": 80413
+  },
+  "identity_restriction": "still open (F-12/F-13): 379328 molecules published where 68276 carry relations",
+  "inference_flag": "absent",
+  "interaction_layer_sources_in_hgnc_space": [
+   "BioGRID",
+   "PathwayCommons/IntAct re-export"
+  ],
+  "nodes": {
+   "annotation": 81746,
+   "interaction_consensus": 361018,
+   "intercellular_role": 1960,
+   "molecule": 379328,
+   "pathway": 35
+  },
+  "predicates": 12,
+  "record_kinds": 5,
+  "row_level_differential": "absent",
+  "source_relations": 14,
+  "source_relations_against_catalogue": "14 of 199",
+  "unavailable_sources": 28
+ },
+ "subject": "B-23",
+ "title": "Consensus closed: the interaction layer has two sources in one key space"
+}

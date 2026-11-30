@@ -1,0 +1,57 @@
+{
+ "code": "EV-3",
+ "created_time": "2026-11-30T00:49:09.980470Z",
+ "evaluated_revision": "355cd92c",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "8ae0492b",
+ "references": [],
+ "result": {
+  "accession_systems": 9,
+  "consensus": "absent: one source per predicate",
+  "declared_source_fields": 91,
+  "edges": {
+   "acts_on": 43972,
+   "contains": 17317,
+   "has_annotation": 81746,
+   "interacts_with": 370209,
+   "modifies": 22069,
+   "regulates": 43536
+  },
+  "identity_resolution": "absent: one molecule under two accession systems is two nodes",
+  "inference_flag": "absent: no content is inferred yet",
+  "layers_covered": [
+   "binary physical interaction",
+   "transcriptional regulation",
+   "curated causal action",
+   "enzyme-substrate modification",
+   "complex membership",
+   "disease annotation"
+  ],
+  "layers_missing": [
+   "post-transcriptional interaction",
+   "ligand-receptor interaction",
+   "small-molecule interaction",
+   "pathway membership",
+   "intercellular role"
+  ],
+  "nodes": {
+   "annotation": 81746,
+   "molecule": 46712
+  },
+  "read_source_fields": 44,
+  "resources_available": 199,
+  "resources_unavailable": 28,
+  "source_relations": 6,
+  "unread_source_fields": 47
+ },
+ "subject": "B-11",
+ "title": "Scope coverage after the binary-interaction slice"
+}

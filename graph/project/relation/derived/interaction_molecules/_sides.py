@@ -1,0 +1,133 @@
+"""Project each interaction row onto the molecule on one side."""
+
+from ekatlas import (
+    Definition,
+    Omitted,
+    Stage,
+    StageOptions,
+    computed_field,
+    value_expression,
+)
+
+from project.relation.derived.binary_interactions.relation import (
+    BinaryInteractions,
+)
+from project.relation.source.innatedb.ppi import InnateDbInteractions
+
+
+interactions = BinaryInteractions.row_source()
+exchange_interactions = InnateDbInteractions.row_source()
+
+
+class FirstInteractorRows(Stage(interactions)):
+    options = StageOptions(
+        name="first_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction record, naming the first interactor",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        interactions.shape.biogrid_interaction_id.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(interactions.shape.experimental_system.alter_rows().drop_null())
+        .append("::")
+        .append(interactions.shape.pubmed_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            interactions.shape.official_symbol_interactor_a.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class SecondInteractorRows(Stage(interactions)):
+    options = StageOptions(
+        name="second_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction record, naming the second interactor",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        interactions.shape.biogrid_interaction_id.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(interactions.shape.experimental_system.alter_rows().drop_null())
+        .append("::")
+        .append(interactions.shape.pubmed_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            interactions.shape.official_symbol_interactor_b.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class ExchangeFirstInteractorRows(Stage(exchange_interactions)):
+    options = StageOptions(
+        name="exchange_first_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction record, naming the first participant",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        exchange_interactions.shape.unique_identifier_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(exchange_interactions.shape.unique_identifier_b.alter_rows().drop_null())
+        .append("::")
+        .append(exchange_interactions.shape.pmid.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        exchange_interactions.shape.unique_identifier_a.alter_rows().drop_null(),
+        meaning=Omitted,
+    )
+    namespace = computed_field(
+        exchange_interactions.shape.unique_identifier_a.alter_rows()
+        .drop_null()
+        .before_separator(":"),
+        meaning=Omitted,
+    )
+
+
+class ExchangeSecondInteractorRows(Stage(exchange_interactions)):
+    options = StageOptions(
+        name="exchange_second_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction record, naming the second participant",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        exchange_interactions.shape.unique_identifier_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(exchange_interactions.shape.unique_identifier_b.alter_rows().drop_null())
+        .append("::")
+        .append(exchange_interactions.shape.pmid.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        exchange_interactions.shape.unique_identifier_b.alter_rows().drop_null(),
+        meaning=Omitted,
+    )
+    namespace = computed_field(
+        exchange_interactions.shape.unique_identifier_b.alter_rows()
+        .drop_null()
+        .before_separator(":"),
+        meaning=Omitted,
+    )

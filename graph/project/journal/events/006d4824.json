@@ -1,0 +1,19 @@
+{
+ "code": "F-15",
+ "created_time": "2026-11-30T14:58:44.233434Z",
+ "event_type": "finding.created",
+ "evidence": "Source rows 98,239; distinct (gene, drug, database, action) 84,175; published targets edges 80,413; 98,239 - 84,175 = 14,064 and 84,175 - 80,413 = 3,762, summing exactly to the difference.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "006d4824",
+ "metric": null,
+ "observation": "Comparing each layer's source rows with its published records shows six layers exact and one short: the drug-gene source states 98,239 rows but the graph publishes 80,413 edges. The 17,826 difference reconciles exactly as 14,064 duplicate rows that the deduplication guard collapses to one edge per pair and source, and 3,762 rows whose gene or drug identifier is the literal text NULL, which the asset declares as a null string so no molecule is keyed. Neither loss was visible from the graph alone.",
+ "references": [],
+ "subject": "F-15",
+ "title": "A row-level reconciliation attributes every missing record to a named cause"
+}

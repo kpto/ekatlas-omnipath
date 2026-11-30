@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "900209fb"
+ ],
+ "code": "B-24",
+ "created_time": "2026-11-30T14:58:43.732165Z",
+ "description": {
+  "message": "Added an inferred property to the intercellular role and interaction consensus records, a declared true value in their relations, and the assignment in both bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 824,087 nodes / 1,013,761 edges; 363,018 records carry inferred true."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "8312276c",
+ "references": [],
+ "subject": "the inferred-content flag",
+ "title": "Added an inferred property to the intercellular role and interaction consensus records, a declared true value in their relations, and the assignment in both bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 824,087 nodes / 1,013,761 edges; 363,018 records carry inferred true."
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "52c9b22e",
+ "change": null,
+ "code": "P-6",
+ "created_time": "2026-11-30T00:38:34.944896Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "d7e9f15e",
+ "rationale": "Add SIGNOR as a second source: a directed, signed, mechanism-typed causal action, modelled as its own predicate ACTS_ON because it carries a different caveat from a transcriptional regulation. Add modules/headered_text.py: a planner and executor that decode a delimited file whose header is not a lowercase identifier, preserving every value, and apply it to both sources so the CollecTRI sign and category columns become readable. Molecule keys become namespace-prefixed so the two accession systems cannot collide. Outcome: 18,275 molecules, 43,536 regulations with sign, 43,972 actions with effect and mechanism; 0 duplicate keys; 0 orphan edges.",
+ "references": [],
+ "subject": "the graph, relation, binding and module declarations for the second slice",
+ "title": "Second slice: curated causal actions, and a header-normalising adapter"
+}

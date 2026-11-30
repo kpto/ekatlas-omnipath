@@ -1,0 +1,19 @@
+{
+ "based_revision": "95318cfd",
+ "change": null,
+ "code": "P-24",
+ "created_time": "2026-11-30T14:58:43.224173Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "900209fb",
+ "rationale": "The root purpose promises a flag for content the graph inferred rather than read. Two records carry graph-derived content: the intercellular role's aspect, which is the graph's reading of a source flag, and the interaction consensus count, which is the graph's aggregation over sources. Declare an inferred property on both and set it in their relations and bindings, so a consumer can tell a statement the sources make from a statement this graph makes.",
+ "references": [],
+ "subject": "the inferred property on the role and consensus records",
+ "title": "Mark what the graph derives rather than reads"
+}

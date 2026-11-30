@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "a4b5cb80"
+ ],
+ "code": "B-5",
+ "created_time": "2026-11-30T00:32:20.998386Z",
+ "description": {
+  "message": "Added the first slice: MoleculeNode, RegulatesEdge with weight and asserted_by, the CollecTri source relation (all seven source columns declared; the two dotted columns declared but unreadable), the regulation_molecules derived relation (two private side stages, union, grouped to one row per molecule), the single molecule binding and the regulation binding, and the file target. Rewrote tests/test_project.py from the scaffold's empty-graph assertion to an end-to-end connected-graph assertion. Answered START-HERE sections 2-5. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 7,105 nodes / 43,536 edges, no orphan edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "52c9b22e",
+ "references": [],
+ "subject": "the molecule record and the regulation edge",
+ "title": "Added the first slice: MoleculeNode, RegulatesEdge with weight and asserted_by, the CollecTri source relation (all seven source columns declared; the two dotted columns declared but unreadable), the regulation_molecules derived relation (two private side stages, union, grouped to one row per molecule), the single molecule binding and the regulation binding, and the file target. Rewrote tests/test_project.py from the scaffold's empty-graph assertion to an end-to-end connected-graph assertion. Answered START-HERE sections 2-5. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 7,105 nodes / 43,536 edges, no orphan edges."
+}

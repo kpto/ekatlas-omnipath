@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "6b1d53f5"
+ ],
+ "code": "B-26",
+ "created_time": "2026-11-30T15:04:10.267369Z",
+ "description": {
+  "message": "Added modules/xlsx.py (planner and executor decoding shared strings and the first sheet), composed it in manifest.py, added the Embrace asset and source relation, a second binding of the LIGAND_RECEPTOR edge and two more molecule side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,365,877 nodes / 1,015,471 edges, 0 duplicate keys, 0 orphan edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "0d812627",
+ "references": [],
+ "subject": "the workbook format and the second ligand-receptor source",
+ "title": "Added modules/xlsx.py (planner and executor decoding shared strings and the first sheet), composed it in manifest.py, added the Embrace asset and source relation, a second binding of the LIGAND_RECEPTOR edge and two more molecule side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 1,365,877 nodes / 1,015,471 edges, 0 duplicate keys, 0 orphan edges."
+}

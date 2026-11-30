@@ -1,0 +1,19 @@
+{
+ "code": "F-11",
+ "created_time": "2026-11-30T01:01:29.356962Z",
+ "event_type": "finding.created",
+ "evidence": "The published molecule nodes carry the namespaces DRUGBANK (25) and drugbank (986) as separate values; ENTREZ (18899), UNIPROT (14058) and HGNC (9137) are the largest and are each written one way.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "f448975d",
+ "metric": null,
+ "observation": "With eighteen accession systems in the graph, the same system appears under more than one spelling: the curated action source writes DRUGBANK and the merged drug-gene resource writes drugbank, so a molecule catalogued in both is two nodes. The count of systems is itself inflated by spelling, and no step resolves it because identity resolution is absent.",
+ "references": [],
+ "subject": "F-11",
+ "title": "Two sources spell one accession system two ways, so one molecule is two nodes"
+}

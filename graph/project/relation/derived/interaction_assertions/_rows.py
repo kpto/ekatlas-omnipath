@@ -1,0 +1,87 @@
+"""Project each interaction source onto the neutral assertion shape."""
+
+from ekatlas import (
+    Definition,
+    Omitted,
+    Stage,
+    StageOptions,
+    computed_field,
+    value_expression,
+)
+
+from project.relation.derived.binary_interactions.relation import (
+    BinaryInteractions,
+)
+from project.relation.source.pwcommons.interactions import PwCommonsInteractions
+
+
+biogrid = BinaryInteractions.row_source()
+pathway_commons = PwCommonsInteractions.row_source()
+
+
+class BiogridAssertionRows(Stage(biogrid)):
+    options = StageOptions(
+        name="biogrid_assertion_rows",
+        definition=Definition(
+            grain="one row per interaction record, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        biogrid.shape.biogrid_interaction_id.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(biogrid.shape.experimental_system.alter_rows().drop_null())
+        .append("::")
+        .append(biogrid.shape.pubmed_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("HGNC:").append(
+            biogrid.shape.official_symbol_interactor_a.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("HGNC:").append(
+            biogrid.shape.official_symbol_interactor_b.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(
+        biogrid.shape.source_database.default_to("BIOGRID"), meaning=Omitted
+    )
+
+
+class PathwayCommonsAssertionRows(Stage(pathway_commons)):
+    options = StageOptions(
+        name="pathway_commons_assertion_rows",
+        definition=Definition(
+            grain="one row per interacting pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        pathway_commons.shape.interactor_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(pathway_commons.shape.interactor_b.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("HGNC:").append(
+            pathway_commons.shape.interactor_a.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("HGNC:").append(
+            pathway_commons.shape.interactor_b.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(
+        value_expression("PathwayCommons"), meaning=Omitted
+    )

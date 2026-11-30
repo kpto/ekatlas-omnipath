@@ -1,0 +1,19 @@
+{
+ "based_revision": "b9b3004a",
+ "change": null,
+ "code": "P-16",
+ "created_time": "2026-11-30T01:03:44.603570Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "738c22cd",
+ "rationale": "Add a curated microRNA-target resource as a POST_TRANSCRIPTIONALLY_REGULATES edge from a microRNA to a target gene, carrying the reported effect and the reference. The usual large sources for this layer are unavailable, so the slice uses a small resource and states that the layer is thinner than the others. The organism restriction to human, mouse and rat is a declared predicate. The microRNA is keyed by the name the source writes in its own system because the accession columns are joined lists the graph does not read; the target is keyed by its gene symbol so it joins the gene molecules already published. A first attempt failed because two source relations shared the name targets, so the new one is named for its own grain.",
+ "references": [],
+ "subject": "the asset, source relation, scope relation, derived molecules, edge and binding for the microRNA-target slice",
+ "title": "Eleventh slice: post-transcriptional regulation"
+}

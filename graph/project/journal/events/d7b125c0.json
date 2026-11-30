@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "71cae7c2"
+ ],
+ "code": "B-10",
+ "created_time": "2026-11-30T00:45:23.831023Z",
+ "description": {
+  "message": "Replaced the consensus claim and limitation with statements true of the graph as built. Updated START-HERE sections 2, 3 and 5 to the two record kinds, five edge predicates, five source relations, nine accession systems, the headered-text adapter and the split_text operation, and the layers still to build. Recorded an evaluation of scope coverage against revision B-9."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "d7b125c0",
+ "references": [],
+ "subject": "the root claims, the design record and the coverage evaluation",
+ "title": "Replaced the consensus claim and limitation with statements true of the graph as built. Updated START-HERE sections 2, 3 and 5 to the two record kinds, five edge predicates, five source relations, nine accession systems, the headered-text adapter and the split_text operation, and the layers still to build. Recorded an evaluation of scope coverage against revision B-9."
+}

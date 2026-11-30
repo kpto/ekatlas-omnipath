@@ -1,0 +1,64 @@
+{
+ "code": "EV-2",
+ "created_time": "2026-11-30T00:45:27.226131Z",
+ "evaluated_revision": "d7b125c0",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "12656ea4",
+ "references": [],
+ "result": {
+  "accession_systems": [
+   "HGNC",
+   "UNIPROT",
+   "ENTREZ",
+   "CORUM",
+   "SIGNOR",
+   "ChEBI",
+   "PUBCHEM",
+   "RNAcentral",
+   "DRUGBANK"
+  ],
+  "correction": "EV-1 stated six source relations; the graph declares five.",
+  "declared_source_fields": 76,
+  "edges": {
+   "acts_on": 43972,
+   "contains": 17317,
+   "has_annotation": 81746,
+   "modifies": 22069,
+   "regulates": 43536
+  },
+  "layers_covered": [
+   "transcriptional regulation",
+   "curated causal action",
+   "enzyme-substrate modification",
+   "complex membership",
+   "disease annotation"
+  ],
+  "layers_missing": [
+   "physical and functional interaction",
+   "post-transcriptional interaction",
+   "ligand-receptor interaction",
+   "small-molecule interaction",
+   "pathway membership",
+   "intercellular role"
+  ],
+  "nodes": {
+   "annotation": 81746,
+   "molecule": 37226
+  },
+  "read_source_fields": 33,
+  "resources_available": 199,
+  "resources_unavailable": 28,
+  "source_relations": 5,
+  "unread_source_fields": 43
+ },
+ "subject": "B-10",
+ "title": "Scope coverage, corrected source-relation count"
+}

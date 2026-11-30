@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "6a1cb7c8"
+ ],
+ "code": "B-12",
+ "created_time": "2026-11-30T00:51:08.747257Z",
+ "description": {
+  "message": "Added the ConnectomeDb2020 asset and source relation, the ligand_receptor_molecules derived relation and its two side stages, the LIGAND_RECEPTOR edge with ligand_location, and its binding. Extended the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 128,814 nodes / 581,142 edges over seven predicates, 0 duplicate keys, 0 orphan edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "68a6a049",
+ "references": [],
+ "subject": "the ligand-receptor slice",
+ "title": "Added the ConnectomeDb2020 asset and source relation, the ligand_receptor_molecules derived relation and its two side stages, the LIGAND_RECEPTOR edge with ligand_location, and its binding. Extended the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 128,814 nodes / 581,142 edges over seven predicates, 0 duplicate keys, 0 orphan edges."
+}

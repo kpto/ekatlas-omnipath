@@ -1,0 +1,19 @@
+{
+ "code": "F-16",
+ "created_time": "2026-11-30T15:08:52.661684Z",
+ "event_type": "finding.created",
+ "evidence": "gzip.decompress of italk/url__LR_database.rda yields 'RDX3\\nX\\n\\x00\\x00\\x00\\x03'; both .rda files under talklr and cellchatdb begin BZh9 and decompress with bz2. No rdata or pyreadr package is installed, so the decoder must be project-local.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "aa4341da",
+ "metric": null,
+ "observation": "The R data files the graph cannot yet read use two containers and one serialisation: talklr and cellchatdb are bzip2 (magic BZh9), italk is gzip (magic 1f8b08), and the decompressed payload begins RDX3 followed by X, the XDR serialisation of one R object. All three containers are in the Python standard library (gzip, bz2, lzma), and the payload is a type-tagged binary stream a minimal decoder can read with struct: header, then the object, then its attributes. So the missing adapter is a decoder of that stream, not a missing dependency.",
+ "references": [],
+ "subject": "F-16",
+ "title": "The R data files in scope are stdlib-decodable, and here is exactly how"
+}

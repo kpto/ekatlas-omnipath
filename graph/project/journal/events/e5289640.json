@@ -1,0 +1,19 @@
+{
+ "code": "F-12",
+ "created_time": "2026-11-30T01:12:13.237807Z",
+ "event_type": "finding.created",
+ "evidence": "Identity links number 328,068; the graph publishes 372,915 molecule nodes against 68,276 before the step, and the identity relation adds 328,068 edges. The published identity edges match 140,880 gene symbols and 31,473 gene identifiers that no other relation names.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "e5289640",
+ "metric": null,
+ "observation": "An authority's cross-reference file names far more molecules than the graph's relations do: binding it as an edge publishes a molecule for every key the authority names, so most of the graph's molecules then carry no relation of their own. The relation must be consumed for the workflow to assemble, so the choice is between publishing those molecules or not having the identity step. A restriction to keys the graph already names needs a semi-join; a join written in the declaration did not restrict as intended, matching 140,880 gene symbols no relation of the graph names, so it was withdrawn rather than shipped unverified.",
+ "references": [],
+ "subject": "F-12",
+ "title": "Binding an identity cross-reference publishes molecules that carry only their identity"
+}
