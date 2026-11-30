@@ -1,0 +1,19 @@
+{
+ "code": "F-22",
+ "created_time": "2026-11-30T19:06:02.792365Z",
+ "event_type": "finding.created",
+ "evidence": "Probe on the two files: the table's human rows state identifiers such as ENSP00000263100.2, the interaction file's rows state 9606.ENSP00000263100. Build either side: 4,007,750 nodes before the suffix was dropped, 4,287,128 after, with no unresolved failure in either build.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "5486ba51",
+ "metric": null,
+ "observation": "The gene-to-Ensembl table states Ensembl protein identifiers with a version suffix (ENSP00000263100.2) while the interaction resource states the same protein without it (9606.ENSP00000263100). A join on the stated values matches nothing and the build still succeeds, so the source contributes no rows and no gate complains. Dropping the suffix before the join is what makes the bridge work: the first attempt added zero pairs, the second added 279,378.",
+ "references": [],
+ "subject": "F-22",
+ "title": "An Ensembl protein identifier carries a version the interaction resource omits"
+}

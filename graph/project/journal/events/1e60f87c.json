@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "321009bd"
+ ],
+ "code": "B-45",
+ "created_time": "2026-11-30T19:06:06.801500Z",
+ "description": {
+  "message": "Added the String and Gene2Ensembl assets and source relations, three derived relations (ensp_symbols, string_left_mapped, string_pairs) bridging protein identifiers to gene symbols through the identity map, and a STRING assertion stage unioned into interaction_assertions. Dropped the version suffix the identifier table states before joining. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 31 source relations, 91 derived relations, 28 bindings; ekatlas run 4,287,128 nodes / 2,908,624 edges, 0 duplicate keys, 0 orphan edges; consensus 1,613,734 -> 1,893,112; multi-source pairs 142,298 -> 332,517."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "1e60f87c",
+ "references": [],
+ "subject": "the consolidated interaction resource and its bridge",
+ "title": "Added the String and Gene2Ensembl assets and source relations, three derived relations (ensp_symbols, string_left_mapped, string_pairs) bridging protein identifiers to gene symbols through the identity map, and a STRING assertion stage unioned into interaction_assertions. Dropped the version suffix the identifier table states before joining. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 31 source relations, 91 derived relations, 28 bindings; ekatlas run 4,287,128 nodes / 2,908,624 edges, 0 duplicate keys, 0 orphan edges; consensus 1,613,734 -> 1,893,112; multi-source pairs 142,298 -> 332,517."
+}

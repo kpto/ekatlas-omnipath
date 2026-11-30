@@ -1,0 +1,19 @@
+{
+ "based_revision": "27131811",
+ "change": null,
+ "code": "P-45",
+ "created_time": "2026-11-30T19:06:06.299168Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "321009bd",
+ "rationale": "The largest interaction resource in the catalogue names proteins by Ensembl protein identifier, a system the graph does not key molecules by, so it must be read through the identifier table and the identity map: the table relates the protein to a gene identifier, and the identity map relates that identifier to a symbol the curated sources already use. Two derived relations carry the bridge, one side at a time, because a join's result names its two sides and a second join on the same shape needs a plain relation to read from. The resource's score and evidence channels are not carried, and a pair whose identifiers do not resolve is absent rather than guessed.",
+ "references": [],
+ "subject": "the string and gene2ensembl sources and the two bridge relations",
+ "title": "Bridge the consolidated interaction resource onto gene symbols"
+}
