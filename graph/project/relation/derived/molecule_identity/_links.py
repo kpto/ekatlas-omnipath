@@ -22,6 +22,7 @@ from project.relation.source.hiii14.interactions import Hiii14Interactions
 from project.expression.regex_capture import regex_capture
 from project.expression.upper import upper
 from project.relation.source.hsn.signalling import HsnSignalling
+from project.relation.source.bindingdb.polymers import BindingDbPolymers
 from project.relation.source.dip.interactions import DipInteractions
 from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.uniprot_gene_ids.rows import GeneIdRows
@@ -43,6 +44,7 @@ physical = IntactInteractions.row_source()
 names = GeneNameRows.row_source()
 genes = GeneIdRows.row_source()
 curated_pairs = DipInteractions.row_source()
+polymer_rows = BindingDbPolymers.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -595,6 +597,36 @@ class IdmapGeneToAccessionRows(Stage(genes)):
     canonical_symbol = computed_field(
         value_expression("UNIPROT:").append(
             genes.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class BindingDbPolymerToAccessionRows(Stage(polymer_rows)):
+    options = StageOptions(
+        name="bindingdb_polymer_to_accession_rows",
+        definition=Definition(
+            grain="one row per polymer identifier and the accession it names",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        polymer_rows.shape.polymerid.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(polymer_rows.shape.uniprot.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("BINDINGDB:").append(
+            polymer_rows.shape.polymerid.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            polymer_rows.shape.uniprot.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

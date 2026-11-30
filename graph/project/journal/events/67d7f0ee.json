@@ -1,0 +1,19 @@
+{
+ "based_revision": "95322533",
+ "change": null,
+ "code": "P-51",
+ "created_time": "2026-11-30T20:05:26.870484Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "67d7f0ee",
+ "rationale": "The resource states its own polymer identifiers beside the accessions they correspond to, so a consumer holding either can reach the other. The asset reads the mapped rows only, because the table also names entities it does not map. The link is emitted by a stage over the rows, in the identity relation the graph already uses, so the two systems are stated as one molecule rather than as two.",
+ "references": [],
+ "subject": "the bindingdb source relation and its identity link",
+ "title": "Add the binding database's polymer mapping"
+}

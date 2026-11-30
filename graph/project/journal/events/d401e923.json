@@ -1,0 +1,42 @@
+{
+ "code": "EV-40",
+ "created_time": "2026-11-30T20:05:27.880304Z",
+ "evaluated_revision": "61e0f960",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "d401e923",
+ "references": [],
+ "result": {
+  "breadth": "38 of 199 available sources",
+  "consensus": {
+   "records": 2037934,
+   "unchanged": true
+  },
+  "cross_build_differential": "absent",
+  "edges": 3706673,
+  "identity_edges": {
+   "added": 11445,
+   "after": 369821,
+   "before": 358376
+  },
+  "molecule_keys_added": {
+   "BINDINGDB": 11445
+  },
+  "nodes": 5249191,
+  "predicates": 14,
+  "reason_not_read": "101 rows state no accession",
+  "record_kinds": 7,
+  "rows_in_file": 11546,
+  "rows_read": 11445,
+  "source_relations": 38
+ },
+ "subject": "B-51",
+ "title": "An identifier system joins the map"
+}
