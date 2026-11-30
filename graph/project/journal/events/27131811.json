@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "28a80eeb"
+ ],
+ "code": "B-44",
+ "created_time": "2026-11-30T18:56:58.560553Z",
+ "description": {
+  "message": "Added declared compression, quote and escape options to modules/headered_text.py and stopped writing a zero skip; added the Dip asset (declared human and accession scope, gzip, no quoting, padded rows) and dip_interactions source relation, a DIP assertion stage extracting the accession from each participant's identifier list, and two identity-link stages reading the resource identifier beside the accession. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 29 source relations, 87 derived relations, 28 bindings; ekatlas run 4,007,750 nodes / 2,908,624 edges, 0 duplicate keys, 0 orphan edges; consensus 1,612,687 -> 1,613,734; multi-source pairs 139,670 -> 142,298; identity edges 47,834 -> 51,076."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "27131811",
+ "references": [],
+ "subject": "the curated protein interaction resource",
+ "title": "Added declared compression, quote and escape options to modules/headered_text.py and stopped writing a zero skip; added the Dip asset (declared human and accession scope, gzip, no quoting, padded rows) and dip_interactions source relation, a DIP assertion stage extracting the accession from each participant's identifier list, and two identity-link stages reading the resource identifier beside the accession. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 29 source relations, 87 derived relations, 28 bindings; ekatlas run 4,007,750 nodes / 2,908,624 edges, 0 duplicate keys, 0 orphan edges; consensus 1,612,687 -> 1,613,734; multi-source pairs 139,670 -> 142,298; identity edges 47,834 -> 51,076."
+}

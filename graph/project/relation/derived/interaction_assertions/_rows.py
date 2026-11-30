@@ -14,6 +14,7 @@ from project.expression.upper import upper
 from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
+from project.relation.source.dip.interactions import DipInteractions
 from project.relation.source.hid.interactions import HidInteractions
 from project.relation.source.hprd.interactions import HprdInteractions
 from project.relation.source.hiii14.interactions import Hiii14Interactions
@@ -29,6 +30,7 @@ pathway_commons = PwCommonsInteractions.row_source()
 structures = I3dInteractions.row_source()
 matrix = MatrixDbInteractions.row_source()
 physical = IntactInteractions.row_source()
+curated_pairs = DipInteractions.row_source()
 literature = HidInteractions.row_source()
 curated = HprdInteractions.row_source()
 signalling = HsnSignalling.row_source()
@@ -312,3 +314,40 @@ class IntactAssertionRows(Stage(physical)):
     left_key = computed_field(_key(physical.shape.id_s_interactor_a), meaning=Omitted)
     right_key = computed_field(_key(physical.shape.id_s_interactor_b), meaning=Omitted)
     asserted_by = computed_field(value_expression("IntAct"), meaning=Omitted)
+
+
+_DIP_UNIPROT = value_expression(r"uniprotkb:([A-Za-z0-9-]+)")
+
+
+def _dip_accession(identifier):
+    return regex_capture(identifier.default_to(""), _DIP_UNIPROT)
+
+
+class DipAssertionRows(Stage(curated_pairs)):
+    options = StageOptions(
+        name="dip_assertion_rows",
+        definition=Definition(
+            grain="one row per human curated pair, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        _dip_accession(curated_pairs.shape.id_interactor_a)
+        .append("::")
+        .append(_dip_accession(curated_pairs.shape.id_interactor_b)),
+        meaning=Omitted,
+    )
+    left_key = computed_field(
+        value_expression("UNIPROT:").append(
+            _dip_accession(curated_pairs.shape.id_interactor_a)
+        ),
+        meaning=Omitted,
+    )
+    right_key = computed_field(
+        value_expression("UNIPROT:").append(
+            _dip_accession(curated_pairs.shape.id_interactor_b)
+        ),
+        meaning=Omitted,
+    )
+    asserted_by = computed_field(value_expression("DIP"), meaning=Omitted)

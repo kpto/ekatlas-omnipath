@@ -1,0 +1,19 @@
+{
+ "code": "F-21",
+ "created_time": "2026-11-30T18:56:54.561721Z",
+ "event_type": "finding.created",
+ "evidence": "DuckDB probes on sources/dip/url__File.cgi: read_csv(..., header=true, compression='gzip') fails to sniff; adding quote='' and escape='' still fails with skip=0; dropping skip succeeds but exposes header names taken from a data row; adding null_padding=true exposes the real header (ID interactor A ...). Recorded because the same file shape will recur in the catalogue.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "c22aaae1",
+ "metric": null,
+ "observation": "Reading a gzipped table whose name carries no compression extension fails at sniffing until the asset declares the compression, that the file quotes and escapes nothing, that missing fields are padded, and omits a zero skip. The zero skip is the surprising one: the same file reads when skip is absent and fails when it is written as zero. The padding matters because the file's header states one field fewer than its data rows, so without padding the reader takes the first data row as the header and every declared column name is missing.",
+ "references": [],
+ "subject": "F-21",
+ "title": "A compressed exchange-format file defeats the reader's sniffer unless four scan options are declared"
+}

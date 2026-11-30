@@ -83,6 +83,9 @@ class HeaderedTextPlanner:
                         "strict_mode": _property(table, "strict_mode"),
                         "null_padding": _property(table, "null_padding"),
                         "where": _property(table, "where"),
+                        "compression": _property(table, "compression"),
+                        "quote": _property(table, "quote"),
+                        "escape": _property(table, "escape"),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -133,14 +136,28 @@ class HeaderedTextExecutor:
         nullstr = str(payload.get("nullstr", "")).replace("'", "''")
         if nullstr:
             options += f", nullstr = '{nullstr}'"
+        compression = str(payload.get("compression") or "").strip()
+        if compression:
+            options += f", compression = '{compression}'"
+        # 'none' states that the file quotes nothing, which the reader needs when
+        # its sniffer would otherwise reject a column value as an open quote.
+        quote = str(payload.get("quote") or "").strip()
+        if quote:
+            options += f", quote = '{'' if quote.lower() == 'none' else quote}'"
+        escape = str(payload.get("escape") or "").strip()
+        if escape:
+            options += f", escape = '{'' if escape.lower() == 'none' else escape}'"
         has_header = str(payload.get("header", "")).strip().lower() not in {
             "false",
             "0",
             "no",
         }
+        # A zero skip is omitted rather than written: the reader's sniffer
+        # rejects a compressed file when skip is stated as zero.
+        skipping = f", skip = {skip}" if skip else ""
         scan = (
             f"read_csv('{location}', delim='{delimiter}', "
-            f"header = {str(has_header).lower()}, skip = {skip}{options})"
+            f"header = {str(has_header).lower()}{skipping}{options})"
         )
 
         declared = payload["columns"]

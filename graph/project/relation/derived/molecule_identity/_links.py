@@ -22,6 +22,7 @@ from project.relation.source.hiii14.interactions import Hiii14Interactions
 from project.expression.regex_capture import regex_capture
 from project.expression.upper import upper
 from project.relation.source.hsn.signalling import HsnSignalling
+from project.relation.source.dip.interactions import DipInteractions
 from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.htri.regulations import HtriRegulations
@@ -37,6 +38,7 @@ screened = Hiii14Interactions.row_source()
 regulated = HtriRegulations.row_source()
 matrix = MatrixDbInteractions.row_source()
 physical = IntactInteractions.row_source()
+curated_pairs = DipInteractions.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -443,6 +445,92 @@ class IntactPartnerSymbolToAccessionRows(Stage(physical)):
     canonical_symbol = computed_field(
         value_expression("UNIPROT:").append(
             _physical_accession(physical.shape.id_s_interactor_b)
+        ),
+        meaning=Omitted,
+    )
+
+
+_DIP_ID = value_expression(r"^DIP-([^|]+)")
+_DIP_ACCESSION = value_expression(r"uniprotkb:([A-Za-z0-9-]+)")
+
+
+def _dip_identifier(identifier):
+    return regex_capture(identifier.default_to(""), _DIP_ID)
+
+
+def _dip_accession_of(identifier):
+    return regex_capture(identifier.default_to(""), _DIP_ACCESSION)
+
+
+class DipIdentifierToAccessionRows(Stage(curated_pairs)):
+    options = StageOptions(
+        name="dip_identifier_to_accession_rows",
+        definition=Definition(
+            grain="one row per first participant's resource identifier and accession",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        _dip_identifier(curated_pairs.shape.id_interactor_a)
+        .append("::")
+        .append(_dip_accession_of(curated_pairs.shape.id_interactor_a))
+        .alter_rows()
+        .drop_if(
+            lambda key: cast(Selection[str], key)
+            .before_separator("::")
+            .equals("")
+            .not_()
+            .and_(cast(Selection[str], key).after_separator("::").equals("").not_())
+        ),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("DIP:").append(
+            _dip_identifier(curated_pairs.shape.id_interactor_a)
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            _dip_accession_of(curated_pairs.shape.id_interactor_a)
+        ),
+        meaning=Omitted,
+    )
+
+
+class DipPartnerIdentifierToAccessionRows(Stage(curated_pairs)):
+    options = StageOptions(
+        name="dip_partner_identifier_to_accession_rows",
+        definition=Definition(
+            grain="one row per second participant's resource identifier and accession",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        _dip_identifier(curated_pairs.shape.id_interactor_b)
+        .append("::")
+        .append(_dip_accession_of(curated_pairs.shape.id_interactor_b))
+        .alter_rows()
+        .drop_if(
+            lambda key: cast(Selection[str], key)
+            .before_separator("::")
+            .equals("")
+            .not_()
+            .and_(cast(Selection[str], key).after_separator("::").equals("").not_())
+        ),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("DIP:").append(
+            _dip_identifier(curated_pairs.shape.id_interactor_b)
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            _dip_accession_of(curated_pairs.shape.id_interactor_b)
         ),
         meaning=Omitted,
     )
