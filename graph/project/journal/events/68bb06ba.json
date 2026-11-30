@@ -1,0 +1,42 @@
+{
+ "code": "EV-57",
+ "created_time": "2026-11-30T23:09:25.122813Z",
+ "evaluated_revision": "64ad3fa5",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "68bb06ba",
+ "references": [],
+ "result": {
+  "breadth": "62 of 199 available sources",
+  "chembl": {
+   "activities": 24267312,
+   "database_bytes": 29739835392,
+   "targets_mapped": 9762
+  },
+  "cross_build_differential": "present for revisions (B-60), absent against an independent export",
+  "decoder": {
+   "cache": "extracted once, keyed by archive path, size and mtime",
+   "declares": "member and query",
+   "name": "sqlite_query"
+  },
+  "edges": 4757934,
+  "identity_edges": {
+   "after": 427499,
+   "before": 417737
+  },
+  "nodes": 6322534,
+  "not_read": "the activity table: its joins did not finish inside the build budget",
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 62
+ },
+ "subject": "B-68",
+ "title": "A database decoder: the target mapping, and the limits that shaped it"
+}

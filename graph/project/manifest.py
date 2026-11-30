@@ -42,6 +42,10 @@ from project.modules.headered_text import (
 from project.modules.pair_support import PairSupportEmitter
 from project.modules.obo import OboExecutor, OboPlanner
 from project.modules.rdata import RdataExecutor, RdataPlanner
+from project.modules.sqlite_query import (
+    SqliteQueryExecutor,
+    SqliteQueryPlanner,
+)
 from project.modules.regex_capture_emitter import RegexCaptureEmitter
 from project.modules.split_text_emitter import SplitTextEmitter
 from project.modules.upper_emitter import UpperEmitter
@@ -76,6 +80,7 @@ toolchain = default_toolchain(
         OboPlanner(),
         RdataPlanner(),
         XmlAttributesPlanner(),
+        SqliteQueryPlanner(),
         # A guard, not a stage: several source rows can produce one record key, so
         # every bound record component is reduced to its distinct rows.
         DeduplicationPlanner(),
@@ -88,6 +93,7 @@ toolchain = default_toolchain(
         OboExecutor(),
         RdataExecutor(),
         XmlAttributesExecutor(),
+        SqliteQueryExecutor(),
     ),
     engine=engine,
 )

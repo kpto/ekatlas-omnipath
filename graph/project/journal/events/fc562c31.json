@@ -1,0 +1,19 @@
+{
+ "based_revision": "fd2158e6",
+ "change": null,
+ "code": "P-67",
+ "created_time": "2026-11-30T23:09:24.100950Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "fc562c31",
+ "rationale": "One catalogue family ships as a database rather than a table. A decoder that extracts the declared database member once and runs a declared query turns it into a table the rest of the pipeline already reads. The resource's activity table is 24 million rows and its joins did not finish inside the build budget, so the asset declares a mapping query instead and says so: the graph reads which accession a target identifier names, not the activities.",
+ "references": [],
+ "subject": "the sqlite_query decoder and the ChEMBL target mapping",
+ "title": "Read a catalogue database through a declared query"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "fc562c31"
+ ],
+ "code": "B-68",
+ "created_time": "2026-11-30T23:09:24.610770Z",
+ "description": {
+  "message": "Added modules/sqlite_query.py (tar-member extraction with a size and mtime keyed cache, read-only query, declared columns) and registered it; added the ChemblTargets asset and relation and an identity stage mapping the target identifier to its accession. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 62 source relations, 152 derived relations, 58 bindings; ekatlas run 6,322,534 nodes / 4,757,934 edges, 0 duplicate keys, 0 orphan edges; identity edges 417,737 -> 427,499."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "64ad3fa5",
+ "references": [],
+ "subject": "a sqlite decoder and the ChEMBL target mapping",
+ "title": "Added modules/sqlite_query.py (tar-member extraction with a size and mtime keyed cache, read-only query, declared columns) and registered it; added the ChemblTargets asset and relation and an identity stage mapping the target identifier to its accession. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 62 source relations, 152 derived relations, 58 bindings; ekatlas run 6,322,534 nodes / 4,757,934 edges, 0 duplicate keys, 0 orphan edges; identity edges 417,737 -> 427,499."
+}

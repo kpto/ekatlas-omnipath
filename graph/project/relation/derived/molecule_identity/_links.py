@@ -23,6 +23,7 @@ from project.expression.regex_capture import regex_capture
 from project.expression.upper import upper
 from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.bindingdb.polymers import BindingDbPolymers
+from project.relation.source.chembl_targets.targets import ChemblTargetRows
 from project.relation.source.dip.interactions import DipInteractions
 from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.uniprot_gene_ids.rows import GeneIdRows
@@ -46,6 +47,7 @@ names = GeneNameRows.row_source()
 genes = GeneIdRows.row_source()
 curated_pairs = DipInteractions.row_source()
 spike_genes = SpikeGeneRows.row_source()
+chembl_targets = ChemblTargetRows.row_source()
 polymer_rows = BindingDbPolymers.row_source()
 
 
@@ -686,5 +688,34 @@ class SpikeAccessionToIdentifierRows(Stage(spike_genes)):
     )
     canonical_symbol = computed_field(
         value_expression("ENTREZ:").append(spike_genes.shape.id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+
+
+class ChemblTargetToAccessionRows(Stage(chembl_targets)):
+    options = StageOptions(
+        name="chembl_target_to_accession_rows",
+        definition=Definition(
+            grain="one row per target identifier and the accession it names",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        chembl_targets.shape.target.alter_rows().drop_null()
+        .append("::")
+        .append(chembl_targets.shape.accession.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("CHEMBL_TARGET:").append(
+            chembl_targets.shape.target.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            chembl_targets.shape.accession.alter_rows().drop_null()
+        ),
         meaning=Omitted,
     )
