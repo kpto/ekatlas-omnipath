@@ -1,0 +1,19 @@
+{
+ "based_revision": "1e60f87c",
+ "change": null,
+ "code": "P-46",
+ "created_time": "2026-11-30T19:27:31.975927Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "831ec9b6",
+ "rationale": "The bridge added in the previous revision resolved only 19 percent of the interaction resource's pairs, because it depended on the graph's own Entrez links. The authority's mapping states the gene name for an accession directly, so it can resolve more: one asset per identifier system, because the file states dozens of systems in one table and each relation must see only the rows it is about. The bridge then matches the Ensembl protein identifier to the gene name on the accession both rows share. The mapping is the only route used: an alternative route through the graph's own identity links multiplied pairs, because those links state several symbols for one gene.",
+ "references": [],
+ "subject": "three identifier-system assets, the identity stages and the protein-to-symbol bridge",
+ "title": "Grow the identity map with the authority's identifier mapping"
+}

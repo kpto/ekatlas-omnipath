@@ -1,0 +1,19 @@
+{
+ "code": "F-23",
+ "created_time": "2026-11-30T19:27:28.162233Z",
+ "event_type": "finding.created",
+ "evidence": "Builds either side of the change: both routes 8,497,343 consensus pairs with 27,715 distinct symbols; authority route without suffix stripping 1,719,633 (fewer than the 1,893,112 before, because the suffix blocked matches); authority route with the suffix dropped 2,037,934. A direct read of the two files states 288,189 gene-name rows and 362,953 Ensembl protein rows.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "ab2aafeb",
+ "metric": null,
+ "observation": "The authority's mapping states an isoform suffix on some accessions (P31946-1) while the gene-name rows state the base accession (P31946), so a join on the stated values silently matches fewer rows: the build stayed green and the pair count fell below the previous revision. Separately, unioning two resolution routes for the same protein multiplies pairs: with both routes the consensus reached 8,497,343 pairs, because the graph's identity links state several symbols for one gene, and each route applies them again. Reading only the authority's mapping, and dropping the isoform suffix before the join, gives 746,854 resolved pairs and 2,037,934 consensus pairs.",
+ "references": [],
+ "subject": "F-23",
+ "title": "Two identifier suffixes and one multiplicity trap in a protein-to-symbol bridge"
+}

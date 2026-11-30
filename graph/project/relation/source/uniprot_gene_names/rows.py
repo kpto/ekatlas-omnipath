@@ -1,4 +1,4 @@
-"""The gene to protein rows, as the table states them."""
+"""The accession and gene name rows, as the authority states them."""
 
 from ekatlas import (
     Contract,
@@ -14,25 +14,24 @@ from ekatlas import (
     field,
 )
 
-from project.asset.gene2ensembl import Gene2Ensembl
+from project.asset.uniprot_gene_names import UniprotGeneNames
 
 
 def _text(value: str, absence: str) -> FieldDefinition:
     return FieldDefinition(value, null_meaning=absence)
 
 
-class GeneRecords(SourceRelation[Gene2Ensembl]):
+class GeneNameRows(SourceRelation[UniprotGeneNames]):
     options = SourceRelationOptions(
-        name="gene_records",
+        name="gene_names",
         contract=Contract(
             definition=Definition(
-                grain="one row per gene and transcript record",
-                identity=("geneid", "ensembl_protein_identifier"),
+                grain="one row per accession and gene name",
+                identity=("accession", "gene_name"),
             ),
             meaning=Meaning(
                 purpose=Purpose(
-                    "Read the human gene and Ensembl records the table relates, one row "
-                    "per gene and transcript.",
+                    "Read the gene names the authority maps to human protein accessions.",
                     limitations=(
                         Limitation(
                             "A row is a cross-reference the authority publishes, not an "
@@ -44,24 +43,25 @@ class GeneRecords(SourceRelation[Gene2Ensembl]):
         ),
     )
 
-    tax_id: Field[str] = field(
+    # The file states no header, so the fields are fixed by position.
+    accession: Field[str] = field(
         definition=_text(
-            "The taxon the row states.",
-            "The row states no taxon.",
+            "The protein accession the row is about.",
+            "The row states no accession.",
         ),
         meaning=Omitted,
     )
-    geneid: Field[str] = field(
+    id_type: Field[str] = field(
         definition=_text(
-            "The gene identifier the row states.",
-            "The row states no gene identifier.",
+            "The identifier system the row states.",
+            "The row states no identifier system.",
         ),
         meaning=Omitted,
     )
-    ensembl_protein_identifier: Field[str] = field(
+    gene_name: Field[str] = field(
         definition=_text(
-            "The Ensembl protein identifier the row states.",
-            "The row states no Ensembl protein identifier.",
+            "The gene name the row states.",
+            "The row states no gene name.",
         ),
         meaning=Omitted,
     )

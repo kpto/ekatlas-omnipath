@@ -1,0 +1,68 @@
+{
+ "code": "EV-35",
+ "created_time": "2026-11-30T19:27:32.987291Z",
+ "evaluated_revision": "32613612",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "405323f7",
+ "references": [],
+ "result": {
+  "breadth": "33 of 199 available sources",
+  "consensus": {
+   "multi_source_total": {
+    "after": 382420,
+    "before": 332517,
+    "change": 49903
+   },
+   "records": {
+    "after": 2037934,
+    "before": 1893112
+   },
+   "support": {
+    "1": 1655514,
+    "2": 295504,
+    "3": 67403,
+    "4": 15242,
+    "5": 4165,
+    "6": 106
+   }
+  },
+  "cross_build_differential": "absent",
+  "edges": 3215924,
+  "identity_edges": {
+   "added": {
+    "gene_id_to_accession_plus_existing": 57545,
+    "gene_name_to_accession": 297589
+   },
+   "after": 358376,
+   "before": 51076
+  },
+  "idmapping": {
+   "rows": 7553236,
+   "systems_read": {
+    "Ensembl_PRO": 362953,
+    "GeneID": 39879,
+    "Gene_Name": 288189
+   }
+  },
+  "nodes": 4713059,
+  "predicates": 14,
+  "record_kinds": 7,
+  "source_relations": 33,
+  "string_pairs_resolved": {
+   "after": 746854,
+   "before": 279378,
+   "ratio": 2.67
+  },
+  "traps": "isoform suffix on accessions and pair multiplication from unioning two resolution routes (F-23)"
+ },
+ "subject": "B-46",
+ "title": "The identity map grows, and the bridge resolves 2.7 times as many pairs"
+}

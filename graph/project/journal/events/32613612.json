@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "831ec9b6"
+ ],
+ "code": "B-46",
+ "created_time": "2026-11-30T19:27:32.482863Z",
+ "description": {
+  "message": "Added three assets and source relations for the mapping's gene-name, gene-identifier and Ensembl-protein systems, identity stages that emit gene-name-to-accession and gene-identifier-to-accession links, and rebuilt the protein-to-symbol bridge on the gene-name and protein-identifier rows with the isoform suffix dropped. Removed the gene-table route, which multiplied pairs (F-23). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 33 source relations, 94 derived relations, 28 bindings; ekatlas run 4,713,059 nodes / 3,215,924 edges, 0 duplicate keys, 0 orphan edges; consensus 1,893,112 -> 2,037,934; multi-source pairs 332,517 -> 382,420; identity edges 51,076 -> 358,376."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "32613612",
+ "references": [],
+ "subject": "the authority identifier mapping",
+ "title": "Added three assets and source relations for the mapping's gene-name, gene-identifier and Ensembl-protein systems, identity stages that emit gene-name-to-accession and gene-identifier-to-accession links, and rebuilt the protein-to-symbol bridge on the gene-name and protein-identifier rows with the isoform suffix dropped. Removed the gene-table route, which multiplied pairs (F-23). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 33 source relations, 94 derived relations, 28 bindings; ekatlas run 4,713,059 nodes / 3,215,924 edges, 0 duplicate keys, 0 orphan edges; consensus 1,893,112 -> 2,037,934; multi-source pairs 332,517 -> 382,420; identity edges 51,076 -> 358,376."
+}

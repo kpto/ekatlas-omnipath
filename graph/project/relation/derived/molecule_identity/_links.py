@@ -24,6 +24,8 @@ from project.expression.upper import upper
 from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.dip.interactions import DipInteractions
 from project.relation.source.intact.interactions import IntactInteractions
+from project.relation.source.uniprot_gene_ids.rows import GeneIdRows
+from project.relation.source.uniprot_gene_names.rows import GeneNameRows
 from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.htri.regulations import HtriRegulations
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
@@ -38,6 +40,8 @@ screened = Hiii14Interactions.row_source()
 regulated = HtriRegulations.row_source()
 matrix = MatrixDbInteractions.row_source()
 physical = IntactInteractions.row_source()
+names = GeneNameRows.row_source()
+genes = GeneIdRows.row_source()
 curated_pairs = DipInteractions.row_source()
 
 
@@ -531,6 +535,66 @@ class DipPartnerIdentifierToAccessionRows(Stage(curated_pairs)):
     canonical_symbol = computed_field(
         value_expression("UNIPROT:").append(
             _dip_accession_of(curated_pairs.shape.id_interactor_b)
+        ),
+        meaning=Omitted,
+    )
+
+
+class IdmapSymbolToAccessionRows(Stage(names)):
+    options = StageOptions(
+        name="idmap_symbol_to_accession_rows",
+        definition=Definition(
+            grain="one row per gene name and the accession the authority maps it to",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        names.shape.accession.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(names.shape.gene_name.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HGNC:").append(
+            upper(names.shape.gene_name.alter_rows().drop_null())
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            names.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class IdmapGeneToAccessionRows(Stage(genes)):
+    options = StageOptions(
+        name="idmap_gene_to_accession_rows",
+        definition=Definition(
+            grain="one row per gene identifier and the accession the authority maps it to",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        genes.shape.accession.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(genes.shape.gene_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            genes.shape.gene_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            genes.shape.accession.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )
