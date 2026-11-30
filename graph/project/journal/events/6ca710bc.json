@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "aab1d3dc"
+ ],
+ "code": "B-34",
+ "created_time": "2026-11-30T17:51:10.709624Z",
+ "description": {
+  "message": "Rewrote molecule_identity's link stages to emit cross-references from rows that state two systems (gene identifier with symbol, symbol with accession, curated action name with accession); removed the cross-reference asset and source relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 3,262,062 nodes / 2,847,766 edges; identity edges 328,068 -> 17,762; molecules 461,459 -> 162,355; 0 duplicate keys, 0 orphan edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "6ca710bc",
+ "references": [],
+ "subject": "identity links from rows",
+ "title": "Rewrote molecule_identity's link stages to emit cross-references from rows that state two systems (gene identifier with symbol, symbol with accession, curated action name with accession); removed the cross-reference asset and source relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas run 3,262,062 nodes / 2,847,766 edges; identity edges 328,068 -> 17,762; molecules 461,459 -> 162,355; 0 duplicate keys, 0 orphan edges."
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "36db151d",
+ "change": null,
+ "code": "P-34",
+ "created_time": "2026-11-30T17:51:10.199844Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "aab1d3dc",
+ "rationale": "Joining the cross-reference table to the named molecules failed twice, and binding the table directly inflated the molecule set to 461,459 because it names far more molecules than the graph's relations do. A source that names one molecule in two systems in the same row states the cross-reference itself, so three stages read those rows - a gene identifier with its symbol, a symbol with an accession, and a curated action's name with its accession - and the link needs no table and no join. The cross-reference source is removed rather than left unread, because the framework refuses to assemble an unconsumed relation.",
+ "references": [],
+ "subject": "the molecule_identity relation",
+ "title": "Build identity links from rows that state two systems"
+}

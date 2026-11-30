@@ -18,16 +18,22 @@ from ekatlas import (
 from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.molecule_identity._links import (
-    EntrezLinkRows,
-    GeneSymbolLinkRows,
+    ActionSymbolToAccessionRows,
+    EntrezToSymbolRows,
+    SymbolToAccessionRows,
 )
 
 
 # The two link stages publish the same three fields with the same types, so their
 # rows stack; the cast states that one shared read contract.
-links = EntrezLinkRows.row_source().union(
-    cast(RowSource[EntrezLinkRows], GeneSymbolLinkRows.row_source())
-).distinct()
+links = (
+    EntrezToSymbolRows.row_source()
+    .union(cast(RowSource[EntrezToSymbolRows], SymbolToAccessionRows.row_source()))
+    .union(
+        cast(RowSource[EntrezToSymbolRows], ActionSymbolToAccessionRows.row_source())
+    )
+    .distinct()
+)
 
 
 class MoleculeIdentity(DerivedRelation(links)):
@@ -40,9 +46,9 @@ class MoleculeIdentity(DerivedRelation(links)):
             ),
             meaning=Meaning(
                 purpose=Purpose(
-                    "Read which molecule keys denote one molecule, so a consumer can "
-                    "treat two accessions of one molecule as one and a differential "
-                    "comparison can line two builds up.",
+                    "Read which of the graph's own molecule keys denote one molecule, "
+                    "so a consumer can treat two accessions of one molecule as one and "
+                    "a differential comparison can line two builds up.",
                     limitations=(
                         Limitation(
                             "Only the systems the authority maps are resolved: a molecule "
@@ -59,7 +65,7 @@ class MoleculeIdentity(DerivedRelation(links)):
                 claims=(
                     Claim(
                         "One row states that one molecule key and one canonical key "
-                        "denote one molecule, as the authority cross-references them."
+                        "denote one molecule, because one source states them together."
                     ),
                 ),
             ),

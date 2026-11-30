@@ -1,79 +1,101 @@
-"""Project each cross-reference row onto the molecule and its canonical form."""
+"""Emit identity links from rows that state two systems at once.
 
-from ekatlas import (
-    Definition,
-    Omitted,
-    Stage,
-    StageOptions,
-    computed_field,
-    value_expression,
-)
+A source that names the same molecule in two systems states the cross-reference
+itself, so the link needs no other table and no join: the row is the evidence.
+Each stage reads one such source and emits its pair on the shared shape.
+"""
 
-from project.relation.source.uniprot_idmap.mappings import UniprotIdMapMappings
+from ekatlas import Definition, Omitted, Stage, StageOptions, computed_field, value_expression
 
-
-mappings = UniprotIdMapMappings.row_source()
+from project.relation.source.disgenet.gene_disease import DisgenetAssociations
+from project.relation.source.drugcentral.interactions import DrugCentralInteractions
+from project.relation.source.signor.actions import SignorActions
 
 
-class EntrezLinkRows(Stage(
-    mappings.where(lambda row: row.id_type.default_to("").equals("GeneID"))
-)):
+diseases = DisgenetAssociations.row_source()
+drugs = DrugCentralInteractions.row_source()
+actions = SignorActions.row_source()
+
+
+class EntrezToSymbolRows(Stage(diseases)):
     options = StageOptions(
-        name="entrez_link_rows",
+        name="entrez_to_symbol_rows",
         definition=Definition(
-            grain="one row per cross-reference the source states for a gene identifier",
+            grain="one row per gene identifier and the symbol it is stated with",
             identity=("link_key",),
         ),
     )
 
     link_key = computed_field(
-        mappings.shape.uniprot.alter_rows()
+        diseases.shape.geneid.alter_rows()
         .drop_null()
-        .append("::GeneID::")
-        .append(mappings.shape.identifier.alter_rows().drop_null()),
+        .append("::")
+        .append(diseases.shape.genesymbol.alter_rows().drop_null()),
         meaning=Omitted,
     )
     source_symbol = computed_field(
-        value_expression("ENTREZ:").append(
-            mappings.shape.identifier.alter_rows().drop_null()
-        ),
+        value_expression("ENTREZ:").append(diseases.shape.geneid.alter_rows().drop_null()),
         meaning=Omitted,
     )
     canonical_symbol = computed_field(
-        value_expression("UNIPROT:").append(
-            mappings.shape.uniprot.alter_rows().drop_null()
-        ),
-        meaning=Omitted,
-    )
-
-
-class GeneSymbolLinkRows(Stage(
-    mappings.where(lambda row: row.id_type.default_to("").equals("Gene_Name"))
-)):
-    options = StageOptions(
-        name="gene_symbol_link_rows",
-        definition=Definition(
-            grain="one row per cross-reference the source states for a gene name",
-            identity=("link_key",),
-        ),
-    )
-
-    link_key = computed_field(
-        mappings.shape.uniprot.alter_rows()
-        .drop_null()
-        .append("::Gene_Name::")
-        .append(mappings.shape.identifier.alter_rows().drop_null()),
-        meaning=Omitted,
-    )
-    source_symbol = computed_field(
         value_expression("HGNC:").append(
-            mappings.shape.identifier.alter_rows().drop_null()
+            diseases.shape.genesymbol.alter_rows().drop_null()
         ),
+        meaning=Omitted,
+    )
+
+
+class SymbolToAccessionRows(Stage(drugs)):
+    options = StageOptions(
+        name="symbol_to_accession_rows",
+        definition=Definition(
+            grain="one row per gene symbol and the accession it is stated with",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        drugs.shape.gene.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(drugs.shape.accession.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HGNC:").append(drugs.shape.gene.alter_rows().drop_null()),
         meaning=Omitted,
     )
     canonical_symbol = computed_field(
         value_expression("UNIPROT:").append(
-            mappings.shape.uniprot.alter_rows().drop_null()
+            drugs.shape.accession.alter_rows().drop_null()
         ),
+        meaning=Omitted,
+    )
+
+
+class ActionSymbolToAccessionRows(Stage(
+    actions.where(lambda row: row.databasea.default_to("").equals("UNIPROT"))
+)):
+    options = StageOptions(
+        name="action_symbol_to_accession_rows",
+        definition=Definition(
+            grain="one row per molecule name and the accession stated beside it",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        actions.shape.entitya.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(actions.shape.ida.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HGNC:").append(actions.shape.entitya.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(actions.shape.ida.alter_rows().drop_null()),
         meaning=Omitted,
     )
