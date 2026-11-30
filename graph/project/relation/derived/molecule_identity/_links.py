@@ -10,6 +10,7 @@ from ekatlas import Definition, Omitted, Stage, StageOptions, computed_field, va
 from project.relation.source.disgenet.gene_disease import DisgenetAssociations
 from project.relation.source.hiii14.interactions import Hiii14Interactions
 from project.relation.source.hsn.signalling import HsnSignalling
+from project.relation.source.htri.regulations import HtriRegulations
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
 from project.relation.source.signor.actions import SignorActions
 
@@ -19,6 +20,7 @@ drugs = DrugCentralInteractions.row_source()
 actions = SignorActions.row_source()
 signalling = HsnSignalling.row_source()
 screened = Hiii14Interactions.row_source()
+regulated = HtriRegulations.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -186,6 +188,66 @@ class ScreenPartnerIdentifierToSymbolRows(Stage(screened)):
     canonical_symbol = computed_field(
         value_expression("HGNC:").append(
             screened.shape.gene_symbol_b.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class RegulatorIdentifierToSymbolRows(Stage(regulated)):
+    options = StageOptions(
+        name="regulator_identifier_to_symbol_rows",
+        definition=Definition(
+            grain="one row per regulator's identifier and the symbol it is stated with",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        regulated.shape.geneid_tf.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(regulated.shape.symbol_tf.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            regulated.shape.geneid_tf.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("HGNC:").append(
+            regulated.shape.symbol_tf.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class RegulatedIdentifierToSymbolRows(Stage(regulated)):
+    options = StageOptions(
+        name="regulated_identifier_to_symbol_rows",
+        definition=Definition(
+            grain="one row per target's identifier and the symbol it is stated with",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        regulated.shape.geneid_tg.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(regulated.shape.symbol_tg.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            regulated.shape.geneid_tg.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("HGNC:").append(
+            regulated.shape.symbol_tg.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

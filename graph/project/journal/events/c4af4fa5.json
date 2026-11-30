@@ -1,0 +1,19 @@
+{
+ "based_revision": "ce3b3d18",
+ "change": null,
+ "code": "P-40",
+ "created_time": "2026-11-30T18:23:40.862960Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "c4af4fa5",
+ "rationale": "The regulation predicate was fed by one merged source. A curated resource that states each pair with the transcription factor's and target's gene identifier and symbol can be read twice: its pairs extend the regulation predicate in the shared gene-symbol space, and each row states a cross-reference the identity relation carries with no table and no join. The resource records a technique and a reference per observation, so the pair relation keeps one row per pair and the edge states the pair and its source rather than claiming a sign or weight the resource does not give.",
+ "references": [],
+ "subject": "the htri source relation, its pair relation, its edge binding and its identity links",
+ "title": "Add a curated transcription regulation source"
+}
