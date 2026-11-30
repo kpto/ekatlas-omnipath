@@ -1,0 +1,19 @@
+{
+ "based_revision": "4c8c597a",
+ "change": null,
+ "code": "P-57",
+ "created_time": "2026-11-30T20:58:24.851834Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "18ba61d2",
+ "rationale": "The graph could say where a protein is expressed and which diseases and phenotypes are recorded for a gene, but not what the protein does. A consortium publishes both the vocabulary and the human annotations, so both files are read: the annotations become records about the protein, keyed by the accession the identity map already resolves, and the vocabulary becomes term records so the identifiers resolve. The annotation's label carries the aspect, which is the kind of assertion the consortium makes.",
+ "references": [],
+ "subject": "the go ontology and goa annotation sources and their bindings",
+ "title": "Open the function annotation layer"
+}

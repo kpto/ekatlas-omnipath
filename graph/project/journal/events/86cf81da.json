@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "18ba61d2"
+ ],
+ "code": "B-57",
+ "created_time": "2026-11-30T20:58:25.357227Z",
+ "description": {
+  "message": "Added the GoOntology and Goa assets and their source relations, the goa_pairs derived relation joining annotations to their terms, the goa_molecules derived relation, an annotation binding whose label carries the aspect, and a HAS_ANNOTATION edge binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 48 source relations, 121 derived relations, 47 bindings; ekatlas run 6,026,549 nodes / 4,563,707 edges, 0 duplicate keys, 0 orphan edges; annotations 2,059,993 -> 2,349,358; ontology terms 78,207 -> 126,547; stated annotation terms 29,135 -> 46,892, all resolving."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "86cf81da",
+ "references": [],
+ "subject": "the function annotation layer",
+ "title": "Added the GoOntology and Goa assets and their source relations, the goa_pairs derived relation joining annotations to their terms, the goa_molecules derived relation, an annotation binding whose label carries the aspect, and a HAS_ANNOTATION edge binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 48 source relations, 121 derived relations, 47 bindings; ekatlas run 6,026,549 nodes / 4,563,707 edges, 0 duplicate keys, 0 orphan edges; annotations 2,059,993 -> 2,349,358; ontology terms 78,207 -> 126,547; stated annotation terms 29,135 -> 46,892, all resolving."
+}
