@@ -1,0 +1,19 @@
+{
+ "code": "F-20",
+ "created_time": "2026-11-30T18:38:57.155108Z",
+ "event_type": "finding.created",
+ "evidence": "Value counts read from sources/collectri/url__CollecTRI.csv column 6; every row has seven fields under the stated header, so the values are not a parsing artefact. Build check: regulates edges by source are 43,536 merged, 18,160 HTRIdb, 9,384 TRRUST; sign values are {default activation: 21,995, PMID: 19,616, regulon: 1,925} for the merged source and {Activation: 3,144, Repression: 1,922, Unknown: 4,318} for the directed source.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "ddb2d601",
+ "metric": null,
+ "observation": "The merged regulation file's sign.decision column holds three values across its 43,536 rows: 'default activation' (21,995), 'PMID' (19,616) and 'regulon' (1,925). None of them is an activation or repression outcome, and the two neighbouring columns hold the expected source list and publication identifiers. The graph publishes each value as the REGULATES edge's sign, as the source states it, so a consumer must not read those values as the direction of the regulation. A second, directed source whose column really does say Activation, Repression or Unknown makes the difference visible: its 9,384 edges carry those three values while the merged source's 43,536 carry the decision labels.",
+ "references": [],
+ "subject": "F-20",
+ "title": "A merged regulation source's sign column states how the sign was decided, not the sign"
+}

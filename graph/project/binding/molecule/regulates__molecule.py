@@ -58,6 +58,12 @@ regulates_binding = edge_binding(
                         "A pair the source repeats supplies one edge whose values are "
                         "whichever the source writes, not a merge of two rows."
                     ),
+                    Limitation(
+                        "The source's sign column carries its decision label - the "
+                        "values it writes are 'default activation', 'PMID' and "
+                        "'regulon' - so the edge's sign states how the source decided, "
+                        "not whether the regulation activates or represses. F-20."
+                    ),
                 ),
             ),
             claims=(Claim("One source row produces one REGULATES edge."),),

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "474bfcbb"
+ ],
+ "code": "B-42",
+ "created_time": "2026-11-30T18:40:34.229221Z",
+ "description": {
+  "message": "Added the Trrust asset and tf_targets source relation, the trrust_regulations derived relation (one row per pair and stated direction), a REGULATES edge binding keyed by the pair, source and direction, and the two regulation-molecule side stages for the new source. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 27 source relations, 81 derived relations, 28 bindings; ekatlas run 3,338,254 nodes / 2,883,593 edges, 0 duplicate keys, 0 orphan edges; regulates edges 61,696 -> 71,080."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "abdcfa12",
+ "references": [],
+ "subject": "the directed regulation source",
+ "title": "Added the Trrust asset and tf_targets source relation, the trrust_regulations derived relation (one row per pair and stated direction), a REGULATES edge binding keyed by the pair, source and direction, and the two regulation-molecule side stages for the new source. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 14 edges, 27 source relations, 81 derived relations, 28 bindings; ekatlas run 3,338,254 nodes / 2,883,593 edges, 0 duplicate keys, 0 orphan edges; regulates edges 61,696 -> 71,080."
+}

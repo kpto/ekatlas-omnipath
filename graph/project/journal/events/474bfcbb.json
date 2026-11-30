@@ -1,0 +1,19 @@
+{
+ "based_revision": "4d100485",
+ "change": null,
+ "code": "P-42",
+ "created_time": "2026-11-30T18:40:33.722567Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "474bfcbb",
+ "rationale": "The regulation predicate carried a merged source whose sign column states a decision label rather than a direction. A curated source states a direction in its own words per pair, so its rows add a second, directed claim on the same predicate: one row per pair and stated direction, with the direction carried as the edge's sign. The rows name molecules by gene symbol only, so no identity link is possible; the two sides are added to the regulation molecules so every edge has both endpoints. Adding the directed source also made the merged source's sign values visible, which is recorded as F-20.",
+ "references": [],
+ "subject": "the trrust source relation, its directed pair relation, its edge binding and its molecules",
+ "title": "Add a directed regulation source"
+}

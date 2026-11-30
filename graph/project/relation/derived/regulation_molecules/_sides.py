@@ -10,9 +10,11 @@ from ekatlas import (
 )
 
 from project.relation.source.collectri.targets import CollecTriTargets
+from project.relation.source.trrust.tf_targets import TrrustTargets
 
 
 regulations = CollecTriTargets.row_source()
+directed = TrrustTargets.row_source()
 
 
 class RegulatingSideRows(Stage(regulations)):
@@ -59,6 +61,56 @@ class RegulatedSideRows(Stage(regulations)):
     symbol = computed_field(
         value_expression("HGNC:").append(
             regulations.shape.target.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class TrrustRegulatingSideRows(Stage(directed)):
+    options = StageOptions(
+        name="trrust_regulating_side_rows",
+        definition=Definition(
+            grain="one row per directed regulation, naming the molecule that regulates",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        directed.shape.regulator.alter_rows()
+        .drop_null()
+        .append("::REGULATES::")
+        .append(directed.shape.target.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            directed.shape.regulator.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class TrrustRegulatedSideRows(Stage(directed)):
+    options = StageOptions(
+        name="trrust_regulated_side_rows",
+        definition=Definition(
+            grain="one row per directed regulation, naming the molecule that is regulated",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        directed.shape.regulator.alter_rows()
+        .drop_null()
+        .append("::REGULATES::")
+        .append(directed.shape.target.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            directed.shape.target.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )
