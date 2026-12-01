@@ -1,0 +1,60 @@
+{
+ "code": "EV-63",
+ "created_time": "2026-12-01T00:33:57.920291Z",
+ "evaluated_revision": "ab0a08e7",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "4599978d",
+ "references": [],
+ "result": {
+  "breadth": "69 of 199 available sources",
+  "cross_build_differential": "present for revisions (B-60); absent against an independent export",
+  "decoder": {
+   "expands": "in a relation, not in the adapter",
+   "grain": "one row per line",
+   "keeps": "identifier, description, tab-joined member list",
+   "name": "gmt"
+  },
+  "edges": {
+   "after": 5017651,
+   "before": 5015759
+  },
+  "kegg": {
+   "members": 1892,
+   "pathways": 83
+  },
+  "limitation": "the file is a pathway database re-export of KEGG and states membership only: no reaction, order or direction",
+  "molecules": {
+   "UNIPROT": {
+    "after": 374712,
+    "before": 374703
+   }
+  },
+  "nodes": {
+   "after": 6783700,
+   "before": 6783608
+  },
+  "observation": "the layer had names only and no pathway identifiers; the KEGG export supplies identifiers, so the same pathway can be recognised by its own key rather than its spelling",
+  "participates_in": {
+   "after": 6071,
+   "before": 4179,
+   "kegg": 1892
+  },
+  "pathways": {
+   "after": 118,
+   "before": 35
+  },
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 69
+ },
+ "subject": "B-75",
+ "title": "The KEGG gene sets: a line-preserving decoder and the pathway layer's first identifiers"
+}

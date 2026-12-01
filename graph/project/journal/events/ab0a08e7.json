@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "9c81d2da"
+ ],
+ "code": "B-75",
+ "created_time": "2026-12-01T00:33:54.863889Z",
+ "description": {
+  "message": "Added modules/gmt.py (line-preserving gene-set decoder: identifier, description and tab-joined members) and registered it; the KeggPws asset and kegg_gene_sets relation; the kegg_member_rows stage and kegg_members relation (pathway key from the stated identifier, name from the description, member expansion); the kegg_pathway and kegg_participates_in bindings; and kegg_molecules in the molecule layer. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 69 source relations, 171 derived relations, 66 bindings; ekatlas run 6,783,700 nodes / 5,017,651 edges, 0 duplicate keys, 0 orphan edges; pathways 35 -> 118; PARTICIPATES_IN 4,179 -> 6,071 (KEGG 1,892)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "ab0a08e7",
+ "references": [],
+ "subject": "the KEGG pathway gene sets",
+ "title": "Added modules/gmt.py (line-preserving gene-set decoder: identifier, description and tab-joined members) and registered it; the KeggPws asset and kegg_gene_sets relation; the kegg_member_rows stage and kegg_members relation (pathway key from the stated identifier, name from the description, member expansion); the kegg_pathway and kegg_participates_in bindings; and kegg_molecules in the molecule layer. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 69 source relations, 171 derived relations, 66 bindings; ekatlas run 6,783,700 nodes / 5,017,651 edges, 0 duplicate keys, 0 orphan edges; pathways 35 -> 118; PARTICIPATES_IN 4,179 -> 6,071 (KEGG 1,892)."
+}

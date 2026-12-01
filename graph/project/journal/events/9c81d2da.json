@@ -1,0 +1,19 @@
+{
+ "based_revision": "fa54d55a",
+ "change": null,
+ "code": "P-73",
+ "created_time": "2026-12-01T00:33:52.103882Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "9c81d2da",
+ "rationale": "One catalogue file is a gene-set export: one line per pathway, an identifier, a description and a list of UniProt accessions whose count varies by line. A new decoder keeps the line's grain, writing the identifier, the description and the list as one text value; a relation expands the list, reads the name from the description and keys the pathway by the identifier the line states. Two bindings publish the pathway record and the membership edge, and the proteins join the molecule layer. This is the pathway layer's second source and its first with identifiers.",
+ "references": [],
+ "subject": "the gmt decoder, the kegg_pws source, its member relation, its bindings and its molecule sides",
+ "title": "Read the KEGG pathway gene sets"
+}

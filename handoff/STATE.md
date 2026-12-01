@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-74)
+HANDOFF STATE (after B-75)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean after the B-72 commit.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min) -> build/graph.jsonl + workflow_plan.json.
@@ -6,11 +6,16 @@ Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekat
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change run: cd graph && uv sync --reinstall-package ekatlas.
 Export: ekatlas export --project project --console --snapshot .../graph/build/workflow_plan.json --force --output .../graph/exports/site.
 
-CURRENT BUILD: 6,783,608 nodes / 5,015,759 edges; 0 duplicate keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (68), Derived relations (168), Bindings (64).
-Predicates 15; record kinds 7. Consensus 2,061,408 pairs; multi-source 391,963 (max 8 sources). Roles 5,831 (CellPhoneDB 1,960 + CellCellInteractions 3,871).
+CURRENT BUILD: 6,783,700 nodes / 5,017,651 edges; 0 duplicate keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (69), Derived relations (171), Bindings (66).
+Predicates 15; record kinds 7. Consensus 2,061,408 pairs; multi-source 391,963 (max 8 sources). Roles 5,831. Pathways 118 (NetPath 35 + KEGG 83).
 
-B-74 (last turn): CellCellInteractions roles.
+B-75 (last turn): KEGG pathway gene sets.
+- modules/gmt.py (line-preserving: set id, description, tab-joined members; expansion in a relation) + KeggPws + kegg_gene_sets + kegg_member_rows/kegg_members + kegg_pathway and kegg_participates_in bindings + kegg_molecules.
+- 83 pathways, 1,892 members; pathways 35 -> 118; PARTICIPATES_IN 4,179 -> 6,071.
+- Ledger: proposal P-73, revision B-75, evaluation.
+
+B-74: CellCellInteractions roles.
 - asset/cellcellinteractions.py (tab-delimited, symbol-shaped scope) + cellcell_proteins + ECM/ligand/receptor stages in intercellular_roles; role_molecules now derives the namespace from the key (F-29).
 - 3,476 rows read -> 3,871 role records (ecm 433, ligand 1,593, receptor 1,845); has_role edges 1,960 -> 5,831; HGNC molecules +25.
 - Ledger: proposal P-72, revision B-74, evaluation, finding F-29.
@@ -32,14 +37,14 @@ B-70: RaMP metabolite identifiers.
 - identity edges 427,499 -> 669,364; 241,865 RAMP links; 210,696 RAMP keys; HMDB molecule keys 332 -> 217,776 (merging with metachatdb/mebocost keys); CHEBI keys unchanged (24,089 from MatrixDB).
 - Ledger: proposal P-69, revision B-70, evaluation recorded.
 
-DECODERS: headered-text (zip/tar members, globs, positional, strict_mode/null_padding/all_varchar/compression/quote/escape/where/qualify), mitab, xlsx (sheet option), obo (where option), rdata, xml_attributes (element/attributes/children/member), sqlite_query (member optional, query, cache /tmp/ekatlas-sqlite keyed by path+size+mtime).
+DECODERS: gmt (one row per line: id, description, tab-joined members), headered-text (zip/tar members, globs, positional, strict_mode/null_padding/all_varchar/compression/quote/escape/where/qualify), mitab, xlsx (sheet option), obo (where option), rdata, xml_attributes (element/attributes/children/member), sqlite_query (member optional, query, cache /tmp/ekatlas-sqlite keyed by path+size+mtime).
 
 DIFFERENTIAL: graph/scripts/differential.py OLD NEW (compares by record key: per-type counts, removed/added).
 - B-60 recorded cross-revision: 4eb0c81 (3,262,062 nodes) vs then-HEAD: shared 3,262,062, removed 0, added 2,783,359; every layer untouched by later revisions reported identical counts.
 - The B-34 worktree /tmp/opencode/ekatlas-b34 was DELETED to free /tmp. Regenerate: git worktree add /tmp/opencode/ekatlas-b34 4eb0c81; ln -s <repo>/sources /tmp/opencode/ekatlas-b34/sources; cd graph && uv sync && uv run ekatlas run.
 - Resource-level differential vs OmniPath: ABSENT — no export in workspace. Needs user: place export under /tmp/opencode or sources/, then uv run python graph/scripts/differential.py <export> graph/build/graph.jsonl.
 
-BREADTH: 68 of 199 sources; 131 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
+BREADTH: 69 of 199 sources; 130 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
 
 RECURRING FAILURE MODES (in ledger):
 - F-17: a field attribute ending in a digit is silently dropped; declare positional or use name=; identity lists OUTPUT names.
@@ -54,4 +59,4 @@ RECURRING FAILURE MODES (in ledger):
 
 OPERATIONAL: /tmp is tmpfs 240G and fills; delete /tmp/ekatlas-sqlite (~30 GB cache) and /tmp/ekatlas-decode-* when "disk quota exceeded" appears. ChEMBL DB is 29.7 GB uncompressed; its activities table (24.3M rows) join exceeds the build budget (documented limitation).
 
-LEDGER: 74 revisions, 29 findings, ~61 evaluations, in graph/project/journal/events.
+LEDGER: 75 revisions, 29 findings, ~62 evaluations, in graph/project/journal/events.
