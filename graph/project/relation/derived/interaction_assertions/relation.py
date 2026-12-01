@@ -18,6 +18,7 @@ from ekatlas import (
 from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.interaction_assertions._rows import (
+    AdhesomeAssertionRows,
     BiogridAssertionRows,
     DipAssertionRows,
     HprdAssertionRows,
@@ -68,6 +69,7 @@ rows = (
     .union(cast(RowSource[BiogridAssertionRows], SignalinkAssertionRows.row_source()))
     .union(cast(RowSource[BiogridAssertionRows], ScconnectAssertionRows.row_source()))
     .union(cast(RowSource[BiogridAssertionRows], SpikeAssertionRows.row_source()))
+    .union(cast(RowSource[BiogridAssertionRows], AdhesomeAssertionRows.row_source()))
     .union(cast(RowSource[BiogridAssertionRows], StringAssertionRows.row_source()))
     .distinct()
 )

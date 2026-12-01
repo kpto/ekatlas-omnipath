@@ -9,6 +9,7 @@ from ekatlas import (
     value_expression,
 )
 
+from project.relation.derived.adhesome_pairs.relation import AdhesomePairs
 from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
@@ -17,6 +18,7 @@ from project.relation.source.innatedb.ppi import InnateDbInteractions
 
 interactions = BinaryInteractions.row_source()
 exchange_interactions = InnateDbInteractions.row_source()
+adhesion = AdhesomePairs.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -131,3 +133,43 @@ class ExchangeSecondInteractorRows(Stage(exchange_interactions)):
         .before_separator(":"),
         meaning=Omitted,
     )
+
+
+class AdhesomeFirstInteractorRows(Stage(adhesion)):
+    options = StageOptions(
+        name="adhesome_first_interactor_rows",
+        definition=Definition(
+            grain="one row per binding row, naming the first protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        adhesion.shape.left_key.append("::")
+        .append(adhesion.shape.right_key)
+        .append("::")
+        .append(adhesion.shape.pmid),
+        meaning=Omitted,
+    )
+    symbol = computed_field(adhesion.shape.left_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class AdhesomeSecondInteractorRows(Stage(adhesion)):
+    options = StageOptions(
+        name="adhesome_second_interactor_rows",
+        definition=Definition(
+            grain="one row per binding row, naming the second protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        adhesion.shape.left_key.append("::")
+        .append(adhesion.shape.right_key)
+        .append("::")
+        .append(adhesion.shape.pmid),
+        meaning=Omitted,
+    )
+    symbol = computed_field(adhesion.shape.right_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

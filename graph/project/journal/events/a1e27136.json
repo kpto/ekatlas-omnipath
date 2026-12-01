@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "6d12adbe"
+ ],
+ "code": "B-73",
+ "created_time": "2026-12-01T00:17:56.546679Z",
+ "description": {
+  "message": "Added the Adhesome asset (comma-delimited six-column interaction table, mechanism scope declared) and the adhesome_interactions source relation; the adhesome_pairs derived relation and its INTERACTS_WITH binding; the adhesome_regulations derived relation and its REGULATES binding; two stage pairs in interaction_molecules and regulation_molecules; and an assertion stage feeding the pair consensus. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 67 source relations, 165 derived relations, 64 bindings; ekatlas run 6,779,712 nodes / 5,011,888 edges, 0 duplicate keys, 0 orphan edges; INTERACTS_WITH +5,709 (axel_ppi 3,905, wangz10_ppi 1,048, adhesome.org 756); REGULATES +612; consensus 2,061,328 -> 2,061,408; multi-source pairs 391,836 -> 391,963; pairs at seven sources 113 -> 297."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "a1e27136",
+ "references": [],
+ "subject": "the adhesion interactions",
+ "title": "Added the Adhesome asset (comma-delimited six-column interaction table, mechanism scope declared) and the adhesome_interactions source relation; the adhesome_pairs derived relation and its INTERACTS_WITH binding; the adhesome_regulations derived relation and its REGULATES binding; two stage pairs in interaction_molecules and regulation_molecules; and an assertion stage feeding the pair consensus. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 67 source relations, 165 derived relations, 64 bindings; ekatlas run 6,779,712 nodes / 5,011,888 edges, 0 duplicate keys, 0 orphan edges; INTERACTS_WITH +5,709 (axel_ppi 3,905, wangz10_ppi 1,048, adhesome.org 756); REGULATES +612; consensus 2,061,328 -> 2,061,408; multi-source pairs 391,836 -> 391,963; pairs at seven sources 113 -> 297."
+}

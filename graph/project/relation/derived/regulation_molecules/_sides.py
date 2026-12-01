@@ -9,6 +9,9 @@ from ekatlas import (
     value_expression,
 )
 
+from project.relation.derived.adhesome_regulations.relation import (
+    AdhesomeRegulations,
+)
 from project.relation.derived.transmir_regulations.relation import (
     TransmirRegulations,
 )
@@ -19,6 +22,7 @@ from project.relation.source.trrust.tf_targets import TrrustTargets
 regulations = CollecTriTargets.row_source()
 directed = TrrustTargets.row_source()
 micro_rna = TransmirRegulations.row_source()
+adhesion = AdhesomeRegulations.row_source()
 
 
 class RegulatingSideRows(Stage(regulations)):
@@ -159,3 +163,43 @@ class TransmirRegulatedSideRows(Stage(micro_rna)):
     )
     symbol = computed_field(micro_rna.shape.right_key, meaning=Omitted)
     namespace = computed_field(value_expression("MIRNA"), meaning=Omitted)
+
+
+class AdhesomeRegulatingSideRows(Stage(adhesion)):
+    options = StageOptions(
+        name="adhesome_regulating_side_rows",
+        definition=Definition(
+            grain="one row per regulation, naming the molecule that regulates",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        adhesion.shape.left_key.append("::REGULATES::")
+        .append(adhesion.shape.right_key)
+        .append("::")
+        .append(adhesion.shape.sign),
+        meaning=Omitted,
+    )
+    symbol = computed_field(adhesion.shape.left_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class AdhesomeRegulatedSideRows(Stage(adhesion)):
+    options = StageOptions(
+        name="adhesome_regulated_side_rows",
+        definition=Definition(
+            grain="one row per regulation, naming the molecule that is regulated",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        adhesion.shape.left_key.append("::REGULATES::")
+        .append(adhesion.shape.right_key)
+        .append("::")
+        .append(adhesion.shape.sign),
+        meaning=Omitted,
+    )
+    symbol = computed_field(adhesion.shape.right_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

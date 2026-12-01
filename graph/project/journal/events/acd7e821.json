@@ -1,0 +1,77 @@
+{
+ "code": "EV-61",
+ "created_time": "2026-12-01T00:17:59.504901Z",
+ "evaluated_revision": "a1e27136",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "acd7e821",
+ "references": [],
+ "result": {
+  "adhesome": {
+   "binding_rows": 5709,
+   "regulation_rows": 616,
+   "rows_read": 6325
+  },
+  "breadth": "67 of 199 available sources",
+  "consensus": {
+   "before_support": {
+    "7": 113,
+    "max": 7
+   },
+   "multi_source": {
+    "after": 391963,
+    "before": 391836
+   },
+   "observation": "the resource mostly corroborates pairs the graph already had: it adds 80 consensus records but lifts 184 pairs to seven sources and creates the first four pairs at eight sources",
+   "records": {
+    "after": 2061408,
+    "before": 2061328
+   },
+   "support": {
+    "1": 1669445,
+    "2": 294981,
+    "3": 70827,
+    "4": 16627,
+    "5": 6727,
+    "6": 2500,
+    "7": 297,
+    "8": 4
+   }
+  },
+  "cross_build_differential": "present for revisions (B-60); absent against an independent export",
+  "edges": {
+   "after": 5011888,
+   "before": 5005567
+  },
+  "interacts_with": {
+   "added": 5709,
+   "attributed_to": {
+    "adhesome.org": 756,
+    "axel_ppi": 3905,
+    "wangz10_ppi": 1048
+   }
+  },
+  "nodes": {
+   "after": 6779712,
+   "before": 6779619
+  },
+  "not_read": "the file\u2019s other mechanism words (phosphorylation, dephosphorylation, GEF, colocalization, unknown and others) and the component table with functional categories",
+  "predicates": 15,
+  "record_kinds": 7,
+  "regulates": {
+   "added": 612,
+   "after": 74053,
+   "before": 73441
+  },
+  "source_relations": 67
+ },
+ "subject": "B-73",
+ "title": "The adhesion interactions: 5,709 binding edges and 612 regulations, and the support they add"
+}

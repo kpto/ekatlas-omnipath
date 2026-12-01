@@ -1,0 +1,19 @@
+{
+ "based_revision": "b911860f",
+ "change": null,
+ "code": "P-71",
+ "created_time": "2026-12-01T00:17:54.027923Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "6d12adbe",
+ "rationale": "One resource states, for adhesion proteins, which pairs bind and which pairs one protein activates or inhibits, with an effect code, a mechanism word, a publication and the database the row is attributed to. The file's mechanism word decides the layer: binding rows become physical interaction edges and feed the pair consensus, activation and inhibition rows become directed regulation edges. The file merges three databases, so the interaction edge keeps the attributed database while the consensus counts the resource once.",
+ "references": [],
+ "subject": "the adhesome source, its two derived relations, their bindings and molecule sides",
+ "title": "Read the adhesion interactions"
+}

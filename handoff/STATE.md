@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-72)
+HANDOFF STATE (after B-73)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean after the B-72 commit.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min) -> build/graph.jsonl + workflow_plan.json.
@@ -6,11 +6,16 @@ Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekat
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change run: cd graph && uv sync --reinstall-package ekatlas.
 Export: ekatlas export --project project --console --snapshot .../graph/build/workflow_plan.json --force --output .../graph/exports/site.
 
-CURRENT BUILD: 6,779,619 nodes / 5,005,567 edges; 0 duplicate keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (66), Derived relations (158), Bindings (62).
-Predicates 15; record kinds 7. Consensus 2,061,328 pairs (unchanged by B-72).
+CURRENT BUILD: 6,779,712 nodes / 5,011,888 edges; 0 duplicate keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (67), Derived relations (165), Bindings (64).
+Predicates 15; record kinds 7. Consensus 2,061,408 pairs; multi-source 391,963 (max 8 sources).
 
-B-72 (last turn): TransmiR transcription factor to microRNA regulations.
+B-73 (last turn): Adhesome binding, activation and inhibition rows.
+- asset/adhesome.py (comma-delimited, mechanism scope declared) + adhesome_interactions + adhesome_pairs + adhesome_regulations + two bindings + side stages + a consensus assertion stage.
+- 6,325 rows -> 5,709 INTERACTS_WITH edges (axel_ppi 3,905, wangz10_ppi 1,048, adhesome.org 756) and 612 REGULATES edges; +13 HGNC molecules, +80 consensus records; 184 pairs lifted to seven sources, 4 at eight.
+- Ledger: proposal P-71, revision B-73, evaluation.
+
+B-72: TransmiR transcription factor to microRNA regulations.
 - asset/transmir.py + relation/source/transmir/pairs.py (nine positional fields, human scope) + relation/derived/transmir_regulations + binding/molecule/transmir_regulates__molecule.py; two microRNA side stages in regulation_molecules/_sides.py.
 - 2,678 rows -> 2,361 regulations (same pair with two effects is two claims); regulates edges 71,080 -> 73,441; MIRNA molecules 85 -> 487.
 - Ledger: proposal P-70, revision B-72, evaluation; finding F-28 (positional fields map to the first N columns).
@@ -29,7 +34,7 @@ DIFFERENTIAL: graph/scripts/differential.py OLD NEW (compares by record key: per
 - The B-34 worktree /tmp/opencode/ekatlas-b34 was DELETED to free /tmp. Regenerate: git worktree add /tmp/opencode/ekatlas-b34 4eb0c81; ln -s <repo>/sources /tmp/opencode/ekatlas-b34/sources; cd graph && uv sync && uv run ekatlas run.
 - Resource-level differential vs OmniPath: ABSENT — no export in workspace. Needs user: place export under /tmp/opencode or sources/, then uv run python graph/scripts/differential.py <export> graph/build/graph.jsonl.
 
-BREADTH: 66 of 199 sources; 133 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
+BREADTH: 67 of 199 sources; 132 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
 
 RECURRING FAILURE MODES (in ledger):
 - F-17: a field attribute ending in a digit is silently dropped; declare positional or use name=; identity lists OUTPUT names.
@@ -44,4 +49,4 @@ RECURRING FAILURE MODES (in ledger):
 
 OPERATIONAL: /tmp is tmpfs 240G and fills; delete /tmp/ekatlas-sqlite (~30 GB cache) and /tmp/ekatlas-decode-* when "disk quota exceeded" appears. ChEMBL DB is 29.7 GB uncompressed; its activities table (24.3M rows) join exceeds the build budget (documented limitation).
 
-LEDGER: 72 revisions, 28 findings, ~59 evaluations, in graph/project/journal/events.
+LEDGER: 73 revisions, 28 findings, ~60 evaluations, in graph/project/journal/events.
