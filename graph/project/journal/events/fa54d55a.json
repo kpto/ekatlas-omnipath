@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "efeb28af"
+ ],
+ "code": "B-74",
+ "created_time": "2026-12-01T00:25:47.950461Z",
+ "description": {
+  "message": "Added the CellCellInteractions asset (tab-delimited, symbol-shaped scope declared) and the cellcell_proteins source relation; three role stages (ECM, ligand, receptor) unioned into intercellular_roles; and fixed role_molecules to derive the identifier system from the key instead of stamping every role's molecule UNIPROT. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 68 source relations, 168 derived relations, 64 bindings; ekatlas run 6,783,608 nodes / 5,015,759 edges, 0 duplicate keys, 0 orphan edges; roles 1,960 -> 5,831 (ecm 433, ligand 1,593, receptor 1,845); has_role edges +3,871; HGNC molecules 55,800 -> 55,825."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "fa54d55a",
+ "references": [],
+ "subject": "the cell-cell interaction roles",
+ "title": "Added the CellCellInteractions asset (tab-delimited, symbol-shaped scope declared) and the cellcell_proteins source relation; three role stages (ECM, ligand, receptor) unioned into intercellular_roles; and fixed role_molecules to derive the identifier system from the key instead of stamping every role's molecule UNIPROT. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 68 source relations, 168 derived relations, 64 bindings; ekatlas run 6,783,608 nodes / 5,015,759 edges, 0 duplicate keys, 0 orphan edges; roles 1,960 -> 5,831 (ecm 433, ligand 1,593, receptor 1,845); has_role edges +3,871; HGNC molecules 55,800 -> 55,825."
+}

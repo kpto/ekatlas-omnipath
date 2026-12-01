@@ -1,0 +1,19 @@
+{
+ "code": "F-29",
+ "created_time": "2026-12-01T00:25:53.200929Z",
+ "event_type": "finding.created",
+ "evidence": "role_molecules/_members.py set namespace = 'UNIPROT'; the cell-cell interaction roles (B-74) are keyed HGNC: and would have been mislabelled. The namespace now comes from the key's own prefix, so UNIPROT rows are unchanged and HGNC rows are labelled HGNC.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "4a9919e8",
+ "metric": "3,871 HGNC role molecules labelled correctly; 0 mislabelled",
+ "observation": "The role molecule relation stamped the identifier system as the constant UNIPROT, which was true while the role relation held only UniProt-keyed flags. Adding a source whose roles are keyed by gene symbol would have recorded 3,871 molecules labelled UNIPROT whose keys begin HGNC:, and every count would still have been green.",
+ "references": [],
+ "subject": "F-29",
+ "title": "A molecule side assumed one identifier system and mislabelled a second source"
+}

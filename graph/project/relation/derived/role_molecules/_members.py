@@ -26,4 +26,6 @@ class RoleMemberRows(Stage(roles)):
 
     category = computed_field(roles.shape.category, meaning=Omitted)
     symbol = computed_field(roles.shape.symbol, meaning=Omitted)
-    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+    namespace = computed_field(
+        roles.shape.symbol.before_separator(":"), meaning=Omitted
+    )

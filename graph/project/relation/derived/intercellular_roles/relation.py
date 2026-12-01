@@ -19,6 +19,9 @@ from ekatlas import (
 from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.intercellular_roles._roles import (
+    CellCellReceptorRoleRows,
+    EcmRoleRows,
+    LigandRoleRows,
     ReceptorRoleRows,
     SecretedRoleRows,
     TransmembraneRoleRows,
@@ -31,6 +34,9 @@ roles = (
     ReceptorRoleRows.row_source()
     .union(cast(RowSource[ReceptorRoleRows], SecretedRoleRows.row_source()))
     .union(cast(RowSource[ReceptorRoleRows], TransmembraneRoleRows.row_source()))
+    .union(cast(RowSource[ReceptorRoleRows], EcmRoleRows.row_source()))
+    .union(cast(RowSource[ReceptorRoleRows], LigandRoleRows.row_source()))
+    .union(cast(RowSource[ReceptorRoleRows], CellCellReceptorRoleRows.row_source()))
     .distinct()
 )
 
@@ -40,12 +46,12 @@ class IntercellularRoles(DerivedRelation(roles)):
         name="intercellular_roles",
         contract=Contract(
             definition=Definition(
-                grain="one row per molecule and role the source flags",
+                grain="one row per molecule and role a source flags",
                 identity=("symbol", "category"),
             ),
             meaning=Meaning(
                 purpose=Purpose(
-                    "Read the roles the source flags for a molecule, so a consumer can "
+                    "Read the roles the sources flag for a molecule, so a consumer can "
                     "follow from a molecule to the part it plays across cells.",
                     limitations=(
                         Limitation(
@@ -54,8 +60,9 @@ class IntercellularRoles(DerivedRelation(roles)):
                             "does, and that reading is the graph's, not the source's."
                         ),
                         Limitation(
-                            "The source's remaining role flags are not read, so a role "
-                            "they state is absent here."
+                            "A source's remaining role flags are not read and a composite "
+                            "flag contributes only the parts the graph names, so a "
+                            "role they state is absent here."
                         ),
                     ),
                 ),

@@ -1,0 +1,19 @@
+{
+ "based_revision": "a1e27136",
+ "change": null,
+ "code": "P-72",
+ "created_time": "2026-12-01T00:25:45.400556Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "efeb28af",
+ "rationale": "One resource lists proteins that take part in cell-cell interactions and states for each a composite flag such as ECM/Receptor/Ligand. The role layer already records one part a molecule plays across cells, from a resource that flags receptors, secreted and transmembrane proteins; this list adds the ECM, ligand and receptor parts in the gene-symbol space, one role per part, with the aspect as the graph's own reading. The molecule side also needed its identifier system derived from the key instead of assumed to be one system.",
+ "references": [],
+ "subject": "the cellcellinteractions source and the role stages it feeds",
+ "title": "Read the cell-cell interaction roles"
+}
