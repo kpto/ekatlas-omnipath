@@ -1,0 +1,55 @@
+{
+ "code": "EV-60",
+ "created_time": "2026-12-01T00:06:01.874243Z",
+ "evaluated_revision": "b911860f",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "1f5d56f6",
+ "references": [],
+ "result": {
+  "breadth": "66 of 199 available sources",
+  "cross_build_differential": "present for revisions (B-60); absent against an independent export",
+  "edges": {
+   "after": 5005567,
+   "before": 5003206
+  },
+  "limitation": "the microRNA is keyed by the name this resource writes (hsa-mir-155), so the microRNAs mirdeathdb names differently are separate molecules; the graph holds no microRNA identity map",
+  "mirna_molecules": {
+   "after": 487,
+   "before": 85
+  },
+  "molecule_namespaces": {
+   "HGNC": 55787,
+   "MIRNA": 487
+  },
+  "nodes": {
+   "after": 6779619,
+   "before": 6779194
+  },
+  "observation": "2,361 edges from 2,678 rows: the same factor-microRNA pair can be reported with two effects, and a pair repeated across publications supplies one edge, so the edge states the effect but not which publication supports it",
+  "predicates": 15,
+  "record_kinds": 7,
+  "regulates_edges": {
+   "after": 73441,
+   "before": 71080,
+   "transmir": 2361
+  },
+  "source_relations": 66,
+  "transmir": {
+   "distinct_tf_mirna_effect": 2361,
+   "distinct_tf_mirna_pairs": 2255,
+   "mirnas": 402,
+   "rows": 2678,
+   "tfs": 369
+  }
+ },
+ "subject": "B-72",
+ "title": "Transcription factor to microRNA regulations: the first microRNA keys the regulation layer owns"
+}

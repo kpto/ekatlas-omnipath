@@ -1,0 +1,19 @@
+{
+ "based_revision": "8ff024ab",
+ "change": null,
+ "code": "P-70",
+ "created_time": "2026-12-01T00:05:56.428683Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "2e1267e7",
+ "rationale": "One resource curates, from publications, which transcription factor acts on which microRNA and with what effect. The file states no header, so the source relation fixes nine fields by position and declares the human scope; a derived relation keys the factor in the gene system and the microRNA in its own naming system, and groups the rows by pair and effect because the same pair can be reported with two effects. The binding carries the effect word the resource uses, and the molecule sides add the microRNAs the regulation layer did not have.",
+ "references": [],
+ "subject": "the transmir source, its derived relation, its binding and its molecule sides",
+ "title": "Read the transcription factor to microRNA regulations"
+}

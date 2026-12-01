@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "2e1267e7"
+ ],
+ "code": "B-72",
+ "created_time": "2026-12-01T00:05:58.662503Z",
+ "description": {
+  "message": "Added the Transmir asset (headerless nine-column file, human scope declared), the transmir_pairs source relation, the transmir_regulations derived relation grouping by pair and effect, the transmir_regulates binding to REGULATES carrying the resource's effect word, and the two microRNA side stages in regulation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 66 source relations, 158 derived relations, 62 bindings; ekatlas run 6,779,619 nodes / 5,005,567 edges, 0 duplicate keys, 0 orphan edges; regulates edges 71,080 -> 73,441 (TransmiR 2,361); MIRNA molecules 85 -> 487."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b911860f",
+ "references": [],
+ "subject": "the transcription factor to microRNA regulations",
+ "title": "Added the Transmir asset (headerless nine-column file, human scope declared), the transmir_pairs source relation, the transmir_regulations derived relation grouping by pair and effect, the transmir_regulates binding to REGULATES carrying the resource's effect word, and the two microRNA side stages in regulation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 66 source relations, 158 derived relations, 62 bindings; ekatlas run 6,779,619 nodes / 5,005,567 edges, 0 duplicate keys, 0 orphan edges; regulates edges 71,080 -> 73,441 (TransmiR 2,361); MIRNA molecules 85 -> 487."
+}

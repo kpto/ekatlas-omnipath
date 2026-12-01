@@ -1,0 +1,19 @@
+{
+ "code": "F-28",
+ "created_time": "2026-12-01T00:06:07.180663Z",
+ "event_type": "finding.created",
+ "evidence": "transmir: the nine-column headerless file's effect and publication are columns 5 and 6; declaring four fields would have read the two 'n/a' columns as the effect and publication while every gate stayed green. The relation declares all nine fields by position and leaves the three 'n/a' columns Omitted (B-72).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "fb224e22",
+ "metric": "declared fields 9 of 9 columns read; 0 misaligned",
+ "observation": "In positional mode the headered-text decoder assigns declared fields to the source's columns in order, so declaring only the fields a relation wants reads the first N columns and silently labels them with the declared names. A field whose meaning is the fifth column receives the third column's value instead.",
+ "references": [],
+ "subject": "F-28",
+ "title": "A headerless source reads its first N columns, not the columns you name"
+}

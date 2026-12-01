@@ -22,6 +22,8 @@ from ekatlas.distribution.languages.data import RowSource
 from project.relation.derived.regulation_molecules._sides import (
     RegulatedSideRows,
     RegulatingSideRows,
+    TransmirRegulatedSideRows,
+    TransmirRegulatingSideRows,
     TrrustRegulatedSideRows,
     TrrustRegulatingSideRows,
 )
@@ -32,8 +34,8 @@ class MoleculeKey(Shape):
     namespace: Selection[str]
 
 
-# The two side stages publish the same fields with the same types, so the union
-# of their rows is well formed; the cast states that shared read contract.
+# The side stages publish the same fields with the same types, so the union of
+# their rows is well formed; the cast states that shared read contract.
 sides = (
     RegulatingSideRows.row_source()
     .union(cast(RowSource[RegulatingSideRows], RegulatedSideRows.row_source()))
@@ -45,6 +47,18 @@ sides = (
     )
     .union(
         cast(RowSource[RegulatingSideRows], TrrustRegulatedSideRows.row_source())
+    )
+    .union(
+        cast(
+            RowSource[RegulatingSideRows],
+            TransmirRegulatingSideRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[RegulatingSideRows],
+            TransmirRegulatedSideRows.row_source(),
+        )
     )
 )
 
