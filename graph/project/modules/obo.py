@@ -16,6 +16,7 @@ import lzma
 from collections.abc import Sequence
 from pathlib import Path
 from tempfile import mkdtemp
+from zipfile import ZipFile
 
 from ekatlas.distribution import GraphBlueprint
 from ekatlas.distribution.model.public.artifacts import CoreArtifactTypes
@@ -41,7 +42,7 @@ OBO_KIND = InstructionKind("source_relation", "obo")
 OBO_FORMAT = "obo"
 
 
-def term_rows(path: str) -> list[tuple[str, str, str]]:
+def term_rows(path: str, member: str = "") -> list[tuple[str, str, str]]:
     """Each term's identifier, name and first parent, in the file's order."""
     terms: list[tuple[str, str, str]] = []
     identifier = name = parent = ""
@@ -53,7 +54,7 @@ def term_rows(path: str) -> list[tuple[str, str, str]]:
             terms.append((identifier, name, parent))
         identifier = name = parent = ""
 
-    for line in _opened(path):
+    for line in _opened(path, member):
             stripped = line.rstrip("\n")
             if stripped.startswith("["):
                 flush()
@@ -71,9 +72,27 @@ def term_rows(path: str) -> list[tuple[str, str, str]]:
     return terms
 
 
-def _opened(path: str) -> list[str]:
-    """The file as text, decompressing the container the resource shipped it in."""
+def _opened(path: str, member: str = "") -> list[str]:
+    """The file as text, decompressing the container the resource shipped it in.
+
+    When the container is a zip archive, ``member`` names the file inside it to
+    read; its absence takes the first non-directory member.
+    """
     raw = Path(path).read_bytes()
+    if raw[:2] == b"PK":
+        with ZipFile(path) as bundle:
+            names = [name for name in bundle.namelist() if not name.endswith("/")]
+            chosen = member if member in names else next(
+                (name for name in names if member and name.endswith(member)), ""
+            )
+            if not chosen:
+                chosen = next(
+                    (name for name in names if name.endswith(".obo")),
+                    names[0] if names else "",
+                )
+            if not chosen:
+                raise RuntimeError(f"the archive at '{path}' holds no file")
+            raw = bundle.read(chosen)
     if raw[:2] == b"\x1f\x8b":
         return gzip.decompress(raw).decode("utf-8", "replace").splitlines(True)
     if raw[:3] == b"BZh":
@@ -103,6 +122,7 @@ class OboPlanner:
                     {
                         "relation": table.relation,
                         "location": _location(table),
+                        "member": _property(table, "member"),
                         "where": _property(table, "where"),
                         "columns": [column.name for column in table.columns],
                     },
@@ -133,7 +153,7 @@ class OboExecutor:
             raise ValueError("an obo step requires a column list")
         columns = [str(column) for column in declared]
 
-        rows = term_rows(location)
+        rows = term_rows(location, str(payload.get("member") or ""))
         if not rows:
             raise RuntimeError(f"the ontology at '{location}' holds no term")
         destination = Path(mkdtemp(prefix="ekatlas-obo-")) / "terms.tsv"

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "862c6efb"
+ ],
+ "code": "B-115",
+ "created_time": "2026-12-02T23:17:25.124141Z",
+ "description": {
+  "message": "Extended modules/obo.py to read a named member of a zip archive (a new member property, the same capability the delimited-text reader has); added the Chemont asset (obo inside a zip, the member named) and the chemont_terms source relation and chemont_term binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 115 source relations, 313 derived relations, 125 bindings; ekatlas run 10,308,295 nodes / 8,546,578 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; CHEMONTID terms +4,825. Differential unchanged (a vocabulary term is a node no edge reads)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "f060163b",
+ "references": [],
+ "subject": "the chemical class vocabulary",
+ "title": "Extended modules/obo.py to read a named member of a zip archive (a new member property, the same capability the delimited-text reader has); added the Chemont asset (obo inside a zip, the member named) and the chemont_terms source relation and chemont_term binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 115 source relations, 313 derived relations, 125 bindings; ekatlas run 10,308,295 nodes / 8,546,578 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; CHEMONTID terms +4,825. Differential unchanged (a vocabulary term is a node no edge reads)."
+}

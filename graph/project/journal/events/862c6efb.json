@@ -1,0 +1,19 @@
+{
+ "based_revision": "993f65be",
+ "change": null,
+ "code": "P-113",
+ "created_time": "2026-12-02T23:17:24.773679Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "862c6efb",
+ "rationale": "The vocabulary ships as an OBO inside a zip, which the project's OBO reader could not open. The reader now reads a named member of an archive, the same way the delimited-text reader already does, so a vocabulary shipped inside an archive can be read as any other. The vocabulary itself publishes the chemical classes a consumer can read, though the graph does not yet link them to its chemistry records.",
+ "references": [],
+ "subject": "the chemont source and the decoder capability it needed",
+ "title": "Read the chemical class vocabulary, and let the OBO reader open an archive member"
+}
