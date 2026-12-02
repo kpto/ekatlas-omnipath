@@ -1,22 +1,25 @@
-HANDOFF STATE (after B-95)
+HANDOFF STATE (after B-96)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-*, /tmp/ekatlas-fasta-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b. A stale plan shows as a build failure about columns the source plainly states: delete graph/build/workflow_plan.json and build_report.json.
 
-CURRENT BUILD (unchanged from B-94): 8,784,043 nodes / 6,817,513 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (92), Derived relations (253), Bindings (100).
+CURRENT BUILD: 8,848,348 nodes / 6,866,644 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (93), Derived relations (254), Bindings (100).
+DIFFERENTIAL: symbol as stated 25,637/83,952 (30.5%); symbol complexes expanded 39,018/39,527 (98.7%);
+accession as stated 19,628/84,556 (23.2%); accession expanded 23,353/37,328 (62.6%); enzsub 14,993/40,746 (36.8%).
 
-DIFFERENTIAL (B-95 — read BOTH readings, not one):
-- symbol space, as stated:            shared 25,637 / export 83,952  = 30.5%
-- symbol space, complexes expanded:   shared 39,018 / export 39,527  = 98.7%
-- accession space, as stated:         shared 19,628 / export 84,556  = 23.2%
-- accession space, complexes expanded:shared 23,353 / export 37,328  = 62.6%
-- enzsub (unchanged): symbol triples 14,993 / 40,746 = 36.8%
-The export states a complex as ONE identifier (COMPLEX:A_B_C in the accession space; the members
-joined by underscores in the symbol space). Reading it as one molecule counted every such pair as
-absent: that was the largest block, and it was a comparison artefact, not a reading gap (F-43).
+B-96 (last turn): the Ensembl gene identifier and symbol list -> identity links.
+- asset/ensembl.py (two positional fields; the export's trailer line needed scan options and a scope
+  over it - F-21 again) + ensembl_genes + the EnsemblGeneToSymbolRows identity stage.
+- Identity links 870,614 -> 919,745 (+49,131). ENSEMBL molecules 3,354 -> 49,239; HGNC -> 74,379.
+- The B-77 limitation is RESOLVED: the binding-site resource's target genes were keyed in the genome
+  system with no map from it; there is now a map, so those keys are reachable from symbols.
+- Ledger: proposal P-94, revision B-96, evaluation.
+- Identity map total: 669,493 (B-90) -> 919,745 (B-96). Four consecutive identity sources. The
+  differential cannot see any of it by construction: it compares pairs within one namespace and an
+  identity link does not rewrite an edge key.
 
 B-95 (last turn): the complex expansion in the comparison.
 - graph/scripts/omnipath_differential.py expands an export complex on either side and prints both the

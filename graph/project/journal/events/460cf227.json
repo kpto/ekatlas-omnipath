@@ -1,0 +1,19 @@
+{
+ "based_revision": "e61bba19",
+ "change": null,
+ "code": "P-94",
+ "created_time": "2026-12-02T18:30:12.709668Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "460cf227",
+ "rationale": "A genome system states, for each of its genes, the identifier it assigns and the symbol the gene carries - two systems on one row, which is the condition for an identity link. Without it the graph's genome-system keys were reachable only from the one resource that stated them, a limitation recorded when that resource was read; with it a consumer holding either key can reach the other. The file is a two-column export whose last line is the export tool's own trailer, which the same scan options the project has declared before handle.",
+ "references": [],
+ "subject": "the ensembl source and the island it resolves",
+ "title": "Read the genome system's identifier and symbol list"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "460cf227"
+ ],
+ "code": "B-96",
+ "created_time": "2026-12-02T18:30:13.060948Z",
+ "description": {
+  "message": "Added the Ensembl asset and ensembl_genes relation (two positional fields, scan options for the export trailer declared, scope over the trailer) and the EnsemblGeneToSymbolRows identity stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 93 source relations, 254 derived relations, 100 bindings; ekatlas run 8,848,348 nodes / 6,866,644 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links 870,614 -> 919,745; ENSEMBL molecules 3,354 -> 49,239; HGNC molecules -> 74,379."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "f9f331b9",
+ "references": [],
+ "subject": "the genome system's genes",
+ "title": "Added the Ensembl asset and ensembl_genes relation (two positional fields, scan options for the export trailer declared, scope over the trailer) and the EnsemblGeneToSymbolRows identity stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 93 source relations, 254 derived relations, 100 bindings; ekatlas run 8,848,348 nodes / 6,866,644 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links 870,614 -> 919,745; ENSEMBL molecules 3,354 -> 49,239; HGNC molecules -> 74,379."
+}
