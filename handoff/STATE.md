@@ -1,18 +1,31 @@
-HANDOFF STATE (after B-86)
+HANDOFF STATE (after B-87)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
-Build: cd graph && uv run ekatlas run --project project (~2-3.5 min) -> build/graph.jsonl + workflow_plan.json.
+Build: cd graph && uv run ekatlas run --project project (~2-3.5 min).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~2.5 min); ekatlas check --project project.
-Framework: ~/Repos/ekatlas at 34e2779b; after a framework change run: cd graph && uv sync --reinstall-package ekatlas.
-Export: ekatlas export --project project --console --snapshot .../graph/build/workflow_plan.json --force --output .../graph/exports/site.
-OmniPath exports are NOT kept: re-fetch with
-  curl -sS "https://omnipathdb.org/interactions?datasets=omnipath&genesymbols=1&fields=sources,references,curation_effort&format=tsv" -o /tmp/opencode/op_interactions_sources.tsv
-  curl -sS "https://omnipathdb.org/enzsub?genesymbols=1&fields=sources,references&format=tsv" -o /tmp/opencode/op_enzsub_sources.tsv
-then: uv run python graph/scripts/omnipath_differential.py graph/build/graph.jsonl <export>
+Framework: ~/Repos/ekatlas at 34e2779b; after a framework change: cd graph && uv sync --reinstall-package ekatlas.
+OmniPath exports are not kept; re-fetch (URLs below) then run:
+  uv run python graph/scripts/omnipath_differential.py graph/build/graph.jsonl <export>
+  https://omnipathdb.org/interactions?datasets=omnipath&genesymbols=1&fields=sources,references,curation_effort&format=tsv
+  https://omnipathdb.org/enzsub?genesymbols=1&fields=sources,references&format=tsv
 
-CURRENT BUILD: 7,023,025 nodes / 5,304,171 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (79), Derived relations (199), Bindings (79).
-Predicates 15; record kinds 7.
+CURRENT BUILD: 7,121,116 nodes / 5,401,963 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (80), Derived relations (200), Bindings (81).
+Predicates 15; record kinds 7. Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+
+B-87 (last turn): the ubiquitination-site dataset.
+- asset/psite_ub.py (tab-delimited under a version line and header block, skip 3, human scope;
+  `organism` is declared because the row predicate names it) + ubiquitination_sites + annotation node
+  and HAS_ANNOTATION bindings + protein side in annotation_molecules.
+- 125,999 lines, 97,792 human sites -> 97,792 annotations (2,842,660 -> 2,940,452).
+- Read as an ANNOTATION, not a modification edge: the file names no enzyme (same decision as IPTMnet).
+- CORRECTION: the earlier "9,458 rows" for this file was `wc -l` on the compressed file, which counts
+  bytes, not lines. Use `zcat | wc -l` for .gz row counts.
+- Differential unchanged (sites without enzymes reach neither axis).
+- Ledger: proposal P-85, revision B-87, evaluation.
+- REMAINING same-file family, not yet read: psite_ac (acetylation), psite_me (methylation),
+  psite_sm (sumoylation), psite_gl, psite_ga, psite_reg, psite_p — each the same shape as psite_ub.
+  They are cheap to add with this file as the template.
 
 B-86 (last turn): the humsavar variant source.
 - headered-text decoder gained `auto_detect: "false"` (read the file as one declared text column,

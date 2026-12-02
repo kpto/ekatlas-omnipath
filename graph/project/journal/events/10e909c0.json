@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "deac1ce5"
+ ],
+ "code": "B-87",
+ "created_time": "2026-12-02T16:57:43.399935Z",
+ "description": {
+  "message": "Added the PsiteUbiquitination asset and ubiquitination_sites relation (tab-delimited under a version line and header block, human scope declared, organism declared because the row predicate names it), the psite_ubiquitination annotation node binding and its HAS_ANNOTATION binding, and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 80 source relations, 200 derived relations, 81 bindings; ekatlas run 7,121,116 nodes / 5,401,963 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +97,792 (human ubiquitination sites)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "10e909c0",
+ "references": [],
+ "subject": "the ubiquitination sites",
+ "title": "Added the PsiteUbiquitination asset and ubiquitination_sites relation (tab-delimited under a version line and header block, human scope declared, organism declared because the row predicate names it), the psite_ubiquitination annotation node binding and its HAS_ANNOTATION binding, and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 80 source relations, 200 derived relations, 81 bindings; ekatlas run 7,121,116 nodes / 5,401,963 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +97,792 (human ubiquitination sites)."
+}

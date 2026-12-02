@@ -1,0 +1,47 @@
+{
+ "code": "EV-75",
+ "created_time": "2026-12-02T16:57:47.061393Z",
+ "evaluated_revision": "10e909c0",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "1bd33aaf",
+ "references": [],
+ "result": {
+  "breadth": "80 of 199 available sources",
+  "differential": {
+   "enzsub_symbol_triples": "14,993 of 40,746 (36.8%), unchanged",
+   "interactions_symbol_any_relation": "25,637 of 83,952 (30.5%), unchanged",
+   "note": "the source states sites without enzymes, so it adds to neither axis; the enzsub axis compares enzyme-substrate claims"
+  },
+  "edges": 5401963,
+  "layer": {
+   "annotations": {
+    "after": 2940452,
+    "before": 2842660
+   },
+   "label": "ubiquitination site",
+   "term": "none: the residue and kind are the resource own notation"
+  },
+  "nodes": 7121116,
+  "predicates": 15,
+  "psite_ub": {
+   "file_lines": 125999,
+   "human_sites": 97792,
+   "note": "the earlier row count of 9,458 was wc -l on the compressed file, which counts bytes not lines; the uncompressed file states 125,999 lines and 97,792 human sites",
+   "read": 97792,
+   "scope": "human rows"
+  },
+  "record_kinds": 7,
+  "source_relations": 80,
+  "why_annotation_not_modifies": "the file names no enzyme, and a modification edge runs from an enzyme to a substrate"
+ },
+ "subject": "B-87",
+ "title": "The ubiquitination-site dataset: 97,792 sites as annotations"
+}

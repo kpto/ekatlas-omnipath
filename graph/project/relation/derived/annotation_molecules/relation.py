@@ -23,6 +23,7 @@ from project.relation.derived.annotation_molecules._genes import (
     AnnotatedGeneRows,
     HumsavarProteinRows,
     IptmnetProteinRows,
+    PsiteUbiquitinationProteinRows,
 )
 
 
@@ -37,6 +38,12 @@ sides = (
     AnnotatedGeneRows.row_source()
     .union(cast(RowSource[AnnotatedGeneRows], IptmnetProteinRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], HumsavarProteinRows.row_source()))
+    .union(
+        cast(
+            RowSource[AnnotatedGeneRows],
+            PsiteUbiquitinationProteinRows.row_source(),
+        )
+    )
 )
 
 molecules = sides.group_by(
