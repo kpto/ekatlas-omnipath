@@ -1,0 +1,19 @@
+{
+ "based_revision": "eeec0aa0",
+ "change": null,
+ "code": "P-91",
+ "created_time": "2026-12-02T18:07:29.051473Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "e064ebe9",
+ "rationale": "The file was withdrawn two revisions ago because the reader could not determine its dialect. The cause was the file's shape, not the source: a long licence line, a blank line and free-text columns that the sniffer cannot resolve. The options the reader now supports, strict mode off, null padding and no quoting, read it; and because the file states what each site affects as free text, the graph states the site and the function as two separate claims rather than mixing them.",
+ "references": [],
+ "subject": "psite_reg, its two annotations per site and the scan options that were all it needed",
+ "title": "Read the regulatory-site file that was withdrawn"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "e064ebe9"
+ ],
+ "code": "B-93",
+ "created_time": "2026-12-02T18:07:29.402347Z",
+ "description": {
+  "message": "Added the PsiteRegulatory asset and regulatory_sites relation (skip 3, strict mode off, null padding, no quoting, human scope) with two annotation node bindings (the site, and the function it states) and two HAS_ANNOTATION bindings, plus the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 91 source relations, 252 derived relations, 100 bindings; ekatlas run 8,741,326 nodes / 6,776,139 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +22,672 (12,077 sites and 10,595 functions)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b727d950",
+ "references": [],
+ "subject": "the withdrawn regulatory-site file, read",
+ "title": "Added the PsiteRegulatory asset and regulatory_sites relation (skip 3, strict mode off, null padding, no quoting, human scope) with two annotation node bindings (the site, and the function it states) and two HAS_ANNOTATION bindings, plus the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 91 source relations, 252 derived relations, 100 bindings; ekatlas run 8,741,326 nodes / 6,776,139 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +22,672 (12,077 sites and 10,595 functions)."
+}

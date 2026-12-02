@@ -1,13 +1,24 @@
-HANDOFF STATE (after B-92)
+HANDOFF STATE (after B-93)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
-Framework: ~/Repos/ekatlas at 34e2779b. If declared fields look stale, delete graph/build/workflow_plan.json and build_report.json: the plan is on disk.
+Framework: ~/Repos/ekatlas at 34e2779b. A stale plan shows as a build failure about columns the source plainly states: delete graph/build/workflow_plan.json and build_report.json.
 
-CURRENT BUILD: 8,718,654 nodes / 6,753,467 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (90), Derived relations (251), Bindings (96).
+CURRENT BUILD: 8,741,326 nodes / 6,776,139 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (91), Derived relations (252), Bindings (100).
 Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+
+B-93 (last turn): psite_reg, the withdrawn file, now reads.
+- asset/psite_reg.py (skip 3, strict_mode=false, null_padding=true, quote=none, human scope) +
+  regulatory_sites + TWO annotation bindings (the site; the function the file states) + two
+  HAS_ANNOTATION bindings + the protein side.
+- 12,077 sites and 10,595 functions -> 22,672 annotations. Source relations 90 -> 91.
+- The withdrawal from B-88 is resolved: no previously attempted source is left unread.
+- Not read (declared): the process, protein-interaction and other-interaction free-text columns.
+- Ledger: proposal P-91, revision B-93, evaluation.
+- PATTERN now recorded twice: a source that fails the reader is usually a SCAN-OPTION matter
+  (strict_mode/null_padding/quote), and the fix is to try those before withdrawing.
 
 B-92 (last turn): the BiGG metabolite table -> identity map.
 - asset/bigg.py (ragged tab table: strict_mode=false + null_padding=true needed, F-21 recurs) +

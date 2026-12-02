@@ -14,6 +14,7 @@ from project.relation.derived.humsavar_variants.relation import (
     HumsavarVariants,
 )
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
+from project.relation.source.psite_reg.sites import PsiteRegulatorySites
 from project.relation.source.psite_ub.sites import PsiteUbiquitinationSites
 from project.relation.source.psite_ac.sites import AcetylationSiteRows
 from project.relation.source.psite_me.sites import MethylationSiteRows
@@ -27,6 +28,7 @@ associations = DisgenetAssociations.row_source()
 sites = IptmnetSites.row_source()
 variants = HumsavarVariants.row_source()
 sites_ub = PsiteUbiquitinationSites.row_source()
+regulatory = PsiteRegulatorySites.row_source()
 sites_psite_ac = AcetylationSiteRows.row_source()
 sites_psite_me = MethylationSiteRows.row_source()
 sites_psite_sm = SumoylationSiteRows.row_source()
@@ -261,3 +263,23 @@ class PhosphorylationSiteProteinRows(Stage(sites_psite_p)):
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
 
+
+class PsiteRegulatoryProteinRows(Stage(regulatory)):
+    options = StageOptions(
+        name="psite_regulatory_protein_rows",
+        definition=Definition(
+            grain="one row per site",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        regulatory.shape.site_grp_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            regulatory.shape.acc_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
