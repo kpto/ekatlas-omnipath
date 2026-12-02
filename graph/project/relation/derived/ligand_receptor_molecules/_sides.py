@@ -14,6 +14,7 @@ from project.relation.source.connectomedb2020.ligand_receptor import (
 )
 from project.relation.source.cellcall.pairs import CellcallPairs
 from project.relation.derived.cellchat_members.relation import CellChatMembers
+from project.relation.derived.icellnet_members.relation import IcellnetMembers
 from project.relation.source.celltalkdb.pairs import CellTalkPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
 from project.relation.source.connectomedb2025.ligand_receptor import (
@@ -34,6 +35,7 @@ later = ConnectomeDb2025Pairs.row_source()
 factor_pairs = CellcallPairs.row_source()
 literature = CellTalkPairs.row_source()
 grouped = CellChatMembers.row_source()
+icellnet = IcellnetMembers.row_source()
 named = ItalkPairs.row_source()
 
 
@@ -490,6 +492,46 @@ class CellChatReceptorRows(Stage(grouped)):
         value_expression("HGNC:").append(
             grouped.shape.right_symbol
         ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class IcellnetLigandRows(Stage(icellnet)):
+    options = StageOptions(
+        name="icellnet_ligand_rows",
+        definition=Definition(
+            grain="one row per pair, naming the ligand",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        icellnet.shape.left_symbol.append("::").append(icellnet.shape.right_symbol),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(icellnet.shape.left_symbol),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class IcellnetReceptorRows(Stage(icellnet)):
+    options = StageOptions(
+        name="icellnet_receptor_rows",
+        definition=Definition(
+            grain="one row per pair, naming the receptor",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        icellnet.shape.left_symbol.append("::").append(icellnet.shape.right_symbol),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(icellnet.shape.right_symbol),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

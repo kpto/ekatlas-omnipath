@@ -14,6 +14,7 @@ from ekatlas import (
 from project.graph.molecule.ligand_receptor__molecule import LigandReceptorEdge
 from project.relation.source.cellcall.pairs import CellcallPairs
 from project.relation.derived.cellchat_members.relation import CellChatMembers
+from project.relation.derived.icellnet_members.relation import IcellnetMembers
 from project.relation.source.celltalkdb.pairs import CellTalkPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
 from project.relation.source.connectomedb2025.ligand_receptor import (
@@ -471,6 +472,48 @@ cellchat_ligand_receptor_binding = edge_binding(
                         "states with each pair are not carried; a pair the resource "
                         "states with a complex is stated against each member, which is "
                         "a weaker claim than the resource's."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+icellnet = IcellnetMembers.row_source()
+
+
+icellnet_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=icellnet,
+    bind=lambda row: EdgeValues(
+        build_key=row.left_symbol.append("::LIGAND_RECEPTOR::")
+        .append(row.right_symbol)
+        .append("::ICELLNET::")
+        .append(row.reference),
+        source_build_key=value_expression("HGNC:").append(row.left_symbol),
+        target_build_key=value_expression("HGNC:").append(row.right_symbol),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("ICELLNET"),
+        ),
+    ),
+    name="icellnet_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The icellnet_members relation fulfils the LIGAND_RECEPTOR use as the "
+                "link from a ligand to the receptor the resource pairs it with: each "
+                "row supplies one edge, keyed by the two symbols, the source and the "
+                "reference, covering every pair the resource states and carrying the "
+                "reference it cites.",
+                limitations=(
+                    Limitation(
+                        "The family and alias the resource states with each pair are "
+                        "not carried; a pair the resource states with several subunits "
+                        "on a side is stated against each member, which is a weaker "
+                        "claim than the resource's."
                     ),
                 ),
             ),

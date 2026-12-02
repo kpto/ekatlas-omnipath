@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-103)
+HANDOFF STATE (after B-104)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -35,11 +35,11 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 8,896,479 nodes / 7,450,171 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (101), Derived relations (276), Bindings (109).
+CURRENT BUILD: 8,896,481 nodes / 7,451,984 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (102), Derived relations (281), Bindings (110).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47): interactions symbol pairs any
-relation 25,740/83,952 (30.7%); consensus only 20,613/83,952 (24.6%); symbol complexes expanded
-39,179/60,031 (65.3%); accession pairs any relation 19,632/84,556 (23.2%); accession expanded
+relation 25,815/83,952 (30.7%); consensus only 20,613/83,952 (24.6%); symbol complexes expanded
+39,281/60,031 (65.4%); accession pairs any relation 19,632/84,556 (23.2%); accession expanded
 23,357/60,681 (38.5%); enzsub symbol residue triples 14,993/40,746 (36.8%). CAVEAT: the as-stated
 readings and every shared NUMERATOR are stable across fetches, but the expanded export DENOMINATORS
 move with the export (F-47), so expanded percentages are not comparable across fetches.
@@ -56,7 +56,19 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-103 (last turn): mppi, the mammalian interaction database -> 1,514 accession-keyed edges.
+B-104 (last turn): icellnet, the cell-cell communication resource -> 1,813 ligand-receptor edges.
+- Each side is up to four ligand and five receptor subunit columns; the graph reads each side's
+  non-empty columns as its members and pairs each ligand member with each receptor member, mirroring
+  the CellChatDB reading. asset/icellnet.py + icellnet_pairs + the icellnet_members derived relation
+  with two private member stages + the icellnet_ligand_receptor binding + two molecule sides.
+- The differential moved: symbol pairs 30.7% (shared 25,740 -> 25,815), symbol expanded 65.3% ->
+  65.4% (39,179 -> 39,281). Consensus and accession unchanged.
+- TECHNIQUE now recorded: tally the export's `sources` column over the UNCOVERED pairs to pick the
+  next source. It shows SIGNOR's complexes dominate the gap (already explained by F-43), then
+  CellChatDB/CellPhoneDB (partly read), then ProtMapper/SPIKE, then ICELLNET (737) among the unread.
+- Ledger: proposal P-102, revision B-104, evaluation.
+
+B-103: mppi, the mammalian interaction database -> 1,514 accession-keyed edges.
 - PSI-MI level 1: the participant's Swiss-Prot reference is inline, so the pair is read by descendant
   paths with no cross-entry join. The xml decoder now accepts an element identified only by its
   descendants (no attributes).
@@ -120,12 +132,17 @@ not hold - islands, not links); uniprot_pdb (entry-level PDB keys vs the graph's
 unichem (shipped pair src1<->src22 useless here); pmidb (E. coli).
 
 NEXT CANDIDATES (all materially different work, not template copies):
-- The ACCESSION reading sits at 23.2% and moved only +4 from mppi; the graph's UNIPROT pairs come from
-  structure and a few sources. A large accession-keyed interaction source, or reading cpdb's parallel
-  UniProt columns, is what would move it.
+- DIRECTING THE DIFFERENTIAL: tally the export's `sources` column over the uncovered pairs. It shows
+  the remaining gap is dominated by SIGNOR (its complexes, F-43) and by resources the graph reads only
+  partly (CellChatDB, CellPhoneDB, ConnectomeDB2025), not by unread sources. Among unread sources the
+  largest uncovered contribution after ICELLNET is baccin2019 (~122 pairs); most of the rest are
+  ProtMapper/SPIKE, which are not catalogue sources.
+- The ACCESSION reading (23.2%) needs a large accession-keyed edge source, or cpdb's parallel UniProt
+  columns.
 - The wide chemistry matrices (refmet already read; swisslipids, lipidmaps remain) and other OBO
-  vocabularies (go is now readable with the same decoder).
+  vocabularies (go is now readable with the same decoder, but sources/go would COLLIDE with the
+  go_ontology asset's term keys - check before reading).
 - cpad (4,710 rows: Regulator/Regulator_Type/Pathway/KEGG_ID/Regulation_Type/Outcome; needs a home,
   since the graph has no pathway-modulation edge).
-- The remaining unread catalogue sources (101 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (102 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread.

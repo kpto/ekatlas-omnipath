@@ -1,0 +1,35 @@
+{
+ "code": "EV-94",
+ "created_time": "2026-12-02T20:56:56.475548Z",
+ "evaluated_revision": "02eab8e0",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "1a22e60d",
+ "references": [],
+ "result": {
+  "breadth": "102 of 199 available sources",
+  "differential": {
+   "consensus_symbol_only": "20,613/83,952 (24.6%), unchanged: a ligand-receptor edge is not a consensus source",
+   "interactions_accession_pairs_any_relation": "19,632/84,556 (23.2%), unchanged: this source keys by symbol",
+   "interactions_symbol_expanded": "39,179/60,031 (65.3%) -> 39,281/60,031 (65.4%)",
+   "interactions_symbol_pairs_any_relation": "25,740/83,952 (30.7%) -> 25,815/83,952 (30.7%)",
+   "note": "the gain is smaller than the 737 uncovered ICELLNET export pairs because the resource states many pairs as complexes and the graph states them against each member, which matches the export expanded reading and not its as-stated one"
+  },
+  "edges": 7451984,
+  "nodes": 8896481,
+  "record_kinds": 7,
+  "shape": "each side is stated as up to four ligand and five receptor subunit columns; the graph reads each side non-empty columns as its members and pairs each ligand member with each receptor member, mirroring the CellChatDB reading",
+  "source": "icellnet, a curated ligand-receptor resource for cell-cell communication, 1,669 rows",
+  "source_relations": 102,
+  "why_it_moves_the_differential": "the export states ICELLNET pairs the graph did not carry, so the pairs add to the symbol reading the differential measures"
+ },
+ "subject": "B-104",
+ "title": "The ligand-receptor resource: 1,813 edges, and the symbol reading moved again"
+}

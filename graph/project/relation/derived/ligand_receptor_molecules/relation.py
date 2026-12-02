@@ -40,6 +40,8 @@ from project.relation.derived.ligand_receptor_molecules._sides import (
     TalklrReceptorRows,
     WorkbookLigandRows,
     WorkbookReceptorRows,
+    IcellnetLigandRows,
+    IcellnetReceptorRows,
 )
 
 
@@ -71,6 +73,8 @@ sides = (
     .union(cast(RowSource[LigandSideRows], ItalkReceptorRows.row_source()))
     .union(cast(RowSource[LigandSideRows], CellChatLigandRows.row_source()))
     .union(cast(RowSource[LigandSideRows], CellChatReceptorRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], IcellnetLigandRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], IcellnetReceptorRows.row_source()))
 )
 
 

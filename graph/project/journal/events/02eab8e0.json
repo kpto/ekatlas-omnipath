@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "eb914558"
+ ],
+ "code": "B-104",
+ "created_time": "2026-12-02T20:56:56.124098Z",
+ "description": {
+  "message": "Added the Icellnet asset and icellnet_pairs source relation (semicolon delimiter, nine subunit columns plus the reference), the icellnet_members derived relation with the private icellnet_ligand_member_rows and icellnet_receptor_member_rows stages that expand a multi-subunit side into its members and group the result, the icellnet_ligand_receptor binding and two molecule sides. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 102 source relations, 281 derived relations, 110 bindings; ekatlas run 8,896,481 nodes / 7,451,984 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; icellnet ligand-receptor edges +1,813. Differential: symbol pairs any relation 25,740/83,952 (30.7%) -> 25,815/83,952 (30.7%); symbol complexes expanded 39,179/60,031 (65.3%) -> 39,281/60,031 (65.4%)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "02eab8e0",
+ "references": [],
+ "subject": "the ligand-receptor resource's pairs",
+ "title": "Added the Icellnet asset and icellnet_pairs source relation (semicolon delimiter, nine subunit columns plus the reference), the icellnet_members derived relation with the private icellnet_ligand_member_rows and icellnet_receptor_member_rows stages that expand a multi-subunit side into its members and group the result, the icellnet_ligand_receptor binding and two molecule sides. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 102 source relations, 281 derived relations, 110 bindings; ekatlas run 8,896,481 nodes / 7,451,984 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; icellnet ligand-receptor edges +1,813. Differential: symbol pairs any relation 25,740/83,952 (30.7%) -> 25,815/83,952 (30.7%); symbol complexes expanded 39,179/60,031 (65.3%) -> 39,281/60,031 (65.4%)."
+}

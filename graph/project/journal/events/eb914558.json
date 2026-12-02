@@ -1,0 +1,19 @@
+{
+ "based_revision": "5fd3a4da",
+ "change": null,
+ "code": "P-102",
+ "created_time": "2026-12-02T20:56:55.772497Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "eb914558",
+ "rationale": "The resource states each side of a pair as up to several subunit columns rather than one joined string. The graph reads each side's non-empty columns as the members of that side and pairs each ligand member with each receptor member, mirroring the reading it already applies to CellChatDB. The pairs are keyed by gene symbol, so the source adds to the ligand-receptor layer and to the symbol reading the differential measures; the export states ICELLNET pairs the graph did not carry, so this closes part of the gap.",
+ "references": [],
+ "subject": "the icellnet source, its multi-subunit sides and the edges they yield",
+ "title": "Read the cell-cell communication ligand-receptor resource"
+}
