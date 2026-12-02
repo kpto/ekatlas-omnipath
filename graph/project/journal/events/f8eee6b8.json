@@ -1,0 +1,19 @@
+{
+ "based_revision": "2e291d02",
+ "change": null,
+ "code": "P-78",
+ "created_time": "2026-12-02T15:20:11.146682Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "f8eee6b8",
+ "rationale": "The differential named this resource as one of the largest unconvered enzyme-substrate sources. Its table is a site list: most rows name no kinase, so a modification needs the rows that do, and a row can name several kinases, one of which is a group rather than a molecule. Reading it needs the kinase list expanded to one row per name, the group names excluded, and the modified residue taken from the middle of the flanking window, because the row states no residue column. The pairs are keyed in the symbol system the file states, and the comparison now reads that system too.",
+ "references": [],
+ "subject": "the mimp source, its kinase expansion, its binding and its molecule sides",
+ "title": "Read the site-level modifications the differential points at"
+}

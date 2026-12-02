@@ -1,0 +1,86 @@
+{
+ "code": "EV-68",
+ "created_time": "2026-12-02T15:20:18.099053Z",
+ "evaluated_revision": "3607ec9c",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "17e46d04",
+ "references": [],
+ "result": {
+  "breadth": "73 of 199 available sources",
+  "decoder_note": "all_varchar was required: the position column holds empty strings in some rows and DuckDB refused to infer a type, failing the scan rather than the declaration",
+  "differential_enzsub_accession_space": {
+   "note": "unchanged: the source states symbols, so it adds to the symbol space only",
+   "pairs": {
+    "coverage": "31.4%",
+    "shared": 6633
+   },
+   "triples": {
+    "coverage": "28.4%",
+    "shared": 11580
+   }
+  },
+  "differential_enzsub_symbol_space": {
+   "only_graph_triples": {
+    "after": 5131,
+    "before": 4495
+   },
+   "pairs": {
+    "coverage": {
+     "after": "37.4%",
+     "before": "25.8%"
+    },
+    "graph": {
+     "after": 9817,
+     "before": 7198
+    },
+    "shared": {
+     "after": 7892,
+     "before": 5445
+    }
+   },
+   "triples": {
+    "coverage": {
+     "after": "36.8%",
+     "before": "24.2%"
+    },
+    "graph": {
+     "after": 20124,
+     "before": 14365
+    },
+    "shared": {
+     "after": 14993,
+     "before": 9870
+    }
+   }
+  },
+  "edges": 5055341,
+  "mimp": {
+   "attributed_sources": "PhosphoSitePlus, HPRD, PhosphoELM and combinations; the edge names MIMP and not the collected database",
+   "edges": 10256,
+   "group_names_excluded": "32 distinct *_GROUP kinase names, 890 rows named at least one",
+   "read": 6989,
+   "residue_source": "the eighth character of the 15-residue flanking window, with the stated position",
+   "rows": 190427,
+   "with_kinase": 6989
+  },
+  "modifies": {
+   "after": 55959,
+   "before": 45703,
+   "mimp": 10256
+  },
+  "nodes": 6787212,
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 73
+ },
+ "subject": "B-80",
+ "title": "The site-level source: enzsub symbol coverage from 24.2% to 36.8%"
+}

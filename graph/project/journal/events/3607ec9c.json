@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "f8eee6b8"
+ ],
+ "code": "B-80",
+ "created_time": "2026-12-02T15:20:13.672293Z",
+ "description": {
+  "message": "Added the Mimp asset and mimp_sites relation (seven declared fields, sites with a kinase and a residue scope), the mimp_kinase_rows stage expanding the kinase list, the mimp_modifications relation excluding group names and keying the residue letter with its position, the mimp_modifies binding, and two side stages in modified_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 73 source relations, 184 derived relations, 71 bindings; ekatlas run 6,787,212 nodes / 5,055,341 edges, 0 duplicate keys, 0 orphan edges; MODIFIES 45,703 -> 55,959 (MIMP 10,256); enzsub symbol triples shared 9,870 -> 14,993 of 40,746 (24.2% -> 36.8%)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3607ec9c",
+ "references": [],
+ "subject": "the site-level modifications",
+ "title": "Added the Mimp asset and mimp_sites relation (seven declared fields, sites with a kinase and a residue scope), the mimp_kinase_rows stage expanding the kinase list, the mimp_modifications relation excluding group names and keying the residue letter with its position, the mimp_modifies binding, and two side stages in modified_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 73 source relations, 184 derived relations, 71 bindings; ekatlas run 6,787,212 nodes / 5,055,341 edges, 0 duplicate keys, 0 orphan edges; MODIFIES 45,703 -> 55,959 (MIMP 10,256); enzsub symbol triples shared 9,870 -> 14,993 of 40,746 (24.2% -> 36.8%)."
+}

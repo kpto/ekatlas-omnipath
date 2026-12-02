@@ -10,6 +10,7 @@ from ekatlas import (
 )
 
 from project.relation.derived.kea_modifications.relation import KeaModifications
+from project.relation.derived.mimp_modifications.relation import MimpModifications
 from project.relation.source.psite_kin.kinase_substrates import (
     PsiteKinaseSubstratesRows,
 )
@@ -17,6 +18,7 @@ from project.relation.source.psite_kin.kinase_substrates import (
 
 modifications = PsiteKinaseSubstratesRows.row_source()
 kea = KeaModifications.row_source()
+sites = MimpModifications.row_source()
 
 
 class EnzymeSideRows(Stage(modifications)):
@@ -110,4 +112,44 @@ class KeaSubstrateSideRows(Stage(kea)):
         meaning=Omitted,
     )
     symbol = computed_field(kea.shape.substrate_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class MimpEnzymeSideRows(Stage(sites)):
+    options = StageOptions(
+        name="mimp_enzyme_side_rows",
+        definition=Definition(
+            grain="one row per modification, naming the enzyme",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        sites.shape.enzyme_key.append("::")
+        .append(sites.shape.substrate_key)
+        .append("::")
+        .append(sites.shape.residue),
+        meaning=Omitted,
+    )
+    symbol = computed_field(sites.shape.enzyme_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class MimpSubstrateSideRows(Stage(sites)):
+    options = StageOptions(
+        name="mimp_substrate_side_rows",
+        definition=Definition(
+            grain="one row per modification, naming the substrate",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        sites.shape.enzyme_key.append("::")
+        .append(sites.shape.substrate_key)
+        .append("::")
+        .append(sites.shape.residue),
+        meaning=Omitted,
+    )
+    symbol = computed_field(sites.shape.substrate_key, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

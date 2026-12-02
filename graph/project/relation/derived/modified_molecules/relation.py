@@ -23,6 +23,8 @@ from project.relation.derived.modified_molecules._sides import (
     EnzymeSideRows,
     KeaEnzymeSideRows,
     KeaSubstrateSideRows,
+    MimpEnzymeSideRows,
+    MimpSubstrateSideRows,
     SubstrateSideRows,
 )
 
@@ -39,6 +41,8 @@ sides = (
     .union(cast(RowSource[EnzymeSideRows], SubstrateSideRows.row_source()))
     .union(cast(RowSource[EnzymeSideRows], KeaEnzymeSideRows.row_source()))
     .union(cast(RowSource[EnzymeSideRows], KeaSubstrateSideRows.row_source()))
+    .union(cast(RowSource[EnzymeSideRows], MimpEnzymeSideRows.row_source()))
+    .union(cast(RowSource[EnzymeSideRows], MimpSubstrateSideRows.row_source()))
 )
 
 molecules = sides.group_by(
