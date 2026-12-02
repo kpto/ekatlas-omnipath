@@ -1,0 +1,19 @@
+{
+ "based_revision": "84bdde61",
+ "change": null,
+ "code": "P-87",
+ "created_time": "2026-12-02T17:16:25.955717Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "5c90a956",
+ "rationale": "The chemical identifiers this graph carries are written in one vocabulary, and a consumer that cannot read what a term means is reading a bare string. The vocabulary ships as a compressed ontology file, which the ontology decoder could not open at all: it read plain text only. The decoder now sniffs the container the way the R reader does, which is what makes the source readable rather than a special case.",
+ "references": [],
+ "subject": "the chebi source and the obo decoder's container support",
+ "title": "Read the chemical vocabulary and decompress the ontology container"
+}

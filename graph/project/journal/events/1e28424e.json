@@ -1,0 +1,43 @@
+{
+ "code": "EV-77",
+ "created_time": "2026-12-02T17:16:26.657554Z",
+ "evaluated_revision": "5ab692c6",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "1e28424e",
+ "references": [],
+ "result": {
+  "breadth": "87 of 199 available sources",
+  "chebi": {
+   "name": "CHEBI",
+   "terms_added": 219121
+  },
+  "decoder": {
+   "fix": "it now sniffs gzip, bzip2 and xz, the same way the R reader does (F-41)",
+   "gap": "the ontology decoder read plain text only; the vocabulary ships compressed, so it found no term stanza at all"
+  },
+  "edges": 5692040,
+  "nodes": 7631306,
+  "note": "the vocabulary does not close a differential gap on its own: it makes the chemical identifiers the graph already carries readable, which the vocabulary-resolution test measures and which no interaction or enzyme-substrate axis counts",
+  "ontology_terms": {
+   "after": 433811,
+   "before": 214690
+  },
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 87,
+  "stated_terms": {
+   "count": 77527,
+   "unresolved": 0
+  }
+ },
+ "subject": "B-89",
+ "title": "The chemical vocabulary: 219,121 terms the identifiers now mean something in"
+}

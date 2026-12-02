@@ -1,14 +1,24 @@
-HANDOFF STATE (after B-88)
+HANDOFF STATE (after B-89)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
-Build: cd graph && uv run ekatlas run --project project (~2.5-3.5 min).
+Build: cd graph && uv run ekatlas run --project project (~3-4 min; the ChEBI vocabulary adds ~1 min).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~2.5 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change: cd graph && uv sync --reinstall-package ekatlas.
-OmniPath exports are not kept; re-fetch and run graph/scripts/omnipath_differential.py (URLs in B-86's note below).
+OmniPath exports are not kept; re-fetch and run graph/scripts/omnipath_differential.py (URLs in the B-86 note below).
 
-CURRENT BUILD: 7,412,185 nodes / 5,692,040 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (86), Derived relations (206), Bindings (93).
+CURRENT BUILD: 7,631,306 nodes / 5,692,040 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (87), Derived relations (206), Bindings (94).
 Predicates 15; record kinds 7. Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+
+B-89 (last turn): the ChEBI chemical vocabulary.
+- modules/obo.py now decompresses gzip/bzip2/xz before reading term stanzas (it read plain text only,
+  so a compressed vocabulary yielded no term at all) — F-41.
+- asset/chebi.py + chebi_terms + the term binding. Ontology terms 214,690 -> 433,811 (CHEBI 219,121);
+  stated annotation terms 77,527, all resolving.
+- Ledger: proposal P-87, revision B-89, evaluation.
+- NEXT CANDIDATES (all materially different work, not template copies): `go` (36 MB OBO, now readable
+  with the same decoder), `proteomemap` (wide expression matrix, needs an unpivot), and the SIGNOR
+  identifier/complex handling in the accession space (~51k pairs, the largest measured block).
 
 B-88 (last turn): six modification-site datasets on the psite_ub template.
 - psite_ac 22,883 + psite_me 16,400 + psite_sm 8,435 + psite_gl 459 + psite_ga 2,112 + psite_p 239,788

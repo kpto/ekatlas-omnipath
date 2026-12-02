@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "5c90a956"
+ ],
+ "code": "B-89",
+ "created_time": "2026-12-02T17:16:26.307289Z",
+ "description": {
+  "message": "Extended modules/obo.py to decompress a gzip, bzip2 or xz container before reading the term stanzas; added the Chebi asset and chebi_terms relation and the chebi_term binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 87 source relations, 206 derived relations, 94 bindings; ekatlas run 7,631,306 nodes / 5,692,040 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ontology terms 214,690 -> 433,811 (CHEBI 219,121); stated terms 77,527 all resolving."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "5ab692c6",
+ "references": [],
+ "subject": "the chemical vocabulary",
+ "title": "Extended modules/obo.py to decompress a gzip, bzip2 or xz container before reading the term stanzas; added the Chebi asset and chebi_terms relation and the chebi_term binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 87 source relations, 206 derived relations, 94 bindings; ekatlas run 7,631,306 nodes / 5,692,040 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ontology terms 214,690 -> 433,811 (CHEBI 219,121); stated terms 77,527 all resolving."
+}

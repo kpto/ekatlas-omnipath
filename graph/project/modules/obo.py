@@ -9,7 +9,10 @@ value.
 
 from __future__ import annotations
 
+import bz2
 import csv
+import gzip
+import lzma
 from collections.abc import Sequence
 from pathlib import Path
 from tempfile import mkdtemp
@@ -50,8 +53,7 @@ def term_rows(path: str) -> list[tuple[str, str, str]]:
             terms.append((identifier, name, parent))
         identifier = name = parent = ""
 
-    with open(path, encoding="utf-8", errors="replace") as handle:
-        for line in handle:
+    for line in _opened(path):
             stripped = line.rstrip("\n")
             if stripped.startswith("["):
                 flush()
@@ -67,6 +69,18 @@ def term_rows(path: str) -> list[tuple[str, str, str]]:
                 parent = stripped[6:].split("!")[0].strip()
     flush()
     return terms
+
+
+def _opened(path: str) -> list[str]:
+    """The file as text, decompressing the container the resource shipped it in."""
+    raw = Path(path).read_bytes()
+    if raw[:2] == b"\x1f\x8b":
+        return gzip.decompress(raw).decode("utf-8", "replace").splitlines(True)
+    if raw[:3] == b"BZh":
+        return bz2.decompress(raw).decode("utf-8", "replace").splitlines(True)
+    if raw[:6] == b"\xfd7zXZ\x00":
+        return lzma.decompress(raw).decode("utf-8", "replace").splitlines(True)
+    return raw.decode("utf-8", "replace").splitlines(True)
 
 
 class OboPlanner:
