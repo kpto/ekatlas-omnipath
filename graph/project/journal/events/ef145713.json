@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "2a555b38"
+ ],
+ "code": "B-98",
+ "created_time": "2026-12-02T19:05:33.483580Z",
+ "description": {
+  "message": "Added the Vesiclepedia asset and vesicle_cargo relation (human scope), the vesiclepedia_cargo_claims derived relation that groups the rows by gene and kind so the annotation and its edge are keyed once, the annotation and HAS_ANNOTATION bindings and the gene side, and the VesiclepediaGeneToSymbolRows identity stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 95 source relations, 259 derived relations, 104 bindings; ekatlas run 8,894,945 nodes / 6,915,179 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +29,399; identity links 921,010 -> 925,008."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "ef145713",
+ "references": [],
+ "subject": "the second cargo resource",
+ "title": "Added the Vesiclepedia asset and vesicle_cargo relation (human scope), the vesiclepedia_cargo_claims derived relation that groups the rows by gene and kind so the annotation and its edge are keyed once, the annotation and HAS_ANNOTATION bindings and the gene side, and the VesiclepediaGeneToSymbolRows identity stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 95 source relations, 259 derived relations, 104 bindings; ekatlas run 8,894,945 nodes / 6,915,179 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +29,399; identity links 921,010 -> 925,008."
+}

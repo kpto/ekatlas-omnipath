@@ -14,6 +14,7 @@ from project.relation.derived.humsavar_variants.relation import (
     HumsavarVariants,
 )
 from project.relation.source.exocarta.cargo import ExoCartaCargo
+from project.relation.source.vesiclepedia.cargo import VesiclepediaCargo
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
 from project.relation.source.psite_ub.sites import PsiteUbiquitinationSites
@@ -30,6 +31,7 @@ sites = IptmnetSites.row_source()
 variants = HumsavarVariants.row_source()
 sites_ub = PsiteUbiquitinationSites.row_source()
 cargo = ExoCartaCargo.row_source()
+vesicle_cargo = VesiclepediaCargo.row_source()
 regulatory = PsiteRegulatorySites.row_source()
 sites_psite_ac = AcetylationSiteRows.row_source()
 sites_psite_me = MethylationSiteRows.row_source()
@@ -301,6 +303,27 @@ class ExoCartaGeneRows(Stage(cargo)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(cargo.shape.gene_symbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class VesiclepediaGeneRows(Stage(vesicle_cargo)):
+    options = StageOptions(
+        name="vesiclepedia_gene_rows",
+        definition=Definition(
+            grain="one row per cargo row, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        vesicle_cargo.shape.content_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            vesicle_cargo.shape.gene_symbol.alter_rows().drop_null()
+        ),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

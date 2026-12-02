@@ -1,15 +1,39 @@
-HANDOFF STATE (after B-97)
+HANDOFF STATE (after B-98)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-*, /tmp/ekatlas-fasta-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
-Framework: ~/Repos/ekatlas at 34e2779b. A stale plan shows as a build failure about columns the source plainly states: delete graph/build/workflow_plan.json and build_report.json.
-Ledger gotcha: `ekatlas evaluation run --result` rejects a NESTED object ("--result is not JSON: Extra data"); flatten the JSON.
+Framework: ~/Repos/ekatlas at 34e2779b. Two gotchas that cost a cycle each:
+  * a stale plan looks like a source defect: delete graph/build/workflow_plan.json and build_report.json;
+  * `ekatlas evaluation run --result` rejects a NESTED json object ("Extra data"): flatten it.
+Gates that DID catch real defects this turn: the duplicate-edge-key assertion (B-82) and the philosophy
+test that requires a binding's purpose to NAME the relation it reads.
 
-CURRENT BUILD: 8,862,535 nodes / 6,881,782 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (94), Derived relations (256), Bindings (102).
+CURRENT BUILD: 8,894,945 nodes / 6,915,179 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (95), Derived relations (259), Bindings (104).
 DIFFERENTIAL: symbol as stated 30.5%; symbol complexes expanded 98.7%; accession as stated 23.2%;
-accession expanded 62.6%; enzsub 36.8%.
+accession expanded 62.6%; enzsub 36.8%. Identity links total 925,008.
+
+B-98 (last turn): Vesiclepedia, the second vesicle-cargo resource.
+- asset/vesiclepedia.py + vesicle_cargo (human scope) + a DERIVED relation vesiclepedia_cargo_claims
+  (groups rows by gene and kind, so annotation and edge are keyed once) + bindings + gene side +
+  an identity stage. 29,399 human annotations.
+- F-45: copying a binding from another source left the template's resource name inside a larger
+  literal, so the new edges pointed at the OLD resource's annotation nodes (5,666 duplicate keys).
+- Ledger: finding F-45, proposal P-96, revision B-98, evaluation.
+- TEMPLATE COPYING RULE (recorded): after copying a declaration, grep for every occurrence of the
+  template's resource name, including inside longer strings, and check the binding purpose names the
+  relation it now reads.
+
+B-97: ExoCarta vesicle cargo.
+- asset/exocarta.py (human scope) + cargo + annotation + HAS_ANNOTATION + gene side + identity stage.
+  13,873 human annotations; identity links 919,745 -> 921,010.
+- F-44: the resource writes the kind of substance as both 'protein' (5,501) and 'Protein' (6,464):
+  one kind appears as two. Carried as stated and recorded, not normalised.
+- Ledger: finding F-44, proposal P-95, revision B-97, evaluation.
+- REJECTED with reasons: macdb (only 1,275 of 38,565 rows state an EFO id, ~940 terms, junk such as
+  '35.9'); metanetx chem_xref (3.4M rows keyed on MNX ids the graph does not hold - islands, not
+  links); uniprot_pdb (entry-level PDB keys vs the graph's chain-level ones).
 
 B-97 (last turn): ExoCarta vesicle cargo.
 - asset/exocarta.py (human scope declared) + cargo + annotation + HAS_ANNOTATION + gene side +

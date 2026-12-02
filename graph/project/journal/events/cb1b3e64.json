@@ -1,0 +1,41 @@
+{
+ "code": "EV-87",
+ "created_time": "2026-12-02T19:05:33.833907Z",
+ "evaluated_revision": "ef145713",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "cb1b3e64",
+ "references": [],
+ "result": {
+  "breadth": "95 of 199 available sources",
+  "defect_one": "the copied HAS_ANNOTATION key kept the template resource name inside a larger literal, so the new edges pointed at the old resource annotation nodes: 5,666 duplicate edge keys, refused by the assertion added at B-82",
+  "defect_two": "the bindings named the template relation in their purpose; the philosophy test refuses a binding that does not name the relation it reads",
+  "differential": {
+   "accession_expanded": "23,353 of 37,328 (62.6%)",
+   "enzsub": "14,993 of 40,746 (36.8%)",
+   "note": "unchanged: cargo is an annotation",
+   "symbol_as_stated": "25,637 of 83,952 (30.5%)",
+   "symbol_expanded": "39,018 of 39,527 (98.7%)"
+  },
+  "edges": 6915179,
+  "fix": "a derived relation groups the rows by gene and kind, so the annotation and its edge are keyed once, and both bindings name it",
+  "identity_links_total": 925008,
+  "nodes": 8894945,
+  "record_kinds": 7,
+  "source_relations": 95,
+  "vesiclepedia": {
+   "human_rows_read": 29399,
+   "layer": "annotation about the gene, plus an identity link from the rows that state a symbol and an identifier",
+   "rows": 369440
+  }
+ },
+ "subject": "B-98",
+ "title": "A second cargo resource: 29,399 annotations, and two defects the template copy hid"
+}

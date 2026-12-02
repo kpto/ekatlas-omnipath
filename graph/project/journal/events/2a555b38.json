@@ -1,0 +1,19 @@
+{
+ "based_revision": "434a18ee",
+ "change": null,
+ "code": "P-96",
+ "created_time": "2026-12-02T19:05:33.133718Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "2a555b38",
+ "rationale": "A second cargo resource states the same shape as the first with a different set of experiments and species, so it was read the same way: an annotation about the gene and an identity link from the rows that state two systems. Copying a template is cheap but it hides what the copy must change; the build found two things the copy got wrong, one because the resource name was inside a larger literal and one because a binding must name the relation it reads, both of which the project's gates refuse.",
+ "references": [],
+ "subject": "the vesiclepedia source on the exocarta template, and the two defects the copy exposed",
+ "title": "Read the second vesicle-cargo resource"
+}

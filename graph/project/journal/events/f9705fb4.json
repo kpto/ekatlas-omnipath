@@ -1,0 +1,19 @@
+{
+ "code": "F-45",
+ "created_time": "2026-12-02T19:05:32.781273Z",
+ "event_type": "finding.created",
+ "evidence": "vesiclepedia's HAS_ANNOTATION binding kept '::HAS_ANNOTATION::EXOCARTA:' while its node key became VESICLEPEDIA:, producing 5,666 duplicate edge keys shared between two bindings (B-98); after the fix, 0 duplicates and 29,399 vesiclepedia annotations beside exocarta's 13,873.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "f9705fb4",
+ "metric": "5,666 duplicate edge keys -> 0",
+ "observation": "A new source was generated from an existing one by substitution. One composite literal had the source name inside it rather than as the whole string, so the substitution missed it: the new resource's edges were keyed and pointed at the old resource's annotation nodes. Two resources then claimed the same edges, and the duplicate-key assertion refused the build. A textual copy of a binding is only safe if every place the resource is named is checked.",
+ "references": [],
+ "subject": "F-45",
+ "title": "A copied binding pointed at the other resource's annotation keys"
+}
