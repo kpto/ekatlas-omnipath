@@ -1,0 +1,19 @@
+{
+ "based_revision": "ef145713",
+ "change": null,
+ "code": "P-97",
+ "created_time": "2026-12-02T19:23:37.409901Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "9b5a16e3",
+ "rationale": "The resource reports, for each non-coding RNA and gene of cell death, the effect a publication records, with the kind of RNA the row names. It states the same shape as the microRNA resource the graph already reads, so the same relation and the same edge serve it, keyed so the two resources cannot collide. This is the first source in several revisions that adds edges to a layer a consumer follows, rather than terms or links.",
+ "references": [],
+ "subject": "the ncrdeathdb source and the post-transcriptional edges it adds",
+ "title": "Read the non-coding RNA cell-death resource"
+}

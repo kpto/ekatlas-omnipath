@@ -1,0 +1,40 @@
+{
+ "code": "EV-88",
+ "created_time": "2026-12-02T19:23:38.114848Z",
+ "evaluated_revision": "c2823604",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "e50afe95",
+ "references": [],
+ "result": {
+  "breadth": "96 of 199 available sources",
+  "differential": {
+   "accession_expanded": "23,353 of 37,328 (62.6%)",
+   "enzsub": "14,993 of 40,746 (36.8%)",
+   "note": "unchanged: the differential compares against OmniPath curated interactions, and this resource is one OmniPath does not carry; the edges are real additions measured by the graph own layer counts",
+   "symbol_as_stated": "25,637 of 83,952 (30.5%)",
+   "symbol_expanded": "39,018 of 39,527 (98.7%)"
+  },
+  "edges": 6918200,
+  "layer": "molecule to molecule post-transcriptional regulation: the first source in several revisions that adds edges a consumer follows",
+  "ncrdeathdb": {
+   "edges_added": 3021,
+   "notes": "the file states the kind of RNA (miRNA, circRNA, lncRNA and others) and the graph carries the effect and the reference on the edge, since the edge is shared with the microRNA resource",
+   "rows": 4616,
+   "scope": "human, mouse and rat; the file mixes organisms"
+  },
+  "nodes": 8895626,
+  "record_kinds": 7,
+  "scan_defects_met_again": "the row 49 could not be decoded as utf-8 and the file is ragged; strict_mode=false, null_padding=true and ignore_errors=true were declared (the F-21 class, met for the fourth time)",
+  "source_relations": 96
+ },
+ "subject": "B-99",
+ "title": "The non-coding RNA cell-death resource: 3,021 post-transcriptional edges"
+}

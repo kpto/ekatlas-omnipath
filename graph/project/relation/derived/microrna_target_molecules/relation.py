@@ -21,6 +21,8 @@ from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.microrna_target_molecules._sides import (
     MicroRnaSideRows,
+    NcRDeathGeneSideRows,
+    NcRDeathRnaSideRows,
     TargetGeneSideRows,
 )
 
@@ -32,8 +34,11 @@ class MicroRnaMoleculeKey(Shape):
 
 # The two side stages publish the same fields with the same types, so the union
 # of their rows is well formed; the cast states that shared read contract.
-sides = MicroRnaSideRows.row_source().union(
-    cast(RowSource[MicroRnaSideRows], TargetGeneSideRows.row_source())
+sides = (
+    MicroRnaSideRows.row_source()
+    .union(cast(RowSource[MicroRnaSideRows], TargetGeneSideRows.row_source()))
+    .union(cast(RowSource[MicroRnaSideRows], NcRDeathRnaSideRows.row_source()))
+    .union(cast(RowSource[MicroRnaSideRows], NcRDeathGeneSideRows.row_source()))
 )
 
 molecules = sides.group_by(

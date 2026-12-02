@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "9b5a16e3"
+ ],
+ "code": "B-99",
+ "created_time": "2026-12-02T19:23:37.761710Z",
+ "description": {
+  "message": "Added the NcRDeathDb asset (scan options for a ragged row and an undecodable byte sequence declared) and the ncrdeath_rows relation, the ncrdeath_actions derived relation with the human, mouse and rat scope, the ncrdeathdb_post_transcriptional edge binding keyed by the RNA, gene, reference, effect and source, and two side stages in microrna_target_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 96 source relations, 262 derived relations, 105 bindings; ekatlas run 8,895,626 nodes / 6,918,200 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; post-transcriptional edges +3,021 (NcRDeathDB)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "c2823604",
+ "references": [],
+ "subject": "the non-coding RNA cell-death actions",
+ "title": "Added the NcRDeathDb asset (scan options for a ragged row and an undecodable byte sequence declared) and the ncrdeath_rows relation, the ncrdeath_actions derived relation with the human, mouse and rat scope, the ncrdeathdb_post_transcriptional edge binding keyed by the RNA, gene, reference, effect and source, and two side stages in microrna_target_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 96 source relations, 262 derived relations, 105 bindings; ekatlas run 8,895,626 nodes / 6,918,200 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; post-transcriptional edges +3,021 (NcRDeathDB)."
+}

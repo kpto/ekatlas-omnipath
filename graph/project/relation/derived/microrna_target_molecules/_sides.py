@@ -10,9 +10,11 @@ from ekatlas import (
 )
 
 from project.relation.derived.microrna_targets.relation import MicroRnaTargets
+from project.relation.derived.ncrdeath_actions.relation import NcRDeathActions
 
 
 targets = MicroRnaTargets.row_source()
+other_rnas = NcRDeathActions.row_source()
 
 
 class MicroRnaSideRows(Stage(targets)):
@@ -63,6 +65,58 @@ class TargetGeneSideRows(Stage(targets)):
     symbol = computed_field(
         value_expression("HGNC:").append(
             targets.shape.gene_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class NcRDeathRnaSideRows(Stage(other_rnas)):
+    options = StageOptions(
+        name="ncrdeath_rna_side_rows",
+        definition=Definition(
+            grain="one row per action, naming the non-coding RNA",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        other_rnas.shape.mirna_symbol.alter_rows().drop_null()
+        .append("::")
+        .append(other_rnas.shape.gene_symbol.alter_rows().drop_null())
+        .append("::")
+        .append(other_rnas.shape.pmid.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("MIRNA:").append(
+            other_rnas.shape.mirna_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("MIRNA"), meaning=Omitted)
+
+
+class NcRDeathGeneSideRows(Stage(other_rnas)):
+    options = StageOptions(
+        name="ncrdeath_gene_side_rows",
+        definition=Definition(
+            grain="one row per action, naming the target gene",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        other_rnas.shape.mirna_symbol.alter_rows().drop_null()
+        .append("::")
+        .append(other_rnas.shape.gene_symbol.alter_rows().drop_null())
+        .append("::")
+        .append(other_rnas.shape.pmid.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            other_rnas.shape.gene_symbol.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

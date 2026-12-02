@@ -1,18 +1,37 @@
-HANDOFF STATE (after B-98)
+HANDOFF STATE (after B-99)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-*, /tmp/ekatlas-fasta-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
-Framework: ~/Repos/ekatlas at 34e2779b. Two gotchas that cost a cycle each:
+Framework: ~/Repos/ekatlas at 34e2779b. Harness gotchas that each cost a cycle:
   * a stale plan looks like a source defect: delete graph/build/workflow_plan.json and build_report.json;
-  * `ekatlas evaluation run --result` rejects a NESTED json object ("Extra data"): flatten it.
-Gates that DID catch real defects this turn: the duplicate-edge-key assertion (B-82) and the philosophy
-test that requires a binding's purpose to NAME the relation it reads.
+  * `ekatlas evaluation run --result` rejects a NESTED json object ("Extra data"): flatten it;
+  * an asset member must be keyed by the RELATION's name, else the decoder falls back to the locator
+    (a directory) and the build fails with "No files found that match the pattern";
+  * two declarations may not share a key name (a source relation and a derived relation must differ);
+  * a Stage's computed outputs are non-nullable: `.alter_rows().drop_null()` on them raises.
 
-CURRENT BUILD: 8,894,945 nodes / 6,915,179 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (95), Derived relations (259), Bindings (104).
+CURRENT BUILD: 8,895,626 nodes / 6,918,200 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (96), Derived relations (262), Bindings (105).
 DIFFERENTIAL: symbol as stated 30.5%; symbol complexes expanded 98.7%; accession as stated 23.2%;
 accession expanded 62.6%; enzsub 36.8%. Identity links total 925,008.
+
+B-99 (last turn): ncRDeathDB, non-coding RNA actions on cell-death genes.
+- asset/ncrdeathdb.py (scan options for a ragged row and an undecodable byte sequence) + ncrdeath_rows
+  + ncrdeath_actions (human/mouse/rat scope) + an edge binding keyed by RNA, gene, reference, effect
+  AND source + two side stages. 3,021 post-transcriptional edges.
+- First source in several revisions that adds edges to a layer a consumer follows.
+- Ledger: proposal P-97, revision B-99, evaluation.
+
+B-98: Vesiclepedia, the second vesicle-cargo resource.
+- asset/vesiclepedia.py + vesicle_cargo (human scope) + a DERIVED relation vesiclepedia_cargo_claims
+  (groups rows by gene and kind, so annotation and edge are keyed once) + bindings + gene side +
+  an identity stage. 29,399 human annotations.
+- F-45: copying a binding from another source left the template's resource name inside a larger
+  literal, so the new edges pointed at the OLD resource's annotation nodes (5,666 duplicate keys).
+- TEMPLATE COPYING RULE: after copying a declaration, grep for every occurrence of the template's
+  resource name, including inside longer strings, and check the binding purpose names the relation.
+- Ledger: finding F-45, proposal P-96, revision B-98, evaluation.
 
 B-98 (last turn): Vesiclepedia, the second vesicle-cargo resource.
 - asset/vesiclepedia.py + vesicle_cargo (human scope) + a DERIVED relation vesiclepedia_cargo_claims
@@ -176,3 +195,14 @@ B-86 (last turn): the humsavar variant source.
 - Disease names are NOT read (free text spanning a variable number of columns) — declared.
 - Differential unchanged (this source states variants, not interactions or modifications).
 - Ledger: proposal P-84, revision B-86, evaluation, finding F-40.
+
+IN FLIGHT (after B-98): netpath_psimi, the NetPath PSI-MI export.
+- sources/netpath_psimi/url__NetPath_PSI-MI.zip holds 26 XML files (one per pathway), each an
+  entrySet with ~40 entries; each entry has interactorList (proteins with cross-references),
+  participantList (participants referencing interactors) and interactionList.
+- Plan: add glob-member support to modules/xml_attributes.py (headered-text already has it, added at
+  B-77), read the interactors and the participants as two tables from the same files, join
+  participant->interactor in a derived relation, and bind the pairs as INTERACTS_WITH edges so the
+  interaction layer (the layer the differential measures) gains a source.
+- Checked and NOT a candidate: sources/psimi is already read (asset psi_mi publishes the MI terms;
+  1,658 OBO:MI nodes with names are in the build).
