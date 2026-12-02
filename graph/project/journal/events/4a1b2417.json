@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "b0d4e7f1"
+ ],
+ "code": "B-83",
+ "created_time": "2026-12-02T15:58:10.322830Z",
+ "description": {
+  "message": "Extended modules/rdata.py to read a single saved R object (RDS: the serialisation header with no workspace magic) and the native-encoding string a file written by R 3.5 or later states after the version numbers; added the CellTalkDb and Italk assets and their source relations, their ligand-receptor bindings and four molecule side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 77 source relations, 191 derived relations, 76 bindings; ekatlas run 6,938,948 nodes / 5,216,448 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; LIGAND_RECEPTOR 21,060 -> 27,033 (CellTalkDB 3,398, iTALK 2,575)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "4a1b2417",
+ "references": [],
+ "subject": "the R single-object files and the two sources they carry",
+ "title": "Extended modules/rdata.py to read a single saved R object (RDS: the serialisation header with no workspace magic) and the native-encoding string a file written by R 3.5 or later states after the version numbers; added the CellTalkDb and Italk assets and their source relations, their ligand-receptor bindings and four molecule side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 77 source relations, 191 derived relations, 76 bindings; ekatlas run 6,938,948 nodes / 5,216,448 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; LIGAND_RECEPTOR 21,060 -> 27,033 (CellTalkDB 3,398, iTALK 2,575)."
+}

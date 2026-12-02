@@ -13,11 +13,13 @@ from ekatlas import (
 
 from project.graph.molecule.ligand_receptor__molecule import LigandReceptorEdge
 from project.relation.source.cellcall.pairs import CellcallPairs
+from project.relation.source.celltalkdb.pairs import CellTalkPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
 from project.relation.source.connectomedb2025.ligand_receptor import (
     ConnectomeDb2025Pairs,
 )
 from project.relation.source.embrace.pairs import EmbracePairs
+from project.relation.source.italk.pairs import ItalkPairs
 from project.relation.source.lrdb.pairs import LrdbPairs
 from project.relation.source.talklr.pairs import TalklrPairs
 from project.relation.source.connectomedb2020.ligand_receptor import (
@@ -333,6 +335,94 @@ cellcall_ligand_receptor_binding = edge_binding(
                     Limitation(
                         "The factor and pathway the resource states with each pair are "
                         "not carried."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+celltalk = CellTalkPairs.row_source()
+
+
+celltalk_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=celltalk,
+    bind=lambda row: EdgeValues(
+        build_key=row.ligand_gene_symbol.alter_rows()
+        .drop_null()
+        .append("::LIGAND_RECEPTOR::")
+        .append(row.receptor_gene_symbol.alter_rows().drop_null())
+        .append("::CellTalkDB"),
+        source_build_key=value_expression("HGNC:").append(
+            row.ligand_gene_symbol.alter_rows().drop_null()
+        ),
+        target_build_key=value_expression("HGNC:").append(
+            row.receptor_gene_symbol.alter_rows().drop_null()
+        ),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("CellTalkDB"),
+        ),
+    ),
+    name="celltalkdb_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The celltalk_pairs relation fulfils the LIGAND_RECEPTOR use as the "
+                "link from a ligand to the receptor the resource pairs it with: each "
+                "row supplies one edge, keyed by the two symbols and the source, "
+                "covering every pair the resource states.",
+                limitations=(
+                    Limitation(
+                        "The identifiers and the reference the resource states with "
+                        "each pair are not carried."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+italk = ItalkPairs.row_source()
+
+
+italk_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=italk,
+    bind=lambda row: EdgeValues(
+        build_key=row.ligand_approvedsymbol.alter_rows()
+        .drop_null()
+        .append("::LIGAND_RECEPTOR::")
+        .append(row.receptor_approvedsymbol.alter_rows().drop_null())
+        .append("::iTALK"),
+        source_build_key=value_expression("HGNC:").append(
+            row.ligand_approvedsymbol.alter_rows().drop_null()
+        ),
+        target_build_key=value_expression("HGNC:").append(
+            row.receptor_approvedsymbol.alter_rows().drop_null()
+        ),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("iTALK"),
+        ),
+    ),
+    name="italk_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The italk_pairs relation fulfils the LIGAND_RECEPTOR use as the link "
+                "from a ligand to the receptor the resource pairs it with: each row "
+                "supplies one edge, keyed by the two symbols and the source, covering "
+                "every pair the resource states.",
+                limitations=(
+                    Limitation(
+                        "The names and the classification the resource states with "
+                        "each pair are not carried."
                     ),
                 ),
             ),

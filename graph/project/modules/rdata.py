@@ -179,15 +179,31 @@ def _read_object(reader: _Reader) -> object:
 
 
 def data_frame(path: str) -> tuple[list[str], list[list[str]]]:
-    """The first data frame the file holds, as column names and rows."""
+    """The first data frame the file holds, as column names and rows.
+
+    Two containers reach R the same way: a saved workspace names itself with
+    ``RDX2`` or ``RDX3`` before the serialisation header, and a single saved
+    object states the header alone. A workspace written by R 3.5 or later also
+    states the native encoding it used, as a length-prefixed string after the
+    version numbers.
+    """
     reader = _Reader(_container(path))
     magic = reader.chunk(5)
-    if magic not in (b"RDX3\n", b"RDX2\n"):
+    if magic in (b"RDX3\n", b"RDX2\n"):
+        if reader.chunk(2) != b"X\n":
+            raise ValueError("the file is not in the XDR serialisation")
+    elif magic[:2] == b"X\n":
+        # A single saved object states no workspace magic; the header began at
+        # the first byte, which has already been read.
+        reader.position = 2
+    else:
         raise ValueError(f"not an R data file: header {magic!r}")
-    if reader.chunk(2) != b"X\n":
-        raise ValueError("the file is not in the XDR serialisation")
-    for _ in range(3):
-        reader.integer()
+    version = reader.integer()
+    reader.integer()
+    reader.integer()
+    if version >= 3:
+        # The native encoding the writer used, as a length-prefixed string.
+        reader.chunk(reader.integer())
 
     value = _read_object(reader)
     # A saved workspace is a pairlist of name to object; the table is the one

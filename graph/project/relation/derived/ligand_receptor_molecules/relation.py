@@ -21,6 +21,10 @@ from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.ligand_receptor_molecules._sides import (
     CellcallLigandRows,
+    CellTalkLigandRows,
+    CellTalkReceptorRows,
+    ItalkLigandRows,
+    ItalkReceptorRows,
     CellcallReceptorRows,
     CellinkerLigandRows,
     CellinkerReceptorRows,
@@ -59,7 +63,12 @@ sides = (
     .union(cast(RowSource[LigandSideRows], LaterReceptorRows.row_source()))
     .union(cast(RowSource[LigandSideRows], CellcallLigandRows.row_source()))
     .union(cast(RowSource[LigandSideRows], CellcallReceptorRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], CellTalkLigandRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], CellTalkReceptorRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], ItalkLigandRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], ItalkReceptorRows.row_source()))
 )
+
 
 molecules = sides.group_by(
     keys=LigandReceptorMoleculeKey,

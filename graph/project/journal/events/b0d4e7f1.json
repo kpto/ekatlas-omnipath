@@ -1,0 +1,19 @@
+{
+ "based_revision": "1ceaeca7",
+ "change": null,
+ "code": "P-81",
+ "created_time": "2026-12-02T15:58:07.493762Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "b0d4e7f1",
+ "rationale": "Two catalogue resources state their ligand-receptor pairs as one serialised R object, and the decoder refused both for a reason it could state precisely: a single saved object begins with the serialisation header alone, where a saved workspace names itself first, and a file written by R 3.5 or later also states the native encoding it used as a length-prefixed string before the object. Reading both fields unlocked the two resources, whose pairs now reach the ligand-receptor layer in the symbol system the other sources use.",
+ "references": [],
+ "subject": "the rdata decoder's RDS and encoding support, and the two ligand-receptor sources it unlocked",
+ "title": "Read the R serialisations the decoder refused"
+}

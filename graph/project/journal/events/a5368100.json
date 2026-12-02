@@ -1,0 +1,76 @@
+{
+ "code": "EV-71",
+ "created_time": "2026-12-02T15:58:15.929888Z",
+ "evaluated_revision": "4a1b2417",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "a5368100",
+ "references": [],
+ "result": {
+  "breadth": "77 of 199 available sources",
+  "celltalkdb": {
+   "columns": "lr_pair, ligand_gene_symbol, receptor_gene_symbol, gene ids, ensembl ids, evidence",
+   "edges": 3398,
+   "rows": 3398
+  },
+  "decoder": {
+   "evidence": "celltalkdb and italk were probed byte by byte rather than guessed: header X\\n then three version ints then a length-prefixed encoding (CP936, UTF-8) then the object",
+   "gap": "a single saved object states no workspace magic, and a file written by R 3.5 or later states its native encoding as a length-prefixed string after the version numbers"
+  },
+  "differential_per_source": {
+   "CellChatDB": {
+    "coverage": "36.5%, unchanged: its file needs the reference table",
+    "pairs": 2543
+   },
+   "CellPhoneDB": {
+    "coverage": "37.6%, unchanged: needs complex expansion",
+    "pairs": 2501
+   },
+   "CellTalkDB": {
+    "after": "2 missing (99.9%)",
+    "before": "525 missing",
+    "pairs": 3451
+   },
+   "iTALK": {
+    "after": "2 missing (99.9%)",
+    "before": "83 missing",
+    "pairs": 2532
+   },
+   "interactions_symbol_any_relation": {
+    "after": "25,573 of 83,952 (30.5%)",
+    "before": "25,491 of 83,952 (30.4%)"
+   }
+  },
+  "edges": 5216448,
+  "italk": {
+   "collapsed": 74,
+   "edges": 2575,
+   "rows": 2649
+  },
+  "ligand_receptor": {
+   "after": 27033,
+   "before": 21060,
+   "celltalkdb": 3398,
+   "italk": 2575
+  },
+  "nodes": 6938948,
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 77,
+  "still_unlocked": {
+   "cellchat": "same shape as cellchatdb",
+   "cellchatdb": "fails on a reference to an earlier object (REFSXP) whose entry the reader does not track",
+   "icellnet": "its file list holds a csv and an xlsx, not R",
+   "neuronchat": "reads its header but its object shape is a list of data frames"
+  }
+ },
+ "subject": "B-83",
+ "title": "Two R sources read: CellTalkDB and iTALK coverage from 85% to 99.9%"
+}
