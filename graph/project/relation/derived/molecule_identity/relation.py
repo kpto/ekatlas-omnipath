@@ -36,6 +36,12 @@ from project.relation.derived.molecule_identity._bigg import (
     BiggToKeggRows,
     BiggToLipidmapsRows,
 )
+from project.relation.derived.molecule_identity._swisslipids import (
+    SwisslipidsToChebiRows,
+    SwisslipidsToHmdbRows,
+    SwisslipidsToInchikeyRows,
+    SwisslipidsToLipidmapsRows,
+)
 from project.relation.derived.molecule_identity._links import (
     ActionSymbolToAccessionRows,
     AdhesomeGeneToSymbolRows,
@@ -221,6 +227,18 @@ links = (
     )
     .union(
         cast(RowSource[EntrezToSymbolRows], IdmapGeneToAccessionRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], SwisslipidsToChebiRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], SwisslipidsToLipidmapsRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], SwisslipidsToHmdbRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], SwisslipidsToInchikeyRows.row_source())
     )
     .distinct()
 )

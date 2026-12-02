@@ -1,0 +1,42 @@
+{
+ "code": "EV-103",
+ "created_time": "2026-12-02T22:58:01.057590Z",
+ "evaluated_revision": "d6ce75d1",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "3e91ab14",
+ "references": [],
+ "result": {
+  "breadth": "113 of 199 available sources",
+  "differential_unchanged": {
+   "consensus": "24.6%",
+   "interactions_accession": "23.7% / 39.3%",
+   "interactions_symbol": "32.2% / 67.8% expanded",
+   "note": "an identity link links two keys of one molecule; it does not rewrite an edge key, so the differential cannot see it (a fact recorded since B-90)"
+  },
+  "edges": 8401989,
+  "identity_links": {
+   "note": "the identity map is the graph own measure of how far its keys resolve onto each other; swisslipids adds links from the SLM system to four systems the graph already holds",
+   "total_after": 1745246
+  },
+  "molecules_added": {
+   "SLM": 779123,
+   "note": "plus the InChI-key and CHEBI/LIPIDMAPS/HMDB keys the links name, most of which are new"
+  },
+  "nodes": 10300343,
+  "read": "the resource own key and its CHEBI, LIPID MAPS, HMDB and InChI-key cross-references, as identity links",
+  "record_kinds": 7,
+  "source": "swisslipids, a curated lipid catalogue, 779,257 rows",
+  "source_relations": 113,
+  "trap": "the file extension does not name its compression (DuckDB mis-detected it as single-line until compression=gzip was stated) and its structure columns defeat the sniffer; both are stated now"
+ },
+ "subject": "B-113",
+ "title": "The lipid chemistry resource: 779,123 lipids and their cross-references"
+}
