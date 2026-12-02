@@ -1,0 +1,19 @@
+{
+ "based_revision": "8193bf65",
+ "change": null,
+ "code": "P-84",
+ "created_time": "2026-12-02T16:49:24.495337Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "4b693461",
+ "rationale": "A catalogue file can state its columns by position under a prose header, which the reader's sniffer cannot resolve and no delimiter fixes. Giving the delimited reader two options the engineering already supports - automatic detection off with a declared single text column, and errors ignored - lets it open such a file, after which a relation states the six fields by their position. The source read is a curated set of human missense variants, each a statement about a protein, which belongs in the annotation layer; it also states a gene name with each accession, so the identity map gains the corroboration.",
+ "references": [],
+ "subject": "the headered-text options for an undetectable dialect, and the humsavar variant source",
+ "title": "Read a fixed-column flat file by making the reader open it at all"
+}

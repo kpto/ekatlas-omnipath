@@ -28,6 +28,9 @@ from project.relation.source.dip.interactions import DipInteractions
 from project.relation.source.adhesome_components.components import (
     AdhesomeComponentRows,
 )
+from project.relation.derived.humsavar_variants.relation import (
+    HumsavarVariants,
+)
 from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.uniprot_gene_ids.rows import GeneIdRows
 from project.relation.source.uniprot_gene_names.rows import GeneNameRows
@@ -54,6 +57,7 @@ spike_genes = SpikeGeneRows.row_source()
 chembl_targets = ChemblTargetRows.row_source()
 ramp_identifiers = RampIdentifiers.row_source()
 components = AdhesomeComponentRows.row_source()
+variants = HumsavarVariants.row_source()
 polymer_rows = BindingDbPolymers.row_source()
 
 
@@ -807,6 +811,35 @@ class AdhesomeSymbolToAccessionRows(Stage(components)):
     canonical_symbol = computed_field(
         value_expression("UNIPROT:").append(
             components.shape.swiss_prot_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class HumsavarSymbolToAccessionRows(Stage(variants)):
+    options = StageOptions(
+        name="humsavar_symbol_to_accession_rows",
+        definition=Definition(
+            grain="one row per gene name and the accession it is stated with",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        variants.shape.gene_name
+        .append("::")
+        .append(variants.shape.accession),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HGNC:").append(
+            variants.shape.gene_name
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            variants.shape.accession
         ),
         meaning=Omitted,
     )

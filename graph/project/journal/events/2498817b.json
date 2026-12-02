@@ -1,0 +1,19 @@
+{
+ "code": "F-40",
+ "created_time": "2026-12-02T16:49:21.344454Z",
+ "event_type": "finding.created",
+ "evidence": "humsavar: with delim=' ' and with delim=',' the reader raised 'Error when sniffing file'; with auto_detect=false and a declared single VARCHAR column, plus ignore_errors for a line that breaks the CSV rule, the file read 85,169 lines; the headered-text decoder gained both options and the asset declares them (B-86).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "2498817b",
+ "metric": "85,164 variant lines read; 84,033 distinct claims; 0 for the same file before the decoder change",
+ "observation": "The reader's sniffer refuses a flat file whose opening lines are prose and whose columns are separated by runs of spaces; changing the delimiter does not help, because the whole dialect is undetectable. Reading the file as one column of text with automatic detection off lets the engine open it at all, and a relation states the fields by their position, which is where the file put them.",
+ "references": [],
+ "subject": "F-40",
+ "title": "A fixed-column file with a prose header defeats the reader's sniffer, not its delimiter"
+}

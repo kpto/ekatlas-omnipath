@@ -81,6 +81,8 @@ class HeaderedTextPlanner:
                         "header": _property(table, "header"),
                         "filename": _property(table, "filename"),
                         "strict_mode": _property(table, "strict_mode"),
+                        "auto_detect": _property(table, "auto_detect"),
+                        "ignore_errors": _property(table, "ignore_errors"),
                         "null_padding": _property(table, "null_padding"),
                         "where": _property(table, "where"),
                         "qualify": _property(table, "qualify"),
@@ -148,6 +150,18 @@ class HeaderedTextExecutor:
         escape = str(payload.get("escape") or "").strip()
         if escape:
             options += f", escape = '{'' if escape.lower() == 'none' else escape}'"
+        declared = payload["columns"]
+        if not isinstance(declared, list):
+            raise ValueError("a headered-text step requires a column list")
+        columns = [str(column) for column in declared]
+        # A file whose layout the reader's sniffer cannot determine - a flat file
+        # with a prose header or fixed columns - is read as one text column of the
+        # declared shape, so a relation can state its fields itself.
+        if str(payload.get("auto_detect", "")).strip().lower() in {"false", "0", "no"}:
+            spec = ", ".join(f"'{column}': 'VARCHAR'" for column in columns)
+            options += f", auto_detect = false, columns = {{{spec}}}"
+        if str(payload.get("ignore_errors", "")).strip().lower() in {"true", "1", "yes"}:
+            options += ", ignore_errors = true"
         has_header = str(payload.get("header", "")).strip().lower() not in {
             "false",
             "0",
@@ -161,10 +175,6 @@ class HeaderedTextExecutor:
             f"header = {str(has_header).lower()}{skipping}{options})"
         )
 
-        declared = payload["columns"]
-        if not isinstance(declared, list):
-            raise ValueError("a headered-text step requires a column list")
-        columns = [str(column) for column in declared]
         described = list(
             relations.query(f"DESCRIBE SELECT * FROM {scan}").fetchall()
         )

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "4b693461"
+ ],
+ "code": "B-86",
+ "created_time": "2026-12-02T16:49:27.733821Z",
+ "description": {
+  "message": "Extended the headered-text decoder with the auto_detect=false and ignore_errors options so a file whose dialect the sniffer cannot resolve is read as one declared text column; added the Humsavar asset and humsavar_lines source relation, the humsavar_variants derived relation (six fields by position via regex capture), its annotation node and HAS_ANNOTATION bindings (keyed by protein, variant identifier and class), the protein side in annotation_molecules and a symbol-to-accession identity stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 79 source relations, 199 derived relations, 79 bindings; ekatlas run 7,023,025 nodes / 5,304,171 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +84,033; identity links 669,364 -> 669,493."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3011d468",
+ "references": [],
+ "subject": "the fixed-column flat file and the variants it states",
+ "title": "Extended the headered-text decoder with the auto_detect=false and ignore_errors options so a file whose dialect the sniffer cannot resolve is read as one declared text column; added the Humsavar asset and humsavar_lines source relation, the humsavar_variants derived relation (six fields by position via regex capture), its annotation node and HAS_ANNOTATION bindings (keyed by protein, variant identifier and class), the protein side in annotation_molecules and a symbol-to-accession identity stage. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 79 source relations, 199 derived relations, 79 bindings; ekatlas run 7,023,025 nodes / 5,304,171 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +84,033; identity links 669,364 -> 669,493."
+}

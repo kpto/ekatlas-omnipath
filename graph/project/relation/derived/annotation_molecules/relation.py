@@ -21,6 +21,7 @@ from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.annotation_molecules._genes import (
     AnnotatedGeneRows,
+    HumsavarProteinRows,
     IptmnetProteinRows,
 )
 
@@ -32,8 +33,10 @@ class AnnotationMoleculeKey(Shape):
 
 # The side stages publish the same fields with the same types, so their rows
 # stack; the cast states that shared read contract.
-sides = AnnotatedGeneRows.row_source().union(
-    cast(RowSource[AnnotatedGeneRows], IptmnetProteinRows.row_source())
+sides = (
+    AnnotatedGeneRows.row_source()
+    .union(cast(RowSource[AnnotatedGeneRows], IptmnetProteinRows.row_source()))
+    .union(cast(RowSource[AnnotatedGeneRows], HumsavarProteinRows.row_source()))
 )
 
 molecules = sides.group_by(

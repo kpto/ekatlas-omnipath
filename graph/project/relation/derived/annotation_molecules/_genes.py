@@ -10,11 +10,15 @@ from ekatlas import (
 )
 
 from project.relation.source.disgenet.gene_disease import DisgenetAssociations
+from project.relation.derived.humsavar_variants.relation import (
+    HumsavarVariants,
+)
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 
 
 associations = DisgenetAssociations.row_source()
 sites = IptmnetSites.row_source()
+variants = HumsavarVariants.row_source()
 
 
 class AnnotatedGeneRows(Stage(associations)):
@@ -65,6 +69,27 @@ class IptmnetProteinRows(Stage(sites)):
     symbol = computed_field(
         value_expression("UNIPROT:").append(
             sites.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class HumsavarProteinRows(Stage(variants)):
+    options = StageOptions(
+        name="humsavar_protein_rows",
+        definition=Definition(
+            grain="one row per variant",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        variants.shape.ft_id, meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            variants.shape.accession
         ),
         meaning=Omitted,
     )

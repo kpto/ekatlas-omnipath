@@ -21,6 +21,7 @@ from project.relation.derived.molecule_identity._links import (
     ActionSymbolToAccessionRows,
     AdhesomeGeneToSymbolRows,
     AdhesomeSymbolToAccessionRows,
+    HumsavarSymbolToAccessionRows,
     EntrezToSymbolRows,
     BindingDbPolymerToAccessionRows,
     ChemblTargetToAccessionRows,
@@ -59,6 +60,12 @@ links = (
         cast(
             RowSource[EntrezToSymbolRows],
             AdhesomeSymbolToAccessionRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[EntrezToSymbolRows],
+            HumsavarSymbolToAccessionRows.row_source(),
         )
     )
     .union(
