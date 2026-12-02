@@ -15,12 +15,24 @@ from project.relation.derived.humsavar_variants.relation import (
 )
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_ub.sites import PsiteUbiquitinationSites
+from project.relation.source.psite_ac.sites import AcetylationSiteRows
+from project.relation.source.psite_me.sites import MethylationSiteRows
+from project.relation.source.psite_sm.sites import SumoylationSiteRows
+from project.relation.source.psite_gl.sites import GlcnacSiteRows
+from project.relation.source.psite_ga.sites import GalnacSiteRows
+from project.relation.source.psite_p.sites import PhosphorylationSiteRows
 
 
 associations = DisgenetAssociations.row_source()
 sites = IptmnetSites.row_source()
 variants = HumsavarVariants.row_source()
 sites_ub = PsiteUbiquitinationSites.row_source()
+sites_psite_ac = AcetylationSiteRows.row_source()
+sites_psite_me = MethylationSiteRows.row_source()
+sites_psite_sm = SumoylationSiteRows.row_source()
+sites_psite_gl = GlcnacSiteRows.row_source()
+sites_psite_ga = GalnacSiteRows.row_source()
+sites_psite_p = PhosphorylationSiteRows.row_source()
 
 
 class AnnotatedGeneRows(Stage(associations)):
@@ -117,3 +129,135 @@ class PsiteUbiquitinationProteinRows(Stage(sites_ub)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class AcetylationSiteProteinRows(Stage(sites_psite_ac)):
+    options = StageOptions(
+        name="psite_ac_protein_rows",
+        definition=Definition(
+            grain="one row per site",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        sites_psite_ac.shape.site_grp_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            sites_psite_ac.shape.acc_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+
+class MethylationSiteProteinRows(Stage(sites_psite_me)):
+    options = StageOptions(
+        name="psite_me_protein_rows",
+        definition=Definition(
+            grain="one row per site",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        sites_psite_me.shape.site_grp_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            sites_psite_me.shape.acc_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+
+class SumoylationSiteProteinRows(Stage(sites_psite_sm)):
+    options = StageOptions(
+        name="psite_sm_protein_rows",
+        definition=Definition(
+            grain="one row per site",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        sites_psite_sm.shape.site_grp_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            sites_psite_sm.shape.acc_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+
+class GlcnacSiteProteinRows(Stage(sites_psite_gl)):
+    options = StageOptions(
+        name="psite_gl_protein_rows",
+        definition=Definition(
+            grain="one row per site",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        sites_psite_gl.shape.site_grp_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            sites_psite_gl.shape.acc_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+
+class GalnacSiteProteinRows(Stage(sites_psite_ga)):
+    options = StageOptions(
+        name="psite_ga_protein_rows",
+        definition=Definition(
+            grain="one row per site",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        sites_psite_ga.shape.site_grp_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            sites_psite_ga.shape.acc_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+
+class PhosphorylationSiteProteinRows(Stage(sites_psite_p)):
+    options = StageOptions(
+        name="psite_p_protein_rows",
+        definition=Definition(
+            grain="one row per site",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        sites_psite_p.shape.site_grp_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            sites_psite_p.shape.acc_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+

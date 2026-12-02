@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "e769eec1"
+ ],
+ "code": "B-88",
+ "created_time": "2026-12-02T17:06:09.159560Z",
+ "description": {
+  "message": "Added six site-dataset slices (psite_ac, psite_me, psite_sm, psite_gl, psite_ga, psite_p) on the psite_ub template: asset, source relation, annotation node binding, HAS_ANNOTATION binding and a protein side in annotation_molecules. Withdrew psite_reg, whose file states a different head and which the reader cannot sniff. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 86 source relations, 206 derived relations, 93 bindings; ekatlas run 7,412,185 nodes / 5,692,040 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "84bdde61",
+ "references": [],
+ "subject": "six modification-site datasets",
+ "title": "Added six site-dataset slices (psite_ac, psite_me, psite_sm, psite_gl, psite_ga, psite_p) on the psite_ub template: asset, source relation, annotation node binding, HAS_ANNOTATION binding and a protein side in annotation_molecules. Withdrew psite_reg, whose file states a different head and which the reader cannot sniff. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 86 source relations, 206 derived relations, 93 bindings; ekatlas run 7,412,185 nodes / 5,692,040 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges."
+}

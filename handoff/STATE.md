@@ -1,17 +1,26 @@
-HANDOFF STATE (after B-87)
+HANDOFF STATE (after B-88)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
-Build: cd graph && uv run ekatlas run --project project (~2-3.5 min).
+Build: cd graph && uv run ekatlas run --project project (~2.5-3.5 min).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~2.5 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change: cd graph && uv sync --reinstall-package ekatlas.
-OmniPath exports are not kept; re-fetch (URLs below) then run:
-  uv run python graph/scripts/omnipath_differential.py graph/build/graph.jsonl <export>
-  https://omnipathdb.org/interactions?datasets=omnipath&genesymbols=1&fields=sources,references,curation_effort&format=tsv
-  https://omnipathdb.org/enzsub?genesymbols=1&fields=sources,references&format=tsv
+OmniPath exports are not kept; re-fetch and run graph/scripts/omnipath_differential.py (URLs in B-86's note below).
 
-CURRENT BUILD: 7,121,116 nodes / 5,401,963 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (80), Derived relations (200), Bindings (81).
+CURRENT BUILD: 7,412,185 nodes / 5,692,040 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (86), Derived relations (206), Bindings (93).
 Predicates 15; record kinds 7. Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+
+B-88 (last turn): six modification-site datasets on the psite_ub template.
+- psite_ac 22,883 + psite_me 16,400 + psite_sm 8,435 + psite_gl 459 + psite_ga 2,112 + psite_p 239,788
+  = 290,077 new annotations; all PSITE annotations 387,869. Source relations 80 -> 86.
+- Each is an ANNOTATION (no enzyme in the file, so no modification edge).
+- psite_reg was generated then WITHDRAWN: its file states a different head (PROT_TYPE, GENE_ID) and the
+  reader cannot sniff its dialect. No asset or relation remains; recorded in the evaluation.
+- Ledger: proposal P-86, revision B-88, evaluation.
+- NEXT BREADTH: other same-shape families left are mostly two-file resources; the biggest unread
+  decodable blocks now are proteomemap (expression matrix, needs an unpivot), the ontologies
+  chebi/go (large OBO files, the obo decoder exists), and the interaction sources needing
+  identifier handling (SIGNOR block, ~51k pairs).
 
 B-87 (last turn): the ubiquitination-site dataset.
 - asset/psite_ub.py (tab-delimited under a version line and header block, skip 3, human scope;

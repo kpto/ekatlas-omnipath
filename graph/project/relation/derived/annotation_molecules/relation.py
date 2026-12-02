@@ -24,6 +24,12 @@ from project.relation.derived.annotation_molecules._genes import (
     HumsavarProteinRows,
     IptmnetProteinRows,
     PsiteUbiquitinationProteinRows,
+    AcetylationSiteProteinRows,
+    MethylationSiteProteinRows,
+    SumoylationSiteProteinRows,
+    GlcnacSiteProteinRows,
+    GalnacSiteProteinRows,
+    PhosphorylationSiteProteinRows,
 )
 
 
@@ -42,6 +48,42 @@ sides = (
         cast(
             RowSource[AnnotatedGeneRows],
             PsiteUbiquitinationProteinRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[AnnotatedGeneRows],
+            AcetylationSiteProteinRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[AnnotatedGeneRows],
+            MethylationSiteProteinRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[AnnotatedGeneRows],
+            SumoylationSiteProteinRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[AnnotatedGeneRows],
+            GlcnacSiteProteinRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[AnnotatedGeneRows],
+            GalnacSiteProteinRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[AnnotatedGeneRows],
+            PhosphorylationSiteProteinRows.row_source(),
         )
     )
 )
