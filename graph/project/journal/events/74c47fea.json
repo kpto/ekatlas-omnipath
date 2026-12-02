@@ -1,0 +1,68 @@
+{
+ "code": "EV-70",
+ "created_time": "2026-12-02T15:49:35.871901Z",
+ "evaluated_revision": "1ceaeca7",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "74c47fea",
+ "references": [],
+ "result": {
+  "breadth": "75 of 199 available sources",
+  "correction": "earlier evaluations reported 0 duplicate keys; that count covered nodes only, and edges held 1,424",
+  "differential": {
+   "enzsub_symbol_triples": "14,993 of 40,746 (36.8%)",
+   "interactions_symbol_any_relation": "25,491 shared of 83,952 (30.4%)",
+   "note": "this source states drug-target claims, which neither differential axis covers"
+  },
+  "duplicate_edge_keys": {
+   "after": 0,
+   "before": 1424,
+   "detail": "1,422 innatedb interactions across detection methods (26 of them also across interaction types) and 2 microRNA pairs across opposite effects"
+  },
+  "edges": 5210475,
+  "gtp": {
+   "distinct_pairs": 17822,
+   "edges": 17935,
+   "human_with_accession": 19618,
+   "ligands": 9720,
+   "rows": 24968,
+   "types": {
+    "Activator": 523,
+    "Agonist": 5481,
+    "Allosteric modulator": 764,
+    "Antagonist": 3799,
+    "Channel blocker": 766,
+    "Inhibitor": 7473
+   }
+  },
+  "molecules": {
+   "GTOP": {
+    "after": 9720,
+    "before": 0
+   },
+   "UNIPROT": {
+    "after": 379549,
+    "before": 379128
+   }
+  },
+  "nodes": 6938946,
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 75,
+  "targets_edges": {
+   "after": 115851,
+   "before": 97916,
+   "gtp": 17935
+  },
+  "tests": "the endpoint-connectivity assertion was already present (tests/test_project.py); added node-key and edge-key uniqueness alongside it, so F-35 and F-36 are both refused by the suite"
+ },
+ "subject": "B-82",
+ "title": "A pharmacology interaction set, and the 1,424 edges that shared a key"
+}

@@ -1,0 +1,19 @@
+{
+ "code": "F-36",
+ "created_time": "2026-12-02T15:49:25.200210Z",
+ "event_type": "finding.created",
+ "evidence": "1,422 innatedb interactions shared a key across different detection methods (and 26 of those also across different interaction types); 2 mirdeathdb pairs shared a key across opposite effects. Keys now name the detection method, the interaction type and the reported effect as well (B-82). A test assertion now fails the build when two records share a key.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "9ff17f8d",
+ "metric": "1,424 duplicate edge keys -> 0",
+ "observation": "A record's key is what a consumer stores it under, so two records behind one key are one record whose content is chosen arbitrarily. The published graph held 1,424 such edges and no gate objected: every earlier count of 'duplicate keys' had counted nodes only. The worst case was a microRNA pair reported both as up and as down in one publication: the two opposing claims shared a key.",
+ "references": [],
+ "subject": "F-36",
+ "title": "Two records shared a key and the keys hid it: 1,424 edges with differing content"
+}

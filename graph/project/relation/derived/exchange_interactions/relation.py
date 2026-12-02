@@ -75,7 +75,8 @@ class ExchangeInteractions(DerivedRelation(term_rows)):
     interaction_detection_method = computed_field(
         term_rows.shape.interaction_detection_method,
         definition=FieldDefinition(
-            "The detection method as the source writes it, with its label."
+            "The detection method as the source writes it, with its label.",
+            null_meaning="The record states no method.",
         ),
         meaning=Omitted,
     )

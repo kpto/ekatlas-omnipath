@@ -13,10 +13,12 @@ from project.relation.source.dgidb.interactions import DgidbInteractions
 from project.relation.source.drugcentral.interactions import (
     DrugCentralInteractions,
 )
+from project.relation.source.gtp.interactions import GtpInteractions
 
 
 interactions = DgidbInteractions.row_source()
 drug_targets = DrugCentralInteractions.row_source()
+ligand_targets = GtpInteractions.row_source()
 
 
 class GeneSideRows(Stage(interactions)):
@@ -127,6 +129,58 @@ class DrugCentralTargetRows(Stage(drug_targets)):
     symbol = computed_field(
         value_expression("UNIPROT:").append(
             drug_targets.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class GtpLigandRows(Stage(ligand_targets)):
+    options = StageOptions(
+        name="gtp_ligand_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the ligand",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        ligand_targets.shape.ligand_id.alter_rows().drop_null()
+        .append("::")
+        .append(ligand_targets.shape.target_uniprot_id.alter_rows().drop_null())
+        .append("::")
+        .append(ligand_targets.shape.type.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("GTOP:").append(
+            ligand_targets.shape.ligand_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("GTOP"), meaning=Omitted)
+
+
+class GtpTargetRows(Stage(ligand_targets)):
+    options = StageOptions(
+        name="gtp_target_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the target",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        ligand_targets.shape.ligand_id.alter_rows().drop_null()
+        .append("::")
+        .append(ligand_targets.shape.target_uniprot_id.alter_rows().drop_null())
+        .append("::")
+        .append(ligand_targets.shape.type.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            ligand_targets.shape.target_uniprot_id.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

@@ -84,7 +84,11 @@ exchange_interacts_with_binding = edge_binding(
         .append("::INTERACTS_WITH::")
         .append(row.unique_identifier_b.alter_rows().drop_null())
         .append("::")
-        .append(row.pmid.alter_rows().drop_null()),
+        .append(row.pmid.alter_rows().drop_null())
+        .append("::")
+        .append(row.interaction_detection_method.default_to(""))
+        .append("::")
+        .append(row.interaction_type.default_to("")),
         source_build_key=row.unique_identifier_a.alter_rows().drop_null(),
         target_build_key=row.unique_identifier_b.alter_rows().drop_null(),
         properties=InteractsWithEdge(
@@ -104,7 +108,9 @@ exchange_interacts_with_binding = edge_binding(
                 "the link between two molecules the resource records as physically "
                 "interacting, and names the vocabulary term of the detection method: "
                 "each row supplies one edge, keyed by the resource's two participant "
-                "identifiers and the publication, covering every record it states and "
+                "identifiers, the publication, the detection method and the "
+                "interaction type, covering every "
+                "record it states and "
                 "carrying the detection method, the interaction type, the throughput "
                 "the format does not state, and the reference.",
                 limitations=(

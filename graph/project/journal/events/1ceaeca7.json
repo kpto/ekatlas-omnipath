@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "0906664c"
+ ],
+ "code": "B-82",
+ "created_time": "2026-12-02T15:49:30.986673Z",
+ "description": {
+  "message": "Added the Gtp asset and gtp_interactions relation (version line skipped, all_varchar, human targets with an accession) and the gtp_targets binding, and two molecule sides in target_molecules; extended the InnateDB interaction key with its detection method and interaction type and the microRNA key with its reported effect; and added node-key and edge-key uniqueness assertions to the test suite alongside the existing endpoint-connectivity assertion. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 75 source relations, 187 derived relations, 74 bindings; ekatlas run 6,938,946 nodes / 5,210,475 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; TARGETS +17,935 (GTOP ligands +9,720)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "1ceaeca7",
+ "references": [],
+ "subject": "the pharmacology interactions and the key fixes",
+ "title": "Added the Gtp asset and gtp_interactions relation (version line skipped, all_varchar, human targets with an accession) and the gtp_targets binding, and two molecule sides in target_molecules; extended the InnateDB interaction key with its detection method and interaction type and the microRNA key with its reported effect; and added node-key and edge-key uniqueness assertions to the test suite alongside the existing endpoint-connectivity assertion. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 75 source relations, 187 derived relations, 74 bindings; ekatlas run 6,938,946 nodes / 5,210,475 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; TARGETS +17,935 (GTOP ligands +9,720)."
+}

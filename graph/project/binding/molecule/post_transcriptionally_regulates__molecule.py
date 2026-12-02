@@ -29,7 +29,9 @@ post_transcriptional_binding = edge_binding(
         .append("::POST_TRANSCRIPTIONALLY_REGULATES::")
         .append(row.gene_symbol.alter_rows().drop_null())
         .append("::")
-        .append(row.pmid.alter_rows().drop_null()),
+        .append(row.pmid.alter_rows().drop_null())
+        .append("::")
+        .append(row.action_mode.default_to("")),
         source_build_key=value_expression("MIRNA:").append(
             row.mirna_symbol.alter_rows().drop_null()
         ),
@@ -48,7 +50,8 @@ post_transcriptional_binding = edge_binding(
                 "The microrna_targets relation fulfils the "
                 "POST_TRANSCRIPTIONALLY_REGULATES use as the link from a microRNA to a "
                 "molecule it is reported to act on: each row supplies one edge, keyed "
-                "by the microRNA, the target and the reference, covering every pair in "
+                "by the microRNA, the target, the reference and the reported effect, "
+                "covering every pair in "
                 "the organisms the scope names and carrying the reported effect and "
                 "the reference.",
                 limitations=(

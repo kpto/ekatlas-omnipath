@@ -24,6 +24,8 @@ from project.relation.derived.target_molecules._sides import (
     DrugCentralTargetRows,
     DrugSideRows,
     GeneSideRows,
+    GtpLigandRows,
+    GtpTargetRows,
 )
 
 
@@ -39,6 +41,8 @@ sides = (
     .union(cast(RowSource[GeneSideRows], DrugSideRows.row_source()))
     .union(cast(RowSource[GeneSideRows], DrugCentralDrugRows.row_source()))
     .union(cast(RowSource[GeneSideRows], DrugCentralTargetRows.row_source()))
+    .union(cast(RowSource[GeneSideRows], GtpLigandRows.row_source()))
+    .union(cast(RowSource[GeneSideRows], GtpTargetRows.row_source()))
 )
 
 molecules = sides.group_by(

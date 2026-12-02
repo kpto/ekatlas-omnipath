@@ -1,0 +1,19 @@
+{
+ "based_revision": "1b89220c",
+ "change": null,
+ "code": "P-80",
+ "created_time": "2026-12-02T15:49:28.234217Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "0906664c",
+ "rationale": "One catalogue resource records, for each ligand and human target, what kind of action the literature or an assay reports. It is a plain table with a version line where a header would be, so reading it is one asset and one binding into the target layer, with the ligand and the protein joining the molecule layer. While adding the endpoint assertion requested after the orphan defect, checking the same graph for duplicate keys found 1,424 edges whose key was shared by records with different content, including a pair reported both as up and as down; the keys now name what distinguishes them, and the tests refuse a build where two records share a key.",
+ "references": [],
+ "subject": "the gtp source and the duplicate-key assertions the tests gained",
+ "title": "Read a pharmacology interaction set, and make the build refuse two records behind one key"
+}

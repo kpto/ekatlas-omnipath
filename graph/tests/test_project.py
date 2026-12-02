@@ -57,6 +57,16 @@ def test_the_graph_builds_and_publishes_a_connected_graph(tmp_path) -> None:
     }
     assert endpoints <= nodes, "an edge names a molecule the graph does not publish"
 
+    # Two records may not share a key: a key is what a consumer stores a record
+    # under, so two records behind one key are one record with a choice of
+    # content. F-35 showed orphans passing every gate; this shows duplicates.
+    assert len(nodes) == sum(
+        1 for record in records if record["kind"] == "node"
+    ), "two node records share a build key"
+    assert len({edge["build_key"] for edge in edges}) == len(edges), (
+        "two edge records share a build key"
+    )
+
     # A row that states a vocabulary identifier must reach the term record that
     # defines it, or the identifier is a bare string the graph cannot interpret.
     published_terms = {
