@@ -25,3 +25,4 @@ class ExpressionMemberRows(Stage(rows)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+

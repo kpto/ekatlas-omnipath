@@ -1,0 +1,19 @@
+{
+ "based_revision": "5ab692c6",
+ "change": null,
+ "code": "P-88",
+ "created_time": "2026-12-02T17:39:56.282281Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "7df11eb7",
+ "rationale": "The resource states protein abundance as a matrix: one row per protein and one column per tissue, which is one claim per cell and not one claim per row. A relation turns each column into rows, so the graph states thirty tissues per protein in the shape the expression layer already uses, and the protein joins the molecule layer. Reading it exposed a decoder rule the project's own reader did not know: the framework states a declared column name under a different normalisation from the one the decoder applies, which made two columns of this file unaddressable and no declaration could fix.",
+ "references": [],
+ "subject": "the proteomemap source, its column-to-row relation and the decoder rule it exposed",
+ "title": "Read the protein abundance matrix as forty sortable claims per protein"
+}

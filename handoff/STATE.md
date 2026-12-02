@@ -1,24 +1,26 @@
-HANDOFF STATE (after B-90, ledger-only: no build change)
+HANDOFF STATE (after B-90)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
-Build: cd graph && uv run ekatlas run --project project (~3-4 min).
-Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~2.5 min); ekatlas check --project project.
+Build: cd graph && uv run ekatlas run --project project (~4 min now; clear /tmp/ekatlas-decode-* when /tmp fills).
+Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change: cd graph && uv sync --reinstall-package ekatlas.
+If a source's declared fields look stale, delete graph/build/workflow_plan.json and graph/build/build_report.json: the plan is on disk.
 
-CURRENT BUILD (unchanged from B-89): 7,631,306 nodes / 5,692,040 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (87), Derived relations (206), Bindings (94).
+CURRENT BUILD: 8,563,042 nodes / 6,593,720 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (88), Derived relations (238), Bindings (96).
 Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
 
-B-90 (last turn): quantified the SIGNOR block instead of adding a source.
-- sources/go is ALREADY read (the go_ontology asset reads url__go.obo), so it is not a candidate.
-- SIGNOR: export states 65,170 accession pairs, graph shares 14,519; of the 50,943 missing,
-  48,445 have ONE SIDE THAT IS NOT A PROTEIN ACCESSION in the graph. The graph already reads the whole
-  SIGNOR file (43,972 actions). So the block is a ligand-type / identifier-mapping matter, NOT an
-  unread file; no new asset closes it. Finding + evaluation recorded.
-- NEXT, with reasons: (a) `proteomemap` needs a wide-matrix unpivot (check whether the framework has an
-  unpivot RowSource operation before attempting); (b) `go` is done; (c) to move the differential at all,
-  the work is identifier/complex handling in the comparison space — a modelling change, to be taken
-  deliberately, not a breadth item.
+B-90 (last turn): the proteomemap protein abundance matrix.
+- asset/proteomemap.py + proteomemap_expression (30 tissue columns) + proteomemap_abundances
+  (a stage per column, unioned: one claim per protein and tissue) + annotation + HAS_EXPRESSION
+  bindings + proteomemap_molecules. 30,057 proteins x 30 tissues -> 901,680 annotations.
+- F-42: the framework states a declared column name separating letter and digit runs (CD4 Cells ->
+  cd_4_cells) while the decoder dropped separators (cd4_cells), so two columns were unaddressable by
+  any declaration. The decoder now resolves a declared name under both rules.
+- Ledger: proposal P-88, revision B-90, evaluation, finding F-42.
+- NEXT: the same wide-matrix pattern recurs (bigg, refmet, swisslipids are matrices of chemistry);
+  otherwise the remaining candidate list is the SIGNOR identifier handling (F-41 says no file closes
+  it) and the sources whose files need a decoder the project does not have.
 
 B-89 (last turn): the ChEBI chemical vocabulary.
 - modules/obo.py now decompresses gzip/bzip2/xz before reading term stanzas (it read plain text only,

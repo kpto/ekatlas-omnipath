@@ -52,6 +52,27 @@ def normalised(name: str) -> str:
     return "".join(runs).strip("_")
 
 
+def boundary_normalised(name: str) -> str:
+    """The same name with a separator where a letter meets a digit.
+
+    A header such as ``CD4 Cells`` becomes ``cd4_cells`` under the rule above and
+    ``cd_4_cells`` under a rule that separates the letter and digit runs; the
+    framework states a declared field's name under the second rule, so a decoder
+    that only knows the first cannot address such a column (F-42).
+    """
+    runs: list[str] = []
+    previous = ""
+    for character in name:
+        if character.isalnum():
+            if previous and previous[-1].isdigit() != character.isdigit():
+                runs.append("_")
+            runs.append(character.lower())
+        elif runs and runs[-1] != "_":
+            runs.append("_")
+        previous = character
+    return "".join(runs).strip("_")
+
+
 class HeaderedTextPlanner:
     """Plan one source step for each headered-text table the graph reads."""
 
@@ -180,6 +201,9 @@ class HeaderedTextExecutor:
         )
         if has_header:
             by_name = {normalised(str(row[0])): str(row[0]) for row in described}
+            # A declared name may be stated under either rule.
+            for row in described:
+                by_name.setdefault(boundary_normalised(str(row[0])), str(row[0]))
             picked = {column: by_name.get(column) for column in columns}
         else:
             positional = [str(row[0]) for row in described]

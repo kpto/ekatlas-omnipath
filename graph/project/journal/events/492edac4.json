@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "7df11eb7"
+ ],
+ "code": "B-90",
+ "created_time": "2026-12-02T17:39:56.631818Z",
+ "description": {
+  "message": "Added the ProteomeMap asset and proteomemap_expression relation (30 tissue columns declared), the proteomemap_abundances derived relation turning each column into a protein-tissue row, its annotation node and HAS_EXPRESSION bindings and the proteomemap_molecules relation; and made the delimited decoder resolve a declared column name under both the separator rule and the letter-digit boundary rule. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 88 source relations, 238 derived relations, 96 bindings; ekatlas run 8,563,042 nodes / 6,593,720 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +901,680 (30 tissues over 30,057 proteins)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "492edac4",
+ "references": [],
+ "subject": "the protein abundance matrix",
+ "title": "Added the ProteomeMap asset and proteomemap_expression relation (30 tissue columns declared), the proteomemap_abundances derived relation turning each column into a protein-tissue row, its annotation node and HAS_EXPRESSION bindings and the proteomemap_molecules relation; and made the delimited decoder resolve a declared column name under both the separator rule and the letter-digit boundary rule. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 88 source relations, 238 derived relations, 96 bindings; ekatlas run 8,563,042 nodes / 6,593,720 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; annotations +901,680 (30 tissues over 30,057 proteins)."
+}

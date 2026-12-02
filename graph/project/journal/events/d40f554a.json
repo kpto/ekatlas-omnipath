@@ -1,0 +1,19 @@
+{
+ "code": "F-42",
+ "created_time": "2026-12-02T17:39:49.286364Z",
+ "event_type": "finding.created",
+ "evidence": "proteomemap states 'CD4 Cells' and 'CD8 Cells'; the plan asked for 'cd_4_cells' and the decoder looked for 'cd4_cells', so the source failed with 'no column for the declared field(s)' while the file plainly states them. Adding a second resolution key fixed it (B-91, F-42).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "d40f554a",
+ "metric": "2 of 32 columns unaddressable before; 0 after",
+ "observation": "A header such as 'CD4 Cells' becomes 'cd4_cells' under the decoder's rule, which drops separators, and 'cd_4_cells' under the framework's rule, which separates a letter run from a digit run. The framework states a declared field's name under the second rule, so the decoder looked for a column that its own rule never produces: the column was unaddressable and no declaration could fix it. The decoder now resolves a declared name under both rules, which leaves every existing name working and makes such columns reachable.",
+ "references": [],
+ "subject": "F-42",
+ "title": "The declared name of a column is stated under a rule the decoder must also know"
+}
