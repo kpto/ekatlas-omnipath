@@ -1,0 +1,40 @@
+{
+ "code": "EV-92",
+ "created_time": "2026-12-02T20:18:07.111784Z",
+ "evaluated_revision": "ee155162",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "7a4b5fd5",
+ "references": [],
+ "result": {
+  "binary_lines": 531371,
+  "breadth": "100 of 199 available sources",
+  "deduplication": "the same pair may be restated on several lines; the graph keeps one row per pair and first reference",
+  "differential": {
+   "enzsub_symbol_residue_triples": "14,993/40,746 (36.8%), unchanged",
+   "interactions_accession_any_relation": "19,628/84,556 (23.2%), unchanged: the graph reads the gene-name column and not the parallel accession columns",
+   "interactions_accession_expanded": "23,353/60,681 (38.5%)",
+   "interactions_symbol_consensus_only": "20,613/83,952 (24.6%), unchanged: the consensus reads only the sources it names, not this one",
+   "interactions_symbol_expanded": "39,018/60,031 (65.0%) before -> 39,179/60,031 (65.3%) after",
+   "interactions_symbol_pairs_any_relation": "25,637/83,952 (30.5%) before -> 25,740/83,952 (30.7%) after"
+  },
+  "edges": 7448657,
+  "layer": "physical interaction between two molecules: a layer the differential measures, and the first source in six revisions to move it",
+  "nodes": 8896295,
+  "note": "527,652 edges moved the distinct symbol-pair count by about 73,000, because the resource aggregates databases the graph already reads and most of its pairs restate pairs already carried; the small shared increase is the pairs the export states that the graph now also covers",
+  "record_kinds": 7,
+  "rows_read": 554470,
+  "scope": "the lines whose gene-name list names exactly two participants and whose names are symbol-shaped; a sentence, a fusion name and a variant label are not read, and the file states 12 such values and 64 fields with a space",
+  "source": "cpdb, an aggregation of interaction databases (version 35), 554,470 interaction lines",
+  "source_relations": 100
+ },
+ "subject": "B-102",
+ "title": "The interaction aggregation resource: 527,652 edges, and the differential's first movement in six revisions"
+}

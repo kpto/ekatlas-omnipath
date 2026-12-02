@@ -1,0 +1,19 @@
+{
+ "code": "F-48",
+ "created_time": "2026-12-02T20:18:06.055798Z",
+ "event_type": "finding.created",
+ "evidence": "asset/cpdb.py where used 'genenames NOT LIKE ...'; the build failed naming the candidate interaction_participants_genename; after the change the build succeeded (B-102, 527,652 edges).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "d607fa23",
+ "metric": "one build cycle; trap 4 of the handoff refined",
+ "observation": "The cpdb field is declared with the attribute genenames and the column name interaction_participants_genename (the file's own header, normalised). The asset's row predicate used the attribute name and the build refused it with 'Referenced column genenames not found; Candidate bindings: interaction_participants_genename'. The predicate runs over the selected projection, so it must name the column the declaration selects, which is the field's name, not its attribute.",
+ "references": [],
+ "subject": "F-48",
+ "title": "A row predicate names the declared column, not the field's Python attribute"
+}

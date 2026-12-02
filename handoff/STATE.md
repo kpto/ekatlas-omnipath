@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-101)
+HANDOFF STATE (after B-102)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -14,7 +14,9 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
      relation does not publish  [met 4 times]
   3. declared field names must equal the reader's normalisation of the file's header, or the file's
      positional order; the error lists what the source actually exposes  [met 3 times]
-  4. a declared row predicate must name a DECLARED field, not the file's header  [met 2 times]
+  4. a declared row predicate must name the DECLARED COLUMN (the field's `name`, i.e. the source
+     column), not the field's Python attribute: a field with attr `genenames` and name
+     `interaction_participants_genename` needs the predicate to say the NAME  [met 3 times, F-48]
   5. scan options: ragged rows and undecodable bytes need strict_mode=false + null_padding=true and/or
      ignore_errors=true; BUT null_padding conflicts with the parallel scanner when the file QUOTES
      NEWLINES (drop null_padding, do not disable the reader)  [the F-21 class, met 5 times]
@@ -27,14 +29,17 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
   8. a stale plan looks like a source defect: delete graph/build/workflow_plan.json + build_report.json
   9. `ekatlas evaluation run --result` refuses a NESTED json object ("Extra data"): flatten it
 
-CURRENT BUILD: 8,895,898 nodes / 6,921,005 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (99), Derived relations (270), Bindings (107).
+CURRENT BUILD: 8,896,295 nodes / 7,448,657 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (100), Derived relations (273), Bindings (108).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47): interactions symbol pairs any
-relation 25,637/83,952 (30.5%); consensus only 20,613/83,952 (24.6%); symbol complexes expanded
-39,018/60,031 (65.0%); accession pairs any relation 19,628/84,556 (23.2%); accession expanded
+relation 25,740/83,952 (30.7%); consensus only 20,613/83,952 (24.6%); symbol complexes expanded
+39,179/60,031 (65.3%); accession pairs any relation 19,628/84,556 (23.2%); accession expanded
 23,353/60,681 (38.5%); enzsub symbol residue triples 14,993/40,746 (36.8%). CAVEAT: the as-stated
 readings and every shared NUMERATOR are stable across fetches, but the expanded export DENOMINATORS
 move with the export (F-47), so expanded percentages are not comparable across fetches.
+WHICH LAYER FEEDS WHICH READING: the "consensus" reading counts only the sources the consensus names,
+so a new source contributes to "any relation" and not to "consensus" until it is added there. Only
+accession-keyed edges move the accession reading; a symbol-keyed source moves only the symbol reading.
 
 DECODER INVENTORY (modules/): headered-text (glob/zip/tar members, positional, scan options, where,
 qualify, auto_detect), mitab, xlsx, obo (gz/bz2/xz), rdata, xml_attributes, sqlite_query, gmt, fasta.
@@ -45,7 +50,16 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-101 (last turn): netpath_psimi, the NetPath PSI-MI export -> 2,114 physical-interaction edges.
+B-102 (last turn): cpdb, the interaction aggregation resource -> 527,652 physical-interaction edges.
+- asset/cpdb.py (skip the free-text comment line; a symbol-shaped scope over the gene-name column) +
+  the cpdb_pairs source relation + the cpdb_interactions derived relation that splits the packed
+  gene-name list and keeps exactly-two lines + the cpdb_interacts_with binding + two molecule sides.
+- 554,470 lines, 531,371 binary, 527,652 edges after dedup. The differential moved for the first time
+  in six revisions: symbol pairs 30.5% -> 30.7%, symbol expanded 65.0% -> 65.3%.
+- F-48: a row predicate must name the declared column, not the field's Python attribute.
+- Ledger: finding F-48, proposal P-100, revision B-102, evaluation.
+
+B-101: netpath_psimi, the NetPath PSI-MI export -> 2,114 physical-interaction edges.
 - The four decoder capabilities above, added to modules/xml_attributes.py.
 - asset/netpath_psimi_interactors.py and asset/netpath_psimi_interactions.py over the one archive;
   the netpath_interactor_rows and netpath_interaction_rows source relations; the netpath_interactions
@@ -87,9 +101,12 @@ not hold - islands, not links); uniprot_pdb (entry-level PDB keys vs the graph's
 unichem (shipped pair src1<->src22 useless here); pmidb (E. coli).
 
 NEXT CANDIDATES (all materially different work, not template copies):
+- To move the ACCESSION reading, add a source keyed by accession (or read cpdb's uniprot columns): the
+  graph's accession pairs sit at 23.2% and no symbol-keyed source can change that.
+- mppi (PSI-MI level 1 XML, small) is a further interaction source the extended xml decoder may read.
 - The wide chemistry matrices (refmet already read; swisslipids, lipidmaps remain) and other OBO
   vocabularies (go is now readable with the same decoder).
 - cpad (4,710 rows: Regulator/Regulator_Type/Pathway/KEGG_ID/Regulation_Type/Outcome; needs a home,
   since the graph has no pathway-modulation edge).
-- The remaining unread catalogue sources (99 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (100 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread.

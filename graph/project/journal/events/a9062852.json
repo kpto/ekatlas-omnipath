@@ -1,0 +1,19 @@
+{
+ "based_revision": "cf75fca6",
+ "change": null,
+ "code": "P-100",
+ "created_time": "2026-12-02T20:18:06.407730Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "a9062852",
+ "rationale": "The resource lists one interaction per line and packs each participant column as a comma list, so a line states a group. The graph reads the gene-name column, splits it, and keeps the lines that name exactly two participants: a first member, a remainder, and no member after the remainder. The pairs are keyed by gene name, which the graph already holds, so the source adds to the interaction layer the differential measures rather than to the identity map. A row predicate scopes out the handful of values the file writes that are sentences or fusion names rather than symbols.",
+ "references": [],
+ "subject": "the cpdb source, its packed participant lists and the binary pairs they yield",
+ "title": "Read the interaction aggregation resource"
+}

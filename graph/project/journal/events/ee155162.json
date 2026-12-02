@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "a9062852"
+ ],
+ "code": "B-102",
+ "created_time": "2026-12-02T20:18:06.759996Z",
+ "description": {
+  "message": "Added the Cpdb asset (skip the free-text comment line, a symbol-shaped scope over the gene-name column) and the cpdb_pairs source relation, the cpdb_interactions derived relation that splits the packed gene-name list and keeps exactly-two lines, the cpdb_interacts_with binding, and two molecule sides. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 100 source relations, 273 derived relations, 108 bindings; ekatlas run 8,896,295 nodes / 7,448,657 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; cpdb edges +527,652. Differential moved: interactions symbol pairs any relation 25,637/83,952 (30.5%) -> 25,740/83,952 (30.7%); symbol complexes expanded 39,018/60,031 (65.0%) -> 39,179/60,031 (65.3%)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "ee155162",
+ "references": [],
+ "subject": "the aggregation resource's binary interactions",
+ "title": "Added the Cpdb asset (skip the free-text comment line, a symbol-shaped scope over the gene-name column) and the cpdb_pairs source relation, the cpdb_interactions derived relation that splits the packed gene-name list and keeps exactly-two lines, the cpdb_interacts_with binding, and two molecule sides. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 100 source relations, 273 derived relations, 108 bindings; ekatlas run 8,896,295 nodes / 7,448,657 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; cpdb edges +527,652. Differential moved: interactions symbol pairs any relation 25,637/83,952 (30.5%) -> 25,740/83,952 (30.7%); symbol complexes expanded 39,018/60,031 (65.0%) -> 39,179/60,031 (65.3%)."
+}
