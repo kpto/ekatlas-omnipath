@@ -41,6 +41,10 @@ from project.modules.headered_text import (
 )
 from project.modules.pair_support import PairSupportEmitter
 from project.modules.fasta import FastaExecutor, FastaPlanner
+from project.modules.fasta_records import (
+    FastaRecordsExecutor,
+    FastaRecordsPlanner,
+)
 from project.modules.gmt import GmtExecutor, GmtPlanner
 from project.modules.obo import OboExecutor, OboPlanner
 from project.modules.rdata import RdataExecutor, RdataPlanner
@@ -82,6 +86,7 @@ toolchain = default_toolchain(
         OboPlanner(),
         GmtPlanner(),
         FastaPlanner(),
+        FastaRecordsPlanner(),
         RdataPlanner(),
         XmlAttributesPlanner(),
         SqliteQueryPlanner(),
@@ -97,6 +102,7 @@ toolchain = default_toolchain(
         OboExecutor(),
         GmtExecutor(),
         FastaExecutor(),
+        FastaRecordsExecutor(),
         RdataExecutor(),
         XmlAttributesExecutor(),
         SqliteQueryExecutor(),

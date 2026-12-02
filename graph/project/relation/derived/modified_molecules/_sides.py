@@ -14,6 +14,9 @@ from project.relation.derived.mimp_modifications.relation import MimpModificatio
 from project.relation.derived.phosphopoint_modifications.relation import (
     PhosphoPointModifications,
 )
+from project.relation.derived.phosnw_modifications.relation import (
+    PhosnwModifications,
+)
 from project.relation.derived.protmapper_modifications.relation import (
     ProtmapperModifications,
 )
@@ -31,6 +34,7 @@ sites = MimpModifications.row_source()
 normalised = ProtmapperModifications.row_source()
 named = ProtmapperSymbolModifications.row_source()
 point = PhosphoPointModifications.row_source()
+network = PhosnwModifications.row_source()
 
 
 class EnzymeSideRows(Stage(modifications)):
@@ -278,4 +282,44 @@ class PhosphopointSubstrateSideRows(Stage(point)):
         meaning=Omitted,
     )
     symbol = computed_field(point.shape.substrate_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class PhosnwEnzymeSideRows(Stage(network)):
+    options = StageOptions(
+        name="phosnw_enzyme_side_rows",
+        definition=Definition(
+            grain="one row per site, naming the kinase",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        network.shape.enzyme_key.append("::")
+        .append(network.shape.substrate_key)
+        .append("::")
+        .append(network.shape.residue),
+        meaning=Omitted,
+    )
+    symbol = computed_field(network.shape.enzyme_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class PhosnwSubstrateSideRows(Stage(network)):
+    options = StageOptions(
+        name="phosnw_substrate_side_rows",
+        definition=Definition(
+            grain="one row per site, naming the substrate",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        network.shape.enzyme_key.append("::")
+        .append(network.shape.substrate_key)
+        .append("::")
+        .append(network.shape.residue),
+        meaning=Omitted,
+    )
+    symbol = computed_field(network.shape.substrate_key, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

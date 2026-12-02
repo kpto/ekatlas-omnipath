@@ -1,0 +1,37 @@
+{
+ "code": "EV-98",
+ "created_time": "2026-12-02T21:59:03.233921Z",
+ "evaluated_revision": "60a507eb",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "34682950",
+ "references": [],
+ "result": {
+  "breadth": "107 of 199 available sources",
+  "decoder_added": "modules/fasta_records.py reads a header line followed by delimited body rows, emitting the header as a column - a general capability for record-format sources, not a special case",
+  "differential": {
+   "consensus_symbol_only": "24.6%, unchanged",
+   "enzsub_accession": "61.7% pairs and 55.5% triples, unchanged: this source keys by symbol",
+   "enzsub_symbol_pairs": "15,922/21,104 (75.4%) -> 16,944/21,104 (80.3%)",
+   "enzsub_symbol_triples": "29,705/40,746 (72.9%) -> 32,754/40,746 (80.4%)",
+   "interactions_symbol_any_relation": "32.2%, unchanged",
+   "interactions_symbol_expanded": "67.5%, unchanged"
+  },
+  "edges": 7534494,
+  "nodes": 8898467,
+  "note": "the enzyme-substrate symbol reading has now gone 36.8% (B-105) -> 72.9% (B-106) -> 80.4% (B-108); its remaining gap is PhosphoSite and MIMP/SIGNOR rows the graph reads only partly",
+  "record_kinds": 7,
+  "source": "phosnw, a high-resolution kinase-substrate network, 652 substrates and 4,417 site rows",
+  "source_relations": 107,
+  "why_it_moves_the_differential": "the export states this resource PhosphoNetworks sites, and the resource keys them by gene symbol with a residue, so the enzyme-substrate symbol reading rises"
+ },
+ "subject": "B-108",
+ "title": "The high-resolution kinase-substrate network: the enzyme-substrate symbol reading reaches 80.4%"
+}

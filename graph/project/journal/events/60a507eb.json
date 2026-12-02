@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "47e1b67c"
+ ],
+ "code": "B-108",
+ "created_time": "2026-12-02T21:59:02.884445Z",
+ "description": {
+  "message": "Added modules/fasta_records.py (a record reader: one row per delimited body line, with the header line above it as the first column; gzip/bzip2/xz/plain) and registered it in the manifest; added the Phosnw asset, the phosnw_rows source relation, the phosnw_modifications derived relation, the phosnw_modifies binding and two HGNC molecule sides in modified_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 107 source relations, 295 derived relations, 116 bindings; ekatlas run 8,898,467 nodes / 7,534,494 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; phosnw MODIFIES edges +4,417. Differential: enzsub symbol pairs 15,922/21,104 (75.4%) -> 16,944/21,104 (80.3%); enzsub symbol triples 29,705/40,746 (72.9%) -> 32,754/40,746 (80.4%); all other readings unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "60a507eb",
+ "references": [],
+ "subject": "the high-resolution kinase-substrate network",
+ "title": "Added modules/fasta_records.py (a record reader: one row per delimited body line, with the header line above it as the first column; gzip/bzip2/xz/plain) and registered it in the manifest; added the Phosnw asset, the phosnw_rows source relation, the phosnw_modifications derived relation, the phosnw_modifies binding and two HGNC molecule sides in modified_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 107 source relations, 295 derived relations, 116 bindings; ekatlas run 8,898,467 nodes / 7,534,494 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; phosnw MODIFIES edges +4,417. Differential: enzsub symbol pairs 15,922/21,104 (75.4%) -> 16,944/21,104 (80.3%); enzsub symbol triples 29,705/40,746 (72.9%) -> 32,754/40,746 (80.4%); all other readings unchanged."
+}

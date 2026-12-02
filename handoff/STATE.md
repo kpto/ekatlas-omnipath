@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-107)
+HANDOFF STATE (after B-108)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -38,13 +38,13 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 8,898,462 nodes / 7,530,077 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (106), Derived relations (292), Bindings (115).
+CURRENT BUILD: 8,898,467 nodes / 7,534,494 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (107), Derived relations (295), Bindings (116).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47):
   interactions symbol any relation 26,997/83,952 (32.2%); consensus only 24.6%; symbol expanded 67.5%;
   accession any relation 20,023/84,556 (23.7%); accession expanded 23,846/60,681 (39.3%).
   enzsub accession pairs 13,034/21,119 (61.7%); accession triples 22,629/40,768 (55.5%);
-  enzsub symbol pairs 15,922/21,104 (75.4%); symbol triples 29,705/40,746 (72.9%).
+  enzsub symbol pairs 16,944/21,104 (80.3%); symbol triples 32,754/40,746 (80.4%).
   CAVEAT: the as-stated
 readings and every shared NUMERATOR are stable across fetches, but the expanded export DENOMINATORS
 move with the export (F-47), so expanded percentages are not comparable across fetches.
@@ -53,7 +53,9 @@ so a new source contributes to "any relation" and not to "consensus" until it is
 accession-keyed edges move the accession reading; a symbol-keyed source moves only the symbol reading.
 
 DECODER INVENTORY (modules/): headered-text (glob/zip/tar members, positional, scan options, where,
-qualify, auto_detect), mitab, xlsx, obo (gz/bz2/xz), rdata, xml_attributes, sqlite_query, gmt, fasta.
+qualify, auto_detect), mitab, xlsx, obo (gz/bz2/xz), rdata, xml_attributes, sqlite_query, gmt, fasta,
+fasta_records (a header line followed by delimited body rows, the header emitted as a first column;
+gz/bz2/xz/plain).
 modules/xml_attributes.py now reads: namespace-agnostic elements; a declared descendant list, each
 token `[column=]path[@attr]` (path segments may carry a one-based position, `participant[1]`, and its
 absence reads the element's TEXT, its presence an attribute; a legacy `Child:attr` token still works);
@@ -61,7 +63,16 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-107 (last turn): cgc (cancer gene census) + domino (an interaction aggregator).
+B-108 (last turn): phosnw, a high-resolution kinase-substrate network -> 4,417 MODIFIES edges.
+- NEW DECODER modules/fasta_records.py: a header line followed by delimited body rows, the header
+  emitted as the first column (gz/bz2/xz/plain). Registered in manifest.py. A general capability.
+- asset/phosnw.py + phosnw_rows + phosnw_modifications + the phosnw_modifies binding + two HGNC
+  molecule sides.
+- The enzyme-substrate SYMBOL reading rose: pairs 75.4% -> 80.3%, triples 72.9% -> 80.4%.
+- Path of that reading: 36.8% (B-105) -> 72.9% (B-106, symbol keying) -> 80.4% (B-108).
+- Ledger: proposal P-106, revision B-108, evaluation.
+
+B-107: cgc (cancer gene census) + domino (an interaction aggregator).
 - cgc: one row per cancer gene, read as an ANNOTATION about the gene (758 nodes, 758 edges). A new
   content type. Does NOT move the differential (annotations are molecule-to-node edges).
 - domino: a compressed MITAB read through the existing interaction_assertions pipeline; only +164 new
@@ -186,5 +197,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   since the graph has no pathway-modulation edge).
 - An aggregator (domino) rarely adds pairs; prefer a PRIMARY source. An annotated source (cgc) does
   not move the differential: it adds nodes a consumer reads, not molecule pairs.
-- The remaining unread catalogue sources (106 of 199 read): a directory under sources/ that no asset
+- The enzsub SYMBOL reading is now 80.3% / 80.4%; its remaining gap is PhosphoSite and the MIMP/SIGNOR
+  rows the graph's mimp/kea readings only partly cover - a DEEPENING task, not an unread directory.
+- The remaining unread catalogue sources (107 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread.
