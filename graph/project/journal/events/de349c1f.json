@@ -1,0 +1,32 @@
+{
+ "code": "EV-108",
+ "created_time": "2026-12-02T23:47:23.189090Z",
+ "evaluated_revision": "bc29a6e4",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "de349c1f",
+ "references": [],
+ "result": {
+  "annotations": 24810,
+  "breadth": "118 of 199 available sources",
+  "edges": 8591738,
+  "layer": "annotation about the carrier, keyed by gene symbol",
+  "nodes": 10362094,
+  "note": "the first annotation source whose term is RESOLVED against a published vocabulary rather than left absent (diseases and cgc carried no term)",
+  "record_kinds": 7,
+  "source": "slc, a curated workbook of human solute carriers and their substrate terms, 24,810 rows",
+  "source_relations": 118,
+  "vocabulary_link": "the annotation carries the ChEBI term identifier in its term slot, but only where the graph publishes that term: a left join against the chemical vocabulary enforces it, so the term-resolution gate passes and the 20 rows whose term is not published carry no identifier rather than a bare string",
+  "why_no_differential_move": "an annotation is a molecule-to-node edge the differential does not count",
+  "with_resolved_term": 24790
+ },
+ "subject": "B-118",
+ "title": "The solute-carrier substrates: 24,810 annotations, and the first resolved-term annotations"
+}

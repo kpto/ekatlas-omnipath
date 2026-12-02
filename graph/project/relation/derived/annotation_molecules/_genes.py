@@ -18,6 +18,7 @@ from project.relation.source.vesiclepedia.cargo import VesiclepediaCargo
 from project.relation.source.cgc.genes import CgcGenes
 from project.relation.source.diseases.associations import DiseasesRows
 from project.relation.source.phobius.topology import PhobiusRows
+from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
 )
@@ -27,6 +28,7 @@ cgc_genes = CgcGenes.row_source()
 tf_census = VaquerizalesRows.row_source()
 diseases = DiseasesRows.row_source()
 topology = PhobiusRows.row_source()
+carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
 from project.relation.source.psite_ub.sites import PsiteUbiquitinationSites
@@ -426,3 +428,27 @@ class PhobiusProteinRows(Stage(topology)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class SlcGeneRows(Stage(carriers)):
+    options = StageOptions(
+        name="slc_gene_rows",
+        definition=Definition(
+            grain="one row per carrier and substrate, naming the carrier",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        carriers.shape.hgnc_symbol.alter_rows().drop_null()
+        .append("::")
+        .append(carriers.shape.chebi_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            carriers.shape.hgnc_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
