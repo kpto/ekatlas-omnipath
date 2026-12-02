@@ -1,0 +1,29 @@
+{
+ "code": "EV-91",
+ "created_time": "2026-12-02T20:03:53.418121Z",
+ "evaluated_revision": "cf75fca6",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "3a52080a",
+ "references": [],
+ "result": {
+  "enzsub_accession_residue_triples": "11,580 of 40,768 (28.4%)",
+  "enzsub_symbol_residue_triples": "14,993 of 40,746 (36.8%)",
+  "interactions_accession_any_relation": "19,628 of 84,556 (23.2%)",
+  "interactions_accession_complexes_expanded": "23,353 of 60,681 (38.5%)",
+  "interactions_symbol_any_relation": "25,637 of 83,952 (30.5%)",
+  "interactions_symbol_complexes_expanded": "39,018 of 60,031 (65.0%)",
+  "interactions_symbol_consensus_only": "20,613 of 83,952 (24.6%)",
+  "stable_vs_moving": "the as-stated readings and every shared numerator are unchanged by the re-fetch; only the expanded export denominators moved, so the expanded percentages are not comparable across fetches and the as-stated ones are the stable comparison",
+  "why": "the earlier evaluation for this revision carried the expanded percentages from an older note; the freshly fetched export gives different expanded denominators, which finding F-47 records. These are the authoritative readings for the export fetched 2026-12-02."
+ },
+ "subject": "B-101",
+ "title": "Differential correction for B-101: the readings against the export fetched today, and the expanded denominators that moved"
+}

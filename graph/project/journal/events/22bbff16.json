@@ -1,0 +1,19 @@
+{
+ "code": "F-47",
+ "created_time": "2026-12-02T20:03:50.101722Z",
+ "event_type": "finding.created",
+ "evidence": "scripts/omnipath_differential.py against the export fetched 2026-12-02 (86,189 rows): expanded symbol 39,018/60,031; expanded accession 23,353/60,681; as-stated symbol 25,637/83,952; as-stated accession 19,628/84,556; enzsub symbol triples 14,993/40,746.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "22bbff16",
+ "metric": "expanded export denominators 39,527 -> 60,031 and 37,328 -> 60,681; numerators unchanged",
+ "observation": "The comparison's two expanded readings divide a stable graph-shared numerator by an export denominator that depends on the fetched export: against today's freshly fetched export the symbol-complex reading is 39,018 of 60,031 (65.0%) and the accession-complex reading 23,353 of 60,681 (38.5%), while earlier notes carried 39,018 of 39,527 (98.7%) and 23,353 of 37,328 (62.6%). The numerators are identical, so no graph change moved them; the denominators differ because the export file differs between fetches. The two as-stated readings are stable: symbol 25,637 of 83,952 (30.5%) and accession 19,628 of 84,556 (23.2%), and the enzsub symbol-triple reading is 14,993 of 40,746 (36.8%).",
+ "references": [],
+ "subject": "F-47",
+ "title": "The differential's expanded denominators move with the export while its numerators hold"
+}

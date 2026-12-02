@@ -29,8 +29,12 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
 
 CURRENT BUILD: 8,895,898 nodes / 6,921,005 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
 ekatlas check: Nodes (7), Edges (15), Source relations (99), Derived relations (270), Bindings (107).
-DIFFERENTIAL (re-fetched 2026-12-02): interactions symbol as stated 30.5%; symbol complexes expanded
-98.7%; accession as stated 24.6%; accession expanded 62.6%; enzsub 36.8%.
+DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47): interactions symbol pairs any
+relation 25,637/83,952 (30.5%); consensus only 20,613/83,952 (24.6%); symbol complexes expanded
+39,018/60,031 (65.0%); accession pairs any relation 19,628/84,556 (23.2%); accession expanded
+23,353/60,681 (38.5%); enzsub symbol residue triples 14,993/40,746 (36.8%). CAVEAT: the as-stated
+readings and every shared NUMERATOR are stable across fetches, but the expanded export DENOMINATORS
+move with the export (F-47), so expanded percentages are not comparable across fetches.
 
 DECODER INVENTORY (modules/): headered-text (glob/zip/tar members, positional, scan options, where,
 qualify, auto_detect), mitab, xlsx, obo (gz/bz2/xz), rdata, xml_attributes, sqlite_query, gmt, fasta.
