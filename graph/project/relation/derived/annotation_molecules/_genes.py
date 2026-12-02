@@ -15,6 +15,10 @@ from project.relation.derived.humsavar_variants.relation import (
 )
 from project.relation.source.exocarta.cargo import ExoCartaCargo
 from project.relation.source.vesiclepedia.cargo import VesiclepediaCargo
+from project.relation.source.cgc.genes import CgcGenes
+
+
+cgc_genes = CgcGenes.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
 from project.relation.source.psite_ub.sites import PsiteUbiquitinationSites
@@ -323,6 +327,27 @@ class VesiclepediaGeneRows(Stage(vesicle_cargo)):
     symbol = computed_field(
         value_expression("HGNC:").append(
             vesicle_cargo.shape.gene_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class CgcGeneRows(Stage(cgc_genes)):
+    options = StageOptions(
+        name="cgc_gene_rows",
+        definition=Definition(
+            grain="one row per cancer gene, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        cgc_genes.shape.gene_symbol.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            cgc_genes.shape.gene_symbol.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

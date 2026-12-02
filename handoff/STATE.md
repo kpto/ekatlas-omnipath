@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-106)
+HANDOFF STATE (after B-107)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -19,7 +19,10 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
      `interaction_participants_genename` needs the predicate to say the NAME  [met 3 times, F-48]
   5. scan options: ragged rows and undecodable bytes need strict_mode=false + null_padding=true and/or
      ignore_errors=true; BUT null_padding conflicts with the parallel scanner when the file QUOTES
-     NEWLINES (drop null_padding, do not disable the reader)  [the F-21 class, met 5 times]
+     NEWLINES (drop null_padding, do not disable the reader)  [the F-21 class, met 6 times]
+     AND: on a file whose varying column count defeats the sniffer, `ignore_errors=true` can read
+     ZERO rows SILENTLY (the build stays green with an empty source); `null_padding=true` is the fix
+     [met at B-107 on the domino MITAB gz]
   6. a Stage's computed output is non-nullable, and so is a derived relation's field: in a BINDING read
      `row.field` directly, never `.alter_rows().drop_null()` on it (raises: RowEffects has no
      drop_null)  [met 2 times]
@@ -35,8 +38,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 8,897,540 nodes / 7,529,319 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (104), Derived relations (290), Bindings (113).
+CURRENT BUILD: 8,898,462 nodes / 7,530,077 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (106), Derived relations (292), Bindings (115).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47):
   interactions symbol any relation 26,997/83,952 (32.2%); consensus only 24.6%; symbol expanded 67.5%;
   accession any relation 20,023/84,556 (23.7%); accession expanded 23,846/60,681 (39.3%).
@@ -58,7 +61,17 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-106 (last turn): the symbol-keyed modification sites + phosphopoint.
+B-107 (last turn): cgc (cancer gene census) + domino (an interaction aggregator).
+- cgc: one row per cancer gene, read as an ANNOTATION about the gene (758 nodes, 758 edges). A new
+  content type. Does NOT move the differential (annotations are molecule-to-node edges).
+- domino: a compressed MITAB read through the existing interaction_assertions pipeline; only +164 new
+  consensus pairs, because it aggregates IntAct/DIP/MatrixDB, which the graph already reads. A lesson:
+  an aggregator adds SUPPORT, not often new pairs.
+- Trap: the MITAB gz's varying column count defeats the sniffer; `ignore_errors=true` reads ZERO rows
+  SILENTLY (green build, empty source); `null_padding=true` is the fix (trap 5, now met 6 times).
+- Ledger: proposal P-105, revision B-107, evaluation.
+
+B-106: the symbol-keyed modification sites + phosphopoint.
 - KEY INSIGHT: a source can be read in two key systems. B-105 keyed protmapper by ACCESSION; the
   export's SYMBOL triples are dominated by the same resource, so B-106 added a second derived relation
   and binding keyed by HGNC from the same rows (+31,039 MODIFIES edges).
@@ -171,5 +184,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   go_ontology asset's term keys - check before reading).
 - cpad (4,710 rows: Regulator/Regulator_Type/Pathway/KEGG_ID/Regulation_Type/Outcome; needs a home,
   since the graph has no pathway-modulation edge).
-- The remaining unread catalogue sources (104 of 199 read): a directory under sources/ that no asset
+- An aggregator (domino) rarely adds pairs; prefer a PRIMARY source. An annotated source (cgc) does
+  not move the differential: it adds nodes a consumer reads, not molecule pairs.
+- The remaining unread catalogue sources (106 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread.

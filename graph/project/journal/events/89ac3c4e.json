@@ -1,0 +1,43 @@
+{
+ "code": "EV-97",
+ "created_time": "2026-12-02T21:47:55.986442Z",
+ "evaluated_revision": "3f7059c2",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "89ac3c4e",
+ "references": [],
+ "result": {
+  "breadth": "106 of 199 available sources",
+  "differential": {
+   "consensus_symbol_only": "24.6%",
+   "enzsub_symbol_triples": "72.9%",
+   "interactions_accession_any_relation": "23.7%",
+   "interactions_symbol_any_relation": "32.2%",
+   "interactions_symbol_expanded": "67.5%",
+   "note": "all unchanged"
+  },
+  "edges": 7530077,
+  "edges_added": {
+   "cgc_annotations": 758,
+   "domino_new_consensus_pairs": 164
+  },
+  "nodes": 8898462,
+  "record_kinds": 7,
+  "source_relations": 106,
+  "sources": {
+   "cgc": "one row per cancer gene, 758 rows, read as an annotation about the gene",
+   "domino": "a standard exchange-format interaction file, 14,539 rows, 3,994 human-human, read through the interaction_assertions pipeline"
+  },
+  "trap_met": "the aggregator file is a compressed MITAB whose varying column count defeats the reader sniffer; strict_mode=false with null_padding=true reads it (the F-21 class, here needing null_padding and not ignore_errors, which silently reads zero rows)",
+  "why_no_differential_move": "annotations are molecule-to-node edges the differential does not count, and the aggregator restates sources the graph already reads (IntAct, DIP, MatrixDB), so it adds support to existing consensus pairs and only 164 new ones"
+ },
+ "subject": "B-107",
+ "title": "The cancer gene census and the interaction aggregator: two sources, and an honest note that neither moves the differential"
+}

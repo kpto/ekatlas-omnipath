@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "76a4ecf1"
+ ],
+ "code": "B-107",
+ "created_time": "2026-12-02T21:47:55.633840Z",
+ "description": {
+  "message": "Added the Cgc asset and cgc_rows source relation, the cgc_gene_annotation and cgc_has_annotation bindings and the gene side in annotation_molecules (758 annotations, 758 edges); and the Domino asset and domino_interactions source relation (MITAB scoped to human, scan options for the varying column count) with the domino_assertion_rows stage in interaction_assertions (+164 consensus pairs). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 106 source relations, 292 derived relations, 115 bindings; ekatlas run 8,898,462 nodes / 7,530,077 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges. Differential unchanged: annotations are not molecule-to-molecule edges and the aggregator's pairs are already covered by the sources it aggregates."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3f7059c2",
+ "references": [],
+ "subject": "the cancer gene census and the interaction aggregator",
+ "title": "Added the Cgc asset and cgc_rows source relation, the cgc_gene_annotation and cgc_has_annotation bindings and the gene side in annotation_molecules (758 annotations, 758 edges); and the Domino asset and domino_interactions source relation (MITAB scoped to human, scan options for the varying column count) with the domino_assertion_rows stage in interaction_assertions (+164 consensus pairs). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 106 source relations, 292 derived relations, 115 bindings; ekatlas run 8,898,462 nodes / 7,530,077 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges. Differential unchanged: annotations are not molecule-to-molecule edges and the aggregator's pairs are already covered by the sources it aggregates."
+}

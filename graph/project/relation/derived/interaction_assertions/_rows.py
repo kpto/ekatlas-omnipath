@@ -15,6 +15,7 @@ from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
 from project.relation.source.dip.interactions import DipInteractions
+from project.relation.source.domino.interactions import DominoInteractions
 from project.relation.derived.string_pairs.relation import StringPairs
 from project.relation.source.hid.interactions import HidInteractions
 from project.relation.source.hprd.interactions import HprdInteractions
@@ -37,6 +38,7 @@ structures = I3dInteractions.row_source()
 matrix = MatrixDbInteractions.row_source()
 physical = IntactInteractions.row_source()
 curated_pairs = DipInteractions.row_source()
+domino_pairs = DominoInteractions.row_source()
 network_pairs = Nrf2omePairs.row_source()
 signalling_pairs = SignalinkInteractions.row_source()
 scconnect_pairs = ScconnectPairs.row_source()
@@ -518,3 +520,25 @@ class AdhesomeAssertionRows(Stage(adhesion_pairs)):
     left_key = computed_field(adhesion_pairs.shape.left_key, meaning=Omitted)
     right_key = computed_field(adhesion_pairs.shape.right_key, meaning=Omitted)
     asserted_by = computed_field(value_expression("Adhesome"), meaning=Omitted)
+
+
+class DominoAssertionRows(Stage(domino_pairs)):
+    options = StageOptions(
+        name="domino_assertion_rows",
+        definition=Definition(
+            grain="one row per human interaction record, as a pair assertion",
+            identity=("assertion_key",),
+        ),
+    )
+
+    assertion_key = computed_field(
+        _key(domino_pairs.shape.id_interactor_a)
+        .append("::")
+        .append(_key(domino_pairs.shape.id_interactor_b)),
+        meaning=Omitted,
+    )
+    left_key = computed_field(_key(domino_pairs.shape.id_interactor_a), meaning=Omitted)
+    right_key = computed_field(
+        _key(domino_pairs.shape.id_interactor_b), meaning=Omitted
+    )
+    asserted_by = computed_field(value_expression("Domino"), meaning=Omitted)

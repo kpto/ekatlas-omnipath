@@ -1,0 +1,19 @@
+{
+ "based_revision": "cd11b277",
+ "change": null,
+ "code": "P-105",
+ "created_time": "2026-12-02T21:47:55.284872Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "76a4ecf1",
+ "rationale": "Two further unread catalogue sources. The census states, per gene, the role it plays in cancer, read as an annotation about the gene; it is a distinct content type the graph did not carry. The aggregator is a standard exchange-format interaction file read through the existing interaction_assertions pipeline, so it needed no new binding; its human pairs restate sources the graph already reads, so it adds support and a few pairs rather than a layer.",
+ "references": [],
+ "subject": "the cgc annotation source and the domino MITAB source",
+ "title": "Read the cancer gene census and the mammalian interaction aggregator"
+}
