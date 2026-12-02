@@ -20,6 +20,8 @@ from ekatlas import (
 from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.interaction_molecules._sides import (
+    AcsnFirstInteractorRows,
+    AcsnSecondInteractorRows,
     AdhesomeFirstInteractorRows,
     AdhesomeSecondInteractorRows,
     CpdbFirstInteractorRows,
@@ -117,6 +119,18 @@ sides = (
         cast(
             RowSource[FirstInteractorRows],
             LmpidSecondInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            AcsnFirstInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            AcsnSecondInteractorRows.row_source(),
         )
     )
 )

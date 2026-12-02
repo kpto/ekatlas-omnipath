@@ -9,6 +9,7 @@ from ekatlas import (
     value_expression,
 )
 
+from project.relation.derived.acsn_interactions.relation import AcsnInteractions
 from project.relation.derived.adhesome_pairs.relation import AdhesomePairs
 from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
@@ -29,6 +30,7 @@ netpath_interactions = NetPathInteractions.row_source()
 cpdb_interactions = CpdbInteractions.row_source()
 mppi_interactions = MppiInteractions.row_source()
 motif_pairs = LmpidInteractions.row_source()
+acsn_pairs = AcsnInteractions.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -343,3 +345,43 @@ class LmpidSecondInteractorRows(Stage(motif_pairs)):
     )
     symbol = computed_field(motif_pairs.shape.right_key, meaning=Omitted)
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class AcsnFirstInteractorRows(Stage(acsn_pairs)):
+    options = StageOptions(
+        name="acsn_first_interactor_rows",
+        definition=Definition(
+            grain="one row per pair, naming the first gene",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        acsn_pairs.shape.left_symbol.append("::")
+        .append(acsn_pairs.shape.right_symbol)
+        .append("::")
+        .append(acsn_pairs.shape.interaction_kind),
+        meaning=Omitted,
+    )
+    symbol = computed_field(acsn_pairs.shape.left_symbol, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class AcsnSecondInteractorRows(Stage(acsn_pairs)):
+    options = StageOptions(
+        name="acsn_second_interactor_rows",
+        definition=Definition(
+            grain="one row per pair, naming the second gene",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        acsn_pairs.shape.left_symbol.append("::")
+        .append(acsn_pairs.shape.right_symbol)
+        .append("::")
+        .append(acsn_pairs.shape.interaction_kind),
+        meaning=Omitted,
+    )
+    symbol = computed_field(acsn_pairs.shape.right_symbol, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

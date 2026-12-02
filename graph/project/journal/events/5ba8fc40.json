@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "d3dba00b"
+ ],
+ "code": "B-110",
+ "created_time": "2026-12-02T22:24:08.596472Z",
+ "description": {
+  "message": "Added the AcsnNames and AcsnPpi assets, the acsn_names and acsn_ppi_rows source relations (the pair table read positionally because its header repeats a digit-named column), the acsn_interactions derived relation with the acsn_member_rows, acsn_first_rows and acsn_second_rows stages that expand each name through the name table, the acsn_interacts_with binding and two HGNC molecule sides in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 110 source relations, 304 derived relations, 118 bindings; ekatlas run 8,898,667 nodes / 7,572,909 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; acsn INTERACTS_WITH edges +36,221. Differential: interactions symbol pairs any relation 26,998/83,952 (32.2%) -> 27,066; symbol expanded 40,538/60,031 (67.5%) -> 40,702 (67.8%)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "5ba8fc40",
+ "references": [],
+ "subject": "the curated interaction map",
+ "title": "Added the AcsnNames and AcsnPpi assets, the acsn_names and acsn_ppi_rows source relations (the pair table read positionally because its header repeats a digit-named column), the acsn_interactions derived relation with the acsn_member_rows, acsn_first_rows and acsn_second_rows stages that expand each name through the name table, the acsn_interacts_with binding and two HGNC molecule sides in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 110 source relations, 304 derived relations, 118 bindings; ekatlas run 8,898,667 nodes / 7,572,909 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; acsn INTERACTS_WITH edges +36,221. Differential: interactions symbol pairs any relation 26,998/83,952 (32.2%) -> 27,066; symbol expanded 40,538/60,031 (67.5%) -> 40,702 (67.8%)."
+}

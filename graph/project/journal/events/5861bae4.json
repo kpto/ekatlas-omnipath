@@ -1,0 +1,34 @@
+{
+ "code": "EV-100",
+ "created_time": "2026-12-02T22:24:08.947115Z",
+ "evaluated_revision": "5ba8fc40",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "5861bae4",
+ "references": [],
+ "result": {
+  "breadth": "110 of 199 available sources",
+  "differential": {
+   "interactions_symbol_expanded": "40,538/60,031 (67.5%) -> 40,702 (67.8%)",
+   "interactions_symbol_pairs_any_relation": "26,998/83,952 (32.2%) -> 27,066",
+   "other_readings": "accession 23.7% / 39.3%, consensus 24.6%, enzsub symbol 80.3% / 80.4% - all unchanged"
+  },
+  "edges": 7572909,
+  "expansion": "each pair-table name is resolved through the map name table to the genes it stands for; a name is a gene or a family, so a family pair becomes the pairs of its members",
+  "nodes": 8898667,
+  "note": "two source relations: the name table and the pair table; the pair table is read positionally because its header repeats a digit-named column, and the member expansion is the three-stage join already used for the netpath and mppi sources",
+  "record_kinds": 7,
+  "source": "acsn, a curated human interaction map: a name table of 2,021 entities and a pair table of 10,464 rows",
+  "source_relations": 110,
+  "why_it_moves": "the pairs are stated by gene symbol after resolution, so they add to the interaction symbol reading"
+ },
+ "subject": "B-110",
+ "title": "The curated interaction map: 36,221 edges from family-name resolution, and the symbol reading moves"
+}

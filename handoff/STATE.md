@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-109)
+HANDOFF STATE (after B-110)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -38,10 +38,10 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 8,898,634 nodes / 7,536,688 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (108), Derived relations (298), Bindings (117).
+CURRENT BUILD: 8,898,667 nodes / 7,572,909 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (110), Derived relations (304), Bindings (118).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47):
-  interactions symbol any relation 26,998/83,952 (32.2%); consensus only 24.6%; symbol expanded 67.5%;
+  interactions symbol any relation 27,066/83,952 (32.2%); consensus only 24.6%; symbol expanded 67.8%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
   enzsub accession pairs 13,034/21,119 (61.7%); accession triples 22,629/40,768 (55.5%);
   enzsub symbol pairs 16,944/21,104 (80.3%); symbol triples 32,754/40,746 (80.4%).
@@ -63,7 +63,17 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-109 (last turn): lmpid, a domain-motif interaction resource -> 2,194 INTERACTS_WITH edges.
+B-110 (last turn): acsn, a curated interaction map -> 36,221 INTERACTS_WITH edges.
+- TWO source relations: a GMT name table (2,021 entities) and the pair table (10,464 rows). Each
+  pair-table name is resolved through the name table to the genes it stands for; a family pair becomes
+  the pairs of its members. The three-stage join mirrors netpath/mppi.
+- The pair table is read POSITIONALLY (header false) because its header repeats a digit-named column
+  ("INTERACTOR1"); a digit-named field's identity name is ambiguous under the framework's boundary rule.
+- The interaction symbol reading moved: any relation 26,998 -> 27,066 (32.2%); expanded 67.5% -> 67.8%.
+- Trap met: an asset member MUST be keyed by the RELATION's name (acsn_ppi_rows, not acsn_ppi), trap 1.
+- Ledger: proposal P-108, revision B-110, evaluation.
+
+B-109: lmpid, a domain-motif interaction resource -> 2,194 INTERACTS_WITH edges.
 - asset/lmpid.py (flat XML records read by descendant text paths) + lmpid_records + lmpid_interactions
   + the lmpid_interacts_with binding + two UNIPROT molecule sides in interaction_molecules.
 - Accession pairs 20,023 -> 20,035 (small: the export does not carry this resource's pairs).
@@ -211,5 +221,6 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (108 of 199 read): a directory under sources/ that no asset
-  under graph/project/asset/ names in its locator is unread.
+- The remaining unread catalogue sources (110 of 199 read): a directory under sources/ that no asset
+  under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
+  directory count differ: some sources have more than one source relation (acsn has two).

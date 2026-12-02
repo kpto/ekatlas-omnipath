@@ -1,0 +1,19 @@
+{
+ "based_revision": "f991f88b",
+ "change": null,
+ "code": "P-108",
+ "created_time": "2026-12-02T22:24:08.243951Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "d3dba00b",
+ "rationale": "The map relates entity names, many of them gene families, and ships a name table giving the genes each name stands for. Reading the pairs without that table would key the graph on family names; resolving each name to its members through the table yields gene pairs. The table is a GMT the graph already decodes, and every pair-table name is in it, so the join is exact.",
+ "references": [],
+ "subject": "the acsn sources: the name table, the pair table and the expansion that joins them",
+ "title": "Read the curated interaction map with its family names resolved"
+}
