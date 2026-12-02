@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "b10dae1d"
+ ],
+ "code": "B-119",
+ "created_time": "2026-12-02T23:57:27.248249Z",
+ "description": {
+  "message": "Added the Panglaodb asset (human scope declared) and the panglaodb_rows source relation, the panglaodb_annotation and panglaodb_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 119 source relations, 317 derived relations, 132 bindings; ekatlas run 10,369,948 nodes / 8,599,589 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; PANGLAO annotations +7,851. Differential unchanged (an annotation is a molecule-to-node edge)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "c1ea42c6",
+ "references": [],
+ "subject": "the cell-type marker resource",
+ "title": "Added the Panglaodb asset (human scope declared) and the panglaodb_rows source relation, the panglaodb_annotation and panglaodb_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 119 source relations, 317 derived relations, 132 bindings; ekatlas run 10,369,948 nodes / 8,599,589 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; PANGLAO annotations +7,851. Differential unchanged (an annotation is a molecule-to-node edge)."
+}
