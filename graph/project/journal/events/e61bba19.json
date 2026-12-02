@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "ef7f1ad6"
+ ],
+ "code": "B-95",
+ "created_time": "2026-12-02T18:18:46.134365Z",
+ "description": {
+  "message": "Extended graph/scripts/omnipath_differential.py: an export identifier of the form COMPLEX:... expands to its member accessions, and a symbol value with underscores expands by the export's own convention for a complex; both the as-stated and the expanded readings are printed for the symbol and the accession space. No change to the graph or its build. Gates unchanged: pyright 0 errors; pytest 10 passed; ekatlas check Source relations (92)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "e61bba19",
+ "references": [],
+ "subject": "the complex expansion in the comparison",
+ "title": "Extended graph/scripts/omnipath_differential.py: an export identifier of the form COMPLEX:... expands to its member accessions, and a symbol value with underscores expands by the export's own convention for a complex; both the as-stated and the expanded readings are printed for the symbol and the accession space. No change to the graph or its build. Gates unchanged: pyright 0 errors; pytest 10 passed; ekatlas check Source relations (92)."
+}

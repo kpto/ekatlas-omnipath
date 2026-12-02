@@ -1,0 +1,19 @@
+{
+ "code": "F-43",
+ "created_time": "2026-12-02T18:18:45.432029Z",
+ "event_type": "finding.created",
+ "evidence": "Of 50,943 SIGNOR accession pairs the graph lacked, ALL 50,980 absent sides were of the form COMPLEX:... with the member accessions in the identifier and the member symbols in the export's gene-symbol column. Expanding the export's complexes on both sides, as the graph does for its own resources, moves the symbol-space coverage from 25,637 of 83,952 (30.5%) to 39,018 of 58,031 (67.2% of the expanded set) and the accession-space coverage from 23.2% to 38.5% (B-95).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "605f9dbd",
+ "metric": "symbol pairs shared 25,637 -> 39,018; only-export 58,315 -> 21,013",
+ "observation": "OmniPath expands its resources' complexes and states the result as one identifier: in the accession space as 'COMPLEX:P12345_Q67890_...' and in the symbol space as the members joined by underscores without a marker. A comparison that treats that identifier as one molecule finds, for two thirds of the pairs one side of which is a complex, no counterpart in the graph - not because the graph lacks the proteins, but because the graph states pairs between the members. The axis was therefore understated by the comparison and not by the reading.",
+ "references": [],
+ "subject": "F-43",
+ "title": "The export states a complex as one identifier, and a comparison that does not expand it counts the pair as absent"
+}

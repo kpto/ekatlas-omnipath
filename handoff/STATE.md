@@ -1,13 +1,30 @@
-HANDOFF STATE (after B-94)
+HANDOFF STATE (after B-95)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-*, /tmp/ekatlas-fasta-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b. A stale plan shows as a build failure about columns the source plainly states: delete graph/build/workflow_plan.json and build_report.json.
 
-CURRENT BUILD: 8,784,043 nodes / 6,817,513 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+CURRENT BUILD (unchanged from B-94): 8,784,043 nodes / 6,817,513 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
 ekatlas check: Nodes (7), Edges (15), Source relations (92), Derived relations (253), Bindings (100).
-Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+
+DIFFERENTIAL (B-95 — read BOTH readings, not one):
+- symbol space, as stated:            shared 25,637 / export 83,952  = 30.5%
+- symbol space, complexes expanded:   shared 39,018 / export 39,527  = 98.7%
+- accession space, as stated:         shared 19,628 / export 84,556  = 23.2%
+- accession space, complexes expanded:shared 23,353 / export 37,328  = 62.6%
+- enzsub (unchanged): symbol triples 14,993 / 40,746 = 36.8%
+The export states a complex as ONE identifier (COMPLEX:A_B_C in the accession space; the members
+joined by underscores in the symbol space). Reading it as one molecule counted every such pair as
+absent: that was the largest block, and it was a comparison artefact, not a reading gap (F-43).
+
+B-95 (last turn): the complex expansion in the comparison.
+- graph/scripts/omnipath_differential.py expands an export complex on either side and prints both the
+  as-stated and the expanded reading for each space. NO graph change.
+- The SIGNOR block is answered: all 50,980 absent sides were COMPLEX: identifiers.
+- Ledger: finding F-43, proposal P-93, revision B-95, evaluation.
+- LESSON for all future comparisons: check whether the other side packs entities (complexes, lists)
+  into one identifier BEFORE concluding the graph lacks the claim.
 
 B-94 (last turn): the splice-variant container -> identity links (new FASTA decoder).
 - modules/fasta.py: reads a sequence container's HEADER LINES as a table (gzip/bzip2/xz/plain),

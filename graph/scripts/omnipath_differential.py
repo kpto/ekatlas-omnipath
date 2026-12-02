@@ -121,14 +121,42 @@ def export_rows(path: str) -> list[dict[str, str]]:
         return list(csv.DictReader(handle, delimiter="\t"))
 
 
+def _members(identifier: str, underscores: bool = False) -> list[str]:
+    """The proteins an export identifier denotes.
+
+    The export states a complex as ``COMPLEX:`` followed by its members joined by
+    underscores, so a pair with a complex on one side is a set of pairs between
+    the members. This is the same reading the graph applies to its own resources'
+    complexes (see the CellChatDB relation), applied to the export so the two
+    sides can be compared at all.
+    """
+    if identifier.startswith("COMPLEX:"):
+        return [part for part in identifier[8:].split("_") if part]
+    # In the symbol space the export states a complex as its members joined by
+    # underscores, with no marker, so the convention itself is the signal.
+    if underscores and "_" in identifier:
+        return [part for part in identifier.split("_") if part]
+    return [identifier]
+
+
 def export_pairs(
-    rows: list[dict[str, str]], first: str, second: str
+    rows: list[dict[str, str]],
+    first: str,
+    second: str,
+    expand: bool = False,
+    uses_symbols: bool = False,
 ) -> set[tuple[str, str]]:
     pairs: set[tuple[str, str]] = set()
     for row in rows:
         a = (row.get(first) or "").strip()
         b = (row.get(second) or "").strip()
-        if a and b:
+        if not a or not b:
+            continue
+        if expand:
+            for left in _members(a, underscores=uses_symbols):
+                for right in _members(b, underscores=uses_symbols):
+                    pairs.add((left, right) if left <= right else (right, left))
+        else:
             pairs.add((a, b) if a <= b else (b, a))
     return pairs
 
@@ -157,6 +185,14 @@ def main(build_path: str, export_path: str) -> None:
     if "source_genesymbol" in columns:
         symbol = export_pairs(rows, "source_genesymbol", "target_genesymbol")
         accession = export_pairs(rows, "source", "target")
+        symbol_expanded = export_pairs(
+            rows,
+            "source_genesymbol",
+            "target_genesymbol",
+            expand=True,
+            uses_symbols=True,
+        )
+        accession_expanded = export_pairs(rows, "source", "target", expand=True)
         report_sets(
             "interactions, symbol pairs the consensus carries",
             set(graph.consensus_pairs("HGNC")),
@@ -171,6 +207,18 @@ def main(build_path: str, export_path: str) -> None:
             "interactions, accession pairs any relation carries",
             graph.any_pairs("UNIPROT"),
             accession,
+        )
+        # The export states a complex as one identifier; a comparison that does
+        # not expand it reads every such pair as absent.
+        report_sets(
+            "interactions, accession pairs with the export's complexes expanded",
+            graph.any_pairs("UNIPROT"),
+            accession_expanded,
+        )
+        report_sets(
+            "interactions, symbol pairs with the export's complexes expanded",
+            graph.any_pairs("HGNC"),
+            symbol_expanded,
         )
         consensus = graph.consensus_pairs("HGNC")
         support = collections.Counter(

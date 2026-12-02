@@ -1,0 +1,19 @@
+{
+ "based_revision": "9f23b533",
+ "change": null,
+ "code": "P-93",
+ "created_time": "2026-12-02T18:18:45.783670Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "ef7f1ad6",
+ "rationale": "The recorded block was maintained as needing identifier and complex handling rather than a new file. Measurement confirms it: every absent side of the block is a complex identifier whose member accessions and symbols the export states inside it. A comparison that reads that identifier as one molecule cannot match the graph, which states pairs between the members. The script now expands an export complex on either side, in the accession space by its marker and in the symbol space by the export's own convention, and prints both readings so the effect of the expansion is visible rather than folded into one number.",
+ "references": [],
+ "subject": "the differential script's expansion of an export complex",
+ "title": "Make the comparison read a complex the way the export states it"
+}
