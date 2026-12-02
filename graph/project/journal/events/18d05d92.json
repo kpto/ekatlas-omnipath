@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "e2b1e8f4"
+ ],
+ "code": "B-100",
+ "created_time": "2026-12-02T19:47:28.550318Z",
+ "description": {
+  "message": "Added the Mir2Dis asset and mir2dis_rows relation (prose header skipped, symbol-shaped target scope, scan options for an undecodable byte; null_padding dropped because the file quotes newlines and the parallel scanner refuses the pair), the mir2dis_actions derived relation, the mir2dis_post_transcriptional edge binding keyed with its own source marker, and two side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 97 source relations, 265 derived relations, 106 bindings; ekatlas run 8,895,887 nodes / 6,918,891 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; post-transcriptional edges +691 (MiR2Disease)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "18d05d92",
+ "references": [],
+ "subject": "the disease resource's pairs",
+ "title": "Added the Mir2Dis asset and mir2dis_rows relation (prose header skipped, symbol-shaped target scope, scan options for an undecodable byte; null_padding dropped because the file quotes newlines and the parallel scanner refuses the pair), the mir2dis_actions derived relation, the mir2dis_post_transcriptional edge binding keyed with its own source marker, and two side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 97 source relations, 265 derived relations, 106 bindings; ekatlas run 8,895,887 nodes / 6,918,891 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; post-transcriptional edges +691 (MiR2Disease)."
+}

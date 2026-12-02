@@ -1,0 +1,19 @@
+{
+ "based_revision": "c2823604",
+ "change": null,
+ "code": "P-98",
+ "created_time": "2026-12-02T19:47:28.198838Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "e2b1e8f4",
+ "rationale": "The resource curates pairs validated by reporter experiments, with a reference title. Its target column holds free text on some rows, so the source reads the rows whose target is a gene symbol and states the rest as not read; its reference is a title rather than an identifier, so the edge carries the title. Reading it cost eight build attempts, all of them declaration matters of kinds the ledger has recorded before, which is itself the finding.",
+ "references": [],
+ "subject": "the mir2dis source and the post-transcriptional edges it adds",
+ "title": "Read the disease resource's microRNA-target pairs"
+}

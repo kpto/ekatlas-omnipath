@@ -21,6 +21,8 @@ from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.microrna_target_molecules._sides import (
     MicroRnaSideRows,
+    Mir2DisGeneSideRows,
+    Mir2DisRnaSideRows,
     NcRDeathGeneSideRows,
     NcRDeathRnaSideRows,
     TargetGeneSideRows,
@@ -39,6 +41,8 @@ sides = (
     .union(cast(RowSource[MicroRnaSideRows], TargetGeneSideRows.row_source()))
     .union(cast(RowSource[MicroRnaSideRows], NcRDeathRnaSideRows.row_source()))
     .union(cast(RowSource[MicroRnaSideRows], NcRDeathGeneSideRows.row_source()))
+    .union(cast(RowSource[MicroRnaSideRows], Mir2DisRnaSideRows.row_source()))
+    .union(cast(RowSource[MicroRnaSideRows], Mir2DisGeneSideRows.row_source()))
 )
 
 molecules = sides.group_by(

@@ -1,20 +1,42 @@
-HANDOFF STATE (after B-99)
+HANDOFF STATE (after B-100)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-*, /tmp/ekatlas-fasta-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
-Framework: ~/Repos/ekatlas at 34e2779b. Harness gotchas that each cost a cycle:
-  * a stale plan looks like a source defect: delete graph/build/workflow_plan.json and build_report.json;
-  * `ekatlas evaluation run --result` rejects a NESTED json object ("Extra data"): flatten it;
-  * an asset member must be keyed by the RELATION's name, else the decoder falls back to the locator
-    (a directory) and the build fails with "No files found that match the pattern";
-  * two declarations may not share a key name (a source relation and a derived relation must differ);
-  * a Stage's computed outputs are non-nullable: `.alter_rows().drop_null()` on them raises.
+Framework: ~/Repos/ekatlas at 34e2779b.
 
-CURRENT BUILD: 8,895,626 nodes / 6,918,200 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (96), Derived relations (262), Bindings (105).
+DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (all met repeatedly; check these FIRST):
+  1. an asset member MUST be keyed by the RELATION's name, else the decoder falls back to the locator
+     (a directory) and fails with "No files found that match the pattern"  [met 3 times]
+  2. a definition identity names OUTPUTS: "declares key X twice" or "identity names unknown output Y"
+     mean a source relation and a derived relation share a name, or the tuple names a field the
+     relation does not publish  [met 3 times]
+  3. declared field names must equal the reader's normalisation of the file's header, or the file's
+     positional order; the error lists what the source actually exposes  [met 3 times]
+  4. a declared row predicate must name a DECLARED field, not the file's header  [met 2 times]
+  5. scan options: ragged rows and undecodable bytes need strict_mode=false + null_padding=true and/or
+     ignore_errors=true; BUT null_padding conflicts with the parallel scanner when the file QUOTES
+     NEWLINES (drop null_padding, do not disable the reader)  [the F-21 class, met 5 times]
+  6. a Stage's computed outputs are non-nullable: `.alter_rows().drop_null()` on them raises
+  7. a stale plan looks like a source defect: delete graph/build/workflow_plan.json + build_report.json
+  8. `ekatlas evaluation run --result` refuses a NESTED json object ("Extra data"): flatten it
+
+CURRENT BUILD: 8,895,887 nodes / 6,918,891 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (97), Derived relations (265), Bindings (106).
 DIFFERENTIAL: symbol as stated 30.5%; symbol complexes expanded 98.7%; accession as stated 23.2%;
 accession expanded 62.6%; enzsub 36.8%. Identity links total 925,008.
+
+B-100 (last turn): mir2dis, the disease resource's microRNA-target pairs -> 691 edges.
+- asset/mir2dis.py (prose header skipped, symbol-shaped target scope, ignore_errors for an undecodable
+  byte, NO null_padding because the file quotes newlines) + mir2dis_rows + mir2dis_actions + an edge
+  binding keyed with its own source marker + two side stages.
+- All eight build attempts were declaration matters, none a reading matter (see the trap list).
+- Ledger: proposal P-98, revision B-100, evaluation.
+
+B-99 (last turn): ncRDeathDB, non-coding RNA actions on cell-death genes -> 3,021 edges.
+- asset/ncrdeathdb.py + ncrdeath_rows + ncrdeath_actions (human/mouse/rat scope) + an edge binding
+  keyed by RNA, gene, reference, effect AND source + two side stages.
+- Ledger: proposal P-97, revision B-99, evaluation.
 
 B-99 (last turn): ncRDeathDB, non-coding RNA actions on cell-death genes.
 - asset/ncrdeathdb.py (scan options for a ragged row and an undecodable byte sequence) + ncrdeath_rows

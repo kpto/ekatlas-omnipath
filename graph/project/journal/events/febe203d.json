@@ -1,0 +1,41 @@
+{
+ "code": "EV-89",
+ "created_time": "2026-12-02T19:47:28.900911Z",
+ "evaluated_revision": "18d05d92",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "febe203d",
+ "references": [],
+ "result": {
+  "breadth": "97 of 199 available sources",
+  "differential": {
+   "accession_expanded": "23,353 of 37,328 (62.6%)",
+   "enzsub": "14,993 of 40,746 (36.8%)",
+   "note": "unchanged: this resource is one the export does not carry",
+   "symbol_as_stated": "25,637 of 83,952 (30.5%)",
+   "symbol_expanded": "39,018 of 39,527 (98.7%)"
+  },
+  "edges": 6918891,
+  "finding_from_the_attempts": "every one was a declaration matter, none was a reading matter: the class the ledger records as F-21 plus two naming traps (an asset member must be keyed by the relation name; an identity names OUTPUTS)",
+  "layer": "post-transcriptional regulation, a layer a consumer follows",
+  "mir2dis": {
+   "edges_added": 691,
+   "read": 691,
+   "rows": 812,
+   "scope": "the rows whose target the file writes as a gene symbol"
+  },
+  "nodes": 8895887,
+  "record_kinds": 7,
+  "source_relations": 97,
+  "the_eight_attempts": "(1) asset member keyed by the wrong name; (2) derived identity named an output the relation does not publish; (3) a row whose bytes cannot decode as utf-8; (4) the two declared field names did not match the header the file states; (5) the row predicate named the old field name; (6) null_padding conflicts with the parallel scanner when a file quotes newlines; (7) and (8) the same two traps met once more"
+ },
+ "subject": "B-100",
+ "title": "The disease resource's pairs: 691 edges, and eight attempts that were all declaration matters"
+}
