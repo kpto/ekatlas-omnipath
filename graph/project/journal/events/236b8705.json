@@ -1,0 +1,42 @@
+{
+ "code": "EV-96",
+ "created_time": "2026-12-02T21:24:27.190728Z",
+ "evaluated_revision": "cd11b277",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "236b8705",
+ "references": [],
+ "result": {
+  "breadth": "104 of 199 available sources",
+  "differential": {
+   "enzsub_symbol_pairs": "7,892/21,104 (37.4%) -> 15,922/21,104 (75.4%)",
+   "enzsub_symbol_triples": "14,993/40,746 (36.8%) -> 29,705/40,746 (72.9%)",
+   "interactions_symbol_expanded": "39,281/60,031 (65.4%) -> 40,537/60,031 (67.5%)",
+   "interactions_symbol_pairs_any_relation": "25,815/83,952 (30.7%) -> 26,997 (32.2%)",
+   "unchanged": "enzsub and interaction accession readings (61.7% / 55.5% and 23.7% / 39.3%) and the consensus reading (24.6%), none of which a symbol-keyed source moves"
+  },
+  "edges": 7529319,
+  "edges_added": {
+   "phosphopoint_modifies": 9268,
+   "protmapper_symbol_modifies": 31039
+  },
+  "nodes": 8897540,
+  "note": "phosphopoint is a new catalogue source for breadth; its export pairs were already covered, so its own differential contribution is a few pairs, but its modification edges still add to the symbol pair count",
+  "record_kinds": 7,
+  "source_relations": 104,
+  "why": "the B-105 evaluation left the enzyme-substrate SYMBOL reading at 36.8% because the source was keyed by accession only; the resource also states gene names, which is exactly what the symbol reading counts",
+  "works": [
+   "keying the protmapper sites by the gene names the resource states, beside the accession keying read at B-105",
+   "reading phosphopoint, a kinase-substrate resource keyed by symbol"
+  ]
+ },
+ "subject": "B-106",
+ "title": "The symbol-keyed modification sites: the enzyme-substrate symbol reading more than doubles"
+}

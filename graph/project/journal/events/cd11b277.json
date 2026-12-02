@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "30c9e859"
+ ],
+ "code": "B-106",
+ "created_time": "2026-12-02T21:24:26.838779Z",
+ "description": {
+  "message": "Added the ctrl_gene_name and target_gene_name fields to the protmapper_rows source relation, the protmapper_symbol_modifications derived relation and its protmapper_symbol_modifies binding, and two HGNC molecule sides; added the PhosphoPoint asset (positional read of a header the reader cannot address), the phosphopoint_pairs source relation, the phosphopoint_modifications derived relation, the phosphopoint_modifies binding and two HGNC molecule sides. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 104 source relations, 290 derived relations, 113 bindings; ekatlas run 8,897,540 nodes / 7,529,319 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; protmapper symbol MODIFIES +31,039, phosphopoint MODIFIES +9,268. Differential: enzsub symbol pairs 7,892/21,104 (37.4%) -> 15,922/21,104 (75.4%); enzsub symbol triples 14,993/40,746 (36.8%) -> 29,705/40,746 (72.9%); interactions symbol pairs any relation 25,815/83,952 (30.7%) -> 26,997 (32.2%); symbol expanded 65.4% -> 67.5%. Accession readings unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "cd11b277",
+ "references": [],
+ "subject": "the symbol-keyed modification sites and the kinase-substrate pairs",
+ "title": "Added the ctrl_gene_name and target_gene_name fields to the protmapper_rows source relation, the protmapper_symbol_modifications derived relation and its protmapper_symbol_modifies binding, and two HGNC molecule sides; added the PhosphoPoint asset (positional read of a header the reader cannot address), the phosphopoint_pairs source relation, the phosphopoint_modifications derived relation, the phosphopoint_modifies binding and two HGNC molecule sides. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 104 source relations, 290 derived relations, 113 bindings; ekatlas run 8,897,540 nodes / 7,529,319 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; protmapper symbol MODIFIES +31,039, phosphopoint MODIFIES +9,268. Differential: enzsub symbol pairs 7,892/21,104 (37.4%) -> 15,922/21,104 (75.4%); enzsub symbol triples 14,993/40,746 (36.8%) -> 29,705/40,746 (72.9%); interactions symbol pairs any relation 25,815/83,952 (30.7%) -> 26,997 (32.2%); symbol expanded 65.4% -> 67.5%. Accession readings unchanged."
+}

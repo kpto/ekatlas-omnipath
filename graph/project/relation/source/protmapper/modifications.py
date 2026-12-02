@@ -45,9 +45,25 @@ class ProtmapperRows(SourceRelation[Protmapper]):
         definition=_text("The enzyme's identifier.", "The row states no enzyme."),
         meaning=Omitted,
     )
+    control_gene_name: Field[str] = field(
+        name="ctrl_gene_name",
+        definition=_text(
+            "The enzyme's gene name as the resource resolved it.",
+            "The row states no enzyme name.",
+        ),
+        meaning=Omitted,
+    )
     substrate_id: Field[str] = field(
         name="target_up_id",
         definition=_text("The substrate's identifier.", "The row states no substrate."),
+        meaning=Omitted,
+    )
+    substrate_gene_name: Field[str] = field(
+        name="target_gene_name",
+        definition=_text(
+            "The substrate's gene name as the resource resolved it.",
+            "The row states no substrate name.",
+        ),
         meaning=Omitted,
     )
     residue_type: Field[str] = field(

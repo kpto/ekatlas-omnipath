@@ -1,0 +1,19 @@
+{
+ "based_revision": "7f6a35d0",
+ "change": null,
+ "code": "P-104",
+ "created_time": "2026-12-02T21:24:26.484824Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "30c9e859",
+ "rationale": "The normalisation resource resolves each site onto both accessions and gene names; B-105 read only the accessions, so the export's symbol triples, which are dominated by that resource, stayed at 36.8%. Reading the gene names it states as a second keying moves the enzyme-substrate symbol reading to 72.9% and the interaction symbol reading too, because the differential counts pairs from any molecule edge. PhosphoPoint is a further unread catalogue source: a kinase-substrate table by symbol, read for breadth.",
+ "references": [],
+ "subject": "the symbol keying of the protmapper sites and the phosphopoint source",
+ "title": "Read the modification sites in the symbol system, and one further kinase-substrate resource"
+}

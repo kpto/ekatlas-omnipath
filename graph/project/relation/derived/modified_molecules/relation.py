@@ -25,8 +25,12 @@ from project.relation.derived.modified_molecules._sides import (
     KeaSubstrateSideRows,
     MimpEnzymeSideRows,
     MimpSubstrateSideRows,
+    PhosphopointEnzymeSideRows,
+    PhosphopointSubstrateSideRows,
     ProtmapperEnzymeSideRows,
     ProtmapperSubstrateSideRows,
+    ProtmapperSymbolEnzymeSideRows,
+    ProtmapperSymbolSubstrateSideRows,
     SubstrateSideRows,
 )
 
@@ -50,6 +54,21 @@ sides = (
     )
     .union(
         cast(RowSource[EnzymeSideRows], ProtmapperSubstrateSideRows.row_source())
+    )
+    .union(
+        cast(RowSource[EnzymeSideRows], ProtmapperSymbolEnzymeSideRows.row_source())
+    )
+    .union(
+        cast(
+            RowSource[EnzymeSideRows],
+            ProtmapperSymbolSubstrateSideRows.row_source(),
+        )
+    )
+    .union(
+        cast(RowSource[EnzymeSideRows], PhosphopointEnzymeSideRows.row_source())
+    )
+    .union(
+        cast(RowSource[EnzymeSideRows], PhosphopointSubstrateSideRows.row_source())
     )
 )
 
