@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "937835b4"
+ ],
+ "code": "B-114",
+ "created_time": "2026-12-02T23:07:45.894537Z",
+ "description": {
+  "message": "Added the ReactomeMembers asset (positional read, human scope) and the reactome_member_rows source relation, the reactome_members derived relation with its reactome_member_keys stage, the reactome_molecules relation added to the Molecules union, the reactome_pathway and reactome_participates_in bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 114 source relations, 313 derived relations, 124 bindings; ekatlas run 10,303,470 nodes / 8,546,578 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; REACTOME pathways +2,898; reactome participates_in edges +144,589. Differential unchanged: a participation edge runs from a UniProt molecule to a pathway record, two different key systems, so the differential pair reading does not count it."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "993f65be",
+ "references": [],
+ "subject": "the pathway database's protein mapping",
+ "title": "Added the ReactomeMembers asset (positional read, human scope) and the reactome_member_rows source relation, the reactome_members derived relation with its reactome_member_keys stage, the reactome_molecules relation added to the Molecules union, the reactome_pathway and reactome_participates_in bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 114 source relations, 313 derived relations, 124 bindings; ekatlas run 10,303,470 nodes / 8,546,578 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; REACTOME pathways +2,898; reactome participates_in edges +144,589. Differential unchanged: a participation edge runs from a UniProt molecule to a pathway record, two different key systems, so the differential pair reading does not count it."
+}

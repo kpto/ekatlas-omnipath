@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-113)
+HANDOFF STATE (after B-114)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,300,343 nodes / 8,401,989 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (113), Derived relations (310), Bindings (122).
+CURRENT BUILD: 10,303,470 nodes / 8,546,578 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (114), Derived relations (313), Bindings (124).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47):
   interactions symbol any relation 27,066/83,952 (32.2%); consensus only 24.6%; symbol expanded 67.8%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -66,7 +66,15 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-113 (last turn): swisslipids, the lipid chemistry resource -> identity links.
+B-114 (last turn): reactome, a pathway database protein mapping -> 2,898 pathways, 144,589 edges.
+- The human slice of the 118 MB mapping read positionally (no header, human scope). Mirrors the KEGG
+  pathway pipeline: asset + source relation + reactome_member_keys stage + reactome_members +
+  reactome_molecules (added to the Molecules union) + a pathway node binding + a PARTICIPATES_IN edge.
+- Differential unchanged: a participation edge runs UNIPROT -> REACTOME, two key systems, so the
+  differential pair reading (same-namespace pairs only) does not count it.
+- Ledger: proposal P-112, revision B-114, evaluation.
+
+B-113: swisslipids, the lipid chemistry resource -> identity links.
 - Read as FOUR identity stages (CHEBI, LIPID MAPS, HMDB, InChI key) in a new
   relation/derived/molecule_identity/_swisslipids.py; the resource writes its InChI keys prefixed
   ("InChIKey=..."), which a regex strips.
@@ -250,9 +258,9 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (113 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (114 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
-- Many remaining files are heavyweight (compartments 345MB, reactome biopax 165MB) or sniffer-hostile;
-  a source is now chosen partly by decodability. reactome (pathway participation) is the remaining
-  named larger option.
+- Many remaining files are heavyweight (compartments 345MB, hmdb 953MB) or need a NEW decoder
+  (expasy/enzyme.dat is a line-code flat file; chemont is an OBO inside a zip the obo decoder cannot
+  open; locate is a 668MB XML in a zip). A source is now chosen partly by decodability.
