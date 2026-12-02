@@ -16,6 +16,7 @@ from project.relation.derived.humsavar_variants.relation import (
 from project.relation.source.exocarta.cargo import ExoCartaCargo
 from project.relation.source.vesiclepedia.cargo import VesiclepediaCargo
 from project.relation.source.cgc.genes import CgcGenes
+from project.relation.source.diseases.associations import DiseasesRows
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
 )
@@ -23,6 +24,7 @@ from project.relation.source.vaquerizales2009.transcription_factors import (
 
 cgc_genes = CgcGenes.row_source()
 tf_census = VaquerizalesRows.row_source()
+diseases = DiseasesRows.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
 from project.relation.source.psite_ub.sites import PsiteUbiquitinationSites
@@ -373,6 +375,30 @@ class TfCensusGeneRows(Stage(tf_census)):
     symbol = computed_field(
         value_expression("HGNC:").append(
             tf_census.shape.hgnc_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class DiseasesGeneRows(Stage(diseases)):
+    options = StageOptions(
+        name="diseases_gene_rows",
+        definition=Definition(
+            grain="one row per gene and disease, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        diseases.shape.gene_symbol.alter_rows().drop_null()
+        .append("::")
+        .append(diseases.shape.disease_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            diseases.shape.gene_symbol.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

@@ -1,0 +1,19 @@
+{
+ "based_revision": "f62f2427",
+ "change": null,
+ "code": "P-110",
+ "created_time": "2026-12-02T22:44:00.888347Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "7be82f8b",
+ "rationale": "An integrated resource states, per gene and disease, the evidence and a score, with a disease identifier and name. The graph reads it as an annotation about the gene, carrying the disease name; the identifier's vocabulary is not one the graph publishes, so the annotation carries no term and the term gate is satisfied. It is the same annotation shape the graph already uses for the disease associations it reads from another resource.",
+ "references": [],
+ "subject": "the diseases source and the gene-disease annotations it adds",
+ "title": "Read the integrated protein-disease knowledge set"
+}
