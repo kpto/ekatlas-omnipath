@@ -1,14 +1,27 @@
-HANDOFF STATE (after B-96)
+HANDOFF STATE (after B-97)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-*, /tmp/ekatlas-fasta-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b. A stale plan shows as a build failure about columns the source plainly states: delete graph/build/workflow_plan.json and build_report.json.
+Ledger gotcha: `ekatlas evaluation run --result` rejects a NESTED object ("--result is not JSON: Extra data"); flatten the JSON.
 
-CURRENT BUILD: 8,848,348 nodes / 6,866,644 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (93), Derived relations (254), Bindings (100).
-DIFFERENTIAL: symbol as stated 25,637/83,952 (30.5%); symbol complexes expanded 39,018/39,527 (98.7%);
-accession as stated 19,628/84,556 (23.2%); accession expanded 23,353/37,328 (62.6%); enzsub 14,993/40,746 (36.8%).
+CURRENT BUILD: 8,862,535 nodes / 6,881,782 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (94), Derived relations (256), Bindings (102).
+DIFFERENTIAL: symbol as stated 30.5%; symbol complexes expanded 98.7%; accession as stated 23.2%;
+accession expanded 62.6%; enzsub 36.8%.
+
+B-97 (last turn): ExoCarta vesicle cargo.
+- asset/exocarta.py (human scope declared) + cargo + annotation + HAS_ANNOTATION + gene side +
+  an identity stage from the same rows (Entrez and symbol together).
+- 13,873 human annotations; identity links 919,745 -> 921,010.
+- F-44: the resource writes the kind of substance as both 'protein' (5,501) and 'Protein' (6,464):
+  one kind appears as two in the graph. Carried as stated and recorded, not normalised.
+- Ledger: finding F-44, proposal P-95, revision B-97, evaluation.
+- REJECTED this turn with reasons: macdb (only 1,275 of 38,565 rows state an EFO id, ~940 terms, and
+  the EFO column holds junk such as '35.9'); metanetx chem_xref (3.4M rows keyed on MNX ids the graph
+  does not hold - a large set of new islands, low marginal value); uniprot_pdb (entry-level PDB keys,
+  the graph's structure keys are chain-level).
 
 B-96 (last turn): the Ensembl gene identifier and symbol list -> identity links.
 - asset/ensembl.py (two positional fields; the export's trailer line needed scan options and a scope

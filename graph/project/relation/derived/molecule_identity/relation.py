@@ -17,6 +17,9 @@ from ekatlas import (
 )
 from ekatlas.distribution.languages.data import RowSource
 
+from project.relation.derived.molecule_identity._exocarta import (
+    ExoCartaGeneToSymbolRows,
+)
 from project.relation.derived.molecule_identity._ensembl import (
     EnsemblGeneToSymbolRows,
 )
@@ -195,6 +198,12 @@ links = (
         cast(
             RowSource[EntrezToSymbolRows],
             EnsemblGeneToSymbolRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[EntrezToSymbolRows],
+            ExoCartaGeneToSymbolRows.row_source(),
         )
     )
 

@@ -13,6 +13,7 @@ from project.relation.source.disgenet.gene_disease import DisgenetAssociations
 from project.relation.derived.humsavar_variants.relation import (
     HumsavarVariants,
 )
+from project.relation.source.exocarta.cargo import ExoCartaCargo
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
 from project.relation.source.psite_ub.sites import PsiteUbiquitinationSites
@@ -28,6 +29,7 @@ associations = DisgenetAssociations.row_source()
 sites = IptmnetSites.row_source()
 variants = HumsavarVariants.row_source()
 sites_ub = PsiteUbiquitinationSites.row_source()
+cargo = ExoCartaCargo.row_source()
 regulatory = PsiteRegulatorySites.row_source()
 sites_psite_ac = AcetylationSiteRows.row_source()
 sites_psite_me = MethylationSiteRows.row_source()
@@ -283,3 +285,22 @@ class PsiteRegulatoryProteinRows(Stage(regulatory)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class ExoCartaGeneRows(Stage(cargo)):
+    options = StageOptions(
+        name="exocarta_gene_rows",
+        definition=Definition(
+            grain="one row per cargo row, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        cargo.shape.content_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(cargo.shape.gene_symbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

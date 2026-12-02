@@ -1,0 +1,19 @@
+{
+ "code": "F-44",
+ "created_time": "2026-12-02T18:39:12.858340Z",
+ "event_type": "finding.created",
+ "evidence": "ExoCarta human rows: value counts 'protein' 5,501 and 'Protein' 6,464 among 13,873 annotations (B-97).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "2fcbec6c",
+ "metric": "two spellings of one kind; 11,965 of 13,873 annotations affected (86%)",
+ "observation": "The cargo file states the kind of substance it reports with inconsistent capitalisation: 'protein' on some rows and 'Protein' on others, which are the same kind. Because the annotation is keyed by the kind as stated, the graph published 5,501 protein annotations and 6,464 Protein annotations as if they were two kinds. No gate objects: each key is unique and each row is faithfully stated.",
+ "references": [],
+ "subject": "F-44",
+ "title": "One resource writes one kind of content under two spellings"
+}

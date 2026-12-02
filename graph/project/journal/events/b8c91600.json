@@ -1,0 +1,19 @@
+{
+ "based_revision": "f9f331b9",
+ "change": null,
+ "code": "P-95",
+ "created_time": "2026-12-02T18:39:13.210407Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "b8c91600",
+ "rationale": "The resource reports, for each experiment, the substances a vesicle was found to carry, with the gene symbol, the gene identifier, the species and the kind of substance. The graph reads the human rows as an annotation about the gene, and the same row states a symbol and an identifier, so it also corroborates the identity map. The kind of substance is the resource's own word and is carried as stated, including its inconsistent capitalisation, which is recorded as a finding rather than silently normalised.",
+ "references": [],
+ "subject": "the exocarta source, its annotation and the identity link its rows state",
+ "title": "Read the vesicle-cargo resource"
+}

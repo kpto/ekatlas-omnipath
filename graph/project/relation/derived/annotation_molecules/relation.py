@@ -21,6 +21,7 @@ from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.annotation_molecules._genes import (
     AnnotatedGeneRows,
+    ExoCartaGeneRows,
     HumsavarProteinRows,
     IptmnetProteinRows,
     PsiteRegulatoryProteinRows,
@@ -45,6 +46,7 @@ sides = (
     AnnotatedGeneRows.row_source()
     .union(cast(RowSource[AnnotatedGeneRows], IptmnetProteinRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], HumsavarProteinRows.row_source()))
+    .union(cast(RowSource[AnnotatedGeneRows], ExoCartaGeneRows.row_source()))
     .union(
         cast(
             RowSource[AnnotatedGeneRows],

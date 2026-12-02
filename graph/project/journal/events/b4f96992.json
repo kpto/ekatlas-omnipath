@@ -1,0 +1,39 @@
+{
+ "code": "EV-86",
+ "created_time": "2026-12-02T18:39:21.144460Z",
+ "evaluated_revision": "434a18ee",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "b4f96992",
+ "references": [],
+ "result": {
+  "breadth": "94 of 199 available sources",
+  "defect_found": "the resource writes the kind of substance as protein and Protein interchangeably; the graph carries the kind as stated, so one kind appears as two. Recorded as finding F-44 instead of normalised, because normalising would be the graph changing the source word",
+  "differential_accession_expanded": "23,353 of 37,328 (62.6%)",
+  "differential_enzsub": "14,993 of 40,746 (36.8%)",
+  "differential_symbol_as_stated": "25,637 of 83,952 (30.5%)",
+  "differential_symbol_expanded": "39,018 of 39,527 (98.7%)",
+  "edges": 6881782,
+  "exocarta_rows": 124410,
+  "human_rows_read": 13873,
+  "identity_links_after": 921010,
+  "identity_links_before": 919745,
+  "kinds_mRNA": 1769,
+  "kinds_protein_lowercase": 5501,
+  "kinds_protein_uppercase": 6464,
+  "layer": "annotation about the gene, plus an identity link from the same row",
+  "nodes": 8862535,
+  "note": "unchanged by this source: cargo is an annotation, not an interaction or a modification",
+  "record_kinds": 7,
+  "source_relations": 94
+ },
+ "subject": "B-97",
+ "title": "Vesicle cargo: 13,873 annotations, and one kind spelled two ways"
+}
