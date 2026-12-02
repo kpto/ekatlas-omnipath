@@ -1,0 +1,19 @@
+{
+ "code": "F-37",
+ "created_time": "2026-12-02T16:09:37.134449Z",
+ "event_type": "finding.created",
+ "evidence": "cellchatdb declares a predicate that keeps the rows whose two sides are single symbols; the first build published 3,233 pairs where 1,384 rows qualify, including complex tokens such as ITGA3_ITGB1 in the gene-symbol space. The rdata decoder now applies the declaration (B-84).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "b61f3e9a",
+ "metric": "3,233 pairs published against a stated scope of 1,384; 1,384 after the fix",
+ "observation": "An asset can declare a row predicate; the delimited and ontology decoders honour it. The R decoder did not: it accepted the declaration and read every row, so the out-of-scope values entered the graph. The build was green and the only sign was a count larger than the source's stated scope, which had to be compared against the file by hand.",
+ "references": [],
+ "subject": "F-37",
+ "title": "A declared row predicate was ignored, so the scope never applied"
+}

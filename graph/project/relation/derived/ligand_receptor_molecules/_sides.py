@@ -13,6 +13,7 @@ from project.relation.source.connectomedb2020.ligand_receptor import (
     ConnectomeDbPairs,
 )
 from project.relation.source.cellcall.pairs import CellcallPairs
+from project.relation.source.cellchatdb.pairs import CellChatPairs
 from project.relation.source.celltalkdb.pairs import CellTalkPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
 from project.relation.source.connectomedb2025.ligand_receptor import (
@@ -32,6 +33,7 @@ located = CellinkerPairs.row_source()
 later = ConnectomeDb2025Pairs.row_source()
 factor_pairs = CellcallPairs.row_source()
 literature = CellTalkPairs.row_source()
+grouped = CellChatPairs.row_source()
 named = ItalkPairs.row_source()
 
 
@@ -439,6 +441,54 @@ class ItalkReceptorRows(Stage(named)):
     symbol = computed_field(
         value_expression("HGNC:").append(
             named.shape.receptor_approvedsymbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class CellChatLigandRows(Stage(grouped)):
+    options = StageOptions(
+        name="cellchat_ligand_rows",
+        definition=Definition(
+            grain="one row per pair, naming the ligand",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        grouped.shape.ligand.alter_rows().drop_null()
+        .append("::")
+        .append(grouped.shape.receptor.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            grouped.shape.ligand.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class CellChatReceptorRows(Stage(grouped)):
+    options = StageOptions(
+        name="cellchat_receptor_rows",
+        definition=Definition(
+            grain="one row per pair, naming the receptor",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        grouped.shape.ligand.alter_rows().drop_null()
+        .append("::")
+        .append(grouped.shape.receptor.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            grouped.shape.receptor.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

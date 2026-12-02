@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-83)
+HANDOFF STATE (after B-84)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean after the B-72 commit.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min) -> build/graph.jsonl + workflow_plan.json.
@@ -6,11 +6,18 @@ Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekat
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change run: cd graph && uv sync --reinstall-package ekatlas.
 Export: ekatlas export --project project --console --snapshot .../graph/build/workflow_plan.json --force --output .../graph/exports/site.
 
-CURRENT BUILD: 6,938,948 nodes / 5,216,448 edges; 0 duplicate keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (77), Derived relations (191), Bindings (76).
+CURRENT BUILD: 6,939,004 nodes / 5,217,832 edges; 0 duplicate keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (78), Derived relations (193), Bindings (77).
 Predicates 15; record kinds 7. Consensus 2,061,408 pairs; multi-source 391,963 (max 8 sources). Roles 5,831. Pathways 118 (NetPath 35 + KEGG 83).
 
-B-83 (last turn): celltalkdb and italk (R single-object files).
+B-84 (last turn): the R reference table + cellchatdb.
+- modules/rdata.py: registers every object type R's reference table holds (before reading elements) so REFSXP resolves; reads a named OR positional table from one object; now applies a declared `where` (it silently ignored it before -> F-38).
+- asset/cellchatdb.py (position 0, single-symbol scope) + pairs + binding + 2 sides. LIGAND_RECEPTOR 27,033 -> 28,417; CellChatDB 1,384 of 3,233 rows read (the rest are complex tokens).
+- Differential per source: CellChatDB 36.5% -> 38.7% (the rest needs complex expansion); CellTalkDB 99.9%, iTALK 99.9%, CellCall 100%, talklr 99.9%.
+- Findings F-37 (unnamed table list -> positional) and F-38 (declared predicate ignored).
+- Ledger: proposal P-82, revision B-84, evaluation.
+
+B-83: celltalkdb and italk (R single-object files).
 - modules/rdata.py: reads a single saved R object (RDS, no workspace magic) and the native-encoding string a file written by R >= 3.5 states after the version numbers.
 - asset/celltalkdb.py + asset/italk.py + relations + bindings + 4 side stages. LIGAND_RECEPTOR 21,060 -> 27,033.
 - Differential per source: CellTalkDB 525 missing -> 2; iTALK 83 missing -> 2.
@@ -95,7 +102,7 @@ DIFFERENTIAL: graph/scripts/differential.py OLD NEW (compares by record key: per
 - The B-34 worktree /tmp/opencode/ekatlas-b34 was DELETED to free /tmp. Regenerate: git worktree add /tmp/opencode/ekatlas-b34 4eb0c81; ln -s <repo>/sources /tmp/opencode/ekatlas-b34/sources; cd graph && uv sync && uv run ekatlas run.
 - Resource-level differential vs OmniPath: RECORDED at B-78. Re-run: uv run python graph/scripts/omnipath_differential.py graph/build/graph.jsonl <export.tsv>. Fetch exports with curl from omnipathdb.org (see B-78). Needs user: place export under /tmp/opencode or sources/, then uv run python graph/scripts/differential.py <export> graph/build/graph.jsonl.
 
-BREADTH: 77 of 199 sources; 122 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
+BREADTH: 78 of 199 sources; 121 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
 
 RECURRING FAILURE MODES (in ledger):
 - F-17: a field attribute ending in a digit is silently dropped; declare positional or use name=; identity lists OUTPUT names.
@@ -110,4 +117,4 @@ RECURRING FAILURE MODES (in ledger):
 
 OPERATIONAL: /tmp is tmpfs 240G and fills; delete /tmp/ekatlas-sqlite (~30 GB cache) and /tmp/ekatlas-decode-* when "disk quota exceeded" appears. ChEMBL DB is 29.7 GB uncompressed; its activities table (24.3M rows) join exceeds the build budget (documented limitation).
 
-LEDGER: 83 revisions, 36 findings, ~70 evaluations, in graph/project/journal/events.
+LEDGER: 84 revisions, 38 findings, ~71 evaluations, in graph/project/journal/events.

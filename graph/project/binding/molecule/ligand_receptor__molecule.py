@@ -13,6 +13,7 @@ from ekatlas import (
 
 from project.graph.molecule.ligand_receptor__molecule import LigandReceptorEdge
 from project.relation.source.cellcall.pairs import CellcallPairs
+from project.relation.source.cellchatdb.pairs import CellChatPairs
 from project.relation.source.celltalkdb.pairs import CellTalkPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
 from project.relation.source.connectomedb2025.ligand_receptor import (
@@ -423,6 +424,50 @@ italk_ligand_receptor_binding = edge_binding(
                     Limitation(
                         "The names and the classification the resource states with "
                         "each pair are not carried."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+cellchat = CellChatPairs.row_source()
+
+
+cellchat_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=cellchat,
+    bind=lambda row: EdgeValues(
+        build_key=row.ligand.alter_rows().drop_null()
+        .append("::LIGAND_RECEPTOR::")
+        .append(row.receptor.alter_rows().drop_null())
+        .append("::CellChatDB"),
+        source_build_key=value_expression("HGNC:").append(
+            row.ligand.alter_rows().drop_null()
+        ),
+        target_build_key=value_expression("HGNC:").append(
+            row.receptor.alter_rows().drop_null()
+        ),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("CellChatDB"),
+        ),
+    ),
+    name="cellchatdb_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The cellchat_pairs relation fulfils the LIGAND_RECEPTOR use as the "
+                "link from a ligand to the receptor the resource pairs it with: each "
+                "row supplies one edge, keyed by the two symbols and the source, "
+                "covering every pair whose sides are single symbols.",
+                limitations=(
+                    Limitation(
+                        "The pathway, the agonist and the antagonist the resource "
+                        "states with each pair are not carried; a pair the resource "
+                        "states with a complex on either side supplies no edge."
                     ),
                 ),
             ),

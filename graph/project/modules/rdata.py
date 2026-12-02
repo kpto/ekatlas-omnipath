@@ -51,7 +51,9 @@ INTSXP = 13
 REALSXP = 14
 STRSXP = 16
 VECSXP = 19
+EXPRSXP = 20
 RAWSXP = 24
+LANGSXP = 6
 REFSXP = 255
 NILVALUE_SXP = 254
 GLOBALENV_SXP = 253
@@ -122,6 +124,28 @@ def _attributes(reader: _Reader) -> dict[str, object]:
             found[tag] = value
 
 
+# R's reference table holds every object it may later refer to by index: a
+# vector, a string, a string vector, a pairlist and a symbol are all registered
+# as they are created, before their elements are read. A reader that registers
+# only some of them resolves an index to the wrong object.
+REGISTERED_KINDS = (
+    CHARSXP,
+    STRSXP,
+    VECSXP,
+    LISTSXP,
+    ATTRLISTSXP,
+    LANGSXP,
+    SYMSXP,
+    EXPRSXP,
+)
+
+
+def _register(reader: _Reader, kind: int, value: object) -> object:
+    if kind in REGISTERED_KINDS:
+        reader.refs.append(value)
+    return value
+
+
 def _read_object(reader: _Reader) -> object:
     flags = reader.integer()
     kind = flags & 0xFF
@@ -133,14 +157,15 @@ def _read_object(reader: _Reader) -> object:
     if kind in (UNBOUNDVALUE_SXP, MISSINGARG_SXP):
         return None
     if kind == REFSXP:
-        index = flags >> 8
+        index = (flags >> 8) & 0xFFFF
         return reader.refs[index - 1]
     if kind == SYMSXP:
-        return _read_object(reader)
+        return _register(reader, kind, _read_object(reader))
     if kind == CHARSXP:
-        return reader.text()
+        return _register(reader, kind, reader.text())
     if kind in (LISTSXP, ATTRLISTSXP):
         node: dict[str, object] = {}
+        _register(reader, kind, node)
         while True:
             tag = _read_object(reader) if flags & HAS_TAG else None
             value = _read_object(reader)
@@ -154,38 +179,49 @@ def _read_object(reader: _Reader) -> object:
                 return node
             if sub not in (LISTSXP, ATTRLISTSXP):
                 raise ValueError(f"unexpected pairlist node type {sub}")
-    if kind == LGLSXP or kind == INTSXP:
+    if kind in (LGLSXP, INTSXP):
         length = reader.integer()
-        return [reader.integer() for _ in range(length)]
+        return _register(reader, kind, [reader.integer() for _ in range(length)])
     if kind == REALSXP:
         length = reader.integer()
-        return [reader.double() for _ in range(length)]
+        return _register(reader, kind, [reader.double() for _ in range(length)])
     if kind == RAWSXP:
         length = reader.integer()
-        return list(reader.chunk(length))
+        return _register(reader, kind, list(reader.chunk(length)))
     if kind == STRSXP:
         length = reader.integer()
-        return [_read_object(reader) for _ in range(length)]
-    if kind == VECSXP:
+        items: list[object] = []
+        _register(reader, kind, items)
+        for _ in range(length):
+            items.append(_read_object(reader))
+        return items
+    if kind in (VECSXP, EXPRSXP):
         length = reader.integer()
-        items = [_read_object(reader) for _ in range(length)]
+        items = []
+        _register(reader, kind, items)
+        for _ in range(length):
+            items.append(_read_object(reader))
         attributes = _attributes(reader) if flags & HAS_ATTR else {}
-        reader.refs.append(items)
         if attributes:
-            items_attrs = attributes
-            return {"__items__": items, "__attrs__": items_attrs}
+            return {"__items__": items, "__attrs__": attributes}
         return items
     raise ValueError(f"unreadable object type {kind}")
 
 
-def data_frame(path: str) -> tuple[list[str], list[list[str]]]:
-    """The first data frame the file holds, as column names and rows.
+def data_frame(
+    path: str, object_name: str = "", position: int | None = None
+) -> tuple[list[str], list[list[str]]]:
+    """The data frame the file holds, as column names and rows.
 
     Two containers reach R the same way: a saved workspace names itself with
     ``RDX2`` or ``RDX3`` before the serialisation header, and a single saved
     object states the header alone. A workspace written by R 3.5 or later also
     states the native encoding it used, as a length-prefixed string after the
     version numbers.
+
+    A resource that saves several tables in one object is read by the table's
+    name where the object carries names, and otherwise by its declared position
+    in the list, which is the weaker statement because a reordered file moves it.
     """
     reader = _Reader(_container(path))
     magic = reader.chunk(5)
@@ -212,6 +248,24 @@ def data_frame(path: str) -> tuple[list[str], list[list[str]]]:
         if len(value) != 1:
             raise ValueError("the file does not hold one object")
         value = next(iter(value.values()))
+    if object_name:
+        if not isinstance(value, dict) or "__items__" not in value:
+            raise ValueError(
+                f"the file holds no list of tables to name {object_name!r}"
+            )
+        attributes = value["__attrs__"]
+        names = attributes.get("names") if isinstance(attributes, dict) else None
+        if not isinstance(names, list) or object_name not in names:
+            raise ValueError(
+                f"the file holds no table named {object_name!r}; it names "
+                f"{list(names) if isinstance(names, list) else 'none'}"
+            )
+        value = value["__items__"][names.index(object_name)]
+    elif position is not None:
+        items = value["__items__"] if isinstance(value, dict) else value
+        if not isinstance(items, list) or position >= len(items):
+            raise ValueError(f"the file holds no table at position {position}")
+        value = items[position]
     if not isinstance(value, dict) or "__items__" not in value:
         raise ValueError("the file does not hold one named object")
     items = value["__items__"]
@@ -278,6 +332,9 @@ class RdataPlanner:
                     {
                         "relation": table.relation,
                         "location": _location(table),
+                        "object": _property(table, "object"),
+                        "position": _property(table, "position"),
+                        "where": _property(table, "where"),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -307,7 +364,13 @@ class RdataExecutor:
             raise ValueError("an rdata step requires a column list")
         columns = [str(column) for column in declared]
 
-        names, rows = data_frame(location)
+        declared_object = str(payload.get("object") or "").strip()
+        declared_position = str(payload.get("position") or "").strip()
+        names, rows = data_frame(
+            location,
+            declared_object,
+            int(declared_position) if declared_position else None,
+        )
         by_name = {_normalised(name): name for name in names}
         picked: list[int] = []
         missing: list[str] = []
@@ -335,9 +398,13 @@ class RdataExecutor:
         escaped = str(destination).replace("'", "''")
         scan = f"read_csv('{escaped}', delim='\\t', header = true)"
         select = ", ".join(f'"{column}"' for column in columns)
-        relation = relations.view(
-            str(payload["relation"]), f"SELECT {select} FROM {scan}"
-        )
+        query = f"SELECT {select} FROM {scan}"
+        # A declared row predicate restricts the rows the asset reads, the same
+        # way the delimited and ontology decoders allow one.
+        predicate = str(payload.get("where") or "").strip()
+        if predicate:
+            query = f"SELECT * FROM ({query}) WHERE ({predicate})"
+        relation = relations.view(str(payload["relation"]), query)
         return succeeded(context, relation)
 
 
@@ -365,3 +432,10 @@ __all__ = [
     "RdataPlanner",
     "data_frame",
 ]
+
+
+def _property(table: AssetTable, name: str) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        return ""
+    return str(layout.properties.get(name, ""))

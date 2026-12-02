@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "0bdef3f6"
+ ],
+ "code": "B-84",
+ "created_time": "2026-12-02T16:09:45.890683Z",
+ "description": {
+  "message": "Extended modules/rdata.py: it registers every object type R's reference table holds (chars, string vectors, vectors, pairlists, language objects, symbols, expressions) before reading their elements; it reads a named or positional table out of one saved object; and it applies a declared row predicate. Added the CellChatDb asset and pairs relation (interaction table by position, single-symbol scope) with its ligand-receptor binding and two side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 78 source relations, 193 derived relations, 77 bindings; ekatlas run 6,939,004 nodes / 5,217,832 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; LIGAND_RECEPTOR 27,033 -> 28,417 (CellChatDB 1,384)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "2a61a2cc",
+ "references": [],
+ "subject": "the R reference table, the table selector, the row predicate and cellchatdb",
+ "title": "Extended modules/rdata.py: it registers every object type R's reference table holds (chars, string vectors, vectors, pairlists, language objects, symbols, expressions) before reading their elements; it reads a named or positional table out of one saved object; and it applies a declared row predicate. Added the CellChatDb asset and pairs relation (interaction table by position, single-symbol scope) with its ligand-receptor binding and two side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 78 source relations, 193 derived relations, 77 bindings; ekatlas run 6,939,004 nodes / 5,217,832 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; LIGAND_RECEPTOR 27,033 -> 28,417 (CellChatDB 1,384)."
+}

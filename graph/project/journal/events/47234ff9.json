@@ -1,0 +1,62 @@
+{
+ "code": "EV-72",
+ "created_time": "2026-12-02T16:09:52.497523Z",
+ "evaluated_revision": "2a61a2cc",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "47234ff9",
+ "references": [],
+ "result": {
+  "breadth": "78 of 199 available sources",
+  "cellchatdb": {
+   "columns": "interaction_name, pathway_name, ligand, receptor, agonist, antagonist, ...",
+   "edges": 1384,
+   "read": 1384,
+   "rows": 3233,
+   "scope": "rows whose two sides are single symbols; the rest state complexes as underscore-joined members"
+  },
+  "decoder": {
+   "evidence": "the failing object parsed to a named list of four tables: interaction (3,233 rows), complex, geneInfo, proteinInfo",
+   "fix": "register every object type R puts in its reference table, before reading the elements, so a REFSXP index resolves; read a named or positional table out of one saved object; apply a declared row predicate"
+  },
+  "defects": {
+   "F-37": "a saved object can hold several tables without naming them, so the graph selects by position and states the reorder risk",
+   "F-38": "the rdata decoder accepted a declared row predicate and ignored it: the first build published 3,233 pairs where 1,384 rows qualify, putting complex tokens in the symbol space"
+  },
+  "differential_per_source": {
+   "CellCall": "815 of 815 (100%)",
+   "CellChatDB": {
+    "after": "984 covered (38.7%)",
+    "before": "928 covered (36.5%)",
+    "pairs": 2543,
+    "reading": "OmniPath expands the resource complex rows; the graph reads the single-symbol rows only, so most of the remaining gap is complex expansion, not a missing file"
+   },
+   "CellTalkDB": "3449 of 3451 (99.9%)",
+   "iTALK": "2530 of 2532 (99.9%)",
+   "talklr": "2408 of 2410 (99.9%)"
+  },
+  "edges": 5217832,
+  "interactions_symbol_any_relation": {
+   "after": "25,620 of 83,952 (30.5%)",
+   "before": "25,573 of 83,952 (30.5%)"
+  },
+  "ligand_receptor": {
+   "after": 28417,
+   "before": 27033,
+   "cellchatdb": 1384
+  },
+  "nodes": 6939004,
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 78
+ },
+ "subject": "B-84",
+ "title": "The R reference table: cellchatdb reads, and two decoder defects it exposed"
+}
