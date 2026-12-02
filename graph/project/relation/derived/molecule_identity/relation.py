@@ -17,6 +17,9 @@ from ekatlas import (
 )
 from ekatlas.distribution.languages.data import RowSource
 
+from project.relation.derived.molecule_identity._isoforms import (
+    VariantAccessionToEntryRows,
+)
 from project.relation.derived.molecule_identity._bigg import (
     BiggToChebiRows,
     BiggToHmdbRows,
@@ -179,6 +182,12 @@ links = (
     .union(cast(RowSource[EntrezToSymbolRows], BiggToKeggRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], BiggToInchikeyRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], BiggToLipidmapsRows.row_source()))
+    .union(
+        cast(
+            RowSource[EntrezToSymbolRows],
+            VariantAccessionToEntryRows.row_source(),
+        )
+    )
 
     .union(
         cast(RowSource[EntrezToSymbolRows], IdmapSymbolToAccessionRows.row_source())

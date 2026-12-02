@@ -1,0 +1,19 @@
+{
+ "based_revision": "b727d950",
+ "change": null,
+ "code": "P-92",
+ "created_time": "2026-12-02T18:15:21.009906Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "05cf7bb3",
+ "rationale": "A variant's accession carries its entry's accession and a number, so a container that states variants states, on every record, a key and the key it belongs to - the condition the project sets for an identity link. The container is a sequence file, a format the project had no decoder for, and its headers are the only part the graph has a use for; the decoder reads the headers and not the sequences, and a relation states the accession each header names. This is the remedy for the isoform-suffix trap the ledger recorded long ago, now stated by the source itself rather than guessed at.",
+ "references": [],
+ "subject": "the unip_iso source, the fasta decoder it needed and the identity links it states",
+ "title": "Read a sequence container's headers for the variants they name"
+}

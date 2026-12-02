@@ -1,0 +1,49 @@
+{
+ "code": "EV-83",
+ "created_time": "2026-12-02T18:15:21.710751Z",
+ "evaluated_revision": "9f23b533",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "d2336c1c",
+ "references": [],
+ "result": {
+  "breadth": "92 of 199 available sources",
+  "decoder": {
+   "containers": "gzip, bzip2, xz or plain",
+   "name": "fasta",
+   "reads": "the header line of each record, and not the sequence",
+   "why": "the project had no decoder for a sequence container, and the graph has a use for the headers only"
+  },
+  "differential": {
+   "interactions_symbol_any_relation": "25,637 of 83,952 (30.5%), unchanged",
+   "note": "variant links are identity, which neither axis measures"
+  },
+  "edges": 6817513,
+  "identity": {
+   "added": 41374,
+   "links": {
+    "after": 870614,
+    "before": 829240
+   },
+   "note": "the first same-system identity stage: a variant accession resolves onto its entry, which is the remedy for the isoform-suffix trap the ledger recorded as F-22"
+  },
+  "nodes": 8784043,
+  "record_kinds": 7,
+  "source_relations": 92,
+  "unip_iso": {
+   "headers_read": 41374,
+   "model": "the variant accession is the entry accession with a hyphen and a number, so the link is read from the header rather than inferred",
+   "records": 41374,
+   "the_header_states": "a variant accession, the entry it belongs to, the organism, the gene and a description"
+  }
+ },
+ "subject": "B-94",
+ "title": "A new format for one useful column: 41,374 variant links, and the isoform trap answered from the source"
+}

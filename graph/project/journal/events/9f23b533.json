@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "05cf7bb3"
+ ],
+ "code": "B-94",
+ "created_time": "2026-12-02T18:15:21.360520Z",
+ "description": {
+  "message": "Added modules/fasta.py (reads a sequence container's header lines as a table, decompressing gzip, bzip2 or xz) and registered it; the UnipIso asset and variant_headers relation; and relation/derived/molecule_identity/_isoforms.py, which states each variant's accession onto the entry it belongs to. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 92 source relations, 253 derived relations, 100 bindings; ekatlas run 8,784,043 nodes / 6,817,513 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links 829,240 -> 870,614 (41,374 variant links)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "9f23b533",
+ "references": [],
+ "subject": "the variant container and its headers",
+ "title": "Added modules/fasta.py (reads a sequence container's header lines as a table, decompressing gzip, bzip2 or xz) and registered it; the UnipIso asset and variant_headers relation; and relation/derived/molecule_identity/_isoforms.py, which states each variant's accession onto the entry it belongs to. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 92 source relations, 253 derived relations, 100 bindings; ekatlas run 8,784,043 nodes / 6,817,513 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links 829,240 -> 870,614 (41,374 variant links)."
+}

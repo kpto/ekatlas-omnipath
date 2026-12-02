@@ -40,6 +40,7 @@ from project.modules.headered_text import (
     HeaderedTextPlanner,
 )
 from project.modules.pair_support import PairSupportEmitter
+from project.modules.fasta import FastaExecutor, FastaPlanner
 from project.modules.gmt import GmtExecutor, GmtPlanner
 from project.modules.obo import OboExecutor, OboPlanner
 from project.modules.rdata import RdataExecutor, RdataPlanner
@@ -80,6 +81,7 @@ toolchain = default_toolchain(
         XlsxPlanner(),
         OboPlanner(),
         GmtPlanner(),
+        FastaPlanner(),
         RdataPlanner(),
         XmlAttributesPlanner(),
         SqliteQueryPlanner(),
@@ -94,6 +96,7 @@ toolchain = default_toolchain(
         XlsxExecutor(),
         OboExecutor(),
         GmtExecutor(),
+        FastaExecutor(),
         RdataExecutor(),
         XmlAttributesExecutor(),
         SqliteQueryExecutor(),

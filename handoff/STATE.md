@@ -1,13 +1,24 @@
-HANDOFF STATE (after B-93)
+HANDOFF STATE (after B-94)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
-Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-* when /tmp fills).
+Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-*, /tmp/ekatlas-fasta-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b. A stale plan shows as a build failure about columns the source plainly states: delete graph/build/workflow_plan.json and build_report.json.
 
-CURRENT BUILD: 8,741,326 nodes / 6,776,139 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (91), Derived relations (252), Bindings (100).
+CURRENT BUILD: 8,784,043 nodes / 6,817,513 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (92), Derived relations (253), Bindings (100).
 Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+
+B-94 (last turn): the splice-variant container -> identity links (new FASTA decoder).
+- modules/fasta.py: reads a sequence container's HEADER LINES as a table (gzip/bzip2/xz/plain),
+  registered in the manifest. The project had no decoder for a sequence container.
+- asset/unip_iso.py + variant_headers + relation/derived/molecule_identity/_isoforms.py: the variant
+  accession (P48347-2) resolves onto its entry (P48347). 41,374 links.
+- Identity links 829,240 -> 870,614. This is the FIRST same-system identity stage, and it is the
+  remedy for the isoform-suffix trap recorded as F-22.
+- Ledger: proposal P-92, revision B-94, evaluation.
+- NOTE: identity-map growth has now come from three consecutive sources (RefMet, BiGG, unip_iso) and
+  the differential cannot see any of it; the graph's own measures are the identity-link counts.
 
 B-93 (last turn): psite_reg, the withdrawn file, now reads.
 - asset/psite_reg.py (skip 3, strict_mode=false, null_padding=true, quote=none, human scope) +
