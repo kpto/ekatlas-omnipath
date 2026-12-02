@@ -1,14 +1,24 @@
-HANDOFF STATE (after B-89)
+HANDOFF STATE (after B-90, ledger-only: no build change)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
-Build: cd graph && uv run ekatlas run --project project (~3-4 min; the ChEBI vocabulary adds ~1 min).
+Build: cd graph && uv run ekatlas run --project project (~3-4 min).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~2.5 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change: cd graph && uv sync --reinstall-package ekatlas.
-OmniPath exports are not kept; re-fetch and run graph/scripts/omnipath_differential.py (URLs in the B-86 note below).
 
-CURRENT BUILD: 7,631,306 nodes / 5,692,040 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+CURRENT BUILD (unchanged from B-89): 7,631,306 nodes / 5,692,040 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
 ekatlas check: Nodes (7), Edges (15), Source relations (87), Derived relations (206), Bindings (94).
-Predicates 15; record kinds 7. Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+
+B-90 (last turn): quantified the SIGNOR block instead of adding a source.
+- sources/go is ALREADY read (the go_ontology asset reads url__go.obo), so it is not a candidate.
+- SIGNOR: export states 65,170 accession pairs, graph shares 14,519; of the 50,943 missing,
+  48,445 have ONE SIDE THAT IS NOT A PROTEIN ACCESSION in the graph. The graph already reads the whole
+  SIGNOR file (43,972 actions). So the block is a ligand-type / identifier-mapping matter, NOT an
+  unread file; no new asset closes it. Finding + evaluation recorded.
+- NEXT, with reasons: (a) `proteomemap` needs a wide-matrix unpivot (check whether the framework has an
+  unpivot RowSource operation before attempting); (b) `go` is done; (c) to move the differential at all,
+  the work is identifier/complex handling in the comparison space — a modelling change, to be taken
+  deliberately, not a breadth item.
 
 B-89 (last turn): the ChEBI chemical vocabulary.
 - modules/obo.py now decompresses gzip/bzip2/xz before reading term stanzas (it read plain text only,
