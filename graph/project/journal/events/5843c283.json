@@ -1,0 +1,19 @@
+{
+ "code": "F-46",
+ "created_time": "2026-12-02T20:01:40.091946Z",
+ "event_type": "finding.created",
+ "evidence": "Across the 26 documents: 2,675 entries each hold exactly one interaction and 5,847 interactors against 5,880 participants; the interactor ids are 1..n per entry with only 6 distinct values in one file of 88 interactors, and every interaction states id=1.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "5843c283",
+ "metric": "2,675 entries, 1 stated interaction id value",
+ "observation": "The NetPath PSI-MI export names each interactor and each participant with an identifier that restarts inside every entry, and every interaction carries the element attribute id=1, so no stated attribute distinguishes two interactions. A reader that joins a participant to its interactor by the stated identifier alone would cross every entry's participants with every entry's interactors. The identity is positional: the entry an element sits in, which the decoder now states as a context column.",
+ "references": [],
+ "subject": "F-46",
+ "title": "A PSI-MI export's identifiers are local to the entry, and its interaction identifier is not an identity"
+}

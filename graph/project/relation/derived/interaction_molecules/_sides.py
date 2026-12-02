@@ -13,12 +13,16 @@ from project.relation.derived.adhesome_pairs.relation import AdhesomePairs
 from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
+from project.relation.derived.netpath_interactions.relation import (
+    NetPathInteractions,
+)
 from project.relation.source.innatedb.ppi import InnateDbInteractions
 
 
 interactions = BinaryInteractions.row_source()
 exchange_interactions = InnateDbInteractions.row_source()
 adhesion = AdhesomePairs.row_source()
+netpath_interactions = NetPathInteractions.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -172,4 +176,44 @@ class AdhesomeSecondInteractorRows(Stage(adhesion)):
         meaning=Omitted,
     )
     symbol = computed_field(adhesion.shape.right_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class NetPathFirstInteractorRows(Stage(netpath_interactions)):
+    options = StageOptions(
+        name="netpath_first_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the first participant",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        netpath_interactions.shape.symbol_a.append("::")
+        .append(netpath_interactions.shape.symbol_b)
+        .append("::")
+        .append(netpath_interactions.shape.pmid),
+        meaning=Omitted,
+    )
+    symbol = computed_field(netpath_interactions.shape.symbol_a, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class NetPathSecondInteractorRows(Stage(netpath_interactions)):
+    options = StageOptions(
+        name="netpath_second_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the second participant",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        netpath_interactions.shape.symbol_a.append("::")
+        .append(netpath_interactions.shape.symbol_b)
+        .append("::")
+        .append(netpath_interactions.shape.pmid),
+        meaning=Omitted,
+    )
+    symbol = computed_field(netpath_interactions.shape.symbol_b, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

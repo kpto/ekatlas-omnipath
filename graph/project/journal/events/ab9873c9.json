@@ -1,0 +1,19 @@
+{
+ "based_revision": "18d05d92",
+ "change": null,
+ "code": "P-99",
+ "created_time": "2026-12-02T20:01:40.444543Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "ab9873c9",
+ "rationale": "The export states, for each pathway, the interactions its curators recorded, with each interaction's vocabulary type, its reference and the molecules it lists. It is a nested PSI-MI level 2.5 document whose participants reference interactors by an identifier local to the entry, so reading it needed four things the decoder did not have: namespace-agnostic element matching (the document declares a default namespace), a descendant path to read a child's text or a nested attribute, the entry an element sits in as a column, and globbing the archive's 26 documents. The decoder with those, two source relations and two resolution stages produce the pairs the interaction layer counts.",
+ "references": [],
+ "subject": "the netpath_psimi source, its two relations, the symbol-resolution stages and the binding to the interaction edge",
+ "title": "Read the pathway database's PSI-MI export"
+}

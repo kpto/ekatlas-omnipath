@@ -1,0 +1,46 @@
+{
+ "code": "EV-90",
+ "created_time": "2026-12-02T20:01:41.144887Z",
+ "evaluated_revision": "cf75fca6",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "30e9c979",
+ "references": [],
+ "result": {
+  "binary_total": 2333,
+  "breadth": "99 of 199 available sources",
+  "decoder_extension": "four capabilities added to modules/xml_attributes.py: namespace-agnostic matching (the document declares a default namespace, which the previous tag comparison would never have matched); a descendant path read as text or attribute, with an optional column alias and a one-based position per segment; a context element whose one-based occurrence is a column; a member glob that reads all 26 documents and states the document a row came from. The three existing users are unchanged, which the green build confirms.",
+  "deduplication": "173 interactions state a pair, type and reference already stated elsewhere in the export",
+  "differential": {
+   "accession_as_stated": "20,613 of 83,952 (24.6%)",
+   "accession_expanded": "23,353 of 37,328 (62.6%)",
+   "enzsub": "14,993 of 40,746 (36.8%)",
+   "note": "unchanged: the comparison reads the omnipath curated dataset, and NetPath is carried in a separate dataset of the same export, so these pairs are additions the graph counts rather than pairs the curated dataset states",
+   "symbol_as_stated": "25,637 of 83,952 (30.5%)",
+   "symbol_complexes_expanded": "39,018 of 39,527 (98.7%)"
+  },
+  "edges": 6921005,
+  "identity_note": "no stated attribute distinguishes an interaction and the interactor identifiers restart inside every entry; the identity is the entry an element sits in, stated as a context column",
+  "in_scope_both_interactors_human_mouse_or_rat": 2238,
+  "interaction_type": "all 2,114 are MI:0218 physical interaction, and the term resolves to the published vocabulary record",
+  "layer": "physical interaction between two molecules: a layer the differential measures",
+  "nodes": 8895898,
+  "record_kinds": 7,
+  "rows_read": {
+   "interactions": 2675,
+   "interactors": 5847
+  },
+  "scope_limitation": "an interaction that lists a number of participants other than two is not read, because it states a group and not a pair; the symbols are keyed in the human gene system whatever organism the export states",
+  "source": "netpath_psimi, a PSI-MI level 2.5 XML export, 26 documents in one archive",
+  "source_relations": 99
+ },
+ "subject": "B-101",
+ "title": "The pathway export's interactions: 2,114 edges, and the entry-local identifiers that needed a context column"
+}
