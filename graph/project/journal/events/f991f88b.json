@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "cd057cd4"
+ ],
+ "code": "B-109",
+ "created_time": "2026-12-02T22:12:03.345832Z",
+ "description": {
+  "message": "Added the Lmpid asset (flat XML records read by descendant text paths) and the lmpid_records source relation, the lmpid_interactions derived relation, the lmpid_interacts_with binding and two UNIPROT molecule sides in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 108 source relations, 298 derived relations, 117 bindings; ekatlas run 8,898,634 nodes / 7,536,688 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; lmpid INTERACTS_WITH edges +2,194. Differential: interactions accession pairs 20,023 -> 20,035 shared; symbol pairs 26,997 -> 26,998; all other readings unchanged. Also recorded finding F-50: the enzyme-substrate symbol gap the MIMP source could not close is not tractable from its shipped file."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "f991f88b",
+ "references": [],
+ "subject": "the domain-motif interaction resource",
+ "title": "Added the Lmpid asset (flat XML records read by descendant text paths) and the lmpid_records source relation, the lmpid_interactions derived relation, the lmpid_interacts_with binding and two UNIPROT molecule sides in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 108 source relations, 298 derived relations, 117 bindings; ekatlas run 8,898,634 nodes / 7,536,688 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; lmpid INTERACTS_WITH edges +2,194. Differential: interactions accession pairs 20,023 -> 20,035 shared; symbol pairs 26,997 -> 26,998; all other readings unchanged. Also recorded finding F-50: the enzyme-substrate symbol gap the MIMP source could not close is not tractable from its shipped file."
+}

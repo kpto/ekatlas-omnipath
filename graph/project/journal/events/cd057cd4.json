@@ -1,0 +1,19 @@
+{
+ "based_revision": "60a507eb",
+ "change": null,
+ "code": "P-107",
+ "created_time": "2026-12-02T22:12:02.992248Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "cd057cd4",
+ "rationale": "A curated resource states, per record, two proteins that interact through a short linear motif, with the motif and its position. It is a primary source, flat enough for the extended XML decoder, and keyed by UniProt accession, so it adds to the accession pair reading. It serves breadth and the accession axis rather than the symbol axis.",
+ "references": [],
+ "subject": "the lmpid source and the accession-keyed interactions it adds",
+ "title": "Read the domain-motif interaction resource"
+}

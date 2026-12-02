@@ -1,0 +1,19 @@
+{
+ "code": "F-50",
+ "created_time": "2026-12-02T22:12:02.638130Z",
+ "event_type": "finding.created",
+ "evidence": "graph MIMP modifies triples 10,256; export MIMP rows 12,528; missing 3,651; MAPKAPK2 rows in sources/mimp/url__phosphorylation_data.tab have an empty kinase field; only 890 file rows name a *_GROUP kinase.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "752b8f4f",
+ "metric": "3,651 of 12,528 export MIMP triples absent; the shipped file states no kinase for them",
+ "observation": "The uncovered enzyme-substrate symbol triples are dominated by MIMP-attributed rows. Comparing the graph's MIMP modifications (10,256 triples) against the export's MIMP rows (12,528) leaves 3,651 missing, and the missing rows' substrates name no kinase in the shipped tab: e.g. every MAPKAPK2 row states an empty kinase field, though the export attributes (MAPK6, MAPKAPK2, T222) to a MIMP sub-source. Only 890 rows name a kinase GROUP (PKA_GROUP, CK2_GROUP), and the graph drops group names because a group is not a molecule. So the gap cannot be closed by re-reading this file: the kinase is absent from the shipped data, or comes from a sub-source MIMP does not fold in.",
+ "references": [],
+ "subject": "F-50",
+ "title": "The enzyme-substrate symbol gap the MIMP source could not close lives in rows its file states without a kinase"
+}

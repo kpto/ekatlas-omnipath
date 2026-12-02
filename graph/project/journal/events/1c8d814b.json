@@ -1,0 +1,35 @@
+{
+ "code": "EV-99",
+ "created_time": "2026-12-02T22:12:03.697732Z",
+ "evaluated_revision": "f991f88b",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "1c8d814b",
+ "references": [],
+ "result": {
+  "breadth": "108 of 199 available sources",
+  "dead_end_recorded": "finding F-50: the enzyme-substrate symbol gap is dominated by MIMP-attributed rows, but the shipped MIMP tab states no kinase for 3,651 of them (e.g. every MAPKAPK2 row has an empty kinase field), so re-reading the file cannot close it; only 890 rows name a kinase group",
+  "differential": {
+   "enzsub_symbol_triples": "80.4%, unchanged",
+   "interactions_accession_expanded": "23,846 -> 23,867",
+   "interactions_accession_pairs": "20,023 -> 20,035 shared (23.7%)",
+   "interactions_symbol_pairs": "26,997 -> 26,998",
+   "note": "the move is small because the export does not carry this resource pairs"
+  },
+  "edges": 7536688,
+  "key_system": "UNIPROT accession for both ends",
+  "nodes": 8898634,
+  "record_kinds": 7,
+  "source": "lmpid, a curated domain-motif interaction resource, 2,203 records",
+  "source_relations": 108
+ },
+ "subject": "B-109",
+ "title": "The domain-motif resource: 2,194 accession-keyed edges, and a recorded dead end on the MIMP gap"
+}

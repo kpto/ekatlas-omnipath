@@ -14,6 +14,7 @@ from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
 from project.relation.derived.cpdb_interactions.relation import CpdbInteractions
+from project.relation.derived.lmpid_interactions.relation import LmpidInteractions
 from project.relation.derived.mppi_interactions.relation import MppiInteractions
 from project.relation.derived.netpath_interactions.relation import (
     NetPathInteractions,
@@ -27,6 +28,7 @@ adhesion = AdhesomePairs.row_source()
 netpath_interactions = NetPathInteractions.row_source()
 cpdb_interactions = CpdbInteractions.row_source()
 mppi_interactions = MppiInteractions.row_source()
+motif_pairs = LmpidInteractions.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -300,4 +302,44 @@ class MppiSecondInteractorRows(Stage(mppi_interactions)):
         meaning=Omitted,
     )
     symbol = computed_field(mppi_interactions.shape.symbol_b, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class LmpidFirstInteractorRows(Stage(motif_pairs)):
+    options = StageOptions(
+        name="lmpid_first_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the bait protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        motif_pairs.shape.left_key.append("::")
+        .append(motif_pairs.shape.right_key)
+        .append("::")
+        .append(motif_pairs.shape.position),
+        meaning=Omitted,
+    )
+    symbol = computed_field(motif_pairs.shape.left_key, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class LmpidSecondInteractorRows(Stage(motif_pairs)):
+    options = StageOptions(
+        name="lmpid_second_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the prey protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        motif_pairs.shape.left_key.append("::")
+        .append(motif_pairs.shape.right_key)
+        .append("::")
+        .append(motif_pairs.shape.position),
+        meaning=Omitted,
+    )
+    symbol = computed_field(motif_pairs.shape.right_key, meaning=Omitted)
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

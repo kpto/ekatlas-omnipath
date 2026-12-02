@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-108)
+HANDOFF STATE (after B-109)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -38,11 +38,11 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 8,898,467 nodes / 7,534,494 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (107), Derived relations (295), Bindings (116).
+CURRENT BUILD: 8,898,634 nodes / 7,536,688 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (108), Derived relations (298), Bindings (117).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47):
-  interactions symbol any relation 26,997/83,952 (32.2%); consensus only 24.6%; symbol expanded 67.5%;
-  accession any relation 20,023/84,556 (23.7%); accession expanded 23,846/60,681 (39.3%).
+  interactions symbol any relation 26,998/83,952 (32.2%); consensus only 24.6%; symbol expanded 67.5%;
+  accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
   enzsub accession pairs 13,034/21,119 (61.7%); accession triples 22,629/40,768 (55.5%);
   enzsub symbol pairs 16,944/21,104 (80.3%); symbol triples 32,754/40,746 (80.4%).
   CAVEAT: the as-stated
@@ -63,7 +63,17 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-108 (last turn): phosnw, a high-resolution kinase-substrate network -> 4,417 MODIFIES edges.
+B-109 (last turn): lmpid, a domain-motif interaction resource -> 2,194 INTERACTS_WITH edges.
+- asset/lmpid.py (flat XML records read by descendant text paths) + lmpid_records + lmpid_interactions
+  + the lmpid_interacts_with binding + two UNIPROT molecule sides in interaction_molecules.
+- Accession pairs 20,023 -> 20,035 (small: the export does not carry this resource's pairs).
+- FINDING F-50 (a DEAD END, do not retry): the enzyme-substrate symbol gap is dominated by
+  MIMP-attributed rows, but the shipped MIMP tab states NO KINASE for 3,651 of them (every MAPKAPK2
+  row has an empty kinase field); only 890 rows name a kinase group. Re-reading the file cannot
+  close it. Deepening MIMP is NOT the next move.
+- Ledger: finding F-50, proposal P-107, revision B-109, evaluation.
+
+B-108: phosnw, a high-resolution kinase-substrate network -> 4,417 MODIFIES edges.
 - NEW DECODER modules/fasta_records.py: a header line followed by delimited body rows, the header
   emitted as the first column (gz/bz2/xz/plain). Registered in manifest.py. A general capability.
 - asset/phosnw.py + phosnw_rows + phosnw_modifications + the phosnw_modifies binding + two HGNC
@@ -197,7 +207,9 @@ NEXT CANDIDATES (all materially different work, not template copies):
   since the graph has no pathway-modulation edge).
 - An aggregator (domino) rarely adds pairs; prefer a PRIMARY source. An annotated source (cgc) does
   not move the differential: it adds nodes a consumer reads, not molecule pairs.
-- The enzsub SYMBOL reading is now 80.3% / 80.4%; its remaining gap is PhosphoSite and the MIMP/SIGNOR
-  rows the graph's mimp/kea readings only partly cover - a DEEPENING task, not an unread directory.
-- The remaining unread catalogue sources (107 of 199 read): a directory under sources/ that no asset
+- The enzsub SYMBOL reading is now 80.3% / 80.4%. Its remaining gap is PHOSPHOSITE and the MIMP rows
+  whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
+  PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
+  is near its ceiling for the sources available.
+- The remaining unread catalogue sources (108 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread.
