@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-77)
+HANDOFF STATE (after B-78)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean after the B-72 commit.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min) -> build/graph.jsonl + workflow_plan.json.
@@ -6,11 +6,18 @@ Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekat
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change run: cd graph && uv sync --reinstall-package ekatlas.
 Export: ekatlas export --project project --console --snapshot .../graph/build/workflow_plan.json --force --output .../graph/exports/site.
 
-CURRENT BUILD: 6,787,332 nodes / 5,023,807 edges; 0 duplicate keys, 0 orphan edges.
+CURRENT BUILD: 6,787,313 nodes / 5,023,807 edges; 0 duplicate keys, 0 orphan edges.
 ekatlas check: Nodes (7), Edges (15), Source relations (71), Derived relations (177), Bindings (69).
 Predicates 15; record kinds 7. Consensus 2,061,408 pairs; multi-source 391,963 (max 8 sources). Roles 5,831. Pathways 118 (NetPath 35 + KEGG 83).
 
-B-77 (last turn): PAZAR transcription factor binding sites.
+B-78 (last turn): THE RESOURCE-LEVEL DIFFERENTIAL (first recorded).
+- graph/scripts/omnipath_differential.py compares an OmniPath export to the build: interactions in symbol and accession space, enzsub as pairs and residue triples (normalises residue spelling on both sides).
+- Exports fetched from https://omnipathdb.org/interactions?datasets=omnipath&genesymbols=1&format=tsv and .../enzsub?genesymbols=1&format=tsv into /tmp/opencode (not committed).
+- Results: symbol pairs shared 20,613 / export 83,952 (24.6% coverage); accession pairs 8,124 / 84,556 (9.6%); enzsub pairs 6,633 / 21,119 (31.4%); residue triples 11,580 / 40,768 (28.4%). Only-export: 63,339 symbol pairs, 14,486 enzsub pairs.
+- The differential exposed F-31: HPRD wraps unrecognised symbols in $ ($ZBTB8$); the graph had published HGNC:$ZBTB8$ keys. HPRD scope now excludes marked rows; nodes 6,787,332 -> 6,787,313. F-32: residue spellings differ across sources and must be normalised.
+- Ledger: proposal P-76, revision B-78, evaluation, findings F-31 and F-32.
+
+B-77: PAZAR transcription factor binding sites.
 - headered-text member option now accepts a pattern (extract every non-empty zip member, return the glob of the scratch copies); needs all_varchar (F-30).
 - asset/pazar.py + pazar_tf_targets (12 positional fields, human bare-symbol scope) + pazar_regulations + pazar_regulates binding + two molecule sides.
 - 10,028 rows read -> 5,889 REGULATES edges; +3,354 ENSEMBL molecules (new identifier system, no map from it yet); HGNC +22.
@@ -53,7 +60,7 @@ DECODERS: gmt (one row per line: id, description, tab-joined members), headered-
 DIFFERENTIAL: graph/scripts/differential.py OLD NEW (compares by record key: per-type counts, removed/added).
 - B-60 recorded cross-revision: 4eb0c81 (3,262,062 nodes) vs then-HEAD: shared 3,262,062, removed 0, added 2,783,359; every layer untouched by later revisions reported identical counts.
 - The B-34 worktree /tmp/opencode/ekatlas-b34 was DELETED to free /tmp. Regenerate: git worktree add /tmp/opencode/ekatlas-b34 4eb0c81; ln -s <repo>/sources /tmp/opencode/ekatlas-b34/sources; cd graph && uv sync && uv run ekatlas run.
-- Resource-level differential vs OmniPath: ABSENT — no export in workspace. Needs user: place export under /tmp/opencode or sources/, then uv run python graph/scripts/differential.py <export> graph/build/graph.jsonl.
+- Resource-level differential vs OmniPath: RECORDED at B-78. Re-run: uv run python graph/scripts/omnipath_differential.py graph/build/graph.jsonl <export.tsv>. Fetch exports with curl from omnipathdb.org (see B-78). Needs user: place export under /tmp/opencode or sources/, then uv run python graph/scripts/differential.py <export> graph/build/graph.jsonl.
 
 BREADTH: 71 of 199 sources; 128 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
 
@@ -70,4 +77,4 @@ RECURRING FAILURE MODES (in ledger):
 
 OPERATIONAL: /tmp is tmpfs 240G and fills; delete /tmp/ekatlas-sqlite (~30 GB cache) and /tmp/ekatlas-decode-* when "disk quota exceeded" appears. ChEMBL DB is 29.7 GB uncompressed; its activities table (24.3M rows) join exceeds the build budget (documented limitation).
 
-LEDGER: 77 revisions, 30 findings, ~64 evaluations, in graph/project/journal/events.
+LEDGER: 78 revisions, 32 findings, ~65 evaluations, in graph/project/journal/events.

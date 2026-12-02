@@ -1,0 +1,19 @@
+{
+ "code": "F-31",
+ "created_time": "2026-12-02T14:53:20.758784Z",
+ "event_type": "finding.created",
+ "evidence": "HPRD's flat file writes the symbol as $ZBTB8$ and $OC90$; the graph published HGNC:$ZBTB8$ keys. The HPRD scope now excludes rows whose symbol carries the marker (nodes 6,787,332 -> 6,787,313); B-78.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "9dfeceb6",
+ "metric": "19 marked symbols removed; 0 remain",
+ "observation": "The graph's own gates prove internal consistency, not the meaning of a value. A source wrote a gene symbol it does not consider official wrapped in dollar signs, and the graph read the markers as part of the symbol and claimed the gene-symbol system for them. Nineteen consensus pairs carried such a symbol and every gate stayed green; comparing against an independent resource, which uses the current names, exposed them.",
+ "references": [],
+ "subject": "F-31",
+ "title": "An outside export is what showed a source marking its own symbols"
+}

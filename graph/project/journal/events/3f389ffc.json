@@ -1,0 +1,19 @@
+{
+ "based_revision": "64290fc3",
+ "change": null,
+ "code": "P-76",
+ "created_time": "2026-12-02T14:53:10.653519Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "3f389ffc",
+ "rationale": "Every evaluation so far records the resource-level differential as absent, and the only differential compared two revisions of this graph. The resource's own downloads are reachable, so the comparison is now against an outside artefact: a script reads OmniPath's tabular exports, reduces each side to the same shape (unordered pairs in the symbol and accession space, directed enzyme-substrate pairs and residue triples), and reports shared and one-sided claims. Running it surfaced a defect the graph's own gates could not: one source wraps a symbol it does not recognise in dollar signs, and the graph had claimed the gene-symbol system for it, so that source's scope now excludes the marked rows.",
+ "references": [],
+ "subject": "graph/scripts/omnipath_differential.py and the HPRD symbol-scope fix it forced",
+ "title": "Compare the graph against an independent OmniPath export"
+}

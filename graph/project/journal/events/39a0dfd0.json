@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "3f389ffc"
+ ],
+ "code": "B-78",
+ "created_time": "2026-12-02T14:53:13.545078Z",
+ "description": {
+  "message": "Added graph/scripts/omnipath_differential.py (compares an OmniPath export against the build in symbol and accession space for interactions, and as pairs and residue triples for enzyme-substrate rows, normalising the residue spelling on both sides) and restricted the HPRD source to rows whose symbols are not wrapped in the resource's dollar markers. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 71 source relations, 177 derived relations, 69 bindings; ekatlas run 6,787,313 nodes / 5,023,807 edges, 0 duplicate keys, 0 orphan edges (19 consensus records whose pair contained a marked symbol removed)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "39a0dfd0",
+ "references": [],
+ "subject": "the resource-level differential and the symbol scope it forced",
+ "title": "Added graph/scripts/omnipath_differential.py (compares an OmniPath export against the build in symbol and accession space for interactions, and as pairs and residue triples for enzyme-substrate rows, normalising the residue spelling on both sides) and restricted the HPRD source to rows whose symbols are not wrapped in the resource's dollar markers. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 71 source relations, 177 derived relations, 69 bindings; ekatlas run 6,787,313 nodes / 5,023,807 edges, 0 duplicate keys, 0 orphan edges (19 consensus records whose pair contained a marked symbol removed)."
+}

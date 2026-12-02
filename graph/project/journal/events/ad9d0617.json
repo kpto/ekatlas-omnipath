@@ -1,0 +1,19 @@
+{
+ "code": "F-32",
+ "created_time": "2026-12-02T14:53:24.330846Z",
+ "event_type": "finding.created",
+ "evidence": "OmniPath enzsub states residue_type and residue_offset separately; the graph's modification edges state S307 (PhosphoSitePlus), Ser-63 (some sources) or a bare letter. graph/scripts/omnipath_differential.py normalises both sides (B-78).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "ad9d0617",
+ "metric": "raw comparison 0 shared; normalised 11,580 shared of 40,768",
+ "observation": "Comparing modification claims across resources needs a normalised residue: one side writes the residue as a letter and an offset in one value (S307), another as two columns (Y, 204), and a third as a word and an offset (Ser-63). Comparing the raw strings reported zero shared triples although the pairs overlapped by a third; comparing on the normalised letter and offset reported 11,580 shared of 40,768.",
+ "references": [],
+ "subject": "F-32",
+ "title": "Two resources spell the same residue differently, so a bare comparison finds no overlap"
+}
