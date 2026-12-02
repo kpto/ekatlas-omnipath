@@ -11,6 +11,9 @@ from ekatlas import (
 
 from project.relation.derived.kea_modifications.relation import KeaModifications
 from project.relation.derived.mimp_modifications.relation import MimpModifications
+from project.relation.derived.protmapper_modifications.relation import (
+    ProtmapperModifications,
+)
 from project.relation.source.psite_kin.kinase_substrates import (
     PsiteKinaseSubstratesRows,
 )
@@ -19,6 +22,7 @@ from project.relation.source.psite_kin.kinase_substrates import (
 modifications = PsiteKinaseSubstratesRows.row_source()
 kea = KeaModifications.row_source()
 sites = MimpModifications.row_source()
+normalised = ProtmapperModifications.row_source()
 
 
 class EnzymeSideRows(Stage(modifications)):
@@ -153,3 +157,43 @@ class MimpSubstrateSideRows(Stage(sites)):
     )
     symbol = computed_field(sites.shape.substrate_key, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class ProtmapperEnzymeSideRows(Stage(normalised)):
+    options = StageOptions(
+        name="protmapper_enzyme_side_rows",
+        definition=Definition(
+            grain="one row per modification, naming the enzyme",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        normalised.shape.enzyme_key.append("::")
+        .append(normalised.shape.substrate_key)
+        .append("::")
+        .append(normalised.shape.residue),
+        meaning=Omitted,
+    )
+    symbol = computed_field(normalised.shape.enzyme_key, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class ProtmapperSubstrateSideRows(Stage(normalised)):
+    options = StageOptions(
+        name="protmapper_substrate_side_rows",
+        definition=Definition(
+            grain="one row per modification, naming the substrate",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        normalised.shape.enzyme_key.append("::")
+        .append(normalised.shape.substrate_key)
+        .append("::")
+        .append(normalised.shape.residue),
+        meaning=Omitted,
+    )
+    symbol = computed_field(normalised.shape.substrate_key, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

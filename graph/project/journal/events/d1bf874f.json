@@ -1,0 +1,19 @@
+{
+ "based_revision": "02eab8e0",
+ "change": null,
+ "code": "P-103",
+ "created_time": "2026-12-02T21:11:38.293476Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "d1bf874f",
+ "rationale": "The resource is a normaliser: one row per enzyme, substrate, residue and position it resolved onto UniProt accessions, drawn from several text-mined and curated sources. The graph reads the site as a MODIFIES edge keyed by accession, which is the key system of the enzyme-substrate axis of the differential, so this is the first source to move the enzyme-substrate reading materially. It is also the layer the resource exists to serve.",
+ "references": [],
+ "subject": "the protmapper source and the enzyme-substrate edges it adds on the accession axis",
+ "title": "Read the normalised modification sites"
+}

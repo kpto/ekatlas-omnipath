@@ -1,0 +1,37 @@
+{
+ "code": "EV-95",
+ "created_time": "2026-12-02T21:11:38.994018Z",
+ "evaluated_revision": "7f6a35d0",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "20488bf4",
+ "references": [],
+ "result": {
+  "breadth": "103 of 199 available sources",
+  "differential": {
+   "enzsub_accession_pairs": "6,633/21,119 (31.4%) -> 13,034/21,119 (61.7%)",
+   "enzsub_accession_triples": "11,580/40,768 (28.4%) -> 22,629/40,768 (55.5%)",
+   "enzsub_symbol_pairs_and_triples": "37.4% and 36.8%, unchanged: this source keys by accession, not symbol",
+   "interactions_accession_expanded": "23,357 -> 23,846",
+   "interactions_accession_pairs": "19,632 -> 20,023; the differential counts UNIPROT pairs from any edge, so the modification edges move it too",
+   "interactions_symbol_pairs_and_consensus": "30.7%, 65.4% and 24.6%, unchanged"
+  },
+  "edges": 7489012,
+  "nodes": 8896997,
+  "note": "the declared field names had to be the reader normalisation of the header (CTRL_ID -> ctrl_id), the same rule as trap 3; it cost one build cycle",
+  "record_kinds": 7,
+  "shape": "one row per enzyme, substrate, residue and position resolved onto UniProt accessions; read as a MODIFIES edge keyed by accession with the residue as letter plus position",
+  "source": "protmapper, a normalisation resource, 37,029 rows in a zip",
+  "source_relations": 103,
+  "why_it_moves_the_differential": "the enzyme-substrate export states the sites this resource normalised, so the accession reading nearly doubles; it is the first source to move the enzyme-substrate axis materially"
+ },
+ "subject": "B-105",
+ "title": "The normalised modification sites: 37,028 edges, and the enzyme-substrate reading more than doubles"
+}
