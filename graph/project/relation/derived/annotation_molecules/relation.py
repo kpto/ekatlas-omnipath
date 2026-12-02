@@ -1,4 +1,6 @@
-"""The molecules the disease associations are about, one row each."""
+"""The molecules the annotations are about, one row each."""
+
+from typing import cast
 
 from ekatlas import (
     Claim,
@@ -11,16 +13,38 @@ from ekatlas import (
     Meaning,
     Omitted,
     Purpose,
+    Selection,
+    Shape,
     computed_field,
 )
+from ekatlas.distribution.languages.data import RowSource
 
-from project.relation.derived.annotation_molecules._genes import AnnotatedGeneRows
+from project.relation.derived.annotation_molecules._genes import (
+    AnnotatedGeneRows,
+    IptmnetProteinRows,
+)
 
 
-gene_rows = AnnotatedGeneRows.row_source()
+class AnnotationMoleculeKey(Shape):
+    symbol: Selection[str]
+    namespace: Selection[str]
 
 
-class AnnotationMolecules(DerivedRelation(gene_rows)):
+# The side stages publish the same fields with the same types, so their rows
+# stack; the cast states that shared read contract.
+sides = AnnotatedGeneRows.row_source().union(
+    cast(RowSource[AnnotatedGeneRows], IptmnetProteinRows.row_source())
+)
+
+molecules = sides.group_by(
+    keys=AnnotationMoleculeKey,
+    by=lambda row: {"symbol": row.symbol, "namespace": row.namespace},
+)
+
+molecule_key = molecules.shape.by
+
+
+class AnnotationMolecules(DerivedRelation(molecules)):
     options = DerivedRelationOptions(
         name="annotation_molecules",
         contract=Contract(
@@ -30,12 +54,12 @@ class AnnotationMolecules(DerivedRelation(gene_rows)):
             ),
             meaning=Meaning(
                 purpose=Purpose(
-                    "Read the molecules the disease associations are about, one row "
-                    "each, so a consumer can start from a molecule.",
+                    "Read the molecules the annotations are about, one row each, so a "
+                    "consumer can start from a molecule.",
                     limitations=(
                         Limitation(
-                            "The key is the gene's identifier with its system; the "
-                            "same gene catalogued under another system is a second "
+                            "The key is the identifier with its system; the same "
+                            "molecule catalogued under another system is a second "
                             "molecule until an identity step resolves them."
                         ),
                     ),
@@ -50,14 +74,14 @@ class AnnotationMolecules(DerivedRelation(gene_rows)):
     )
 
     symbol = computed_field(
-        gene_rows.shape.symbol,
+        molecule_key.extract(lambda key: key.symbol),
         definition=FieldDefinition(
             "The molecule's identifier with its system, as the source states it."
         ),
         meaning=Omitted,
     )
     namespace = computed_field(
-        gene_rows.shape.namespace,
+        molecule_key.extract(lambda key: key.namespace),
         definition=FieldDefinition(
             "The accession system the molecule's identifier belongs to."
         ),

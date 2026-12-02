@@ -1,0 +1,59 @@
+{
+ "code": "EV-69",
+ "created_time": "2026-12-02T15:34:40.499235Z",
+ "evaluated_revision": "1b89220c",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "bf687faf",
+ "references": [],
+ "result": {
+  "annotations": {
+   "added": 137199,
+   "label": "modification site",
+   "term": "none: the kind of modification is the resource word"
+  },
+  "breadth": "74 of 199 available sources",
+  "defect_found": "a stage whose identity appends a nullable column yields a null key and drops the row; the molecule stage lost 672 rows while the edge binding, reading the source relation directly, kept them: 672 orphan edges, all gates green",
+  "differential": {
+   "enzsub_symbol_triples": "14,993 of 40,746 (36.8%), unchanged",
+   "interactions_symbol_any_relation": "25,491 shared of 83,952 (30.4%), unchanged",
+   "note": "the differential compares interactions and enzyme-substrate claims; this source states neither, so its contribution is measured by the annotation layer, not by these two axes"
+  },
+  "edges": 5192540,
+  "fix": "append the column with default_to instead of drop_null (nodes +367, orphans 0)",
+  "iptmnet": {
+   "by_kind": {
+    "ACETYLATION": 5124,
+    "METHYLATION": 7395,
+    "N-GLYCOSYLATION": 9875,
+    "O-GLYCOSYLATION": 19603,
+    "PHOSPHORYLATION": 119602,
+    "S-NITROSYLATION": 2362
+   },
+   "distinct_proteins": 19824,
+   "enzyme_not_read": "the enzyme is a protein-ontology term and the graph holds no map from that vocabulary",
+   "human_rows_with_residue": 164926,
+   "read": "all human rows with a residue",
+   "with_an_enzyme_term": 15885
+  },
+  "molecules": {
+   "UNIPROT": {
+    "after": 379128,
+    "before": 374712
+   }
+  },
+  "nodes": 6929172,
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 74
+ },
+ "subject": "B-81",
+ "title": "Modification sites as annotations: 137,199 records, and the null key that hid 672 molecules"
+}

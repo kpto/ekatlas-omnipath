@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "e6089284"
+ ],
+ "code": "B-81",
+ "created_time": "2026-12-02T15:34:35.335597Z",
+ "description": {
+  "message": "Added the Iptmnet asset and iptmnet_sites relation (ten positional fields, human sites with a residue), the iptmnet_modification_annotation node binding and its HAS_ANNOTATION edge binding, and the protein side in annotation_molecules (which became a union of two stages). Fixed the stage identity that dropped rows whose collected-source identifier is empty. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 74 source relations, 185 derived relations, 73 bindings; ekatlas run 6,929,172 nodes / 5,192,540 edges, 0 duplicate keys, 0 orphan edges; annotations +137,199 (IPTMnet); UNIPROT molecules +4,416."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "1b89220c",
+ "references": [],
+ "subject": "the modification-site source",
+ "title": "Added the Iptmnet asset and iptmnet_sites relation (ten positional fields, human sites with a residue), the iptmnet_modification_annotation node binding and its HAS_ANNOTATION edge binding, and the protein side in annotation_molecules (which became a union of two stages). Fixed the stage identity that dropped rows whose collected-source identifier is empty. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 74 source relations, 185 derived relations, 73 bindings; ekatlas run 6,929,172 nodes / 5,192,540 edges, 0 duplicate keys, 0 orphan edges; annotations +137,199 (IPTMnet); UNIPROT molecules +4,416."
+}

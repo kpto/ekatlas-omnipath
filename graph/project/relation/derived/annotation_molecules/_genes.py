@@ -1,4 +1,4 @@
-"""Project each association row onto the molecule it is about."""
+"""Project each association or site row onto the molecule it is about."""
 
 from ekatlas import (
     Definition,
@@ -10,9 +10,11 @@ from ekatlas import (
 )
 
 from project.relation.source.disgenet.gene_disease import DisgenetAssociations
+from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 
 
 associations = DisgenetAssociations.row_source()
+sites = IptmnetSites.row_source()
 
 
 class AnnotatedGeneRows(Stage(associations)):
@@ -20,13 +22,18 @@ class AnnotatedGeneRows(Stage(associations)):
         name="annotated_gene_rows",
         definition=Definition(
             grain="one row per gene, disease and asserting curation",
-            identity=("geneid", "diseaseid", "source"),
+            identity=("anchor_key",),
         ),
     )
 
-    geneid = computed_field(associations.shape.geneid, meaning=Omitted)
-    diseaseid = computed_field(associations.shape.diseaseid, meaning=Omitted)
-    source = computed_field(associations.shape.source, meaning=Omitted)
+    anchor_key = computed_field(
+        associations.shape.geneid.alter_rows().drop_null()
+        .append("::")
+        .append(associations.shape.diseaseid.alter_rows().drop_null())
+        .append("::")
+        .append(associations.shape.source.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
     symbol = computed_field(
         value_expression("ENTREZ:").append(
             associations.shape.geneid.alter_rows().drop_null()
@@ -34,3 +41,31 @@ class AnnotatedGeneRows(Stage(associations)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("ENTREZ"), meaning=Omitted)
+
+
+class IptmnetProteinRows(Stage(sites)):
+    options = StageOptions(
+        name="iptmnet_protein_rows",
+        definition=Definition(
+            grain="one row per site and attributed source",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        sites.shape.accession.alter_rows().drop_null()
+        .append("::")
+        .append(sites.shape.residue.alter_rows().drop_null())
+        .append("::")
+        .append(sites.shape.modification_type.alter_rows().drop_null())
+        .append("::")
+        .append(sites.shape.source_identifier.default_to("")),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            sites.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

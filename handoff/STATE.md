@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-80)
+HANDOFF STATE (after B-81)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean after the B-72 commit.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min) -> build/graph.jsonl + workflow_plan.json.
@@ -6,11 +6,18 @@ Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekat
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change run: cd graph && uv sync --reinstall-package ekatlas.
 Export: ekatlas export --project project --console --snapshot .../graph/build/workflow_plan.json --force --output .../graph/exports/site.
 
-CURRENT BUILD: 6,787,212 nodes / 5,055,341 edges; 0 duplicate keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (73), Derived relations (184), Bindings (71).
+CURRENT BUILD: 6,929,172 nodes / 5,192,540 edges; 0 duplicate keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (74), Derived relations (185), Bindings (73).
 Predicates 15; record kinds 7. Consensus 2,061,408 pairs; multi-source 391,963 (max 8 sources). Roles 5,831. Pathways 118 (NetPath 35 + KEGG 83).
 
-B-80 (last turn): MIMP site-level modifications (targeted by the differential).
+B-81 (last turn): IPTMnet modification sites into the annotation layer.
+- asset/iptmnet.py (headerless 10 fields, all_varchar, human+residue scope) + iptmnet_sites + annotation node binding + HAS_ANNOTATION binding + annotation_molecules (now a union of two stages).
+- 164,926 human rows -> 137,199 annotations; UNIPROT molecules +4,416.
+- The source states an enzyme as a PRO term on 15,885 rows; not read (no PRO map).
+- F-35: a stage identity built by appending a NULLable column drops the row silently -> 672 orphan edges; fixed with default_to('').
+- Ledger: proposal P-79, revision B-81, evaluation, finding F-35.
+
+B-80: MIMP site-level modifications (targeted by the differential).
 - asset/mimp.py (all_varchar needed: position holds empty strings) + mimp_sites + mimp_kinase_rows (split kinase list, exclude *_GROUP) + mimp_modifications (residue = 8th char of the 15-residue flank + position) + mimp_modifies binding + sides.
 - MODIFIES 45,703 -> 55,959 (MIMP 10,256); enzsub symbol triples shared 9,870 -> 14,993 (24.2% -> 36.8%); symbol pairs 5,445 -> 7,892 (25.8% -> 37.4%).
 - Ledger: proposal P-78, revision B-80, evaluation.
@@ -73,7 +80,7 @@ DIFFERENTIAL: graph/scripts/differential.py OLD NEW (compares by record key: per
 - The B-34 worktree /tmp/opencode/ekatlas-b34 was DELETED to free /tmp. Regenerate: git worktree add /tmp/opencode/ekatlas-b34 4eb0c81; ln -s <repo>/sources /tmp/opencode/ekatlas-b34/sources; cd graph && uv sync && uv run ekatlas run.
 - Resource-level differential vs OmniPath: RECORDED at B-78. Re-run: uv run python graph/scripts/omnipath_differential.py graph/build/graph.jsonl <export.tsv>. Fetch exports with curl from omnipathdb.org (see B-78). Needs user: place export under /tmp/opencode or sources/, then uv run python graph/scripts/differential.py <export> graph/build/graph.jsonl.
 
-BREADTH: 73 of 199 sources; 126 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
+BREADTH: 74 of 199 sources; 125 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
 
 RECURRING FAILURE MODES (in ledger):
 - F-17: a field attribute ending in a digit is silently dropped; declare positional or use name=; identity lists OUTPUT names.
@@ -88,4 +95,4 @@ RECURRING FAILURE MODES (in ledger):
 
 OPERATIONAL: /tmp is tmpfs 240G and fills; delete /tmp/ekatlas-sqlite (~30 GB cache) and /tmp/ekatlas-decode-* when "disk quota exceeded" appears. ChEMBL DB is 29.7 GB uncompressed; its activities table (24.3M rows) join exceeds the build budget (documented limitation).
 
-LEDGER: 80 revisions, 34 findings, ~67 evaluations, in graph/project/journal/events.
+LEDGER: 81 revisions, 35 findings, ~68 evaluations, in graph/project/journal/events.
