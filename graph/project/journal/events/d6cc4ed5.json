@@ -1,0 +1,30 @@
+{
+ "code": "EV-107",
+ "created_time": "2026-12-02T23:36:34.752926Z",
+ "evaluated_revision": "1e48cc7d",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "d6cc4ed5",
+ "references": [],
+ "result": {
+  "annotations": 20350,
+  "breadth": "117 of 199 available sources",
+  "edges": 8566928,
+  "layer": "annotation about the protein, keyed by UniProt accession: label transmembrane segments, value the segment count",
+  "nodes": 10337284,
+  "note": "the annotation layer accepts a UNIPROT-keyed molecule side as well as the HGNC-keyed sides the earlier annotation sources use",
+  "record_kinds": 7,
+  "source": "phobius, a membrane-topology predictor output for the human proteome, 20,350 rows",
+  "source_relations": 117,
+  "why_no_differential_move": "an annotation is a molecule-to-node edge the differential does not count"
+ },
+ "subject": "B-117",
+ "title": "The membrane-topology predictions: 20,350 protein annotations"
+}

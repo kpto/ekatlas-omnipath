@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-116)
+HANDOFF STATE (after B-117)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,316,798 nodes / 8,546,578 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (116), Derived relations (313), Bindings (126).
+CURRENT BUILD: 10,337,284 nodes / 8,566,928 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (117), Derived relations (314), Bindings (128).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47):
   interactions symbol any relation 27,066/83,952 (32.2%); consensus only 24.6%; symbol expanded 67.8%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -68,7 +68,14 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-116 (last turn): expasy, the enzyme commission nomenclature -> 8,503 EC terms.
+B-117 (last turn): phobius, the membrane-topology predictor output -> 20,350 protein annotations.
+- Read as an annotation about the protein (label "transmembrane segments", value the count), keyed by
+  UniProt accession; the annotation layer accepts a UNIPROT-keyed molecule side, not only HGNC. Clean
+  TSV with a header, so no new decoder was needed.
+- Does NOT move the differential.
+- Ledger: proposal P-115, revision B-117, evaluation.
+
+B-116: expasy, the enzyme commission nomenclature -> 8,503 EC terms, and a line-code reader.
 - NEW DECODER modules/line_code.py: one row per code-labelled block separated by a terminator; a
   declared column takes the lines whose code names it, a repeating code joined. gz/bz2/xz/plain and a
   zip member. Registered in manifest.py. A general capability for the classic flat files.
@@ -279,9 +286,10 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (116 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (117 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
-  legacy .xls (slc, macrophage). The two general decoders added recently (obo zip-member, line_code)
-  are reusable; other sources may need their own.
+  legacy .xls (slc, macrophage, matrisome, wang-cui, kinome, havugimana, kirouac2010, mirecords,
+  hormone2cell is .xlsx). The two general decoders added recently (obo zip-member, line_code) are
+  reusable; other sources may need their own.

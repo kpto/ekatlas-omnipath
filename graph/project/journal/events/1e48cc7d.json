@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "9735c314"
+ ],
+ "code": "B-117",
+ "created_time": "2026-12-02T23:36:34.403016Z",
+ "description": {
+  "message": "Added the Phobius asset and the phobius_rows source relation, the phobius_annotation and phobius_has_annotation bindings and the protein side (UNIPROT) in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 117 source relations, 314 derived relations, 128 bindings; ekatlas run 10,337,284 nodes / 8,566,928 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; PHOBIUS annotations +20,350. Differential unchanged (an annotation is a molecule-to-node edge)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "1e48cc7d",
+ "references": [],
+ "subject": "the membrane-topology predictions",
+ "title": "Added the Phobius asset and the phobius_rows source relation, the phobius_annotation and phobius_has_annotation bindings and the protein side (UNIPROT) in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 117 source relations, 314 derived relations, 128 bindings; ekatlas run 10,337,284 nodes / 8,566,928 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; PHOBIUS annotations +20,350. Differential unchanged (an annotation is a molecule-to-node edge)."
+}

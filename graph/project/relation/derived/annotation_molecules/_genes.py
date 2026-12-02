@@ -17,6 +17,7 @@ from project.relation.source.exocarta.cargo import ExoCartaCargo
 from project.relation.source.vesiclepedia.cargo import VesiclepediaCargo
 from project.relation.source.cgc.genes import CgcGenes
 from project.relation.source.diseases.associations import DiseasesRows
+from project.relation.source.phobius.topology import PhobiusRows
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
 )
@@ -25,6 +26,7 @@ from project.relation.source.vaquerizales2009.transcription_factors import (
 cgc_genes = CgcGenes.row_source()
 tf_census = VaquerizalesRows.row_source()
 diseases = DiseasesRows.row_source()
+topology = PhobiusRows.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
 from project.relation.source.psite_ub.sites import PsiteUbiquitinationSites
@@ -403,3 +405,24 @@ class DiseasesGeneRows(Stage(diseases)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class PhobiusProteinRows(Stage(topology)):
+    options = StageOptions(
+        name="phobius_protein_rows",
+        definition=Definition(
+            grain="one row per protein the predictor states, naming the protein",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        topology.shape.uniprot_ac.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            topology.shape.uniprot_ac.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
