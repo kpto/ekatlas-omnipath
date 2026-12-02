@@ -38,6 +38,7 @@ from project.relation.source.matrixdb.interactions import MatrixDbInteractions
 from project.relation.source.htri.regulations import HtriRegulations
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
 from project.relation.source.ramp.identifiers import RampIdentifiers
+from project.relation.source.refmet.metabolites import RefmetMetabolites
 from project.relation.source.signor.actions import SignorActions
 from project.relation.source.spike.genes import SpikeGeneRows
 
@@ -56,6 +57,7 @@ curated_pairs = DipInteractions.row_source()
 spike_genes = SpikeGeneRows.row_source()
 chembl_targets = ChemblTargetRows.row_source()
 ramp_identifiers = RampIdentifiers.row_source()
+refmet = RefmetMetabolites.row_source()
 components = AdhesomeComponentRows.row_source()
 variants = HumsavarVariants.row_source()
 polymer_rows = BindingDbPolymers.row_source()
@@ -840,6 +842,208 @@ class HumsavarSymbolToAccessionRows(Stage(variants)):
     canonical_symbol = computed_field(
         value_expression("UNIPROT:").append(
             variants.shape.accession
+        ),
+        meaning=Omitted,
+    )
+
+class RefmetToHmdbRows(Stage(refmet)):
+    options = StageOptions(
+        name="refmet_to_hmdb_rows",
+        definition=Definition(
+            grain="one row per reference metabolite and identifier it carries",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        refmet.shape.refmet_id.alter_rows().drop_null()
+        .append("::")
+        .append(refmet.shape.hmdb_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("REFMET:").append(
+            refmet.shape.refmet_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("HMDB:").append(
+            refmet.shape.hmdb_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class RefmetToChebiRows(Stage(refmet)):
+    options = StageOptions(
+        name="refmet_to_chebi_rows",
+        definition=Definition(
+            grain="one row per reference metabolite and identifier it carries",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        refmet.shape.refmet_id.alter_rows().drop_null()
+        .append("::")
+        .append(refmet.shape.chebi_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("REFMET:").append(
+            refmet.shape.refmet_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("CHEBI:").append(
+            refmet.shape.chebi_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class RefmetToKeggRows(Stage(refmet)):
+    options = StageOptions(
+        name="refmet_to_kegg_rows",
+        definition=Definition(
+            grain="one row per reference metabolite and identifier it carries",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        refmet.shape.refmet_id.alter_rows().drop_null()
+        .append("::")
+        .append(refmet.shape.kegg_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("REFMET:").append(
+            refmet.shape.refmet_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("KEGG:").append(
+            refmet.shape.kegg_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class RefmetToLipidmapsRows(Stage(refmet)):
+    options = StageOptions(
+        name="refmet_to_lipidmaps_rows",
+        definition=Definition(
+            grain="one row per reference metabolite and identifier it carries",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        refmet.shape.refmet_id.alter_rows().drop_null()
+        .append("::")
+        .append(refmet.shape.lipidmaps_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("REFMET:").append(
+            refmet.shape.refmet_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("LIPIDMAPS:").append(
+            refmet.shape.lipidmaps_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class RefmetToPubchemRows(Stage(refmet)):
+    options = StageOptions(
+        name="refmet_to_pubchem_rows",
+        definition=Definition(
+            grain="one row per reference metabolite and identifier it carries",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        refmet.shape.refmet_id.alter_rows().drop_null()
+        .append("::")
+        .append(refmet.shape.pubchem_cid.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("REFMET:").append(
+            refmet.shape.refmet_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("PUBCHEM:").append(
+            refmet.shape.pubchem_cid.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class RefmetToInchikeyRows(Stage(refmet)):
+    options = StageOptions(
+        name="refmet_to_inchikey_rows",
+        definition=Definition(
+            grain="one row per reference metabolite and identifier it carries",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        refmet.shape.refmet_id.alter_rows().drop_null()
+        .append("::")
+        .append(refmet.shape.inchi_key.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("REFMET:").append(
+            refmet.shape.refmet_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("INCHIKEY:").append(
+            refmet.shape.inchi_key.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class HmdbToChebiRows(Stage(refmet)):
+    options = StageOptions(
+        name="hmdb_to_chebi_rows",
+        definition=Definition(
+            grain="one row per reference metabolite stating both systems",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        refmet.shape.hmdb_id.alter_rows().drop_null()
+        .append("::")
+        .append(refmet.shape.chebi_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HMDB:").append(
+            refmet.shape.hmdb_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("CHEBI:").append(
+            refmet.shape.chebi_id.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

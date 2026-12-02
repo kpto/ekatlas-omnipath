@@ -1,0 +1,64 @@
+{
+ "code": "EV-80",
+ "created_time": "2026-12-02T17:49:15.682079Z",
+ "evaluated_revision": "0ffda405",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "dd213745",
+ "references": [],
+ "result": {
+  "breadth": "89 of 199 available sources",
+  "differential": {
+   "interactions_symbol_any_relation": "25,637 of 83,952 (30.5%), unchanged",
+   "note": "this source states identifiers, not interactions or modifications; its effect is on the identity map, which the differential does not measure"
+  },
+  "edges": 6736892,
+  "identity": {
+   "added": 143172,
+   "by_source_system": {
+    "HMDB": 9069,
+    "REFMET": 134103
+   },
+   "links": {
+    "after": 812665,
+    "before": 669493
+   },
+   "note": "the HMDB to CHEBI links are the first direct bridge between the graph two metabolite systems; before it they were reachable only through one resource"
+  },
+  "molecules_added": {
+   "CHEBI": {
+    "after": 39620,
+    "before": 24089
+   },
+   "INCHIKEY": 35586,
+   "KEGG": 6246,
+   "LIPIDMAPS": 13886,
+   "PUBCHEM": 37126,
+   "REFMET": 37558
+  },
+  "nodes": 8707445,
+  "record_kinds": 7,
+  "refmet": {
+   "rows": 208172,
+   "rows_stating_hmdb_and_chebi": 9084,
+   "systems_it_states": {
+    "chebi_id": 25050,
+    "hmdb_id": 10030,
+    "inchi_key": 35598,
+    "kegg_id": 14057,
+    "lipidmaps_id": 13894,
+    "pubchem_cid": 35472
+   }
+  },
+  "source_relations": 89
+ },
+ "subject": "B-91",
+ "title": "The reference list: 143,172 identity links and the first direct bridge between the chemical systems"
+}

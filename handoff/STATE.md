@@ -1,14 +1,26 @@
-HANDOFF STATE (after B-90)
+HANDOFF STATE (after B-91)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
-Build: cd graph && uv run ekatlas run --project project (~4 min now; clear /tmp/ekatlas-decode-* when /tmp fills).
+Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
-Framework: ~/Repos/ekatlas at 34e2779b; after a framework change: cd graph && uv sync --reinstall-package ekatlas.
-If a source's declared fields look stale, delete graph/build/workflow_plan.json and graph/build/build_report.json: the plan is on disk.
+Framework: ~/Repos/ekatlas at 34e2779b. If declared fields look stale, delete graph/build/workflow_plan.json and build_report.json: the plan is on disk.
 
-CURRENT BUILD: 8,563,042 nodes / 6,593,720 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (88), Derived relations (238), Bindings (96).
+CURRENT BUILD: 8,707,445 nodes / 6,736,892 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (89), Derived relations (245), Bindings (96).
 Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+
+B-91 (last turn): the RefMet metabolite reference list -> identity map.
+- asset/refmet.py + refmet_metabolites + SEVEN identity stages: the list id to each of its six
+  systems, plus HMDB -> CHEBI directly (9,069 links: the FIRST direct bridge between the graph's two
+  metabolite systems, which were reachable from each other only through RAMP before).
+- Identity links 669,493 -> 812,665 (+143,172). New systems: REFMET 37,558 molecules, PUBCHEM 37,126,
+  INCHIKEY 35,586, LIPIDMAPS 13,886, KEGG 6,246; CHEBI molecules 24,089 -> 39,620.
+- Differential unchanged (identifiers, not interactions); the evaluation says the effect is on the
+  identity map, which the differential does not measure.
+- Ledger: proposal P-89, revision B-91, evaluation.
+- NOTE for future sources: a reference list that states several systems on one row is the cheapest
+  way to grow the identity map; unichem was checked and its shipped pair (src1 to src22) is not
+  useful here, pmidb is E. coli and out of scope.
 
 B-90 (last turn): the proteomemap protein abundance matrix.
 - asset/proteomemap.py + proteomemap_expression (30 tissue columns) + proteomemap_abundances

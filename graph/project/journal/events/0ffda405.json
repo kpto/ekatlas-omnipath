@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "f2036cec"
+ ],
+ "code": "B-91",
+ "created_time": "2026-12-02T17:49:15.331141Z",
+ "description": {
+  "message": "Added the Refmet asset and refmet_metabolites relation and seven identity stages (the list identifier to each of its six systems, and the bridge between the graph's HMDB and CHEBI keys). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 89 source relations, 245 derived relations, 96 bindings; ekatlas run 8,707,445 nodes / 6,736,892 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links 669,493 -> 812,665; CHEBI molecules 24,089 -> 39,620."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "0ffda405",
+ "references": [],
+ "subject": "the metabolite reference list",
+ "title": "Added the Refmet asset and refmet_metabolites relation and seven identity stages (the list identifier to each of its six systems, and the bridge between the graph's HMDB and CHEBI keys). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 89 source relations, 245 derived relations, 96 bindings; ekatlas run 8,707,445 nodes / 6,736,892 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links 669,493 -> 812,665; CHEBI molecules 24,089 -> 39,620."
+}
