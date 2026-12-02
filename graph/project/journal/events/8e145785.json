@@ -1,0 +1,30 @@
+{
+ "code": "EV-106",
+ "created_time": "2026-12-02T23:27:03.937001Z",
+ "evaluated_revision": "4077b423",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "8e145785",
+ "references": [],
+ "result": {
+  "breadth": "116 of 199 available sources",
+  "decoder_added": "modules/line_code.py reads one row per code-labelled block separated by a terminator; a declared column takes the lines whose code names it, and a repeating code is joined",
+  "edges": 8546578,
+  "nodes": 10316798,
+  "note": "the file joins repeating codes (the cross-references and activity lines collapse into one value per record), which the asset records as a limitation",
+  "record_kinds": 7,
+  "source": "expasy, the enzyme commission nomenclature, a code-labelled flat file",
+  "source_relations": 116,
+  "terms": 8503,
+  "why_no_differential_move": "a term is a node; no edge reads it and the differential counts edges and consensus pairs"
+ },
+ "subject": "B-116",
+ "title": "The enzyme commission nomenclature: 8,503 terms, and a line-code reader"
+}

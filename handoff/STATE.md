@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-115)
+HANDOFF STATE (after B-116)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,308,295 nodes / 8,546,578 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (115), Derived relations (313), Bindings (125).
+CURRENT BUILD: 10,316,798 nodes / 8,546,578 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (116), Derived relations (313), Bindings (126).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47):
   interactions symbol any relation 27,066/83,952 (32.2%); consensus only 24.6%; symbol expanded 67.8%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -58,7 +58,9 @@ accession-keyed edges move the accession reading; a symbol-keyed source moves on
 DECODER INVENTORY (modules/): headered-text (glob/zip/tar members, positional, scan options, where,
 qualify, auto_detect), mitab, xlsx, obo (gz/bz2/xz AND a named ZIP MEMBER), rdata, xml_attributes,
 sqlite_query, gmt, fasta, fasta_records (a header line followed by delimited body rows, the header
-emitted as a first column; gz/bz2/xz/plain).
+emitted as a first column; gz/bz2/xz/plain), line_code (one row per code-labelled block separated by a
+terminator; a column takes the lines whose code names it, repeats joined; gz/bz2/xz/plain and a zip
+member).
 modules/xml_attributes.py now reads: namespace-agnostic elements; a declared descendant list, each
 token `[column=]path[@attr]` (path segments may carry a one-based position, `participant[1]`, and its
 absence reads the element's TEXT, its presence an attribute; a legacy `Child:attr` token still works);
@@ -66,7 +68,17 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-115 (last turn): chemont, the chemical class vocabulary -> 4,825 terms.
+B-116 (last turn): expasy, the enzyme commission nomenclature -> 8,503 EC terms.
+- NEW DECODER modules/line_code.py: one row per code-labelled block separated by a terminator; a
+  declared column takes the lines whose code names it, a repeating code joined. gz/bz2/xz/plain and a
+  zip member. Registered in manifest.py. A general capability for the classic flat files.
+- asset/expasy.py (record_end and code_width stated) + expasy_enzymes + the expasy_term binding.
+  Terms are nodes; does NOT move the differential.
+- The file's repeating codes (cross-references and activity) collapse into one value per record - a
+  limitation the asset records.
+- Ledger: proposal P-114, revision B-116, evaluation.
+
+B-115: chemont, the chemical class vocabulary -> 4,825 terms, and an OBO zip-member capability.
 - The OBO decoder now reads a NAMED MEMBER of a zip archive (a new `member` property), the same
   capability the delimited-text reader has. A vocabulary shipped inside an archive can now be read.
 - asset/chemont.py (obo inside a zip) + chemont_terms + the chemont_term binding. Terms are nodes;
@@ -267,10 +279,9 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (115 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (116 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
-- Many remaining files are heavyweight (compartments 345MB, hmdb 953MB) or need a NEW decoder:
-  expasy/enzyme.dat is a line-code flat file (ID/DE/AN/CA/CF/CC/DR records separated by //); locate is
-  a 668MB XML in a zip; slc and macrophage are .xls (legacy, not .xlsx). A source is now chosen partly
-  by decodability; adding a decoder is often the first half of a source.
+- Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
+  legacy .xls (slc, macrophage). The two general decoders added recently (obo zip-member, line_code)
+  are reusable; other sources may need their own.

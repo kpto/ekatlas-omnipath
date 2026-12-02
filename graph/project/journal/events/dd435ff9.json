@@ -1,0 +1,19 @@
+{
+ "based_revision": "f060163b",
+ "change": null,
+ "code": "P-114",
+ "created_time": "2026-12-02T23:27:03.230563Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "dd435ff9",
+ "rationale": "The database ships as the classic code-labelled flat file: records of lines whose first two characters name the field, separated by a terminator. The project had no reader for that shape, so one was added: one row per block, each declared column from the lines its code names. The commission numbers then publish as terms, so a consumer can read what a number means.",
+ "references": [],
+ "subject": "the expasy source and the decoder capability it needed",
+ "title": "Read the enzyme commission nomenclature, and add a line-code flat-file reader"
+}

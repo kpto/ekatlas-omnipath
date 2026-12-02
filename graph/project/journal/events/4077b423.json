@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "dd435ff9"
+ ],
+ "code": "B-116",
+ "created_time": "2026-12-02T23:27:03.583662Z",
+ "description": {
+  "message": "Added modules/line_code.py (one row per code-labelled block separated by a terminator; a column takes the lines whose code names it, repeats joined; gz/bz2/xz/plain and a zip member) and registered it in the manifest; added the Expasy asset (record_end and code_width stated), the expasy_enzymes source relation and the expasy_term binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 116 source relations, 313 derived relations, 126 bindings; ekatlas run 10,316,798 nodes / 8,546,578 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; EC terms +8,503. Differential unchanged (a term is a node no edge reads)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "4077b423",
+ "references": [],
+ "subject": "the enzyme commission nomenclature",
+ "title": "Added modules/line_code.py (one row per code-labelled block separated by a terminator; a column takes the lines whose code names it, repeats joined; gz/bz2/xz/plain and a zip member) and registered it in the manifest; added the Expasy asset (record_end and code_width stated), the expasy_enzymes source relation and the expasy_term binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 116 source relations, 313 derived relations, 126 bindings; ekatlas run 10,316,798 nodes / 8,546,578 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; EC terms +8,503. Differential unchanged (a term is a node no edge reads)."
+}

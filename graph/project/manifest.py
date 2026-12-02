@@ -45,6 +45,7 @@ from project.modules.fasta_records import (
     FastaRecordsExecutor,
     FastaRecordsPlanner,
 )
+from project.modules.line_code import LineCodeExecutor, LineCodePlanner
 from project.modules.gmt import GmtExecutor, GmtPlanner
 from project.modules.obo import OboExecutor, OboPlanner
 from project.modules.rdata import RdataExecutor, RdataPlanner
@@ -87,6 +88,7 @@ toolchain = default_toolchain(
         GmtPlanner(),
         FastaPlanner(),
         FastaRecordsPlanner(),
+        LineCodePlanner(),
         RdataPlanner(),
         XmlAttributesPlanner(),
         SqliteQueryPlanner(),
@@ -103,6 +105,7 @@ toolchain = default_toolchain(
         GmtExecutor(),
         FastaExecutor(),
         FastaRecordsExecutor(),
+        LineCodeExecutor(),
         RdataExecutor(),
         XmlAttributesExecutor(),
         SqliteQueryExecutor(),
