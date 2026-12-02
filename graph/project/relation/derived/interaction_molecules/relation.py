@@ -27,6 +27,8 @@ from project.relation.derived.interaction_molecules._sides import (
     ExchangeFirstInteractorRows,
     ExchangeSecondInteractorRows,
     FirstInteractorRows,
+    MppiFirstInteractorRows,
+    MppiSecondInteractorRows,
     NetPathFirstInteractorRows,
     NetPathSecondInteractorRows,
     SecondInteractorRows,
@@ -89,6 +91,18 @@ sides = (
         cast(
             RowSource[FirstInteractorRows],
             CpdbSecondInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            MppiFirstInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            MppiSecondInteractorRows.row_source(),
         )
     )
 )

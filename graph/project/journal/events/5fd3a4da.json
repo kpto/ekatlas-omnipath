@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "7447cc55"
+ ],
+ "code": "B-103",
+ "created_time": "2026-12-02T20:42:58.138032Z",
+ "description": {
+  "message": "Added the Mppi asset (PSI-MI level 1 read by descendant paths; the xml decoder now accepts an element identified only by its descendants) and the mppi_rows source relation, the mppi_interactions derived relation (UniProt-reference filter; method identifier resolved against the MI vocabulary by a left join) and the mppi_interacts_with binding, and two molecule sides keyed in the UNIPROT namespace. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 101 source relations, 276 derived relations, 109 bindings; ekatlas run 8,896,479 nodes / 7,450,171 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; mppi edges +1,514. Differential: accession pairs any relation 19,628 -> 19,632 shared (graph pairs 721,454 -> 722,170); symbol readings unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "5fd3a4da",
+ "references": [],
+ "subject": "the mammalian database's accession-keyed interactions",
+ "title": "Added the Mppi asset (PSI-MI level 1 read by descendant paths; the xml decoder now accepts an element identified only by its descendants) and the mppi_rows source relation, the mppi_interactions derived relation (UniProt-reference filter; method identifier resolved against the MI vocabulary by a left join) and the mppi_interacts_with binding, and two molecule sides keyed in the UNIPROT namespace. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 101 source relations, 276 derived relations, 109 bindings; ekatlas run 8,896,479 nodes / 7,450,171 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; mppi edges +1,514. Differential: accession pairs any relation 19,628 -> 19,632 shared (graph pairs 721,454 -> 722,170); symbol readings unchanged."
+}

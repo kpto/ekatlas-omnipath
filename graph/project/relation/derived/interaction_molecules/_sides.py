@@ -14,6 +14,7 @@ from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
 from project.relation.derived.cpdb_interactions.relation import CpdbInteractions
+from project.relation.derived.mppi_interactions.relation import MppiInteractions
 from project.relation.derived.netpath_interactions.relation import (
     NetPathInteractions,
 )
@@ -25,6 +26,7 @@ exchange_interactions = InnateDbInteractions.row_source()
 adhesion = AdhesomePairs.row_source()
 netpath_interactions = NetPathInteractions.row_source()
 cpdb_interactions = CpdbInteractions.row_source()
+mppi_interactions = MppiInteractions.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -259,3 +261,43 @@ class CpdbSecondInteractorRows(Stage(cpdb_interactions)):
     )
     symbol = computed_field(cpdb_interactions.shape.symbol_b, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class MppiFirstInteractorRows(Stage(mppi_interactions)):
+    options = StageOptions(
+        name="mppi_first_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the first participant",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        mppi_interactions.shape.symbol_a.append("::")
+        .append(mppi_interactions.shape.symbol_b)
+        .append("::")
+        .append(mppi_interactions.shape.pmid),
+        meaning=Omitted,
+    )
+    symbol = computed_field(mppi_interactions.shape.symbol_a, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class MppiSecondInteractorRows(Stage(mppi_interactions)):
+    options = StageOptions(
+        name="mppi_second_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the second participant",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        mppi_interactions.shape.symbol_a.append("::")
+        .append(mppi_interactions.shape.symbol_b)
+        .append("::")
+        .append(mppi_interactions.shape.pmid),
+        meaning=Omitted,
+    )
+    symbol = computed_field(mppi_interactions.shape.symbol_b, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

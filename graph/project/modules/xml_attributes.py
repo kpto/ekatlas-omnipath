@@ -245,8 +245,8 @@ class XmlAttributesExecutor:
         if not isinstance(declared, list):
             raise ValueError("an xml step requires a column list")
         columns = [str(column) for column in declared]
-        if not element or not attributes:
-            raise ValueError("an xml step requires an element and its attributes")
+        if not element:
+            raise ValueError("an xml step requires an element")
 
         wildcard = any(mark in member for mark in "*?[")
         if member:

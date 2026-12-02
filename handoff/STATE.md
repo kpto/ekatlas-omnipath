@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-102)
+HANDOFF STATE (after B-103)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -28,13 +28,19 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
      valid inside extract". Extract the member, then operate OUTSIDE  [met 1 time, B-101]
   8. a stale plan looks like a source defect: delete graph/build/workflow_plan.json + build_report.json
   9. `ekatlas evaluation run --result` refuses a NESTED json object ("Extra data"): flatten it
+ 10. a stated vocabulary identifier MUST resolve to a published term: the philosophy test refuses an
+     edge whose detection/type term the graph does not publish. Resolve the identifier against the
+     vocabulary with a left join and leave it unstated where undefined, rather than carry it bare
+     (the MI vocabulary lacks MI:0044, which mppi states)  [B-103]
+ 11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
+     side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 8,896,295 nodes / 7,448,657 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (100), Derived relations (273), Bindings (108).
+CURRENT BUILD: 8,896,479 nodes / 7,450,171 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (101), Derived relations (276), Bindings (109).
 DIFFERENTIAL (export re-fetched 2026-12-02; readings in finding F-47): interactions symbol pairs any
 relation 25,740/83,952 (30.7%); consensus only 20,613/83,952 (24.6%); symbol complexes expanded
-39,179/60,031 (65.3%); accession pairs any relation 19,628/84,556 (23.2%); accession expanded
-23,353/60,681 (38.5%); enzsub symbol residue triples 14,993/40,746 (36.8%). CAVEAT: the as-stated
+39,179/60,031 (65.3%); accession pairs any relation 19,632/84,556 (23.2%); accession expanded
+23,357/60,681 (38.5%); enzsub symbol residue triples 14,993/40,746 (36.8%). CAVEAT: the as-stated
 readings and every shared NUMERATOR are stable across fetches, but the expanded export DENOMINATORS
 move with the export (F-47), so expanded percentages are not comparable across fetches.
 WHICH LAYER FEEDS WHICH READING: the "consensus" reading counts only the sources the consensus names,
@@ -50,7 +56,20 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-102 (last turn): cpdb, the interaction aggregation resource -> 527,652 physical-interaction edges.
+B-103 (last turn): mppi, the mammalian interaction database -> 1,514 accession-keyed edges.
+- PSI-MI level 1: the participant's Swiss-Prot reference is inline, so the pair is read by descendant
+  paths with no cross-entry join. The xml decoder now accepts an element identified only by its
+  descendants (no attributes).
+- asset/mppi.py + mppi_rows + mppi_interactions (UniProt-reference filter; the method identifier
+  resolved against the MI vocabulary by a left join) + the mppi_interacts_with binding + two UNIPROT
+  molecule sides.
+- The accession reading moved for the FIRST time: shared 19,628 -> 19,632 (graph accession pairs
+  721,454 -> 722,170). Small because the database records several mammals. Symbol readings unchanged.
+- F-49: a source states a vocabulary identifier (MI:0044) the graph's MI vocabulary does not define;
+  resolved by a left join, left unstated.
+- Ledger: finding F-49, proposal P-101, revision B-103, evaluation.
+
+B-102: cpdb, the interaction aggregation resource -> 527,652 physical-interaction edges.
 - asset/cpdb.py (skip the free-text comment line; a symbol-shaped scope over the gene-name column) +
   the cpdb_pairs source relation + the cpdb_interactions derived relation that splits the packed
   gene-name list and keeps exactly-two lines + the cpdb_interacts_with binding + two molecule sides.
@@ -101,12 +120,12 @@ not hold - islands, not links); uniprot_pdb (entry-level PDB keys vs the graph's
 unichem (shipped pair src1<->src22 useless here); pmidb (E. coli).
 
 NEXT CANDIDATES (all materially different work, not template copies):
-- To move the ACCESSION reading, add a source keyed by accession (or read cpdb's uniprot columns): the
-  graph's accession pairs sit at 23.2% and no symbol-keyed source can change that.
-- mppi (PSI-MI level 1 XML, small) is a further interaction source the extended xml decoder may read.
+- The ACCESSION reading sits at 23.2% and moved only +4 from mppi; the graph's UNIPROT pairs come from
+  structure and a few sources. A large accession-keyed interaction source, or reading cpdb's parallel
+  UniProt columns, is what would move it.
 - The wide chemistry matrices (refmet already read; swisslipids, lipidmaps remain) and other OBO
   vocabularies (go is now readable with the same decoder).
 - cpad (4,710 rows: Regulator/Regulator_Type/Pathway/KEGG_ID/Regulation_Type/Outcome; needs a home,
   since the graph has no pathway-modulation edge).
-- The remaining unread catalogue sources (100 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (101 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread.
