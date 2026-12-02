@@ -1,0 +1,19 @@
+{
+ "based_revision": "2a61a2cc",
+ "change": null,
+ "code": "P-83",
+ "created_time": "2026-12-02T16:30:09.504833Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "04287d74",
+ "rationale": "The resource writes a complex as its members joined by an underscore, so a pair whose side is a complex names more than one molecule. A relation expands each side on the resource's own convention and keeps the other side only when it is a symbol, so the pair is stated against each member and no complex token reaches the gene-symbol space. The same convention has a second form, a gene bound to a metabolite written with a hyphen, which the graph cannot tell from a hyphenated symbol; the scope excludes a hyphen and states what that loses.",
+ "references": [],
+ "subject": "the cellchat_members relation and the scope it forced",
+ "title": "Read a complex side of a ligand-receptor pair as its members"
+}

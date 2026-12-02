@@ -1,16 +1,29 @@
-HANDOFF STATE (after B-84)
+HANDOFF STATE (after B-85)
 
-Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean after the B-72 commit.
-Build: cd graph && uv run ekatlas run --project project (~2.5 min) -> build/graph.jsonl + workflow_plan.json.
-Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
+Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
+Build: cd graph && uv run ekatlas run --project project (~3 min) -> build/graph.jsonl + workflow_plan.json.
+Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~2.5 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change run: cd graph && uv sync --reinstall-package ekatlas.
 Export: ekatlas export --project project --console --snapshot .../graph/build/workflow_plan.json --force --output .../graph/exports/site.
 
-CURRENT BUILD: 6,939,004 nodes / 5,217,832 edges; 0 duplicate keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (78), Derived relations (193), Bindings (77).
-Predicates 15; record kinds 7. Consensus 2,061,408 pairs; multi-source 391,963 (max 8 sources). Roles 5,831. Pathways 118 (NetPath 35 + KEGG 83).
+CURRENT BUILD: 6,938,957 nodes / 5,220,044 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (78), Derived relations (196), Bindings (77).
+Predicates 15; record kinds 7.
 
-B-84 (last turn): the R reference table + cellchatdb.
+B-85 (last turn): CellChatDB complex expansion.
+- relation/derived/cellchat_members/: two stages expand one side each on the resource's underscore
+  convention; the other side must pass a symbol test; the edge key carries the interaction name.
+- CellChatDB edges 1,384 -> 3,596; LIGAND_RECEPTOR 28,417 -> 30,629.
+- NEGATIVE RESULT, recorded: the differential did not move (CellChatDB 38.7% -> 38.7%;
+  interactions any-relation 25,620 -> 25,637 of 83,952). 2,061 of CellChatDB's 2,769 distinct
+  pairs were already stated by another relation, and the export states its pairs in the accession
+  space, so the remaining 1,559 pairs are not reachable by expanding this resource.
+- F-39: a hyphen in the symbol pattern admits a metabolite bound to a gene (Glu-SLC17A6,
+  GABA-GAD1); the scope now excludes any hyphen and states the loss (87 hyphenated HLA-style
+  symbols also excluded).
+- Ledger: proposal P-83, revision B-85, evaluation, finding F-39.
+
+B-84: the R reference table + cellchatdb.
 - modules/rdata.py: registers every object type R's reference table holds (before reading elements) so REFSXP resolves; reads a named OR positional table from one object; now applies a declared `where` (it silently ignored it before -> F-38).
 - asset/cellchatdb.py (position 0, single-symbol scope) + pairs + binding + 2 sides. LIGAND_RECEPTOR 27,033 -> 28,417; CellChatDB 1,384 of 3,233 rows read (the rest are complex tokens).
 - Differential per source: CellChatDB 36.5% -> 38.7% (the rest needs complex expansion); CellTalkDB 99.9%, iTALK 99.9%, CellCall 100%, talklr 99.9%.
@@ -118,3 +131,20 @@ RECURRING FAILURE MODES (in ledger):
 OPERATIONAL: /tmp is tmpfs 240G and fills; delete /tmp/ekatlas-sqlite (~30 GB cache) and /tmp/ekatlas-decode-* when "disk quota exceeded" appears. ChEMBL DB is 29.7 GB uncompressed; its activities table (24.3M rows) join exceeds the build budget (documented limitation).
 
 LEDGER: 84 revisions, 38 findings, ~71 evaluations, in graph/project/journal/events.
+
+IN FLIGHT (started after B-84): CellChatDB complex expansion.
+- Goal: state the ligand-receptor pair against each member of a complex side, because the
+  resource writes a complex as its members joined by "_" (ITGA3_ITGB1) and every row has at
+  most one complex side (3,233 rows = 1,384 both-symbol + 858 complex ligand + 991 complex receptor).
+- approach: asset/cellchatdb.py loses its `where`; a NEW derived relation
+  relation/derived/cellchat_pairs/ (written: _expand.py with LigandMemberRows and
+  ReceptorMemberRows, each expanding one side by split_text(_, "_").expand() and passing the
+  other side through regex_capture("^([A-Za-z0-9.-]+)$") so a non-symbol becomes ""),
+  then relation.py unions the two stages, filters both symbols non-empty
+  (r.left_symbol.equals("").not_().and_(r.right_symbol.equals("").not_())), and publishes.
+- still to do: write relation/derived/cellchat_pairs/relation.py; point
+  binding/molecule/ligand_receptor__molecule.py cellchat binding and the two CellChat side
+  stages in relation/derived/ligand_receptor_molecules/_sides.py at the NEW derived relation;
+  remove cellchatdb's asset `where`; build, pytest, check, differential, record B-85.
+- key choice: the binding key must include the interaction name, because an expanded pair can
+  coincide with a directly stated pair and duplicate edge keys are now refused by the tests.

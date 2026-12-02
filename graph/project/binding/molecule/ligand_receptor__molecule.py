@@ -13,7 +13,7 @@ from ekatlas import (
 
 from project.graph.molecule.ligand_receptor__molecule import LigandReceptorEdge
 from project.relation.source.cellcall.pairs import CellcallPairs
-from project.relation.source.cellchatdb.pairs import CellChatPairs
+from project.relation.derived.cellchat_members.relation import CellChatMembers
 from project.relation.source.celltalkdb.pairs import CellTalkPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
 from project.relation.source.connectomedb2025.ligand_receptor import (
@@ -433,22 +433,23 @@ italk_ligand_receptor_binding = edge_binding(
 )
 
 
-cellchat = CellChatPairs.row_source()
+cellchat = CellChatMembers.row_source()
 
 
 cellchat_ligand_receptor_binding = edge_binding(
     target=LigandReceptorEdge,
     rows=cellchat,
     bind=lambda row: EdgeValues(
-        build_key=row.ligand.alter_rows().drop_null()
+        build_key=row.left_symbol
         .append("::LIGAND_RECEPTOR::")
-        .append(row.receptor.alter_rows().drop_null())
-        .append("::CellChatDB"),
+        .append(row.right_symbol)
+        .append("::CellChatDB::")
+        .append(row.interaction_name),
         source_build_key=value_expression("HGNC:").append(
-            row.ligand.alter_rows().drop_null()
+            row.left_symbol
         ),
         target_build_key=value_expression("HGNC:").append(
-            row.receptor.alter_rows().drop_null()
+            row.right_symbol
         ),
         properties=LigandReceptorEdge(
             ligand_location=value_expression("unstated"),
@@ -459,15 +460,17 @@ cellchat_ligand_receptor_binding = edge_binding(
     options=BindingOptions(
         meaning=Meaning(
             purpose=Purpose(
-                "The cellchat_pairs relation fulfils the LIGAND_RECEPTOR use as the "
+                "The cellchat_members relation fulfils the LIGAND_RECEPTOR use as the "
                 "link from a ligand to the receptor the resource pairs it with: each "
-                "row supplies one edge, keyed by the two symbols and the source, "
-                "covering every pair whose sides are single symbols.",
+                "row supplies one edge, keyed by the two symbols, the source and "
+                "the interaction, covering every pair the resource states, with a "
+                "complex side read as its members.",
                 limitations=(
                     Limitation(
                         "The pathway, the agonist and the antagonist the resource "
                         "states with each pair are not carried; a pair the resource "
-                        "states with a complex on either side supplies no edge."
+                        "states with a complex is stated against each member, which is "
+                        "a weaker claim than the resource's."
                     ),
                 ),
             ),

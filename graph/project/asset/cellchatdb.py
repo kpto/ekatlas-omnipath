@@ -25,8 +25,9 @@ class CellChatDb(Asset):
         profile=AssetProfile(
             subject="curated ligand-receptor pairs",
             coverage=(
-                "the human pairs of the resource whose two sides are single gene "
-                "symbols, with the interaction and pathway the resource names"
+                "the human pairs of the resource, with a complex side written as its "
+                "members joined by underscores, and the interaction and pathway the "
+                "resource names"
             ),
             authority=AssetAuthority.PRIMARY,
             basis=(
@@ -42,10 +43,6 @@ class CellChatDb(Asset):
                 # The object holds four tables and does not name them, so the
                 # interaction table is stated by its position (F-37).
                 "position": "0",
-                "where": (
-                    "regexp_matches(ligand, '^[A-Za-z0-9.-]+$') AND "
-                    "regexp_matches(receptor, '^[A-Za-z0-9.-]+$')"
-                ),
             },
             members={"cellchat_pairs": "human__CellChatDB.human.rda"},
         ),
@@ -56,8 +53,9 @@ class CellChatDb(Asset):
                 limitations=(
                     Limitation(
                         "The resource states a complex as its members joined by an "
-                        "underscore, such as 'ITGA3_ITGB1'; the graph reads the rows "
-                        "whose two sides are single symbols and not the complex rows."
+                        "underscore, such as 'ITGA3_ITGB1'; a relation expands the "
+                        "complex to its members, which is a weaker claim than the "
+                        "resource's."
                     ),
                     Limitation(
                         "The object holds four tables and states no names for them, so "

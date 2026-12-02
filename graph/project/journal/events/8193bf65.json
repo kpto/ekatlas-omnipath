@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "04287d74"
+ ],
+ "code": "B-85",
+ "created_time": "2026-12-02T16:30:12.420262Z",
+ "description": {
+  "message": "Added the cellchat_members derived relation (two stages expanding one side each by splitting on the resource's underscore convention, the other side passed through a symbol test), moved the cellchat binding and its two molecule side stages onto it with the interaction name in the edge key, and removed the asset's row predicate because the relation now scopes. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 78 source relations, 196 derived relations, 77 bindings; ekatlas run 6,938,957 nodes / 5,220,044 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; CellChatDB 1,384 -> 3,596 edges; LIGAND_RECEPTOR 28,417 -> 30,629."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "8193bf65",
+ "references": [],
+ "subject": "the complex members of a pair",
+ "title": "Added the cellchat_members derived relation (two stages expanding one side each by splitting on the resource's underscore convention, the other side passed through a symbol test), moved the cellchat binding and its two molecule side stages onto it with the interaction name in the edge key, and removed the asset's row predicate because the relation now scopes. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 78 source relations, 196 derived relations, 77 bindings; ekatlas run 6,938,957 nodes / 5,220,044 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; CellChatDB 1,384 -> 3,596 edges; LIGAND_RECEPTOR 28,417 -> 30,629."
+}

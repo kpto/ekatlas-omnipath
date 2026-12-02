@@ -1,0 +1,19 @@
+{
+ "code": "F-39",
+ "created_time": "2026-12-02T16:30:05.782409Z",
+ "event_type": "finding.created",
+ "evidence": "CellChatDB's rows contain 97 distinct hyphenated member tokens: 87 symbol-shaped (HLA-A, HLA-B, ...) and 10 metabolite-bound (Glu-SLC17A6, GABA-GAD1, 12oxoLTB4-PTGR1). The expansion first admitted all 97; the pattern now excludes any hyphen, which loses the hyphenated symbols with the metabolite-bound genes (B-85).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "604125e8",
+ "metric": "97 hyphenated tokens: 10 metabolite-bound excluded by scope, 87 real symbols also excluded, 0 published in the symbol space",
+ "observation": "The resource writes a complex as its members joined by an underscore and a gene bound to a metabolite with a hyphen, such as 'Glu-SLC17A6' or 'GABA-GAD1'. A symbol pattern permissive enough to keep real hyphenated symbols such as 'HLA-A' also keeps those, so the graph published metabolite names in the human gene-symbol space. The two cannot be told apart without a nomenclature the graph does not hold.",
+ "references": [],
+ "subject": "F-39",
+ "title": "A symbol test that admits a hyphen admits a metabolite bound to a gene"
+}

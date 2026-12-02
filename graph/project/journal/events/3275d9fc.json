@@ -1,0 +1,57 @@
+{
+ "code": "EV-73",
+ "created_time": "2026-12-02T16:30:18.205094Z",
+ "evaluated_revision": "8193bf65",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "3275d9fc",
+ "references": [],
+ "result": {
+  "breadth": "78 of 199 available sources",
+  "cellchatdb": {
+   "both_symbols": 1384,
+   "complex_ligand": 858,
+   "complex_receptor": 991,
+   "edges": {
+    "after": 3596,
+    "before": 1384
+   },
+   "rows": 3233
+  },
+  "change": "cellchat_members expands a complex side on the resource own underscore convention; the other side must be a symbol; the edge key carries the interaction name so an expanded pair cannot collide with a stated one",
+  "differential": {
+   "CellChatDB": {
+    "after": "984 of 2,543 (38.7%)",
+    "before": "984 of 2,543 (38.7%)"
+   },
+   "interactions_symbol_any_relation": {
+    "after": "25,637 of 83,952",
+    "before": "25,620 of 83,952",
+    "coverage": "30.5%, unchanged"
+   },
+   "reading": "the expansion added pairs the graph did not hold as CELLCHATDB edges, but 2,061 of its 2,769 distinct pairs were already stated by another relation, so the export coverage did not move. The export states its CellChatDB pairs in the accession space and includes pairs this resource does not name, so the remaining 1,559 pairs are not reachable by expanding this resource"
+  },
+  "edges": 5220044,
+  "ligand_receptor": {
+   "after": 30629,
+   "before": 28417
+  },
+  "nodes": 6938957,
+  "note": "the first build of this change published 4,291 edges including the hyphenated tokens; the rebuilt graph is 3,596",
+  "predicates": 15,
+  "record_kinds": 7,
+  "scope_defect": {
+   "F-39": "a hyphen admits a metabolite bound to a gene (Glu-SLC17A6, GABA-GAD1); 10 such tokens and 87 hyphenated symbols; the scope now excludes any hyphen, publishing 0 of them, and states the loss"
+  },
+  "source_relations": 78
+ },
+ "subject": "B-85",
+ "title": "Complex expansion: 2,212 more edges, and no more coverage \u2014 the honest reading"
+}
