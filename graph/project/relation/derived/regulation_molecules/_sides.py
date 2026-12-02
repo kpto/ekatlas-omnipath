@@ -12,6 +12,9 @@ from ekatlas import (
 from project.relation.derived.adhesome_regulations.relation import (
     AdhesomeRegulations,
 )
+from project.relation.derived.pazar_regulations.relation import (
+    PazarRegulations,
+)
 from project.relation.derived.transmir_regulations.relation import (
     TransmirRegulations,
 )
@@ -23,6 +26,7 @@ regulations = CollecTriTargets.row_source()
 directed = TrrustTargets.row_source()
 micro_rna = TransmirRegulations.row_source()
 adhesion = AdhesomeRegulations.row_source()
+sites = PazarRegulations.row_source()
 
 
 class RegulatingSideRows(Stage(regulations)):
@@ -203,3 +207,37 @@ class AdhesomeRegulatedSideRows(Stage(adhesion)):
     )
     symbol = computed_field(adhesion.shape.right_key, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class PazarFactorSideRows(Stage(sites)):
+    options = StageOptions(
+        name="pazar_factor_side_rows",
+        definition=Definition(
+            grain="one row per pair, naming the factor",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        sites.shape.left_key.append("::REGULATES::").append(sites.shape.right_key),
+        meaning=Omitted,
+    )
+    symbol = computed_field(sites.shape.left_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class PazarTargetSideRows(Stage(sites)):
+    options = StageOptions(
+        name="pazar_target_side_rows",
+        definition=Definition(
+            grain="one row per pair, naming the target gene",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        sites.shape.left_key.append("::REGULATES::").append(sites.shape.right_key),
+        meaning=Omitted,
+    )
+    symbol = computed_field(sites.shape.right_key, meaning=Omitted)
+    namespace = computed_field(value_expression("ENSEMBL"), meaning=Omitted)

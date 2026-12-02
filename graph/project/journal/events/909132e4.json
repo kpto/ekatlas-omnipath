@@ -1,0 +1,19 @@
+{
+ "code": "F-30",
+ "created_time": "2026-12-02T14:43:02.792666Z",
+ "event_type": "finding.created",
+ "evidence": "pazar: read_csv over 81 extracted CSVs raised 'Schema mismatch between globbed files' for column06/column07 (BIGINT vs VARCHAR) until all_varchar = true was declared on the asset (B-77).",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "909132e4",
+ "metric": "81 files unioned with all_varchar; 0 schema mismatches",
+ "observation": "Reading a zip of one-table-per-file through a member pattern works only with all_varchar: without it DuckDB types each file's columns independently and rejects the union when two files type the same column differently (a position that is numeric in one file and 'NA' in another). The failure is at scan time, not declaration time, so it appears only when the pattern spans files with different value shapes.",
+ "references": [],
+ "subject": "F-30",
+ "title": "A glob of heterogeneous files needs all_varchar, or DuckDB refuses to union them"
+}

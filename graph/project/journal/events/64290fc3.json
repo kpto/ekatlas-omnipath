@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "17948835"
+ ],
+ "code": "B-77",
+ "created_time": "2026-12-02T14:42:56.894412Z",
+ "description": {
+  "message": "Extended the headered-text decoder's member option to accept a pattern, extracting every non-empty member of a zip and returning the pattern of the scratch copies; added the Pazar asset and pazar_tf_targets relation (twelve positional fields, human bare-symbol scope), the pazar_regulations derived relation, the pazar_regulates binding and two molecule side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 71 source relations, 177 derived relations, 69 bindings; ekatlas run 6,787,332 nodes / 5,023,807 edges, 0 duplicate keys, 0 orphan edges; REGULATES 74,053 -> 79,942 (PAZAR 5,889); ENSEMBL molecules +3,354; HGNC molecules 55,825 -> 55,847."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "64290fc3",
+ "references": [],
+ "subject": "the transcription factor binding sites",
+ "title": "Extended the headered-text decoder's member option to accept a pattern, extracting every non-empty member of a zip and returning the pattern of the scratch copies; added the Pazar asset and pazar_tf_targets relation (twelve positional fields, human bare-symbol scope), the pazar_regulations derived relation, the pazar_regulates binding and two molecule side stages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 71 source relations, 177 derived relations, 69 bindings; ekatlas run 6,787,332 nodes / 5,023,807 edges, 0 duplicate keys, 0 orphan edges; REGULATES 74,053 -> 79,942 (PAZAR 5,889); ENSEMBL molecules +3,354; HGNC molecules 55,825 -> 55,847."
+}

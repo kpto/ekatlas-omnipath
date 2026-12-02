@@ -284,11 +284,33 @@ def _extracted(archive: str, member: str) -> str:
     """Copy the named member of a zip archive to a scratch file and return its path.
 
     The member is matched exactly, or by suffix when an archive names its member
-    with a version the declaration does not pin.
+    with a version the declaration does not pin. A member pattern containing a
+    wildcard extracts every non-empty member it matches and returns the pattern
+    of the scratch copies, so a resource that ships one table per file reads as
+    one table; an empty member cannot be sniffed and is skipped.
     """
+    from fnmatch import fnmatch
+
     directory = Path(mkdtemp(prefix="ekatlas-decode-"))
     with ZipFile(archive) as bundle:
         names = bundle.namelist()
+        if "*" in member or "?" in member:
+            chosen = [
+                name
+                for name in names
+                if fnmatch(Path(name).name, member)
+                and bundle.getinfo(name).file_size > 0
+            ]
+            if not chosen:
+                raise RuntimeError(
+                    f"the archive at '{archive}' has no non-empty member matching "
+                    f"{member!r}; it holds {len(names)} members"
+                )
+            for name in chosen:
+                target = directory / Path(name).name
+                with bundle.open(name) as source, target.open("wb") as sink:
+                    copyfileobj(source, sink, 1024 * 1024)
+            return str(directory / member)
         chosen = member if member in names else next(
             (name for name in names if name.endswith(member)), ""
         )

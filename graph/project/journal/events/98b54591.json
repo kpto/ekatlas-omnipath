@@ -1,0 +1,65 @@
+{
+ "code": "EV-65",
+ "created_time": "2026-12-02T14:43:00.652988Z",
+ "evaluated_revision": "64290fc3",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "98b54591",
+ "references": [],
+ "result": {
+  "breadth": "71 of 199 available sources",
+  "cross_build_differential": "present for revisions (B-60); absent against an independent export",
+  "decoder": {
+   "behaviour": "extracts every non-empty member of the zip and returns the pattern of its own copies",
+   "caveat": "the glob needs all_varchar, or DuckDB rejects the union: two files type a column differently (B-77)",
+   "option": "member pattern"
+  },
+  "edges": {
+   "after": 5023807,
+   "before": 5017918
+  },
+  "molecules": {
+   "ENSEMBL": {
+    "after": 3354,
+    "before": 0
+   },
+   "HGNC": {
+    "after": 55847,
+    "before": 55825
+   }
+  },
+  "new_identifier_system": "ENSEMBL: the target genes are stated as Ensembl gene identifiers and the graph holds no map from them, so they are keyed in that system and only reachable from this resource",
+  "nodes": {
+   "after": 6787332,
+   "before": 6783957
+  },
+  "pazar": {
+   "files": 93,
+   "human_rows": 11090,
+   "non_empty": 81,
+   "pairs": 5889,
+   "read": 10028,
+   "rows_in_container": 16386,
+   "scope": "human rows whose factor stub matches ^[A-Z0-9-]+_HUMAN$",
+   "target_ensembl_genes": 3354,
+   "tfs": 180
+  },
+  "predicates": 15,
+  "record_kinds": 7,
+  "regulates": {
+   "after": 79942,
+   "before": 74053,
+   "pazar": 5889
+  },
+  "source_relations": 71
+ },
+ "subject": "B-77",
+ "title": "The binding sites: 93 tables read as one, and a new identifier system for target genes"
+}
