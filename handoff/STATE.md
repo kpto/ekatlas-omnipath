@@ -1,13 +1,25 @@
-HANDOFF STATE (after B-91)
+HANDOFF STATE (after B-92)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~4 min; clear /tmp/ekatlas-decode-* when /tmp fills).
 Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekatlas check --project project.
 Framework: ~/Repos/ekatlas at 34e2779b. If declared fields look stale, delete graph/build/workflow_plan.json and build_report.json: the plan is on disk.
 
-CURRENT BUILD: 8,707,445 nodes / 6,736,892 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (89), Derived relations (245), Bindings (96).
+CURRENT BUILD: 8,718,654 nodes / 6,753,467 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (90), Derived relations (251), Bindings (96).
 Differential: interactions symbol 25,637/83,952 (30.5%); enzsub symbol triples 14,993/40,746 (36.8%).
+
+B-92 (last turn): the BiGG metabolite table -> identity map.
+- asset/bigg.py (ragged tab table: strict_mode=false + null_padding=true needed, F-21 recurs) +
+  bigg_metabolites + relation/derived/molecule_identity/_bigg.py: one stage splitting the PACKED
+  'database_links' column into a row per link (system + identifier from the address), then five
+  stages for CHEBI, HMDB, KEGG, InChIKey and LipidMaps.
+- Identity links 812,665 -> 829,240 (+16,575). New namespaces: BIGG 3,315 molecules; the other
+  chemical namespaces each grew.
+- Differential unchanged: identifiers again; the effect is on the identity map.
+- Ledger: proposal P-90, revision B-92, evaluation.
+- NOTE: two identity-map sources in a row (RefMet, BiGG) both landed; the identity map is now the
+  fastest-growing part of the graph and the differential does not measure it.
 
 B-91 (last turn): the RefMet metabolite reference list -> identity map.
 - asset/refmet.py + refmet_metabolites + SEVEN identity stages: the list id to each of its six

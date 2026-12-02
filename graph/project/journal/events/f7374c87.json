@@ -1,0 +1,78 @@
+{
+ "code": "EV-81",
+ "created_time": "2026-12-02T17:59:46.875866Z",
+ "evaluated_revision": "eeec0aa0",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "f7374c87",
+ "references": [],
+ "result": {
+  "bigg": {
+   "read": "the five systems this graph can key; the rest are declared not read",
+   "rows": 15724,
+   "rows_with_links": 10114,
+   "systems_it_links": {
+    "BioCyc": 5229,
+    "CHEBI": 30508,
+    "HMDB": 5852,
+    "InChI Key": 4895,
+    "KEGG Compound": 5125,
+    "LipidMaps": 1739,
+    "MetaNetX Chemical": 10114,
+    "Reactome Compound": 6444,
+    "SEED Compound": 7010
+   }
+  },
+  "breadth": "90 of 199 available sources",
+  "differential": {
+   "interactions_symbol_any_relation": "25,637 of 83,952 (30.5%), unchanged",
+   "note": "identifiers again: the effect is on the identity map, not the differential axes"
+  },
+  "edges": 6753467,
+  "format": "a packed column of labelled addresses, split into rows and then read for system and identifier - two levels of parsing, unlike any earlier source",
+  "identity": {
+   "added": 16575,
+   "by_source_system": "BIGG",
+   "links": {
+    "after": 829240,
+    "before": 812665
+   }
+  },
+  "molecules_added": {
+   "BIGG": 3315,
+   "CHEBI": {
+    "after": 41323,
+    "before": 39620
+   },
+   "HMDB": {
+    "after": 219627,
+    "before": 217924
+   },
+   "INCHIKEY": {
+    "after": 37252,
+    "before": 35586
+   },
+   "KEGG": {
+    "after": 7366,
+    "before": 6246
+   },
+   "LIPIDMAPS": {
+    "after": 15588,
+    "before": 13886
+   }
+  },
+  "nodes": 8718654,
+  "record_kinds": 7,
+  "scan_defect": "the table is ragged and the reader refused it until strict_mode=false and null_padding=true were declared (F-21 recurs)",
+  "source_relations": 90
+ },
+ "subject": "B-92",
+ "title": "A packed link column: 16,575 identity links from a format no source had exercised"
+}

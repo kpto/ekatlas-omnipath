@@ -1,0 +1,19 @@
+{
+ "based_revision": "0ffda405",
+ "change": null,
+ "code": "P-90",
+ "created_time": "2026-12-02T17:59:46.178698Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "978b9a6f",
+ "rationale": "A model collection states, for each metabolite, the systems it links to as labelled addresses packed into one column. The project states an identity link only where one row names two systems, which this does; a relation splits the column into one row per link and reads the identifier from the address, and five stages state the links to the systems this graph can key. The format is a packed text column needing two levels of parsing, which no earlier source exercised.",
+ "references": [],
+ "subject": "the bigg metabolite table and the five identity stages its packed column feeds",
+ "title": "Read a packed link column as identity links"
+}
