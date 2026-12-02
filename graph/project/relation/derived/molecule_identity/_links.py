@@ -25,6 +25,9 @@ from project.relation.source.hsn.signalling import HsnSignalling
 from project.relation.source.bindingdb.polymers import BindingDbPolymers
 from project.relation.source.chembl_targets.targets import ChemblTargetRows
 from project.relation.source.dip.interactions import DipInteractions
+from project.relation.source.adhesome_components.components import (
+    AdhesomeComponentRows,
+)
 from project.relation.source.intact.interactions import IntactInteractions
 from project.relation.source.uniprot_gene_ids.rows import GeneIdRows
 from project.relation.source.uniprot_gene_names.rows import GeneNameRows
@@ -50,6 +53,7 @@ curated_pairs = DipInteractions.row_source()
 spike_genes = SpikeGeneRows.row_source()
 chembl_targets = ChemblTargetRows.row_source()
 ramp_identifiers = RampIdentifiers.row_source()
+components = AdhesomeComponentRows.row_source()
 polymer_rows = BindingDbPolymers.row_source()
 
 
@@ -746,5 +750,63 @@ class RampIdentifierToChemicalRows(Stage(ramp_identifiers)):
     )
     canonical_symbol = computed_field(
         upper(ramp_identifiers.shape.identifier.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+
+
+class AdhesomeGeneToSymbolRows(Stage(components)):
+    options = StageOptions(
+        name="adhesome_gene_to_symbol_rows",
+        definition=Definition(
+            grain="one row per gene identifier and the symbol it is stated with",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        components.shape.gene_id.alter_rows().drop_null()
+        .append("::")
+        .append(components.shape.official_symbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            components.shape.gene_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("HGNC:").append(
+            components.shape.official_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class AdhesomeSymbolToAccessionRows(Stage(components)):
+    options = StageOptions(
+        name="adhesome_symbol_to_accession_rows",
+        definition=Definition(
+            grain="one row per symbol and the accession it is stated with",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        components.shape.official_symbol.alter_rows().drop_null()
+        .append("::")
+        .append(components.shape.swiss_prot_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HGNC:").append(
+            components.shape.official_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            components.shape.swiss_prot_id.alter_rows().drop_null()
+        ),
         meaning=Omitted,
     )

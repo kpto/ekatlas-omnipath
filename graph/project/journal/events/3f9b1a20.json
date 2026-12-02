@@ -1,0 +1,19 @@
+{
+ "based_revision": "ab0a08e7",
+ "change": null,
+ "code": "P-74",
+ "created_time": "2026-12-02T14:36:08.904324Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "3f9b1a20",
+ "rationale": "The resource's second table is a catalogue of the proteins it places in the adhesion machinery, one row per protein with its gene symbol, gene identifier, accession and functional category. A row that states two identifier systems supplies identity links without any join, so the entries corroborate the map between gene symbols, gene identifiers and accessions. The same row states a functional category, which becomes an annotation about the protein; the category is the resource's own word, so the annotation carries no vocabulary term.",
+ "references": [],
+ "subject": "the adhesome_components source, its identity links, its molecule side and its category annotation",
+ "title": "Read the adhesion component list"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "3f9b1a20"
+ ],
+ "code": "B-76",
+ "created_time": "2026-12-02T14:36:11.552022Z",
+ "description": {
+  "message": "Added the AdhesomeComponents asset (comma-delimited component table) and its source relation; two identity stages reading the symbol, gene identifier and accession a row states together (adhesome_gene_to_symbol_rows, adhesome_symbol_to_accession_rows); the adhesome_molecules relation; and a category annotation (node and HAS_ANNOTATION edge). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 70 source relations, 174 derived relations, 68 bindings; ekatlas run 6,783,957 nodes / 5,017,918 edges, 0 duplicate keys, 0 orphan edges; identity links 669,364 -> 669,399; annotations +232."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "c218f2ce",
+ "references": [],
+ "subject": "the adhesion component list",
+ "title": "Added the AdhesomeComponents asset (comma-delimited component table) and its source relation; two identity stages reading the symbol, gene identifier and accession a row states together (adhesome_gene_to_symbol_rows, adhesome_symbol_to_accession_rows); the adhesome_molecules relation; and a category annotation (node and HAS_ANNOTATION edge). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 70 source relations, 174 derived relations, 68 bindings; ekatlas run 6,783,957 nodes / 5,017,918 edges, 0 duplicate keys, 0 orphan edges; identity links 669,364 -> 669,399; annotations +232."
+}

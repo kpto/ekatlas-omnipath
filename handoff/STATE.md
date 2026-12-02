@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-75)
+HANDOFF STATE (after B-76)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean after the B-72 commit.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min) -> build/graph.jsonl + workflow_plan.json.
@@ -6,11 +6,16 @@ Gates: uv run --directory graph pyright (0); pytest -q (10 passed, ~3 min); ekat
 Framework: ~/Repos/ekatlas at 34e2779b; after a framework change run: cd graph && uv sync --reinstall-package ekatlas.
 Export: ekatlas export --project project --console --snapshot .../graph/build/workflow_plan.json --force --output .../graph/exports/site.
 
-CURRENT BUILD: 6,783,700 nodes / 5,017,651 edges; 0 duplicate keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (69), Derived relations (171), Bindings (66).
+CURRENT BUILD: 6,783,957 nodes / 5,017,918 edges; 0 duplicate keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (70), Derived relations (174), Bindings (68).
 Predicates 15; record kinds 7. Consensus 2,061,408 pairs; multi-source 391,963 (max 8 sources). Roles 5,831. Pathways 118 (NetPath 35 + KEGG 83).
 
-B-75 (last turn): KEGG pathway gene sets.
+B-76 (last turn): Adhesome component list.
+- asset/adhesome_components.py + adhesome_components + two identity stages (gene->symbol, symbol->accession) + adhesome_molecules + a functional-category annotation (node + HAS_ANNOTATION).
+- 232 rows; +232 annotations; identity links +35 only (the proteins were already bridged).
+- Ledger: proposal P-74, revision B-76, evaluation.
+
+B-75: KEGG pathway gene sets.
 - modules/gmt.py (line-preserving: set id, description, tab-joined members; expansion in a relation) + KeggPws + kegg_gene_sets + kegg_member_rows/kegg_members + kegg_pathway and kegg_participates_in bindings + kegg_molecules.
 - 83 pathways, 1,892 members; pathways 35 -> 118; PARTICIPATES_IN 4,179 -> 6,071.
 - Ledger: proposal P-73, revision B-75, evaluation.
@@ -44,7 +49,7 @@ DIFFERENTIAL: graph/scripts/differential.py OLD NEW (compares by record key: per
 - The B-34 worktree /tmp/opencode/ekatlas-b34 was DELETED to free /tmp. Regenerate: git worktree add /tmp/opencode/ekatlas-b34 4eb0c81; ln -s <repo>/sources /tmp/opencode/ekatlas-b34/sources; cd graph && uv sync && uv run ekatlas run.
 - Resource-level differential vs OmniPath: ABSENT — no export in workspace. Needs user: place export under /tmp/opencode or sources/, then uv run python graph/scripts/differential.py <export> graph/build/graph.jsonl.
 
-BREADTH: 69 of 199 sources; 130 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
+BREADTH: 70 of 199 sources; 129 unread. Cheap delimited tables exhausted. Remaining need decoders (R nested lists: cellchat/inweb/italk; nested XML beyond one level; 8 GB pfam_up dump) or are duplicate releases (collectri2, cellphonedb vs cellphonedb_git, connectomedb2020/2025, dorothea/dorothea_git).
 
 RECURRING FAILURE MODES (in ledger):
 - F-17: a field attribute ending in a digit is silently dropped; declare positional or use name=; identity lists OUTPUT names.
@@ -59,4 +64,4 @@ RECURRING FAILURE MODES (in ledger):
 
 OPERATIONAL: /tmp is tmpfs 240G and fills; delete /tmp/ekatlas-sqlite (~30 GB cache) and /tmp/ekatlas-decode-* when "disk quota exceeded" appears. ChEMBL DB is 29.7 GB uncompressed; its activities table (24.3M rows) join exceeds the build budget (documented limitation).
 
-LEDGER: 75 revisions, 29 findings, ~62 evaluations, in graph/project/journal/events.
+LEDGER: 76 revisions, 29 findings, ~63 evaluations, in graph/project/journal/events.

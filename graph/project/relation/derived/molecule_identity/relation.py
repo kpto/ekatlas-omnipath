@@ -19,6 +19,8 @@ from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.molecule_identity._links import (
     ActionSymbolToAccessionRows,
+    AdhesomeGeneToSymbolRows,
+    AdhesomeSymbolToAccessionRows,
     EntrezToSymbolRows,
     BindingDbPolymerToAccessionRows,
     ChemblTargetToAccessionRows,
@@ -47,6 +49,18 @@ from project.relation.derived.molecule_identity._links import (
 links = (
     EntrezToSymbolRows.row_source()
     .union(cast(RowSource[EntrezToSymbolRows], SymbolToAccessionRows.row_source()))
+    .union(
+        cast(
+            RowSource[EntrezToSymbolRows],
+            AdhesomeGeneToSymbolRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[EntrezToSymbolRows],
+            AdhesomeSymbolToAccessionRows.row_source(),
+        )
+    )
     .union(
         cast(RowSource[EntrezToSymbolRows], ActionSymbolToAccessionRows.row_source())
     )

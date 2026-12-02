@@ -52,6 +52,9 @@ from project.relation.derived.mebocost_molecules.relation import (
     MebocostMolecules,
 )
 from project.relation.derived.elm_molecules.relation import ElmMolecules
+from project.relation.derived.adhesome_molecules.relation import (
+    AdhesomeMolecules,
+)
 from project.relation.derived.kegg_molecules.relation import KeggMolecules
 from project.relation.derived.interpro_molecules.relation import (
     InterproMolecules,
@@ -112,6 +115,7 @@ sources = (
     .union(cast(RowSource[RegulationMolecules], InterproMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], ElmMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], KeggMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], AdhesomeMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], MebocostMolecules.row_source()))
 )
 

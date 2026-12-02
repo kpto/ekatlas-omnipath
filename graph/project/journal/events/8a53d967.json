@@ -1,0 +1,55 @@
+{
+ "code": "EV-64",
+ "created_time": "2026-12-02T14:36:14.985269Z",
+ "evaluated_revision": "c218f2ce",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "8a53d967",
+ "references": [],
+ "result": {
+  "adhesome_components": {
+   "rows": 232,
+   "with_accession": 232,
+   "with_gene_id": 232
+  },
+  "annotations": {
+   "added": 232,
+   "label": "functional category",
+   "term": "none: the category is the resource word, stated in no vocabulary"
+  },
+  "breadth": "70 of 199 available sources",
+  "cross_build_differential": "present for revisions (B-60); absent against an independent export",
+  "distinct_pairs_note": "the resource states 232 proteins and 6,325 interaction rows over 3,002 pairs",
+  "edges": {
+   "after": 5017918,
+   "before": 5017651
+  },
+  "identity": {
+   "added": 35,
+   "after": 669399,
+   "before": 669364,
+   "by_system": {
+    "ENTREZ": 6,
+    "HGNC": 29
+   }
+  },
+  "nodes": {
+   "after": 6783957,
+   "before": 6783700
+  },
+  "not_read": "the protein name and synonyms, and the intrinsic/associated flag",
+  "observation": "232 rows state three systems together, yet only 35 identity links were new: the symbols, gene identifiers and accessions of these proteins were already bridged by other sources, so the table corroborates the map rather than extending it",
+  "predicates": 15,
+  "record_kinds": 7,
+  "source_relations": 70
+ },
+ "subject": "B-76",
+ "title": "The adhesion component list: 232 category annotations and only 35 new identity links"
+}
