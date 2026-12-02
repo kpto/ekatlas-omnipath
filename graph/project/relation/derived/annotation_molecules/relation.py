@@ -24,6 +24,7 @@ from project.relation.derived.annotation_molecules._genes import (
     ExoCartaGeneRows,
     VesiclepediaGeneRows,
     CgcGeneRows,
+    TfCensusGeneRows,
     HumsavarProteinRows,
     IptmnetProteinRows,
     PsiteRegulatoryProteinRows,
@@ -51,6 +52,7 @@ sides = (
     .union(cast(RowSource[AnnotatedGeneRows], ExoCartaGeneRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], VesiclepediaGeneRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], CgcGeneRows.row_source()))
+    .union(cast(RowSource[AnnotatedGeneRows], TfCensusGeneRows.row_source()))
     .union(
         cast(
             RowSource[AnnotatedGeneRows],
