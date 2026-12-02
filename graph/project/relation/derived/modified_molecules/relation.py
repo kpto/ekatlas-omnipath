@@ -21,6 +21,8 @@ from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.modified_molecules._sides import (
     EnzymeSideRows,
+    KeaEnzymeSideRows,
+    KeaSubstrateSideRows,
     SubstrateSideRows,
 )
 
@@ -32,8 +34,11 @@ class ModifiedMoleculeKey(Shape):
 
 # The two side stages publish the same fields with the same types, so the union
 # of their rows is well formed; the cast states that shared read contract.
-sides = EnzymeSideRows.row_source().union(
-    cast(RowSource[EnzymeSideRows], SubstrateSideRows.row_source())
+sides = (
+    EnzymeSideRows.row_source()
+    .union(cast(RowSource[EnzymeSideRows], SubstrateSideRows.row_source()))
+    .union(cast(RowSource[EnzymeSideRows], KeaEnzymeSideRows.row_source()))
+    .union(cast(RowSource[EnzymeSideRows], KeaSubstrateSideRows.row_source()))
 )
 
 molecules = sides.group_by(

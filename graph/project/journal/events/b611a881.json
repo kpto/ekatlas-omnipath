@@ -1,0 +1,19 @@
+{
+ "code": "F-33",
+ "created_time": "2026-12-02T15:09:22.731564Z",
+ "event_type": "finding.created",
+ "evidence": "HPRD's interaction file has 86 rows with a dash in a symbol column; the graph carried 173 consensus keys of the form HGNC:-::CONSENSUS::HGNC:<symbol>. The HPRD scope now excludes the dash as well as the dollar-marked names (nodes 6,787,380 -> 6,787,207); B-79.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "b611a881",
+ "metric": "173 consensus pairs with a placeholder symbol removed; 0 remain",
+ "observation": "The same source that wraps an unrecognised name in dollar signs writes a dash where it names no protein. The graph read the dash as a symbol and published 173 consensus pairs keyed HGNC:-; no gate objected, because a dash is a well-formed string and the key was unique. A differential in which the outside resource has no such pairs is what made it visible.",
+ "references": [],
+ "subject": "F-33",
+ "title": "A placeholder dash was read as a gene symbol"
+}

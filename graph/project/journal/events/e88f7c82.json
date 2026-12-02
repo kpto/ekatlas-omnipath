@@ -1,0 +1,19 @@
+{
+ "based_revision": "39a0dfd0",
+ "change": null,
+ "code": "P-77",
+ "created_time": "2026-12-02T15:09:12.483122Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "e88f7c82",
+ "rationale": "The recorded differential named the enzyme-substrate sources the graph reaches least, and one of them is an unread catalogue resource: a site-level phosphorylation export that names kinases and sites by symbol. Reading it adds the modification claims in the symbol system the export also states, so the comparison can be made in that system too. Running the comparison again exposed a second placeholder in the same source read last revision: the resource writes a dash where it names no protein, and the graph had claimed the gene-symbol system for it, so that source now excludes the dash as well as the dollar-marked names.",
+ "references": [],
+ "subject": "the kea source, the symbol-space reading of the differential and the HPRD placeholders",
+ "title": "Close the differential's modification gap and fix the placeholders it exposed"
+}

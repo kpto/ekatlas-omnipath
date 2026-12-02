@@ -6,16 +6,19 @@ The export is OmniPath's own tabular download, so nothing here is derived from
 this graph: the comparison answers what an outside resource states that the
 graph does not, and what the graph states that the outside resource does not.
 
+A pair can be stated by several layers of this graph, so the comparison reports
+two readings of the graph side: the pairs the consensus carries, and the pairs
+any relation carries (the consensus together with every molecule-to-molecule
+edge). A pair an edge states but no interaction source asserts is a claim the
+consensus does not count.
+
 Two export kinds are recognised by their header:
 
-* an interaction export (``source_genesymbol``) is compared against the graph's
-  pair consensus, in both the gene-symbol and the accession space;
-* an enzyme-substrate export (``enzyme_genesymbol``) is compared against the
-  graph's modification edges, as directed enzyme-substrate pairs and, where both
-  sides state one, as enzyme, substrate and residuePosition triples.
-
-Both sides are reduced to the same shape: an unordered or directed pair, keyed
-by the identifier system each states.
+* an interaction export (``source_genesymbol``) is compared in the gene-symbol
+  and the accession space;
+* an enzyme-substrate export (``enzyme_genesymbol``) is compared in the
+  accession and the gene-symbol space, as directed pairs and as residue triples,
+  with the residue spelling normalised on both sides.
 """
 
 from __future__ import annotations
@@ -23,7 +26,10 @@ from __future__ import annotations
 import collections
 import csv
 import json
+import re
 import sys
+
+System = str
 
 
 def _normalise_residue(text: str) -> str:
@@ -32,17 +38,13 @@ def _normalise_residue(text: str) -> str:
     A source may write ``S307``, ``Ser-63`` or a bare letter; the offset is what
     the two sides can be compared on, so a spelling without one yields nothing.
     """
-    import re
-
     match = re.match(r"^\s*([A-Za-z]{1,3})[- ]?(\d+)\s*$", text)
     if not match:
         return ""
-    letter = match.group(1)[0].upper()
-    return f"{letter}{match.group(2)}"
+    return f"{match.group(1)[0].upper()}{match.group(2)}"
 
 
 def _residue(record: dict) -> str:
-    """The residue a modification edge states, from the record's own fields."""
     for source in (record, record.get("properties") or {}):
         value = source.get("residue")
         if value is not None:
@@ -52,34 +54,66 @@ def _residue(record: dict) -> str:
     return ""
 
 
-def graph_pairs(path: str, system: str) -> dict[tuple[str, str], int]:
-    """Unordered pairs of one identifier system, from the consensus."""
-    prefix = f"{system}:"
-    pairs: dict[tuple[str, str], int] = {}
-    for line in open(path, encoding="utf-8"):
-        record = json.loads(line)
-        if record["kind"] != "node" or record["type"] != "interaction_consensus":
-            continue
-        left, _, right = str(record["build_key"]).partition("::CONSENSUS::")
-        if not left.startswith(prefix) or not right.startswith(prefix):
-            continue
-        a, b = left[len(prefix):], right[len(prefix):]
-        pairs[(a, b) if a <= b else (b, a)] = int(record["supporting_sources"])
-    return pairs
+class Graph:
+    """The graph's pair claims, read once from a build."""
 
+    def __init__(self, path: str) -> None:
+        self.consensus: dict[System, dict[tuple[str, str], int]] = (
+            collections.defaultdict(dict)
+        )
+        self.edges: dict[System, set[tuple[str, str]]] = collections.defaultdict(set)
+        self.modifications: set[tuple[str, str, str]] = set()
+        self.symbol_modifications: set[tuple[str, str, str]] = set()
+        for line in open(path, encoding="utf-8"):
+            record = json.loads(line)
+            if record["kind"] == "node":
+                if record["type"] == "interaction_consensus":
+                    left, _, right = str(record["build_key"]).partition(
+                        "::CONSENSUS::"
+                    )
+                    pair = self._pair(left, right)
+                    if pair:
+                        self.consensus[pair[0]][pair[1]] = int(
+                            record["supporting_sources"]
+                        )
+                continue
+            pair = self._pair(
+                str(record["source_build_key"]), str(record["target_build_key"])
+            )
+            if pair:
+                self.edges[pair[0]].add(pair[1])
+            if record["type"] == "modifies":
+                residue = _residue(record)
+                for system, target in (
+                    ("UNIPROT", self.modifications),
+                    ("HGNC", self.symbol_modifications),
+                ):
+                    left, _, right = (
+                        str(record["source_build_key"]),
+                        None,
+                        str(record["target_build_key"]),
+                    )
+                    if left.startswith(f"{system}:") and right.startswith(
+                        f"{system}:"
+                    ):
+                        target.add((left[len(system) + 1:], right[len(system) + 1:], residue))
 
-def graph_modifications(path: str) -> set[tuple[str, str, str]]:
-    """Directed enzyme, substrate and residue triples, in the accession space."""
-    triples: set[tuple[str, str, str]] = set()
-    for line in open(path, encoding="utf-8"):
-        record = json.loads(line)
-        if record["kind"] != "edge" or record["type"] != "modifies":
-            continue
-        left = str(record["source_build_key"])
-        right = str(record["target_build_key"])
-        if left.startswith("UNIPROT:") and right.startswith("UNIPROT:"):
-            triples.add((left[8:], right[8:], _residue(record)))
-    return triples
+    @staticmethod
+    def _pair(left: str, right: str) -> tuple[System, tuple[str, str]] | None:
+        if ":" not in left or ":" not in right:
+            return None
+        system = left.split(":", 1)[0]
+        if system != right.split(":", 1)[0]:
+            return None
+        a = left.split(":", 1)[1]
+        b = right.split(":", 1)[1]
+        return system, ((a, b) if a <= b else (b, a))
+
+    def consensus_pairs(self, system: str) -> dict[tuple[str, str], int]:
+        return self.consensus.get(system, {})
+
+    def any_pairs(self, system: str) -> set[tuple[str, str]]:
+        return set(self.consensus.get(system, {})) | self.edges.get(system, set())
 
 
 def export_rows(path: str) -> list[dict[str, str]]:
@@ -99,14 +133,14 @@ def export_pairs(
     return pairs
 
 
-def report_sets(name: str, graph: set, export: set, limit: int = 4) -> None:
+def report_sets(name: str, graph: set, export: set, limit: int = 3) -> None:
     shared = graph & export
     print(f"== {name} ==")
-    print(f"  graph      {len(graph):>10,}")
-    print(f"  export     {len(export):>10,}")
-    print(f"  shared     {len(shared):>10,}")
-    print(f"  only graph {len(graph - export):>10,}")
-    print(f"  only export{len(export - graph):>10,}")
+    print(f"  graph       {len(graph):>10,}")
+    print(f"  export      {len(export):>10,}")
+    print(f"  shared      {len(shared):>10,}")
+    print(f"  only graph  {len(graph - export):>10,}")
+    print(f"  only export {len(export - graph):>10,}")
     if export:
         print(f"  graph covers export {len(shared) / len(export):.1%}")
     print("  sample only in graph ", sorted(graph - export)[:limit])
@@ -117,44 +151,74 @@ def main(build_path: str, export_path: str) -> None:
     rows = export_rows(export_path)
     columns = set(rows[0]) if rows else set()
     print(f"export {export_path}  columns {sorted(columns)}")
+    print(f"export rows {len(rows):>10,}")
+    graph = Graph(build_path)
 
     if "source_genesymbol" in columns:
         symbol = export_pairs(rows, "source_genesymbol", "target_genesymbol")
         accession = export_pairs(rows, "source", "target")
-        graph_symbol = graph_pairs(build_path, "HGNC")
-        graph_accession = graph_pairs(build_path, "UNIPROT")
-        print(f"export rows {len(rows):>10,}")
-        report_sets("interactions, unordered gene-symbol pairs",
-                    set(graph_symbol), symbol)
-        report_sets("interactions, unordered accession pairs",
-                    set(graph_accession), accession)
-        shared_symbol = set(graph_symbol) & symbol
-        support = collections.Counter(graph_symbol[p] for p in shared_symbol)
+        report_sets(
+            "interactions, symbol pairs the consensus carries",
+            set(graph.consensus_pairs("HGNC")),
+            symbol,
+        )
+        report_sets(
+            "interactions, symbol pairs any relation carries",
+            graph.any_pairs("HGNC"),
+            symbol,
+        )
+        report_sets(
+            "interactions, accession pairs any relation carries",
+            graph.any_pairs("UNIPROT"),
+            accession,
+        )
+        consensus = graph.consensus_pairs("HGNC")
+        support = collections.Counter(
+            consensus[p] for p in set(consensus) & symbol
+        )
         print("  shared symbol pairs by graph support", sorted(support.items())[:8])
     elif "enzyme_genesymbol" in columns:
-        graph_triples = graph_modifications(build_path)
-        graph_pairs_set = {(e, s) for e, s, _ in graph_triples}
-        export_pairs_set = set()
-        export_triples = set()
+        accession_pairs: set[tuple[str, str]] = set()
+        accession_triples: set[tuple[str, str, str]] = set()
+        symbol_pairs: set[tuple[str, str]] = set()
+        symbol_triples: set[tuple[str, str, str]] = set()
         for row in rows:
             enzyme = (row.get("enzyme") or "").strip()
             substrate = (row.get("substrate") or "").strip()
+            enzyme_symbol = (row.get("enzyme_genesymbol") or "").strip()
+            substrate_symbol = (row.get("substrate_genesymbol") or "").strip()
             residue = _normalise_residue(
                 f"{(row.get('residue_type') or '').strip()}"
                 f"{(row.get('residue_offset') or '').strip()}"
             )
             if enzyme and substrate:
-                export_pairs_set.add((enzyme, substrate))
+                accession_pairs.add((enzyme, substrate))
                 if residue:
-                    export_triples.add((enzyme, substrate, residue))
-        print(f"export rows {len(rows):>10,}")
-        report_sets("enzyme-substrate, directed accession pairs",
-                    graph_pairs_set, export_pairs_set)
-        graph_with_residue = {t for t in graph_triples if t[2]}
-        report_sets("enzyme-substrate-residue, directed triples",
-                    graph_with_residue, export_triples)
-        print("  graph triples with a residue",
-              f"{len(graph_with_residue):,} of {len(graph_triples):,}")
+                    accession_triples.add((enzyme, substrate, residue))
+            if enzyme_symbol and substrate_symbol:
+                symbol_pairs.add((enzyme_symbol, substrate_symbol))
+                if residue:
+                    symbol_triples.add((enzyme_symbol, substrate_symbol, residue))
+        report_sets(
+            "enzyme-substrate, accession pairs",
+            {(e, s) for e, s, _ in graph.modifications},
+            accession_pairs,
+        )
+        report_sets(
+            "enzyme-substrate-residue, accession triples",
+            {t for t in graph.modifications if t[2]},
+            accession_triples,
+        )
+        report_sets(
+            "enzyme-substrate, symbol pairs",
+            {(e, s) for e, s, _ in graph.symbol_modifications},
+            symbol_pairs,
+        )
+        report_sets(
+            "enzyme-substrate-residue, symbol triples",
+            {t for t in graph.symbol_modifications if t[2]},
+            symbol_triples,
+        )
     else:
         raise SystemExit(f"unrecognised export header: {sorted(columns)}")
 

@@ -30,9 +30,13 @@ class Hprd(Asset):
                 "header": "false",
                 "tar_member": "BINARY_PROTEIN_PROTEIN_INTERACTIONS.txt",
                 # The resource writes a symbol it does not consider an official name
-                # wrapped in dollar signs; the graph cannot claim the gene-symbol
-                # system for such a name, so it does not read those rows.
-                "where": "symbol_a NOT LIKE '%$%' AND symbol_b NOT LIKE '%$%'",
+                # wrapped in dollar signs, and a placeholder dash where it names no
+                # protein; the graph cannot claim the gene-symbol system for either,
+                # so it does not read those rows.
+                "where": (
+                    "symbol_a NOT LIKE '%$%' AND symbol_b NOT LIKE '%$%' "
+                    "AND symbol_a <> '-' AND symbol_b <> '-'"
+                ),
             },
             members={"protein_interactions": "url_rescued__HPRD_FLAT_FILES_041310.tar.gz"},
         ),
@@ -47,7 +51,7 @@ class Hprd(Asset):
                         "The resource is a static release; a pair it does not state is not evidence of absence."
                     ),
                     Limitation(
-                        "The resource wraps a symbol it does not consider an official name in dollar signs, such as '$ZBTB8$'; the graph does not read those rows, because it cannot claim the gene-symbol system for a name the resource itself marks as unrecognised."
+                        "The resource wraps a symbol it does not consider an official name in dollar signs, such as '$ZBTB8$', and writes a dash where it names no protein; the graph does not read either, because it cannot claim the gene-symbol system for a name the resource itself marks as unrecognised or absent."
                     ),
                 ),
             ),

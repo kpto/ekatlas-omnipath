@@ -1,0 +1,92 @@
+{
+ "code": "EV-67",
+ "created_time": "2026-12-02T15:09:20.072025Z",
+ "evaluated_revision": "2e291d02",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "3eb20194",
+ "references": [],
+ "result": {
+  "breadth": "72 of 199 available sources",
+  "differential_enzsub_accession_space": {
+   "pairs": {
+    "coverage": "31.4%",
+    "graph": 12447,
+    "shared": 6633
+   },
+   "triples": {
+    "coverage": "28.4%",
+    "graph": 22069,
+    "shared": 11580
+   }
+  },
+  "differential_enzsub_symbol_space": {
+   "after": {
+    "only_export_triples": 30876,
+    "only_graph_triples": 4495,
+    "pairs": {
+     "coverage": "25.8%",
+     "export": 21104,
+     "graph": 7198,
+     "shared": 5445
+    },
+    "triples": {
+     "coverage": "24.2%",
+     "export": 40746,
+     "graph": 14365,
+     "shared": 9870
+    }
+   },
+   "before": "not computable: no symbol-keyed modification existed"
+  },
+  "differential_interactions": {
+   "any_relation_accession_pairs": {
+    "coverage": "23.2%",
+    "shared": 19628
+   },
+   "any_relation_symbol_pairs": {
+    "coverage": "30.4%",
+    "graph": 1424257,
+    "shared": 25485
+   },
+   "consensus_symbol_pairs": {
+    "coverage": "24.6%",
+    "shared": 20613
+   }
+  },
+  "edges": 5045085,
+  "kea": {
+   "attributed": {
+    "hprd": 4578,
+    "kinexus": 1949,
+    "networkin": 5852,
+    "phosphoelm": 2703,
+    "phosphosite": 6196
+   },
+   "read": 35263,
+   "rows": 35264,
+   "scope": "substrate field must be a symbol and a residue"
+  },
+  "modifies": {
+   "after": 45703,
+   "before": 24425,
+   "kea": 21278
+  },
+  "nodes": 6787207,
+  "open": "the symbol space holds 28 mouse-style and 12 numeric-only values, which a consumer would read as human gene symbols",
+  "predicates": 15,
+  "reading": "the symbol-space reading answers a question the accession reading cannot: the export states 30,876 residue triples the graph lacks, most from text-mining sources, and 3,198 from the kinase-enrichment family",
+  "record_kinds": 7,
+  "second_defect": "HPRD writes a dash where it names no protein; 173 consensus pairs carried HGNC:- and every gate stayed green. The same source now excludes the dash (nodes 6,787,380 -> 6,787,207)",
+  "source_relations": 72
+ },
+ "subject": "B-79",
+ "title": "The modification gap: reading the site-level source, and the symbol-space reading that measures it"
+}

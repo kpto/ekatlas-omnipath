@@ -1,0 +1,19 @@
+{
+ "code": "F-34",
+ "created_time": "2026-12-02T15:09:25.490896Z",
+ "event_type": "finding.created",
+ "evidence": "Scanned the consensus keys of the build at B-79: 27,961 distinct symbols, of which 28 match the mouse pattern and 12 are digits only.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "0a018044",
+ "metric": "40 non-human-shaped values among 27,961 symbols in the HGNC space",
+ "observation": "The identifier system a key claims is a promise about what the value is. The interaction consensus carries 28 mouse-style symbols (1600002H07Rik) and 12 numeric-only values (41700) in keys that claim the human gene-symbol system, so a consumer reading HGNC: would take a mouse gene or a stray identifier for a human symbol. The differential's only-in-graph sample surfaced them; the graph's own gates cannot, because each key is well formed.",
+ "references": [],
+ "subject": "F-34",
+ "title": "The gene-symbol space holds values that are not gene symbols"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "e88f7c82"
+ ],
+ "code": "B-79",
+ "created_time": "2026-12-02T15:09:14.971345Z",
+ "description": {
+  "message": "Added the Kea asset and kea_kinase_substrates relation (four positional fields, site-shaped scope), the kea_modifications derived relation and its MODIFIES binding, two side stages in modified_molecules, and a symbol-space reading of the enzyme-substrate comparison in the differential script; extended the HPRD scope to exclude the placeholder dash. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 72 source relations, 180 derived relations, 70 bindings; ekatlas run 6,787,207 nodes / 5,045,085 edges, 0 duplicate keys, 0 orphan edges; MODIFIES 24,425 -> 45,703 (KEA 21,278); 173 dash pairs removed."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "2e291d02",
+ "references": [],
+ "subject": "the kinase enrichment source and the symbol-space differential",
+ "title": "Added the Kea asset and kea_kinase_substrates relation (four positional fields, site-shaped scope), the kea_modifications derived relation and its MODIFIES binding, two side stages in modified_molecules, and a symbol-space reading of the enzyme-substrate comparison in the differential script; extended the HPRD scope to exclude the placeholder dash. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 72 source relations, 180 derived relations, 70 bindings; ekatlas run 6,787,207 nodes / 5,045,085 edges, 0 duplicate keys, 0 orphan edges; MODIFIES 24,425 -> 45,703 (KEA 21,278); 173 dash pairs removed."
+}
