@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-161)
+HANDOFF STATE (after B-162)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,913,902 nodes / 16,561,376 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (175), Derived relations (438), Bindings (177).
+CURRENT BUILD: 11,913,952 nodes / 16,568,697 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (177), Derived relations (440), Bindings (177).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,062/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -70,7 +70,16 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-161 (last turn): alliance, gene ortholog pairs -> +1 relation, 153,492 annotations.
+B-162 (last turn): msigdb c2.cp.pid (PID pathways) + h.all (hallmarks) -> +2 relations, +50 sets.
+- Two more symbol files via the well-worn msigdb pattern; MSIGDB totals 28,615 sets. Does NOT move the diff.
+- INVESTIGATED AND REJECTED this turn (do not re-check): topdb (its ID is a UniProt ENTRY NAME such as
+  ADA2C_HUMAN and the file states no accession, so an annotation would be an island), and 3did_dmi (its
+  entities are Pfam domains and peptide motifs, which the graph does not hold as molecules).
+- Remaining symbol files (each ~+1): c2.all, c2.cp, c2.cp.wikipathways, c3.all, c3.mir.*, c3.tft.gtrd,
+  c4.all, c4.cm, c5.all, c5.go, c6.all, c7.all, c7.vax, c8.all.
+- Ledger: proposal P-160, revision B-162, evaluation.
+
+B-161: alliance, gene ortholog pairs -> +1 relation, 153,492 annotations.
 - ANNOTATION lane: a human gene (HGNC) HAS_ANNOTATION an ALLIANCE node carrying the ortholog symbol and
   species. Orthology is NOT an identity link (a different gene in another species). Does NOT move the diff.
 - TRAP (2 build cycles): (1) the reader normalises camelCase headers with NO separator:
@@ -697,7 +706,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (175 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (177 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

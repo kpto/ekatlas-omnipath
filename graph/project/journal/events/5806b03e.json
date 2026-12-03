@@ -1,0 +1,33 @@
+{
+ "code": "EV-152",
+ "created_time": "2026-12-03T11:04:02.778446Z",
+ "evaluated_revision": "e9e38b18",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "5806b03e",
+ "references": [],
+ "result": {
+  "added_sets": 50,
+  "breadth": "177 of 199 available sources",
+  "edges": 16568697,
+  "layer": "pathway membership, keyed set identifier (MSIGDB) with genes keyed by HGNC",
+  "nodes": 11913952,
+  "record_kinds": 7,
+  "rejected_this_turn": "topdb (entry-name key with no accession in the file) and 3did_dmi (Pfam domains and peptide motifs are not molecules the graph holds)",
+  "source": "msigdb, two further symbol collections (PID pathways and hallmark sets) from the same archive",
+  "source_relations": 177,
+  "totals": {
+   "pathways": 28615
+  },
+  "why_no_differential_move": "a participation edge runs HGNC to MSIGDB, two key systems"
+ },
+ "subject": "B-162",
+ "title": "Two more gene-set collections: PID pathways and hallmarks"
+}

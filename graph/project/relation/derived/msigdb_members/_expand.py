@@ -25,6 +25,10 @@ from project.relation.source.msigdb_biocarta.gene_sets import (
 from project.relation.source.msigdb_tft.gene_sets import MsigdbTftGeneSets
 from project.relation.source.msigdb_cgp.gene_sets import MsigdbCgpGeneSets
 from project.relation.source.msigdb_cgn.gene_sets import MsigdbCgnGeneSets
+from project.relation.source.msigdb_pid.gene_sets import MsigdbPidGeneSets
+from project.relation.source.msigdb_hallmark.gene_sets import (
+    MsigdbHallmarkGeneSets,
+)
 
 
 sets = MsigdbGeneSets.row_source()
@@ -40,6 +44,8 @@ biocarta_sets = MsigdbBiocartaGeneSets.row_source()
 tft_sets = MsigdbTftGeneSets.row_source()
 cgp_sets = MsigdbCgpGeneSets.row_source()
 cgn_sets = MsigdbCgnGeneSets.row_source()
+pid_sets = MsigdbPidGeneSets.row_source()
+hallmark_sets = MsigdbHallmarkGeneSets.row_source()
 
 
 class MsigdbMemberRows(Stage(sets)):
@@ -412,6 +418,64 @@ class MsigdbCgnMemberRows(Stage(cgn_sets)):
     member = computed_field(
         split_text(
             cgn_sets.shape.members.alter_rows().drop_null(),
+            value_expression("\t"),
+        )
+        .alter_rows()
+        .expand(),
+        meaning=Omitted,
+    )
+
+
+class MsigdbPidMemberRows(Stage(pid_sets)):
+    options = StageOptions(
+        name="msigdb_pid_member_rows",
+        definition=Definition(
+            grain="one row per set and listed gene",
+            identity=("pathway_key", "member"),
+        ),
+    )
+
+    pathway_key = computed_field(
+        value_expression("MSIGDB:").append(
+            pid_sets.shape.set_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    pathway_name = computed_field(
+        pid_sets.shape.set_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    member = computed_field(
+        split_text(
+            pid_sets.shape.members.alter_rows().drop_null(),
+            value_expression("\t"),
+        )
+        .alter_rows()
+        .expand(),
+        meaning=Omitted,
+    )
+
+
+class MsigdbHallmarkMemberRows(Stage(hallmark_sets)):
+    options = StageOptions(
+        name="msigdb_hallmark_member_rows",
+        definition=Definition(
+            grain="one row per set and listed gene",
+            identity=("pathway_key", "member"),
+        ),
+    )
+
+    pathway_key = computed_field(
+        value_expression("MSIGDB:").append(
+            hallmark_sets.shape.set_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    pathway_name = computed_field(
+        hallmark_sets.shape.set_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    member = computed_field(
+        split_text(
+            hallmark_sets.shape.members.alter_rows().drop_null(),
             value_expression("\t"),
         )
         .alter_rows()

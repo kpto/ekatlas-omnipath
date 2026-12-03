@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "00e3deb6"
+ ],
+ "code": "B-162",
+ "created_time": "2026-12-03T11:04:02.422789Z",
+ "description": {
+  "message": "Added the MsigdbPid and MsigdbHallmark assets (gmt inside the same archive), the msigdb_pid_sets and msigdb_hallmark_sets source relations, and the two stages in the msigdb_members package unioned into the msigdb_members relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 177 source relations, 440 derived relations, 177 bindings; ekatlas run 11,913,952 nodes / 16,568,697 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathways +50 (to 28,615). Differential unchanged (HGNC to MSIGDB, cross-namespace). INVESTIGATED AND REJECTED: topdb (its identifier is a UniProt entry name and the file states no accession, so an annotation would not link), and 3did_dmi (its entities are Pfam domains and peptide motifs, which the graph does not hold as molecules)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "e9e38b18",
+ "references": [],
+ "subject": "two more gene-set collections",
+ "title": "Added the MsigdbPid and MsigdbHallmark assets (gmt inside the same archive), the msigdb_pid_sets and msigdb_hallmark_sets source relations, and the two stages in the msigdb_members package unioned into the msigdb_members relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 177 source relations, 440 derived relations, 177 bindings; ekatlas run 11,913,952 nodes / 16,568,697 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathways +50 (to 28,615). Differential unchanged (HGNC to MSIGDB, cross-namespace). INVESTIGATED AND REJECTED: topdb (its identifier is a UniProt entry name and the file states no accession, so an annotation would not link), and 3did_dmi (its entities are Pfam domains and peptide motifs, which the graph does not hold as molecules)."
+}
