@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "f3e88659"
+ ],
+ "code": "B-147",
+ "created_time": "2026-12-03T06:59:13.138522Z",
+ "description": {
+  "message": "Added the MsigdbReactome and MsigdbImmune assets (gmt inside the same archive), the msigdb_reactome_sets and msigdb_immune_sets source relations, and the two stages in the msigdb_members package unioned into the msigdb_members relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 154 source relations, 397 derived relations, 165 bindings; ekatlas run 11,739,290 nodes / 13,787,366 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathways +4,872 (to 15,512), memberships +945,713 (to 1,727,761). Differential unchanged (HGNC to MSIGDB, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "cca0bb77",
+ "references": [],
+ "subject": "two more gene-set collections",
+ "title": "Added the MsigdbReactome and MsigdbImmune assets (gmt inside the same archive), the msigdb_reactome_sets and msigdb_immune_sets source relations, and the two stages in the msigdb_members package unioned into the msigdb_members relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 154 source relations, 397 derived relations, 165 bindings; ekatlas run 11,739,290 nodes / 13,787,366 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathways +4,872 (to 15,512), memberships +945,713 (to 1,727,761). Differential unchanged (HGNC to MSIGDB, cross-namespace)."
+}

@@ -1,0 +1,34 @@
+{
+ "code": "EV-137",
+ "created_time": "2026-12-03T06:59:13.498878Z",
+ "evaluated_revision": "cca0bb77",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "db3eef93",
+ "references": [],
+ "result": {
+  "added_memberships": 945713,
+  "added_sets": 4872,
+  "breadth": "154 of 199 available sources",
+  "edges": 13787366,
+  "layer": "pathway membership, keyed set identifier (MSIGDB) with genes keyed by HGNC",
+  "nodes": 11739290,
+  "record_kinds": 7,
+  "source": "msigdb, two further symbol collections (Reactome pathways and immune signatures) from the same archive",
+  "source_relations": 154,
+  "totals": {
+   "memberships": 1727761,
+   "pathways": 15512
+  },
+  "why_no_differential_move": "a participation edge runs HGNC to MSIGDB, two key systems"
+ },
+ "subject": "B-147",
+ "title": "Two more gene-set collections: 945,713 memberships"
+}
