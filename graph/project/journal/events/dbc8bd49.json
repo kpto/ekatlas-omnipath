@@ -1,0 +1,19 @@
+{
+ "based_revision": "5e61c2ae",
+ "change": null,
+ "code": "P-178",
+ "created_time": "2026-12-03T17:12:08.023295Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "dbc8bd49",
+ "rationale": "A cell-communication resource ships a table of ligand-receptor pairs, each stating the ligand's and the receptor's approved symbols and the databases behind the pair. The graph reads the pair as the ligand-receptor layer it already uses.",
+ "references": [],
+ "subject": "the rami source and the edges it adds",
+ "title": "Read a cell-communication resource's ligand-receptor pairs"
+}

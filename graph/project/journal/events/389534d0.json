@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "dbc8bd49"
+ ],
+ "code": "B-180",
+ "created_time": "2026-12-03T17:12:08.383892Z",
+ "description": {
+  "message": "Added the Rami asset (headered-text over the FANTOM5 pair table, a declared predicate keeping rows with both symbols), the rami_pairs source relation, the rami_ligand_receptor binding (LIGAND_RECEPTOR edge keyed HGNC to HGNC) and the two side stages RamiLigandRows/RamiReceptorRows in ligand_receptor_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 196 source relations, 478 derived relations, 199 bindings; ekatlas run 18,920,458 nodes / 20,734,597 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; rami LIGAND_RECEPTOR edges +2,557. Differential unchanged: the pairs are already covered by the graph's other ligand-receptor sources (and the accession graph count now also reflects the uniprot_sec identity pairs). TRAP: a side stage over a SOURCE relation needs .alter_rows().drop_null() on its nullable fields before append."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "389534d0",
+ "references": [],
+ "subject": "a cell-communication resource's ligand-receptor pairs",
+ "title": "Added the Rami asset (headered-text over the FANTOM5 pair table, a declared predicate keeping rows with both symbols), the rami_pairs source relation, the rami_ligand_receptor binding (LIGAND_RECEPTOR edge keyed HGNC to HGNC) and the two side stages RamiLigandRows/RamiReceptorRows in ligand_receptor_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 196 source relations, 478 derived relations, 199 bindings; ekatlas run 18,920,458 nodes / 20,734,597 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; rami LIGAND_RECEPTOR edges +2,557. Differential unchanged: the pairs are already covered by the graph's other ligand-receptor sources (and the accession graph count now also reflects the uniprot_sec identity pairs). TRAP: a side stage over a SOURCE relation needs .alter_rows().drop_null() on its nullable fields before append."
+}

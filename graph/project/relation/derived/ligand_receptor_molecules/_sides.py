@@ -24,6 +24,7 @@ from project.relation.source.connectomedb2025.ligand_receptor import (
 from project.relation.source.embrace.pairs import EmbracePairs
 from project.relation.source.italk.pairs import ItalkPairs
 from project.relation.source.lrdb.pairs import LrdbPairs
+from project.relation.source.rami.pairs import RamiPairs
 from project.relation.source.talklr.pairs import TalklrPairs
 
 
@@ -39,6 +40,7 @@ grouped = CellChatMembers.row_source()
 icellnet = IcellnetMembers.row_source()
 named = ItalkPairs.row_source()
 full = ConnectomedbPairs.row_source()
+fantom_pairs = RamiPairs.row_source()
 
 
 class LigandSideRows(Stage(pairs)):
@@ -578,6 +580,56 @@ class ConnectomedbReceptorRows(Stage(full)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(full.shape.receptor_gene_symbol),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class RamiLigandRows(Stage(fantom_pairs)):
+    options = StageOptions(
+        name="rami_ligand_rows",
+        definition=Definition(
+            grain="one row per pair, naming the ligand",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        fantom_pairs.shape.ligand_approvedsymbol.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(fantom_pairs.shape.receptor_approvedsymbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            fantom_pairs.shape.ligand_approvedsymbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class RamiReceptorRows(Stage(fantom_pairs)):
+    options = StageOptions(
+        name="rami_receptor_rows",
+        definition=Definition(
+            grain="one row per pair, naming the receptor",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        fantom_pairs.shape.ligand_approvedsymbol.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(fantom_pairs.shape.receptor_approvedsymbol.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            fantom_pairs.shape.receptor_approvedsymbol.alter_rows().drop_null()
+        ),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
