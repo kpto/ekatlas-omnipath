@@ -63,6 +63,10 @@ from project.modules.xml_attributes import (
 )
 from project.modules.xlsx import XlsxExecutor, XlsxPlanner
 from project.modules.sdf import SdfExecutor, SdfPlanner
+from project.modules.quoted_records import (
+    QuotedRecordsExecutor,
+    QuotedRecordsPlanner,
+)
 
 ROOT = Path(__file__).parent
 
@@ -96,6 +100,7 @@ toolchain = default_toolchain(
         RdataPlanner(),
         XmlAttributesPlanner(),
         SqliteQueryPlanner(),
+        QuotedRecordsPlanner(),
         # A guard, not a stage: several source rows can produce one record key, so
         # every bound record component is reduced to its distinct rows.
         DeduplicationPlanner(),
@@ -115,6 +120,7 @@ toolchain = default_toolchain(
         RdataExecutor(),
         XmlAttributesExecutor(),
         SqliteQueryExecutor(),
+        QuotedRecordsExecutor(),
     ),
     engine=engine,
 )

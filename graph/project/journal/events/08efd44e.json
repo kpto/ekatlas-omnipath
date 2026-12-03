@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "d77a1c48"
+ ],
+ "code": "B-188",
+ "created_time": "2026-12-03T20:22:41.341344Z",
+ "description": {
+  "message": "Added a new decoder, modules/quoted_records.py (reads only the lines that open with a quote, parses each as a quoted record, maps each declared column to the field position the asset names, and applies a declared row predicate over the declared columns), and registered it in manifest.py. Added the Gpcrdb asset (quoted_records, fields family_id=1/family=2/receptor=4/entrez=9/symbol=10/uniprot=15, where uniprot is stated) and the gpcrdb_receptors source relation, the gpcrdb_annotation and gpcrdb_has_annotation bindings and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 204 source relations, 491 derived relations, 209 bindings; ekatlas run 30,014,754 nodes / 29,119,297 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; GPCR annotations +398 (813 receptors with an accession collapse to 398 distinct receptor-family pairs). Differential unchanged. The listing's branch lines carry no delimiter, so the record lines are read as quoted records rather than as fixed columns."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "08efd44e",
+ "references": [],
+ "subject": "a receptor resource's family classification",
+ "title": "Added a new decoder, modules/quoted_records.py (reads only the lines that open with a quote, parses each as a quoted record, maps each declared column to the field position the asset names, and applies a declared row predicate over the declared columns), and registered it in manifest.py. Added the Gpcrdb asset (quoted_records, fields family_id=1/family=2/receptor=4/entrez=9/symbol=10/uniprot=15, where uniprot is stated) and the gpcrdb_receptors source relation, the gpcrdb_annotation and gpcrdb_has_annotation bindings and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 204 source relations, 491 derived relations, 209 bindings; ekatlas run 30,014,754 nodes / 29,119,297 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; GPCR annotations +398 (813 receptors with an accession collapse to 398 distinct receptor-family pairs). Differential unchanged. The listing's branch lines carry no delimiter, so the record lines are read as quoted records rather than as fixed columns."
+}

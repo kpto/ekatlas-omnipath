@@ -1,0 +1,30 @@
+{
+ "code": "EV-178",
+ "created_time": "2026-12-03T20:22:41.699550Z",
+ "evaluated_revision": "08efd44e",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "49677023",
+ "references": [],
+ "result": {
+  "annotations": 398,
+  "breadth": "204 source relations; 30 directories still listed unread (3 are byte-duplicates)",
+  "edges": 29119297,
+  "layer": "annotation about the molecule, keyed by the accession (UNIPROT) and the family, carrying the family name",
+  "new_decoder": "modules/quoted_records.py: reads the leaf lines that open with a quote as quoted records, maps declared columns to field positions, applies a declared row predicate",
+  "nodes": 30014754,
+  "record_kinds": 7,
+  "source": "gpcrdb, a G-protein-coupled receptor family listing (824 receptors, 813 with a human accession)",
+  "source_relations": 204,
+  "why_no_differential_move": "an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-188",
+ "title": "A receptor resource's family classification: 398 annotations"
+}
