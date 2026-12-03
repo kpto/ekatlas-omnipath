@@ -36,6 +36,7 @@ from project.relation.derived.annotation_molecules._genes import (
     IntogenGeneRows,
     AdrecsDrugRows,
     Li2012SubstrateRows,
+    GutmgeneGeneRows,
     HumsavarProteinRows,
     IptmnetProteinRows,
     PsiteRegulatoryProteinRows,
@@ -75,6 +76,7 @@ sides = (
     .union(cast(RowSource[AnnotatedGeneRows], IntogenGeneRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], AdrecsDrugRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], Li2012SubstrateRows.row_source()))
+    .union(cast(RowSource[AnnotatedGeneRows], GutmgeneGeneRows.row_source()))
     .union(
         cast(
             RowSource[AnnotatedGeneRows],

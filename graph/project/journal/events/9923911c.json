@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "7527e093"
+ ],
+ "code": "B-155",
+ "created_time": "2026-12-03T09:03:51.631110Z",
+ "description": {
+  "message": "Added the Gutmgene asset (headered-text CSV; ignore_errors and strict_mode=false tolerate a malformed byte in one row), the gutmgene_rows source relation, the gutmgene_annotations derived relation (grouped by gene, microbe, alteration, host and study; the bare Entrez id is the key so a null-molecule row drops), the gutmgene_annotation and gutmgene_has_annotation bindings and the host-gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 166 source relations, 421 derived relations, 171 bindings; ekatlas run 11,752,371 nodes / 15,963,188 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; GUTMGENE annotations +1,307. Differential unchanged (ENTREZ-keyed annotations). TRAP: the headered reader's default delimiter is tab, so a comma-delimited CSV needs an explicit delimiter or the sniffer fails."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "9923911c",
+ "references": [],
+ "subject": "a gut-microbiota to host-gene resource",
+ "title": "Added the Gutmgene asset (headered-text CSV; ignore_errors and strict_mode=false tolerate a malformed byte in one row), the gutmgene_rows source relation, the gutmgene_annotations derived relation (grouped by gene, microbe, alteration, host and study; the bare Entrez id is the key so a null-molecule row drops), the gutmgene_annotation and gutmgene_has_annotation bindings and the host-gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 166 source relations, 421 derived relations, 171 bindings; ekatlas run 11,752,371 nodes / 15,963,188 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; GUTMGENE annotations +1,307. Differential unchanged (ENTREZ-keyed annotations). TRAP: the headered reader's default delimiter is tab, so a comma-delimited CSV needs an explicit delimiter or the sniffer fails."
+}

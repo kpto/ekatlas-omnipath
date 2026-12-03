@@ -26,6 +26,9 @@ from project.relation.source.almen2009.classes import Almen2009Rows
 from project.relation.source.intogen.genes import IntogenGenes
 from project.relation.source.adrecs.drug_adr import AdrecsDrugAdr
 from project.relation.derived.li2012_annotations.relation import Li2012Annotations
+from project.relation.derived.gutmgene_annotations.relation import (
+    GutmgeneAnnotations,
+)
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -44,6 +47,7 @@ classes = Almen2009Rows.row_source()
 driver_genes = IntogenGenes.row_source()
 adverse_drugs = AdrecsDrugAdr.row_source()
 predicted_sites = Li2012Annotations.row_source()
+microbe_effects = GutmgeneAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -649,3 +653,28 @@ class Li2012SubstrateRows(Stage(predicted_sites)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class GutmgeneGeneRows(Stage(microbe_effects)):
+    options = StageOptions(
+        name="gutmgene_gene_rows",
+        definition=Definition(
+            grain="one row per recorded microbe effect, naming the host gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        microbe_effects.shape.gene_id.append("::")
+        .append(microbe_effects.shape.gut_microbiota)
+        .append("::")
+        .append(microbe_effects.shape.alteration)
+        .append("::")
+        .append(microbe_effects.shape.pmid),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("ENTREZ:").append(microbe_effects.shape.gene_id),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("ENTREZ"), meaning=Omitted)
