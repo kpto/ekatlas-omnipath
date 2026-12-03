@@ -42,6 +42,9 @@ from project.relation.derived.celltypist_annotations.relation import (
 from project.relation.derived.guidetopharma_annotations.relation import (
     GuidetopharmaAnnotations,
 )
+from project.relation.derived.lambert_tf_annotations.relation import (
+    LambertTfAnnotations,
+)
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -66,6 +69,7 @@ orthologs = AllianceOrthologAnnotations.row_source()
 reactions = RheaAnnotations.row_source()
 cell_types = CelltypistAnnotations.row_source()
 ligand_targets = GuidetopharmaAnnotations.row_source()
+transcription_factors = LambertTfAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -804,6 +808,28 @@ class GuidetopharmaGeneRows(Stage(ligand_targets)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(ligand_targets.shape.target_gene),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class LambertGeneRows(Stage(transcription_factors)):
+    options = StageOptions(
+        name="lambert_gene_rows",
+        definition=Definition(
+            grain="one row per assessed gene and domain, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        transcription_factors.shape.name.append("::").append(
+            transcription_factors.shape.dbd
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(transcription_factors.shape.name),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

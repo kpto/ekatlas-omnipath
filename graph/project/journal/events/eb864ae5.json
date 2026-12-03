@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "da654627"
+ ],
+ "code": "B-170",
+ "created_time": "2026-12-03T13:08:37.464875Z",
+ "description": {
+  "message": "Extended modules/xlsx.py with a declared skip (the header row offset, for a sheet that states a group header above it) and made each row fit the header width (a later row with more cells than the header no longer breaks the sniffer). Added the Lambert2018 asset (xlsx, sheet2, skip 1), the lambert_tf_rows source relation, the lambert_tf_annotations derived relation (the symbol captured symbol-shaped), the lambert_annotation and lambert_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 186 source relations, 460 derived relations, 188 bindings; ekatlas run 12,553,719 nodes / 17,038,276 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; LAMBERT annotations +2,764. Differential unchanged (annotations; the accession move from B-169 holds at 24.1% / 39.9%)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "eb864ae5",
+ "references": [],
+ "subject": "a census of human transcription factors",
+ "title": "Extended modules/xlsx.py with a declared skip (the header row offset, for a sheet that states a group header above it) and made each row fit the header width (a later row with more cells than the header no longer breaks the sniffer). Added the Lambert2018 asset (xlsx, sheet2, skip 1), the lambert_tf_rows source relation, the lambert_tf_annotations derived relation (the symbol captured symbol-shaped), the lambert_annotation and lambert_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 186 source relations, 460 derived relations, 188 bindings; ekatlas run 12,553,719 nodes / 17,038,276 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; LAMBERT annotations +2,764. Differential unchanged (annotations; the accession move from B-169 holds at 24.1% / 39.9%)."
+}

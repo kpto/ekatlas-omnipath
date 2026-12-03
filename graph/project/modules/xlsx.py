@@ -118,6 +118,7 @@ class XlsxPlanner:
                         "location": _location(table),
                         "member": _member(table),
                         "sheet": _sheet(table),
+                        "skip": _skip(table),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -153,13 +154,18 @@ class XlsxExecutor:
         rows = sheet_rows(location, str(payload.get("sheet") or _DEFAULT_SHEET))
         if not rows:
             raise RuntimeError(f"the workbook at '{location}' holds no rows")
-        header = [_normalised(cell) for cell in rows[0]]
+        # A sheet may state preamble rows above its header; the declared skip
+        # names the header row's offset so the fields are read from it.
+        skip = int(str(payload.get("skip") or "0") or 0)
+        header = [_normalised(cell) for cell in rows[skip]]
         destination = Path(mkdtemp(prefix="ekatlas-xlsx-")) / "sheet.csv"
         with destination.open("w", newline="", encoding="utf-8") as sink:
             writer = csv.writer(sink)
             writer.writerow(header)
-            for row in rows[1:]:
-                writer.writerow(row + [""] * (len(header) - len(row)))
+            for row in rows[skip + 1:]:
+                # A later row may hold more or fewer cells than the header; the
+                # schema is the header, so each row is fitted to it.
+                writer.writerow((row + [""] * len(header))[: len(header)])
 
         relations = context.resources.get(DuckDbService).relations
         scan = f"read_csv('{str(destination).replace(chr(39), chr(39) * 2)}', header = true)"
@@ -197,6 +203,14 @@ def _sheet(table: AssetTable) -> str:
         return _DEFAULT_SHEET
     declared = layout.properties.get("sheet")
     return _DEFAULT_SHEET if declared is None else str(declared)
+
+
+def _skip(table: AssetTable) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        return "0"
+    declared = layout.properties.get("skip")
+    return "0" if declared is None else str(declared)
 
 
 def _location(table: AssetTable) -> str:
