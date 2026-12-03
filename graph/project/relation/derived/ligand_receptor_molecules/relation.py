@@ -27,6 +27,8 @@ from project.relation.derived.ligand_receptor_molecules._sides import (
     ConnectomedbReceptorRows,
     RamiLigandRows,
     RamiReceptorRows,
+    BaccinLigandRows,
+    BaccinReceptorRows,
     CellTalkLigandRows,
     CellTalkReceptorRows,
     ItalkLigandRows,
@@ -83,6 +85,8 @@ sides = (
     .union(cast(RowSource[LigandSideRows], ConnectomedbReceptorRows.row_source()))
     .union(cast(RowSource[LigandSideRows], RamiLigandRows.row_source()))
     .union(cast(RowSource[LigandSideRows], RamiReceptorRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], BaccinLigandRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], BaccinReceptorRows.row_source()))
 )
 
 

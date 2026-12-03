@@ -25,6 +25,7 @@ from project.relation.source.embrace.pairs import EmbracePairs
 from project.relation.source.italk.pairs import ItalkPairs
 from project.relation.source.lrdb.pairs import LrdbPairs
 from project.relation.source.rami.pairs import RamiPairs
+from project.relation.source.baccin2019.pairs import BaccinPairs
 from project.relation.source.talklr.pairs import TalklrPairs
 
 
@@ -41,6 +42,7 @@ icellnet = IcellnetMembers.row_source()
 named = ItalkPairs.row_source()
 full = ConnectomedbPairs.row_source()
 fantom_pairs = RamiPairs.row_source()
+baccin_pairs = BaccinPairs.row_source()
 
 
 class LigandSideRows(Stage(pairs)):
@@ -629,6 +631,56 @@ class RamiReceptorRows(Stage(fantom_pairs)):
     symbol = computed_field(
         value_expression("HGNC:").append(
             fantom_pairs.shape.receptor_approvedsymbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class BaccinLigandRows(Stage(baccin_pairs)):
+    options = StageOptions(
+        name="baccin_ligand_rows",
+        definition=Definition(
+            grain="one row per pair, naming the ligand",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        baccin_pairs.shape.ligand_mouse.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(baccin_pairs.shape.receptor_mouse.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            baccin_pairs.shape.ligand_mouse.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class BaccinReceptorRows(Stage(baccin_pairs)):
+    options = StageOptions(
+        name="baccin_receptor_rows",
+        definition=Definition(
+            grain="one row per pair, naming the receptor",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        baccin_pairs.shape.ligand_mouse.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(baccin_pairs.shape.receptor_mouse.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            baccin_pairs.shape.receptor_mouse.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

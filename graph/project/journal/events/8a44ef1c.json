@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "1b3f172b"
+ ],
+ "code": "B-185",
+ "created_time": "2026-12-03T18:47:13.921238Z",
+ "description": {
+  "message": "Added the Baccin2019 asset (xlsx, one declared sheet holding the pair table below a title row, skip=1) and the baccin_pairs source relation (fields pair_name/ligand_mouse/receptor_mouse/source/reference_pmid_kegg), the baccin2019_ligand_receptor binding (LIGAND_RECEPTOR keyed HGNC to HGNC) and the two side stages BaccinLigandRows/BaccinReceptorRows in ligand_receptor_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 201 source relations, 488 derived relations, 205 bindings; ekatlas run 18,921,466 nodes / 20,742,608 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; baccin2019 LIGAND_RECEPTOR edges +2,000. Differential unchanged: the pairs are already largely covered by the graph's other ligand-receptor sources. NOTE: the xlsx reader supports no row predicate, so no filter was needed only because the sheet states both symbols on every row."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "8a44ef1c",
+ "references": [],
+ "subject": "a cell-atlas resource's ligand-receptor pairs",
+ "title": "Added the Baccin2019 asset (xlsx, one declared sheet holding the pair table below a title row, skip=1) and the baccin_pairs source relation (fields pair_name/ligand_mouse/receptor_mouse/source/reference_pmid_kegg), the baccin2019_ligand_receptor binding (LIGAND_RECEPTOR keyed HGNC to HGNC) and the two side stages BaccinLigandRows/BaccinReceptorRows in ligand_receptor_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 201 source relations, 488 derived relations, 205 bindings; ekatlas run 18,921,466 nodes / 20,742,608 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; baccin2019 LIGAND_RECEPTOR edges +2,000. Differential unchanged: the pairs are already largely covered by the graph's other ligand-receptor sources. NOTE: the xlsx reader supports no row predicate, so no filter was needed only because the sheet states both symbols on every row."
+}

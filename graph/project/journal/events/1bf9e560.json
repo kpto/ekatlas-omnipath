@@ -1,0 +1,30 @@
+{
+ "code": "EV-175",
+ "created_time": "2026-12-03T18:47:14.277026Z",
+ "evaluated_revision": "8a44ef1c",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "1bf9e560",
+ "references": [],
+ "result": {
+  "breadth": "201 source relations; 33 directories still listed unread (3 are byte-duplicates of read directories)",
+  "edges": 20742608,
+  "layer": "ligand-receptor, keyed HGNC to HGNC (mouse symbols read as stated), the same LIGAND_RECEPTOR layer the other cell-communication sources use",
+  "nodes": 18921466,
+  "note": "the xlsx reader supports no row predicate; no filter was needed because every row states both symbols",
+  "record_kinds": 7,
+  "sheet": "xl/worksheets/sheet37.xml (SuppTable3), header at row 2 (skip=1)",
+  "source": "baccin2019, a bone-marrow cell-atlas supplement ligand-receptor table (2,000 mouse pairs)",
+  "source_relations": 201,
+  "why_no_differential_move": "the pairs are already largely covered by the graph other ligand-receptor sources"
+ },
+ "subject": "B-185",
+ "title": "A cell-atlas resource's ligand-receptor pairs: 2,000 edges"
+}
