@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-162)
+HANDOFF STATE (after B-163)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,913,952 nodes / 16,568,697 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (177), Derived relations (440), Bindings (177).
+CURRENT BUILD: 12,529,015 nodes / 16,973,218 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (178), Derived relations (442), Bindings (179).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,062/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -70,7 +70,13 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-162 (last turn): msigdb c2.cp.pid (PID pathways) + h.all (hallmarks) -> +2 relations, +50 sets.
+B-163 (last turn): rhea, reaction participants -> +1 relation, 404,524 annotations.
+- The graph holds no REACTION entity, so a reaction a protein takes part in is carried as an ANNOTATION on
+  the protein (UNIPROT), keyed by the accession, the reaction and its direction. Does NOT move the diff.
+- Largest single-source addition so far (404k annotations / 404k edges). Build 4:40, pytest 6:00.
+- Ledger: proposal P-161, revision B-163, evaluation.
+
+B-162: msigdb c2.cp.pid (PID pathways) + h.all (hallmarks) -> +2 relations, +50 sets.
 - Two more symbol files via the well-worn msigdb pattern; MSIGDB totals 28,615 sets. Does NOT move the diff.
 - INVESTIGATED AND REJECTED this turn (do not re-check): topdb (its ID is a UniProt ENTRY NAME such as
   ADA2C_HUMAN and the file states no accession, so an annotation would be an island), and 3did_dmi (its
@@ -706,7 +712,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (177 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (178 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "51f0ee01"
+ ],
+ "code": "B-163",
+ "created_time": "2026-12-03T11:18:28.919955Z",
+ "description": {
+  "message": "Added the Rhea asset (headered-text TSV), the rhea_links source relation, the rhea_annotations derived relation (grouped by participant, reaction and direction; the bare accession is the key so a null row drops), the rhea_annotation and rhea_has_annotation bindings and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 178 source relations, 442 derived relations, 179 bindings; ekatlas run 12,529,015 nodes / 16,973,218 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; RHEA annotations +404,524."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "60f336cd",
+ "references": [],
+ "subject": "a reaction resource's protein participants",
+ "title": "Added the Rhea asset (headered-text TSV), the rhea_links source relation, the rhea_annotations derived relation (grouped by participant, reaction and direction; the bare accession is the key so a null row drops), the rhea_annotation and rhea_has_annotation bindings and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 178 source relations, 442 derived relations, 179 bindings; ekatlas run 12,529,015 nodes / 16,973,218 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; RHEA annotations +404,524."
+}

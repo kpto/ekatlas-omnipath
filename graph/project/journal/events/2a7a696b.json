@@ -1,0 +1,30 @@
+{
+ "code": "EV-153",
+ "created_time": "2026-12-03T11:18:29.274508Z",
+ "evaluated_revision": "60f336cd",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "2a7a696b",
+ "references": [],
+ "result": {
+  "annotations": 404524,
+  "breadth": "178 of 199 available sources",
+  "edges": 16973218,
+  "layer": "annotation about the protein, keyed by the accession (UNIPROT), the reaction and its direction; value the reaction identifier and direction",
+  "nodes": 12529015,
+  "record_kinds": 7,
+  "source": "rhea, a curated reaction resource shipped as its protein cross-reference table (404,521 rows)",
+  "source_relations": 178,
+  "why_annotations": "the graph holds no reaction entity, so a reaction a protein takes part in is carried as an annotation on the protein",
+  "why_no_differential_move": "an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-163",
+ "title": "A reaction resource's protein participants: 404,524 annotations"
+}

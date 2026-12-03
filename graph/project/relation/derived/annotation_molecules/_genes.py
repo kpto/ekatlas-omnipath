@@ -35,6 +35,7 @@ from project.relation.derived.zhong2015_annotations.relation import (
 from project.relation.derived.alliance_ortholog_annotations.relation import (
     AllianceOrthologAnnotations,
 )
+from project.relation.derived.rhea_annotations.relation import RheaAnnotations
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -56,6 +57,7 @@ predicted_sites = Li2012Annotations.row_source()
 microbe_effects = GutmgeneAnnotations.row_source()
 cancer_molecules = Zhong2015Annotations.row_source()
 orthologs = AllianceOrthologAnnotations.row_source()
+reactions = RheaAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -731,3 +733,26 @@ class AllianceGeneRows(Stage(orthologs)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class RheaProteinRows(Stage(reactions)):
+    options = StageOptions(
+        name="rhea_protein_rows",
+        definition=Definition(
+            grain="one row per reaction participant, naming the protein",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        reactions.shape.uniprot_id.append("::")
+        .append(reactions.shape.rhea_id)
+        .append("::")
+        .append(reactions.shape.direction),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(reactions.shape.uniprot_id),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
