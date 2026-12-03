@@ -1,0 +1,19 @@
+{
+ "based_revision": "8192375d",
+ "change": null,
+ "code": "P-174",
+ "created_time": "2026-12-03T15:06:59.881130Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "a8c90ff2",
+ "rationale": "A food-composition resource lists its compounds with a ChEBI identifier and a PubChem identifier in the same row. The graph reads the pair as an identity link, so a consumer can resolve one compound's identifiers onto each other.",
+ "references": [],
+ "subject": "the phenol_explorer source and the identity links it adds",
+ "title": "Read a food-composition resource's compound cross-references"
+}

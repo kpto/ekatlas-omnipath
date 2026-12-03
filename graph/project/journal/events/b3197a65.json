@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "a8c90ff2"
+ ],
+ "code": "B-176",
+ "created_time": "2026-12-03T15:07:00.236842Z",
+ "description": {
+  "message": "Added the PhenolExplorer asset (headered-text over a zip member; the identifiers are numbers with blanks, so all_varchar keeps them text) and the phenol_compound_rows source relation; added the PhenolChebiToPubchemRows stage to the molecule_identity lane (source_symbol CHEBI:id, canonical_symbol PUBCHEM:id) and unioned it. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 192 source relations, 470 derived relations, 196 bindings; ekatlas run 14,511,895 nodes / 18,230,809 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links CHEBI to PUBCHEM +109. Differential unchanged. TRAP: a numeric-looking id column with blank cells must be all_varchar, or the reader infers an integer and fails on the blank."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b3197a65",
+ "references": [],
+ "subject": "a food-composition resource's compound cross-references",
+ "title": "Added the PhenolExplorer asset (headered-text over a zip member; the identifiers are numbers with blanks, so all_varchar keeps them text) and the phenol_compound_rows source relation; added the PhenolChebiToPubchemRows stage to the molecule_identity lane (source_symbol CHEBI:id, canonical_symbol PUBCHEM:id) and unioned it. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 192 source relations, 470 derived relations, 196 bindings; ekatlas run 14,511,895 nodes / 18,230,809 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links CHEBI to PUBCHEM +109. Differential unchanged. TRAP: a numeric-looking id column with blank cells must be all_varchar, or the reader infers an integer and fails on the blank."
+}

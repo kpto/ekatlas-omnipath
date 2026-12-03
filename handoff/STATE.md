@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-175)
+HANDOFF STATE (after B-176)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 14,511,865 nodes / 18,230,700 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (191), Derived relations (469), Bindings (196).
+CURRENT BUILD: 14,511,895 nodes / 18,230,809 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (192), Derived relations (470), Bindings (196).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -70,7 +70,20 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-175 (last turn): oreganno, a regulatory-annotation resource -> +1 relation, 4,603 annotations.
+B-176 (last turn): phenol_explorer -> identity lane, +1 relation, 109 CHEBI->PUBCHEM identity links.
+- A food-composition resource's compound table states chebi_id and pubchem_compound_id in one row; a stage in
+  the identity lane emits CHEBI:id -> PUBCHEM:id. Does NOT move the differential.
+- TRAP (1 build cycle): a numeric-looking id column with blank cells must be all_varchar, or the reader
+  infers an integer and fails on the blank ("Could not convert string '' to INT64").
+- REJECTED/DEFFERED again: metanetx chem_xref (its MNX hub is not a graph system; linking through it is a
+  JOIN, which the identity lane forbids), goslim_gen (GO slim collides with go_ontology term keys),
+  3did_ddi (Pfam domains are not molecules), cellchat (== cellchatdb), metatlas (an index of repo names, no
+  data), lipidmaps (a 292MB SDF, needs an SDF decoder), locate (668MB XML; its UniProt source is not the
+  FIRST source element, so a positional path cannot read it - needs a filter-by-source-name capability),
+  kirouac2010 (gene-set enrichment tables, no gene pairs).
+- Ledger: proposal P-174, revision B-176, evaluation.
+
+B-175: oreganno, a regulatory-annotation resource -> +1 relation, 4,603 annotations.
 - ANNOTATION lane: a human gene (HGNC) HAS_ANNOTATION a regulatory element keyed by type and publication.
   The 2.2M-row table collapses to 4,603 distinct (gene, type, pmid). Does NOT move the diff.
 - TRAP (2 build cycles): a ragged LAST row needs ignore_errors=true (or null_padding, which risks the
@@ -816,7 +829,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (191 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (192 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

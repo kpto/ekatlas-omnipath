@@ -49,6 +49,7 @@ from project.relation.source.refmet.metabolites import RefmetMetabolites
 from project.relation.source.signor.actions import SignorActions
 from project.relation.source.spike.genes import SpikeGeneRows
 from project.relation.source.uniprot_sec.rows import UniprotSecondaryRows
+from project.relation.source.phenol_explorer.compounds import PhenolCompoundRows
 
 
 diseases = DisgenetAssociations.row_source()
@@ -73,6 +74,12 @@ components = AdhesomeComponentRows.row_source()
 variants = HumsavarVariants.row_source()
 polymer_rows = BindingDbPolymers.row_source()
 secondary_accessions = UniprotSecondaryRows.row_source()
+phenol_compounds = PhenolCompoundRows.row_source().where(
+    lambda row: all_of(
+        row.chebi_id.default_to("").equals("").not_(),
+        row.pubchem_compound_id.default_to("").equals("").not_(),
+    )
+)
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -1318,6 +1325,36 @@ class SecondaryAccessionToPrimaryRows(Stage(secondary_accessions)):
                 secondary_accessions.shape.line.alter_rows().drop_null(),
                 value_expression("^[A-Za-z0-9]+\\s+([A-Za-z0-9]+)"),
             )
+        ),
+        meaning=Omitted,
+    )
+
+
+class PhenolChebiToPubchemRows(Stage(phenol_compounds)):
+    options = StageOptions(
+        name="phenol_chebi_to_pubchem_rows",
+        definition=Definition(
+            grain="one row per compound, with its ChEBI and PubChem keys",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        phenol_compounds.shape.chebi_id.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(phenol_compounds.shape.pubchem_compound_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("CHEBI:").append(
+            phenol_compounds.shape.chebi_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("PUBCHEM:").append(
+            phenol_compounds.shape.pubchem_compound_id.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

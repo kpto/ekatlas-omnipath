@@ -83,6 +83,7 @@ from project.relation.derived.molecule_identity._links import (
     SpikeIdentifierToSymbolRows,
     SymbolToAccessionRows,
     SecondaryAccessionToPrimaryRows,
+    PhenolChebiToPubchemRows,
 )
 
 
@@ -252,6 +253,12 @@ links = (
         cast(
             RowSource[EntrezToSymbolRows],
             SecondaryAccessionToPrimaryRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[EntrezToSymbolRows],
+            PhenolChebiToPubchemRows.row_source(),
         )
     )
 
