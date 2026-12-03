@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "c3ef503d"
+ ],
+ "code": "B-193",
+ "created_time": "2026-12-03T22:51:53.328574Z",
+ "description": {
+  "message": "Added a new decoder, modules/rdf_members.py (reads a zip of listings, one per file, taking each file's key from its name, its name from a declared name pattern and one row per capture of a declared member pattern), registered in manifest.py. Added the Wikipathways asset (suffix .ttl, member_pattern identifiers.org/ncbigene, name_pattern dc:title) and the wikipathways_members source relation, the wikipathways_pathway and wikipathways_participates_in bindings and a wikipathways_molecules package unioned into molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 209 source relations, 508 derived relations, 212 bindings; ekatlas run 31,215,728 nodes / 30,642,913 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; WIKIPATHWAYS nodes 1,983; PARTICIPATES_IN edges +82,062. Differential unchanged. The directory wikipw ships the same archive byte-for-byte (md5 09f1830e5651940fb3602c5861d574e5), so it is read too."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "4c6246c3",
+ "references": [],
+ "subject": "a pathway resource's gene membership",
+ "title": "Added a new decoder, modules/rdf_members.py (reads a zip of listings, one per file, taking each file's key from its name, its name from a declared name pattern and one row per capture of a declared member pattern), registered in manifest.py. Added the Wikipathways asset (suffix .ttl, member_pattern identifiers.org/ncbigene, name_pattern dc:title) and the wikipathways_members source relation, the wikipathways_pathway and wikipathways_participates_in bindings and a wikipathways_molecules package unioned into molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 209 source relations, 508 derived relations, 212 bindings; ekatlas run 31,215,728 nodes / 30,642,913 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; WIKIPATHWAYS nodes 1,983; PARTICIPATES_IN edges +82,062. Differential unchanged. The directory wikipw ships the same archive byte-for-byte (md5 09f1830e5651940fb3602c5861d574e5), so it is read too."
+}

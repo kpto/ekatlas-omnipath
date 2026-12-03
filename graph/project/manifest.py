@@ -71,6 +71,7 @@ from project.modules.uniprot_flatfile import (
     UniprotFlatFileExecutor,
     UniprotFlatFilePlanner,
 )
+from project.modules.rdf_members import RdfMembersExecutor, RdfMembersPlanner
 
 ROOT = Path(__file__).parent
 
@@ -106,6 +107,7 @@ toolchain = default_toolchain(
         SqliteQueryPlanner(),
         QuotedRecordsPlanner(),
         UniprotFlatFilePlanner(),
+        RdfMembersPlanner(),
         # A guard, not a stage: several source rows can produce one record key, so
         # every bound record component is reduced to its distinct rows.
         DeduplicationPlanner(),
@@ -127,6 +129,7 @@ toolchain = default_toolchain(
         SqliteQueryExecutor(),
         QuotedRecordsExecutor(),
         UniprotFlatFileExecutor(),
+        RdfMembersExecutor(),
     ),
     engine=engine,
 )

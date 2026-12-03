@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-192)
+HANDOFF STATE (after B-193)
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -40,8 +40,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 31,202,263 nodes / 30,560,851 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (208), Derived relations (506), Bindings (210).
+CURRENT BUILD: 31,215,728 nodes / 30,642,913 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (209), Derived relations (508), Bindings (212).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -68,6 +68,15 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-193: wikipathways (pathway gene membership) -> +1 relation, 1,983 pathways, 82,062 PARTICIPATES_IN edges;
+NEW DECODER `rdf_members`.
+- modules/rdf_members.py: reads a zip of listings (one per file), key from the file name, a name from a declared
+  name pattern, and one row per capture of a declared member pattern. Registered in manifest.py.
+- wikipathways asset: suffix .ttl, member_pattern `identifiers\.org/ncbigene/(\d+)`, name_pattern
+  `dc:title\s+"([^"]*)"`. Gene keyed ENTREZ -> WIKIPATHWAYS pathway. New wikipathways_molecules package.
+- BYTE-DUPLICATE: wikipw == wikipathways (md5 09f1830e5651940fb3602c5861d574e5). 5th duplicate.
+- Ledger: proposal P-191, revision B-193, evaluation.
 
 B-192: swissprot_full (UniProt flat file) -> +1 relation, 889,231 identity links; NEW DECODER `uniprot_flatfile`.
 - modules/uniprot_flatfile.py: reads the `//`-separated entry blocks, the primary accession from `AC`, and each
@@ -961,7 +970,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (208 source relations; 26 DIRECTORIES still listed unread, of which 4 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb): a directory under sources/ that no asset
+- The remaining unread catalogue sources (209 source relations; 25 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

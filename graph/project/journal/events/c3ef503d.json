@@ -1,0 +1,19 @@
+{
+ "based_revision": "3ee869f5",
+ "change": null,
+ "code": "P-191",
+ "created_time": "2026-12-03T22:51:52.973040Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "c3ef503d",
+ "rationale": "A pathway resource ships one RDF document per pathway inside an archive, each naming the pathway's title and its member genes as uniform resource identifiers. The graph reads the gene-system identifiers and the title and links each gene to its pathway.",
+ "references": [],
+ "subject": "the wikipathways source, its new RDF decoder and the edges it adds",
+ "title": "Read a pathway resource's gene membership"
+}

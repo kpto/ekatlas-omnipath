@@ -1,0 +1,31 @@
+{
+ "code": "EV-183",
+ "created_time": "2026-12-03T22:51:53.686557Z",
+ "evaluated_revision": "4c6246c3",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "a77a6b30",
+ "references": [],
+ "result": {
+  "breadth": "209 source relations; 25 directories still listed unread, of which 5 are byte-duplicates (tfcensus, psimi, cellchat, rampdb, wikipw)",
+  "byte_duplicate": "wikipw ships the same archive byte-for-byte (md5 09f1830e...), so both directories are read",
+  "edges": 30642913,
+  "layer": "pathway membership, keyed ENTREZ gene to WIKIPATHWAYS pathway, linked by PARTICIPATES_IN",
+  "new_decoder": "modules/rdf_members.py: reads a zip of listings, one row per declared member capture, with a declared key and name pattern",
+  "nodes": 31215728,
+  "pathways": 1983,
+  "record_kinds": 7,
+  "source": "wikipathways, a pathway resource shipped as one RDF document per pathway in a zip (2,220 documents, 1,983 pathways, 82,062 gene memberships)",
+  "source_relations": 209,
+  "why_no_differential_move": "a pathway membership is a molecule-to-node edge"
+ },
+ "subject": "B-193",
+ "title": "A pathway resource's gene membership: 82,062 edges"
+}
