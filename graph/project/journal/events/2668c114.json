@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "d6ea83e5"
+ ],
+ "code": "B-120",
+ "created_time": "2026-12-03T00:09:50.552802Z",
+ "description": {
+  "message": "Added the Inweb asset (rdata, one serialised interactome) and the inweb_rows source relation (columns gene1/gene2 by their file names, score, source), the inweb_pairs derived relation, the first/second interactor stages in interaction_molecules, and the inweb_interacts_with binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 120 source relations, 320 derived relations, 133 bindings; ekatlas run 10,370,405 nodes / 9,482,945 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; INWEB interacts_with edges +883,356. Differential MOVED: symbol pairs any relation 32.2% -> 32.4%; symbol pairs with the export's complexes expanded 67.8% -> 69.0% (accession and consensus readings unchanged)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "2668c114",
+ "references": [],
+ "subject": "the integrated human interactome",
+ "title": "Added the Inweb asset (rdata, one serialised interactome) and the inweb_rows source relation (columns gene1/gene2 by their file names, score, source), the inweb_pairs derived relation, the first/second interactor stages in interaction_molecules, and the inweb_interacts_with binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 120 source relations, 320 derived relations, 133 bindings; ekatlas run 10,370,405 nodes / 9,482,945 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; INWEB interacts_with edges +883,356. Differential MOVED: symbol pairs any relation 32.2% -> 32.4%; symbol pairs with the export's complexes expanded 67.8% -> 69.0% (accession and consensus readings unchanged)."
+}

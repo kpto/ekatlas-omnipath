@@ -15,6 +15,7 @@ from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
 from project.relation.derived.cpdb_interactions.relation import CpdbInteractions
+from project.relation.derived.inweb_pairs.relation import InwebPairs
 from project.relation.derived.lmpid_interactions.relation import LmpidInteractions
 from project.relation.derived.mppi_interactions.relation import MppiInteractions
 from project.relation.derived.netpath_interactions.relation import (
@@ -31,6 +32,7 @@ cpdb_interactions = CpdbInteractions.row_source()
 mppi_interactions = MppiInteractions.row_source()
 motif_pairs = LmpidInteractions.row_source()
 acsn_pairs = AcsnInteractions.row_source()
+inweb_pairs = InwebPairs.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -384,4 +386,44 @@ class AcsnSecondInteractorRows(Stage(acsn_pairs)):
         meaning=Omitted,
     )
     symbol = computed_field(acsn_pairs.shape.right_symbol, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class InwebFirstInteractorRows(Stage(inweb_pairs)):
+    options = StageOptions(
+        name="inweb_first_interactor_rows",
+        definition=Definition(
+            grain="one row per pair and set, naming the first gene",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        inweb_pairs.shape.left_symbol.append("::")
+        .append(inweb_pairs.shape.right_symbol)
+        .append("::")
+        .append(inweb_pairs.shape.asserted_by),
+        meaning=Omitted,
+    )
+    symbol = computed_field(inweb_pairs.shape.left_symbol, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class InwebSecondInteractorRows(Stage(inweb_pairs)):
+    options = StageOptions(
+        name="inweb_second_interactor_rows",
+        definition=Definition(
+            grain="one row per pair and set, naming the second gene",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        inweb_pairs.shape.left_symbol.append("::")
+        .append(inweb_pairs.shape.right_symbol)
+        .append("::")
+        .append(inweb_pairs.shape.asserted_by),
+        meaning=Omitted,
+    )
+    symbol = computed_field(inweb_pairs.shape.right_symbol, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
