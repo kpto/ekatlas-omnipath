@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "bba741b4"
+ ],
+ "code": "B-137",
+ "created_time": "2026-12-03T04:05:45.645390Z",
+ "description": {
+  "message": "Added the Ipi asset and the ipi_mapping source relation, the ipi_to_accession_rows stage in the molecule_identity links, and its union into the molecule_identity relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 141 source relations, 376 derived relations, 155 bindings; ekatlas run 10,626,825 nodes / 11,330,857 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; IPI identified_as links +86,754. Differential unchanged (identity links are not counted)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "4b4a1a21",
+ "references": [],
+ "subject": "the identifier authority cross-reference",
+ "title": "Added the Ipi asset and the ipi_mapping source relation, the ipi_to_accession_rows stage in the molecule_identity links, and its union into the molecule_identity relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 141 source relations, 376 derived relations, 155 bindings; ekatlas run 10,626,825 nodes / 11,330,857 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; IPI identified_as links +86,754. Differential unchanged (identity links are not counted)."
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "9db8cf18",
+ "change": null,
+ "code": "P-135",
+ "created_time": "2026-12-03T04:05:45.289666Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "bba741b4",
+ "rationale": "An identifier authority maps its interaction-partner identifiers to UniProt accessions, one row per identifier. The graph reads it as an identity link, the same way it reads every other row that states two systems at once: the row is the evidence and no join is needed. It connects the identifier system the graph already carries from a protein-class annotation onto the accession system its structure and modification sources use.",
+ "references": [],
+ "subject": "the ipi source and the identity links it adds",
+ "title": "Read an identifier authority's cross-reference onto UniProt"
+}
