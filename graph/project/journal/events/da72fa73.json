@@ -1,0 +1,19 @@
+{
+ "based_revision": "6e1ab8c1",
+ "change": null,
+ "code": "P-152",
+ "created_time": "2026-12-03T08:46:57.323662Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "da72fa73",
+ "rationale": "An ENCODE-derived network states transcription-factor to microRNA relations, one line per pair, with a tag that says which endpoint the line writes first. The graph reads the pair as the same directed-regulation layer it uses for its other regulation sources, taking the factor from the endpoint the tag names and the microRNA from the other.",
+ "references": [],
+ "subject": "the encode source and the regulations it adds",
+ "title": "Read an ENCODE factor-to-microRNA network"
+}

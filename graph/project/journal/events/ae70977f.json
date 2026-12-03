@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "da72fa73"
+ ],
+ "code": "B-154",
+ "created_time": "2026-12-03T08:46:57.677521Z",
+ "description": {
+  "message": "Added the Encode asset (headered-text over a headerless space-delimited file, three positional fields), the encode_tf_mirna_rows source relation, the encode_regulations derived relation (a private stage per writing order, unioned) and the two side stages in regulation_molecules and the encode_regulates binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 165 source relations, 419 derived relations, 169 bindings; ekatlas run 11,750,813 nodes / 15,961,881 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ENCODE REGULATES edges +1,629. Differential unchanged (HGNC to MIRNA, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "ae70977f",
+ "references": [],
+ "subject": "an ENCODE factor-to-microRNA network",
+ "title": "Added the Encode asset (headered-text over a headerless space-delimited file, three positional fields), the encode_tf_mirna_rows source relation, the encode_regulations derived relation (a private stage per writing order, unioned) and the two side stages in regulation_molecules and the encode_regulates binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 165 source relations, 419 derived relations, 169 bindings; ekatlas run 11,750,813 nodes / 15,961,881 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ENCODE REGULATES edges +1,629. Differential unchanged (HGNC to MIRNA, cross-namespace)."
+}

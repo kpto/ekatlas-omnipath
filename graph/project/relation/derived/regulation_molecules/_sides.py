@@ -21,6 +21,9 @@ from project.relation.derived.dorothea_regulations.relation import (
 from project.relation.derived.dorothea_git_regulations.relation import (
     DorotheaGitRegulations,
 )
+from project.relation.derived.encode_regulations.relation import (
+    EncodeRegulations,
+)
 from project.relation.derived.pazar_regulations.relation import (
     PazarRegulations,
 )
@@ -39,6 +42,7 @@ adhesion = AdhesomeRegulations.row_source()
 sites = PazarRegulations.row_source()
 regulons = DorotheaRegulations.row_source()
 full_regulons = DorotheaGitRegulations.row_source()
+encode_pairs = EncodeRegulations.row_source()
 merged = CollecTri2Regulations.row_source()
 network_links = WangRegulations.row_source()
 
@@ -405,3 +409,43 @@ class WangRegulatedSideRows(Stage(network_links)):
     )
     symbol = computed_field(network_links.shape.right_key, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class EncodeRegulatingSideRows(Stage(encode_pairs)):
+    options = StageOptions(
+        name="encode_regulating_side_rows",
+        definition=Definition(
+            grain="one row per encode regulation, naming the factor that regulates",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        encode_pairs.shape.left_key.append("::REGULATES::")
+        .append(encode_pairs.shape.right_key)
+        .append("::")
+        .append(encode_pairs.shape.sign),
+        meaning=Omitted,
+    )
+    symbol = computed_field(encode_pairs.shape.left_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class EncodeRegulatedSideRows(Stage(encode_pairs)):
+    options = StageOptions(
+        name="encode_regulated_side_rows",
+        definition=Definition(
+            grain="one row per encode regulation, naming the microRNA that is regulated",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        encode_pairs.shape.left_key.append("::REGULATES::")
+        .append(encode_pairs.shape.right_key)
+        .append("::")
+        .append(encode_pairs.shape.sign),
+        meaning=Omitted,
+    )
+    symbol = computed_field(encode_pairs.shape.right_key, meaning=Omitted)
+    namespace = computed_field(value_expression("MIRNA"), meaning=Omitted)

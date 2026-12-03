@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-153)
+HANDOFF STATE (after B-154)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,750,672 nodes / 15,960,252 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (164), Derived relations (414), Bindings (168).
+CURRENT BUILD: 11,750,813 nodes / 15,961,881 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (165), Derived relations (419), Bindings (169).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,062/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -70,7 +70,17 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-153 (last turn): ccmap, a curated cell map -> +1 relation, 2,010 INTERACTS_WITH edges.
+B-154 (last turn): encode, an ENCODE factor-to-microRNA network -> +1 relation, 1,629 REGULATES edges.
+- A headerless, space-delimited file of three positional tokens: ENDPOINT, a tag, ENDPOINT. The tag
+  (TF-miRNA) or (miRNA-TF) says which endpoint is the factor. Two private stages (one per order, with a
+  .where) name left=HGNC:factor and right=MIRNA:microRNA, then union; README pattern: asset(header=false,
+  auto_detect=false, delimiter=" ") + source relation + stage package.
+- Layer: HGNC to MIRNA regulation (like transmir). Does NOT move the differential.
+- MIRNA namespace caveat: encode spells 'hsa-miR-*' while transmir spells 'hsa-mir-*', so the same
+  microRNA can be two molecules (already noted for transmir).
+- Ledger: proposal P-152, revision B-154, evaluation.
+
+B-153: ccmap, a curated cell map -> +1 relation, 2,010 INTERACTS_WITH edges.
 - The edge table is a zip member read as headered-text (properties member = the inner name). A declared
   predicate keeps INTERACTION_TYPE='INTERACTS_WITH' and drops a partner left NOT_SPECIFIED.
 - CASE: the map spells symbols inconsistently (Notch3 / Akt1 / NOTCH3), so the relation RAISES each symbol
@@ -610,7 +620,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (164 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (165 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
