@@ -50,6 +50,7 @@ from project.relation.source.signor.actions import SignorActions
 from project.relation.source.spike.genes import SpikeGeneRows
 from project.relation.source.uniprot_sec.rows import UniprotSecondaryRows
 from project.relation.source.phenol_explorer.compounds import PhenolCompoundRows
+from project.relation.source.lipidmaps.lipids import LipidmapsRows
 
 
 diseases = DisgenetAssociations.row_source()
@@ -79,6 +80,16 @@ phenol_compounds = PhenolCompoundRows.row_source().where(
         row.chebi_id.default_to("").equals("").not_(),
         row.pubchem_compound_id.default_to("").equals("").not_(),
     )
+)
+lipids = LipidmapsRows.row_source()
+lipids_chebi = lipids.where(
+    lambda row: row.chebi_id.default_to("").equals("").not_()
+)
+lipids_pubchem = lipids.where(
+    lambda row: row.pubchem_cid.default_to("").equals("").not_()
+)
+lipids_inchikey = lipids.where(
+    lambda row: row.inchi_key.default_to("").equals("").not_()
 )
 
 
@@ -1355,6 +1366,96 @@ class PhenolChebiToPubchemRows(Stage(phenol_compounds)):
     canonical_symbol = computed_field(
         value_expression("PUBCHEM:").append(
             phenol_compounds.shape.pubchem_compound_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class LipidmapsToChebiRows(Stage(lipids_chebi)):
+    options = StageOptions(
+        name="lipidmaps_to_chebi_rows",
+        definition=Definition(
+            grain="one row per lipid, with its lipid and ChEBI keys",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        lipids_chebi.shape.lm_id.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(lipids_chebi.shape.chebi_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("LIPIDMAPS:").append(
+            lipids_chebi.shape.lm_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("CHEBI:").append(
+            lipids_chebi.shape.chebi_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class LipidmapsToPubchemRows(Stage(lipids_pubchem)):
+    options = StageOptions(
+        name="lipidmaps_to_pubchem_rows",
+        definition=Definition(
+            grain="one row per lipid, with its lipid and PubChem keys",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        lipids_pubchem.shape.lm_id.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(lipids_pubchem.shape.pubchem_cid.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("LIPIDMAPS:").append(
+            lipids_pubchem.shape.lm_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("PUBCHEM:").append(
+            lipids_pubchem.shape.pubchem_cid.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class LipidmapsToInchiKeyRows(Stage(lipids_inchikey)):
+    options = StageOptions(
+        name="lipidmaps_to_inchikey_rows",
+        definition=Definition(
+            grain="one row per lipid, with its lipid and InChI keys",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        lipids_inchikey.shape.lm_id.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(lipids_inchikey.shape.inchi_key.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("LIPIDMAPS:").append(
+            lipids_inchikey.shape.lm_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("INCHIKEY:").append(
+            lipids_inchikey.shape.inchi_key.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

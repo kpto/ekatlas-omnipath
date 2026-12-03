@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "f2496620"
+ ],
+ "code": "B-177",
+ "created_time": "2026-12-03T15:29:09.416722Z",
+ "description": {
+  "message": "Added modules/sdf.py (a structure-data decoder: records separated by the dollar-sign terminator, named data fields read from each record, a zip member extracted) and registered it in manifest.py. Added the Lipidmaps asset (sdf inside an archive), the lipidmaps_rows source relation, three stages in the molecule_identity lane (LIPIDMAPS to CHEBI / PUBCHEM / INCHIKEY) and their unions. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 193 source relations, 473 derived relations, 196 bindings; ekatlas run 14,632,071 nodes / 18,345,531 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links from LIPIDMAPS +114,722 (to CHEBI, PUBCHEM and INCHIKEY). Differential unchanged (identity links are not counted)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "88b7736d",
+ "references": [],
+ "subject": "a lipid structure database's cross-references",
+ "title": "Added modules/sdf.py (a structure-data decoder: records separated by the dollar-sign terminator, named data fields read from each record, a zip member extracted) and registered it in manifest.py. Added the Lipidmaps asset (sdf inside an archive), the lipidmaps_rows source relation, three stages in the molecule_identity lane (LIPIDMAPS to CHEBI / PUBCHEM / INCHIKEY) and their unions. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 193 source relations, 473 derived relations, 196 bindings; ekatlas run 14,632,071 nodes / 18,345,531 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links from LIPIDMAPS +114,722 (to CHEBI, PUBCHEM and INCHIKEY). Differential unchanged (identity links are not counted)."
+}

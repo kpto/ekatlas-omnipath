@@ -1,0 +1,19 @@
+{
+ "based_revision": "b3197a65",
+ "change": null,
+ "code": "P-175",
+ "created_time": "2026-12-03T15:29:09.058627Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "f2496620",
+ "rationale": "A lipid structure database ships one structure-data file, one record per lipid, each stating a ChEBI identifier, a PubChem identifier and an InChI key after its structure block. The graph reads those cross-references as identity links, so a consumer can resolve a lipid's identifiers onto each other.",
+ "references": [],
+ "subject": "the lipidmaps source and the identity links it adds",
+ "title": "Read a lipid structure database's cross-references"
+}

@@ -62,6 +62,7 @@ from project.modules.xml_attributes import (
     XmlAttributesPlanner,
 )
 from project.modules.xlsx import XlsxExecutor, XlsxPlanner
+from project.modules.sdf import SdfExecutor, SdfPlanner
 
 ROOT = Path(__file__).parent
 
@@ -85,6 +86,7 @@ toolchain = default_toolchain(
     planners=(
         HeaderedTextPlanner(),
         XlsxPlanner(),
+        SdfPlanner(),
         OboPlanner(),
         GmtPlanner(),
         FastaPlanner(),
@@ -103,6 +105,7 @@ toolchain = default_toolchain(
         *DEFAULT_TOOLCHAIN.executors,
         HeaderedTextExecutor(),
         XlsxExecutor(),
+        SdfExecutor(),
         OboExecutor(),
         GmtExecutor(),
         FastaExecutor(),
