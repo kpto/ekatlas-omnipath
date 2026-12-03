@@ -1,0 +1,19 @@
+{
+ "based_revision": "e3d592d4",
+ "change": null,
+ "code": "P-129",
+ "created_time": "2026-12-03T02:26:17.595769Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "9adb37e6",
+ "rationale": "An integrated proteomics resource predicts protein complexes and ships two releases as delimited files, one row per complex with the subunits it lists and a confidence. The graph reads both releases through its delimited reader as the same complex layer it already uses for other complex resources, splitting the subunit list, so a consumer can follow a predicted complex to its members.",
+ "references": [],
+ "subject": "the humap source and the complexes it adds",
+ "title": "Read the integrated predicted complexes"
+}

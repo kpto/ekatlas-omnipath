@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "9adb37e6"
+ ],
+ "code": "B-131",
+ "created_time": "2026-12-03T02:26:17.949866Z",
+ "description": {
+  "message": "Added the Humap asset (two releases, headered-text), the humap2_complexes and humap3_complexes source relations, the humap_members derived relation with its two expansion stages, the humap_molecules relation and its two sides, the humap_contains binding and the HumapMolecules union in the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 133 source relations, 356 derived relations, 150 bindings; ekatlas run 10,501,140 nodes / 10,995,297 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HUMAP complexes +22,291, CONTAINS edges +106,273. Differential unchanged (CONTAINS is HUMAP to UNIPROT, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "642faa3a",
+ "references": [],
+ "subject": "the integrated predicted complexes",
+ "title": "Added the Humap asset (two releases, headered-text), the humap2_complexes and humap3_complexes source relations, the humap_members derived relation with its two expansion stages, the humap_molecules relation and its two sides, the humap_contains binding and the HumapMolecules union in the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 133 source relations, 356 derived relations, 150 bindings; ekatlas run 10,501,140 nodes / 10,995,297 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HUMAP complexes +22,291, CONTAINS edges +106,273. Differential unchanged (CONTAINS is HUMAP to UNIPROT, cross-namespace)."
+}

@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-130)
+HANDOFF STATE (after B-131)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,478,831 nodes / 10,889,024 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (131), Derived relations (350), Bindings (149).
+CURRENT BUILD: 10,501,140 nodes / 10,995,297 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (133), Derived relations (356), Bindings (150).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,014/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.5%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -69,6 +69,14 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-131 (last turn): humap, an integrated complex resource (two releases) -> 22,291 complexes, 106,273 CONTAINS edges.
+- Read hu.MAP2 + hu.MAP3 (delimited) as complexes (namespace HUMAP), parallel to the havugimana pipeline;
+  subunit lists split by space. Does NOT move the differential.
+- TRAP (headers): a camelCase header with NO separator normalises by lowercasing only: `ComplexConfidence`
+  -> `complexconfidence`, NOT `complex_confidence`. The declared field name must match this (the header
+  normaliser splits on non-alnum and letter/digit boundaries, not camelCase). This cost one build cycle.
+- Ledger: proposal P-129, revision B-131, evaluation.
 
 B-130 (last turn): connectomedb, an integrated ligand-receptor database -> 3,550 LIGAND_RECEPTOR edges.
 - FOURTH differential-moving source: symbol pairs any relation 33.1% -> 33.4%, complexes-expanded 70.1%
@@ -417,7 +425,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (131 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (133 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
