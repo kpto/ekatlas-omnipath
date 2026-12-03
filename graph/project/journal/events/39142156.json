@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "60d05cec"
+ ],
+ "code": "B-187",
+ "created_time": "2026-12-03T19:58:46.640545Z",
+ "description": {
+  "message": "Added the Compartments asset (headered-text, positional five fields with no header, human table) and the compartments_human_rows source relation, the compartments_annotation and compartments_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 203 source relations, 490 derived relations, 207 bindings; ekatlas run 30,014,356 nodes / 29,118,899 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; COMPARTMENTS annotations +5,543,451. Differential unchanged. The annotation states term=None because 7 of the resource's 3,368 GO identifiers are obsolete aliases the graph's GO file publishes only as alt_id, and the obo reader exposes no alt_id (trap 10: a stated identifier that does not resolve must set term=None); the identifier is carried in the key and the term name in the value."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "39142156",
+ "references": [],
+ "subject": "a localization resource's integrated compartments",
+ "title": "Added the Compartments asset (headered-text, positional five fields with no header, human table) and the compartments_human_rows source relation, the compartments_annotation and compartments_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 203 source relations, 490 derived relations, 207 bindings; ekatlas run 30,014,356 nodes / 29,118,899 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; COMPARTMENTS annotations +5,543,451. Differential unchanged. The annotation states term=None because 7 of the resource's 3,368 GO identifiers are obsolete aliases the graph's GO file publishes only as alt_id, and the obo reader exposes no alt_id (trap 10: a stated identifier that does not resolve must set term=None); the identifier is carried in the key and the term name in the value."
+}

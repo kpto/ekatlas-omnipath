@@ -59,6 +59,7 @@ from project.relation.derived.locate_annotations.relation import LocateAnnotatio
 from project.relation.derived.kinclass_annotations.relation import (
     KinclassAnnotations,
 )
+from project.relation.source.compartments.human import CompartmentsHumanRows
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -90,6 +91,7 @@ endocrine_genes = Hormone2cellAnnotations.row_source()
 regulatory_elements = OregannoAnnotations.row_source()
 locate_locations = LocateAnnotations.row_source()
 kinase_classes = KinclassAnnotations.row_source()
+localizations_integrated = CompartmentsHumanRows.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -985,6 +987,31 @@ class KinclassGeneRows(Stage(kinase_classes)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(kinase_classes.shape.name),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class CompartmentsGeneRows(Stage(localizations_integrated)):
+    options = StageOptions(
+        name="compartments_gene_rows",
+        definition=Definition(
+            grain="one row per protein and component, naming the protein",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        localizations_integrated.shape.symbol.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(localizations_integrated.shape.go_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            localizations_integrated.shape.symbol.alter_rows().drop_null()
+        ),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

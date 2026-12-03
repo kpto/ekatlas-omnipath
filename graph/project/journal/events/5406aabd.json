@@ -1,0 +1,30 @@
+{
+ "code": "EV-177",
+ "created_time": "2026-12-03T19:58:46.993783Z",
+ "evaluated_revision": "39142156",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "5406aabd",
+ "references": [],
+ "result": {
+  "annotations": 5543451,
+  "breadth": "203 source relations; 31 directories still listed unread (3 are byte-duplicates of read directories)",
+  "edges": 29118899,
+  "layer": "annotation about the molecule, keyed by the gene symbol (HGNC) and the resource GO identifier, carrying the term name; the edge carries the integrated confidence",
+  "nodes": 30014356,
+  "record_kinds": 7,
+  "source": "compartments, a localization resource integrated table (human, 5,543,451 protein-term rows; the directory also ships mouse and rat tables the graph does not read)",
+  "source_relations": 203,
+  "term_decision": "term=None: 7 of 3,368 GO identifiers are obsolete alt_ids the graph GO file does not publish, and the obo reader exposes no alt_id (trap 10)",
+  "why_no_differential_move": "an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-187",
+ "title": "A localization resource's integrated compartments: 5.54M annotations"
+}

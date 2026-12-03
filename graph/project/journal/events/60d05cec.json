@@ -1,0 +1,19 @@
+{
+ "based_revision": "33722565",
+ "change": null,
+ "code": "P-185",
+ "created_time": "2026-12-03T19:58:46.284181Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "60d05cec",
+ "rationale": "A localization resource ships one delimited table per organism, each row naming a protein, a GO cellular-component identifier, the term's name and the resource's integrated confidence. The graph reads the human table as annotations on the protein.",
+ "references": [],
+ "subject": "the compartments source and the annotations it adds",
+ "title": "Read a localization resource's integrated compartments"
+}
