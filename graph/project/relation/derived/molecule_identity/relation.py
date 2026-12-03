@@ -89,6 +89,11 @@ from project.relation.derived.molecule_identity._links import (
     LipidmapsToInchiKeyRows,
     PubchemToPreferredRows,
     UnichemChemblToPubchemRows,
+    HsmToChebiRows,
+    HsmToKeggRows,
+    HsmToPubchemRows,
+    HsmToInchiKeyRows,
+    HsmToDrugbankRows,
 )
 
 
@@ -296,6 +301,11 @@ links = (
             UnichemChemblToPubchemRows.row_source(),
         )
     )
+    .union(cast(RowSource[EntrezToSymbolRows], HsmToChebiRows.row_source()))
+    .union(cast(RowSource[EntrezToSymbolRows], HsmToKeggRows.row_source()))
+    .union(cast(RowSource[EntrezToSymbolRows], HsmToPubchemRows.row_source()))
+    .union(cast(RowSource[EntrezToSymbolRows], HsmToInchiKeyRows.row_source()))
+    .union(cast(RowSource[EntrezToSymbolRows], HsmToDrugbankRows.row_source()))
 
     .union(
         cast(RowSource[EntrezToSymbolRows], IdmapSymbolToAccessionRows.row_source())

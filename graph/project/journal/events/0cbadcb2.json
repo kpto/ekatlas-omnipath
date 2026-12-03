@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "e82ac4d2"
+ ],
+ "code": "B-190",
+ "created_time": "2026-12-03T21:22:23.109620Z",
+ "description": {
+  "message": "Added the Hsm asset (xml_attributes over a 1.3GB zip member, element metabolite with the accession, name and five cross-reference children) and the hsm_metabolites source relation, and five identity stages in molecule_identity (HMDB accession to CHEBI/KEGG/PUBCHEM/INCHIKEY/DRUGBANK) with their unions. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 206 source relations, 499 derived relations, 210 bindings; ekatlas run 30,073,240 nodes / 29,408,390 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HMDB nodes 233,527; identity links +77,103. Differential unchanged (identity links are their own edge kind)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "0cbadcb2",
+ "references": [],
+ "subject": "a serum-metabolite resource's chemical identifiers",
+ "title": "Added the Hsm asset (xml_attributes over a 1.3GB zip member, element metabolite with the accession, name and five cross-reference children) and the hsm_metabolites source relation, and five identity stages in molecule_identity (HMDB accession to CHEBI/KEGG/PUBCHEM/INCHIKEY/DRUGBANK) with their unions. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 206 source relations, 499 derived relations, 210 bindings; ekatlas run 30,073,240 nodes / 29,408,390 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HMDB nodes 233,527; identity links +77,103. Differential unchanged (identity links are their own edge kind)."
+}

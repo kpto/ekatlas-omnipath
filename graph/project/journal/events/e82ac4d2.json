@@ -1,0 +1,19 @@
+{
+ "based_revision": "bc333604",
+ "change": null,
+ "code": "P-188",
+ "created_time": "2026-12-03T21:22:22.753719Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "e82ac4d2",
+ "rationale": "A serum-metabolite resource ships one large XML document, each metabolite element stating its own identifier and the identifiers it carries in the chemical ontology, the pathway system, the compound system, the structure key form and the drug system. The graph reads each cross-reference as an identity link.",
+ "references": [],
+ "subject": "the hsm source and the identity links it adds",
+ "title": "Read a serum-metabolite resource's chemical identifiers"
+}

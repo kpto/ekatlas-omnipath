@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-189)
+HANDOFF STATE (after B-190)
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -40,8 +40,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 30,014,769 nodes / 29,331,287 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (205), Derived relations (494), Bindings (210).
+CURRENT BUILD: 30,073,240 nodes / 29,408,390 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (206), Derived relations (499), Bindings (210).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -68,6 +68,14 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-190: hsm (serum metabolites, HMDB-format XML) -> +1 relation, 77,103 identity links.
+- xml_attributes over a 1.3GB zip member: element `metabolite`, children accession/name/chebi=chebi_id/
+  kegg=kegg_id/pubchem=pubchem_compound_id/inchikey=inchikey/drugbank=drugbank_id. Five identity stages
+  HMDB:id -> CHEBI/KEGG/PUBCHEM/INCHIKEY/DRUGBANK. HMDB nodes 233,527. Does NOT move the diff.
+- The directory ships the SAME HMDB format as `hmdb` (a serum subset of it, HMDB 5.0). Reading `hmdb` (6.5GB, all
+  metabolites, 2021) later would be a superset. Read the cheaper `hsm` first.
+- Ledger: proposal P-188, revision B-190, evaluation.
 
 B-189: twosides (adverse-event drug-drug interactions) -> +1 relation, 211,990 DRUG_INTERACTS_WITH edges.
 - 42,920,391 rows collapse to 211,990 distinct ordered drug pairs (1,832 drugs); a declared `qualify`
@@ -938,7 +946,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (205 source relations; 29 DIRECTORIES still listed unread, of which 4 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb): a directory under sources/ that no asset
+- The remaining unread catalogue sources (206 source relations; 28 DIRECTORIES still listed unread, of which 4 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
