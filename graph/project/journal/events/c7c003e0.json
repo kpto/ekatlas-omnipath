@@ -1,0 +1,29 @@
+{
+ "code": "EV-124",
+ "created_time": "2026-12-03T03:02:47.966919Z",
+ "evaluated_revision": "d88dc055",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "c7c003e0",
+ "references": [],
+ "result": {
+  "breadth": "137 of 199 available sources",
+  "edges": 11151496,
+  "layer": "physical interaction, metabolite keyed HMDB to protein keyed UNIPROT; the same INTERACTS_WITH layer the other interaction sources use",
+  "nodes": 10504437,
+  "note": "the two files state a receptor link and a transporter link; the relation states the pair without naming which kind",
+  "record_kinds": 7,
+  "source": "mrclinksdb, a curated metabolite-protein resource, its two human files",
+  "source_relations": 137,
+  "why_no_differential_move": "the pair runs HMDB to UNIPROT, two key systems"
+ },
+ "subject": "B-134",
+ "title": "The metabolite-protein links: 1,006 edges"
+}

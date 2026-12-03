@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "464ab041"
+ ],
+ "code": "B-134",
+ "created_time": "2026-12-03T03:02:47.613353Z",
+ "description": {
+  "message": "Added the Mrclinksdb asset (two human files), the mrclinksdb_interactions and mrclinksdb_transporters source relations, the mrclinksdb_links derived relation and its two keying stages, the two sides in interaction_molecules and the mrclinksdb_interacts_with binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 137 source relations, 368 derived relations, 154 bindings; ekatlas run 10,504,437 nodes / 11,151,496 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MrLinkDB INTERACTS_WITH edges +1,006. Differential unchanged (HMDB to UNIPROT, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "d88dc055",
+ "references": [],
+ "subject": "the metabolite-protein links",
+ "title": "Added the Mrclinksdb asset (two human files), the mrclinksdb_interactions and mrclinksdb_transporters source relations, the mrclinksdb_links derived relation and its two keying stages, the two sides in interaction_molecules and the mrclinksdb_interacts_with binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 137 source relations, 368 derived relations, 154 bindings; ekatlas run 10,504,437 nodes / 11,151,496 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MrLinkDB INTERACTS_WITH edges +1,006. Differential unchanged (HMDB to UNIPROT, cross-namespace)."
+}

@@ -16,6 +16,7 @@ from project.relation.derived.binary_interactions.relation import (
 )
 from project.relation.derived.cpdb_interactions.relation import CpdbInteractions
 from project.relation.derived.inweb_pairs.relation import InwebPairs
+from project.relation.derived.mrclinksdb_links.relation import MrclinksdbLinks
 from project.relation.derived.lmpid_interactions.relation import LmpidInteractions
 from project.relation.derived.mppi_interactions.relation import MppiInteractions
 from project.relation.derived.netpath_interactions.relation import (
@@ -33,6 +34,7 @@ mppi_interactions = MppiInteractions.row_source()
 motif_pairs = LmpidInteractions.row_source()
 acsn_pairs = AcsnInteractions.row_source()
 inweb_pairs = InwebPairs.row_source()
+links = MrclinksdbLinks.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -427,3 +429,37 @@ class InwebSecondInteractorRows(Stage(inweb_pairs)):
     )
     symbol = computed_field(inweb_pairs.shape.right_symbol, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class MrclinksdbMetaboliteRows(Stage(links)):
+    options = StageOptions(
+        name="mrclinksdb_metabolite_rows",
+        definition=Definition(
+            grain="one row per metabolite and protein link, naming the metabolite",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        links.shape.metabolite_key.append("::").append(links.shape.protein_key),
+        meaning=Omitted,
+    )
+    symbol = computed_field(links.shape.metabolite_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HMDB"), meaning=Omitted)
+
+
+class MrclinksdbProteinRows(Stage(links)):
+    options = StageOptions(
+        name="mrclinksdb_protein_rows",
+        definition=Definition(
+            grain="one row per metabolite and protein link, naming the protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        links.shape.metabolite_key.append("::").append(links.shape.protein_key),
+        meaning=Omitted,
+    )
+    symbol = computed_field(links.shape.protein_key, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

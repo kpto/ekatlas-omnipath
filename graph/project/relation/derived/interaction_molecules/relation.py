@@ -35,6 +35,8 @@ from project.relation.derived.interaction_molecules._sides import (
     LmpidSecondInteractorRows,
     MppiFirstInteractorRows,
     MppiSecondInteractorRows,
+    MrclinksdbMetaboliteRows,
+    MrclinksdbProteinRows,
     NetPathFirstInteractorRows,
     NetPathSecondInteractorRows,
     SecondInteractorRows,
@@ -145,6 +147,18 @@ sides = (
         cast(
             RowSource[FirstInteractorRows],
             InwebSecondInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            MrclinksdbMetaboliteRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            MrclinksdbProteinRows.row_source(),
         )
     )
 )

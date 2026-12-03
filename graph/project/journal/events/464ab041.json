@@ -1,0 +1,19 @@
+{
+ "based_revision": "1fae729c",
+ "change": null,
+ "code": "P-132",
+ "created_time": "2026-12-03T03:02:47.259089Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "464ab041",
+ "rationale": "A curated resource records, per human metabolite, the receptors it is reported to bind and a second file records the transporters it uses, both keyed by a metabolite identifier and a protein accession. The graph reads both files as the same physical-interaction layer it uses for other sources, one row per metabolite and protein, so a consumer can follow a metabolite to the proteins it is linked to.",
+ "references": [],
+ "subject": "the mrclinksdb source and the links it adds",
+ "title": "Read the metabolite-protein links"
+}
