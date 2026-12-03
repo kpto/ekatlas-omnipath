@@ -1,0 +1,19 @@
+{
+ "based_revision": "6474b509",
+ "change": null,
+ "code": "P-143",
+ "created_time": "2026-12-03T06:34:57.599100Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "665c2d58",
+ "rationale": "A curated cell-signalling map records protein interactions in a legacy workbook whose header repeats and leaves a name blank, so the columns are fixed by a declared header. The graph reads the binding rows, whose partners are gene symbols, as the same physical-interaction layer it already uses; the map's non-binding rows (phosphorylation, activation and others) are left, because no single interaction edge fits them.",
+ "references": [],
+ "subject": "the macrophage source and the edges it adds",
+ "title": "Read a curated cell-map's binding interactions"
+}

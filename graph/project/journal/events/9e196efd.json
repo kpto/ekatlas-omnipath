@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "665c2d58"
+ ],
+ "code": "B-145",
+ "created_time": "2026-12-03T06:34:57.951559Z",
+ "description": {
+  "message": "Extended modules/xls.py: a declared header (header_names) replaces a sheet's own repeated/blank header names, and a declared row predicate (where) restricts the rows read. Added the Macrophage asset (both, plus the binding filter), the macrophage_rows source relation, the macrophage_pairs derived relation (partners kept only where they are gene symbols; group_by drops a null key), the two sides in interaction_molecules and the macrophage_interacts_with binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 151 source relations, 393 derived relations, 163 bindings; ekatlas run 11,719,017 nodes / 12,826,431 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; macrophage INTERACTS_WITH edges +646. Differential unchanged (HGNC to HGNC but the pairs do not overlap the export's reading enough to move it)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "9e196efd",
+ "references": [],
+ "subject": "the curated cell-map binding interactions",
+ "title": "Extended modules/xls.py: a declared header (header_names) replaces a sheet's own repeated/blank header names, and a declared row predicate (where) restricts the rows read. Added the Macrophage asset (both, plus the binding filter), the macrophage_rows source relation, the macrophage_pairs derived relation (partners kept only where they are gene symbols; group_by drops a null key), the two sides in interaction_molecules and the macrophage_interacts_with binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 151 source relations, 393 derived relations, 163 bindings; ekatlas run 11,719,017 nodes / 12,826,431 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; macrophage INTERACTS_WITH edges +646. Differential unchanged (HGNC to HGNC but the pairs do not overlap the export's reading enough to move it)."
+}

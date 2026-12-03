@@ -408,6 +408,8 @@ class XlsPlanner:
                         "location": _location(table),
                         "sheet": _property(table, "sheet") or _DEFAULT_SHEET,
                         "skip": _property(table, "skip") or "0",
+                        "header_names": _property(table, "header_names"),
+                        "where": _property(table, "where"),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -441,12 +443,24 @@ class XlsExecutor:
         rows = sheet_rows(location, str(payload.get("sheet") or _DEFAULT_SHEET), skip)
         if not rows:
             raise RuntimeError(f"the workbook at '{location}' holds no rows")
-        header = [_normalised(cell) for cell in rows[0]]
+        # A sheet whose own header row repeats a name or leaves one blank cannot
+        # be read by name; a declared header replaces that row's names.
+        provided = [
+            name.strip()
+            for name in str(payload.get("header_names") or "").split(",")
+            if name.strip()
+        ]
+        if provided:
+            header = provided
+            data = rows
+        else:
+            header = [_normalised(cell) for cell in rows[0]]
+            data = rows[1:]
         destination = Path(mkdtemp(prefix="ekatlas-xls-")) / "sheet.csv"
         with destination.open("w", newline="", encoding="utf-8") as sink:
             writer = csv.writer(sink)
             writer.writerow(header)
-            for row in rows[1:]:
+            for row in data:
                 writer.writerow(row + [""] * (len(header) - len(row)))
 
         relations = context.resources.get(DuckDbService).relations
@@ -464,9 +478,13 @@ class XlsExecutor:
                 f"{', '.join(sorted(map(repr, available)))}"
             )
         select = ", ".join(f'"{column}"' for column in columns)
-        relation = relations.view(
-            str(payload["relation"]), f"SELECT {select} FROM {scan}"
-        )
+        query = f"SELECT {select} FROM {scan}"
+        # A declared row predicate restricts the rows the asset reads, the same
+        # way the delimited reader allows one.
+        predicate = str(payload.get("where") or "").strip()
+        if predicate:
+            query = f"SELECT * FROM ({query}) WHERE ({predicate})"
+        relation = relations.view(str(payload["relation"]), query)
         return succeeded(context, relation)
 
 
