@@ -1,0 +1,30 @@
+{
+ "code": "EV-179",
+ "created_time": "2026-12-03T20:56:43.806562Z",
+ "evaluated_revision": "bc333604",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "ba85547a",
+ "references": [],
+ "result": {
+  "breadth": "205 source relations; 29 directories still listed unread, of which 4 are byte-duplicates (tfcensus, psimi, cellchat, rampdb)",
+  "edges": 29331287,
+  "layer": "drug interaction, keyed RXNORM to RXNORM, a new drug identifier system",
+  "nodes": 30014769,
+  "record_kinds": 7,
+  "scoping": "the resource states each pair once per adverse event with a signal statistic; the graph reads the pair once and leaves the event and the statistic, which the drug interaction record does not carry",
+  "source": "twosides, an adverse-event drug-drug interaction resource (42,920,391 rows, 1,832 drugs, 211,990 distinct ordered pairs)",
+  "source_relations": 205,
+  "trap_hit": "the headered-text reader defaults to a tab delimiter; a comma-separated file needs delimiter=,",
+  "why_no_differential_move": "drugs are not proteins"
+ },
+ "subject": "B-189",
+ "title": "An adverse-event resource's drug pairs: 211,990 edges"
+}

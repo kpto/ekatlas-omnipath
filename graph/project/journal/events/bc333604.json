@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "e57f05a1"
+ ],
+ "code": "B-189",
+ "created_time": "2026-12-03T20:56:43.450095Z",
+ "description": {
+  "message": "Added the Twosides asset (headered-text, comma-delimited gz table, a declared qualify that keeps one row per drug pair because the pair repeats once per event) and the twosides_interactions source relation, the twosides_drug_interacts_with binding (DRUG_INTERACTS_WITH keyed RXNORM to RXNORM) and a twosides_molecules package (first/second drug side stages) unioned into molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 205 source relations, 494 derived relations, 210 bindings; ekatlas run 30,014,769 nodes / 29,331,287 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; twosides DRUG_INTERACTS_WITH edges +211,990 (42.9M rows collapse to the 211,990 distinct ordered drug pairs). Differential unchanged. TRAP: the headered-text reader defaults to a tab delimiter, so a comma-separated file reads as one column unless delimiter is declared."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "bc333604",
+ "references": [],
+ "subject": "an adverse-event resource's drug pairs",
+ "title": "Added the Twosides asset (headered-text, comma-delimited gz table, a declared qualify that keeps one row per drug pair because the pair repeats once per event) and the twosides_interactions source relation, the twosides_drug_interacts_with binding (DRUG_INTERACTS_WITH keyed RXNORM to RXNORM) and a twosides_molecules package (first/second drug side stages) unioned into molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 205 source relations, 494 derived relations, 210 bindings; ekatlas run 30,014,769 nodes / 29,331,287 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; twosides DRUG_INTERACTS_WITH edges +211,990 (42.9M rows collapse to the 211,990 distinct ordered drug pairs). Differential unchanged. TRAP: the headered-text reader defaults to a tab delimiter, so a comma-separated file reads as one column unless delimiter is declared."
+}

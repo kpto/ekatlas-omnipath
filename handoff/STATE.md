@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-188)
+HANDOFF STATE (after B-189)
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -40,8 +40,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 30,014,754 nodes / 29,119,297 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (204), Derived relations (491), Bindings (209).
+CURRENT BUILD: 30,014,769 nodes / 29,331,287 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (205), Derived relations (494), Bindings (210).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -68,6 +68,18 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-189: twosides (adverse-event drug-drug interactions) -> +1 relation, 211,990 DRUG_INTERACTS_WITH edges.
+- 42,920,391 rows collapse to 211,990 distinct ordered drug pairs (1,832 drugs); a declared `qualify`
+  (ROW_NUMBER() OVER (PARTITION BY drug1,drug2)=1) keeps one row per pair at the SOURCE, so the build scans
+  42.9M rows but the graph adds only 212k edges. New RXNORM drug system. Does NOT move the diff.
+- TRAP: the headered-text reader defaults to a TAB delimiter; a CSV needs delimiter="," or the whole header
+  line reads as one column (error: "no column for the declared fields ... exposes '<header line>'").
+- TRAP: a source relation's identity must name the DECLARED field names (the `name=` override), not the Python
+  attribute names (error: "identity names unknown output 'drug_1_rxnorm_id'" when the attribute differed).
+- 4th BYTE-DUPLICATE: rampdb/sqlite__RaMP_SQLite_v3.0.7.sqlite.gz == ramp/github_sqlite_v3.0.7__RaMP_SQLite_v3.0.7.sqlite.gz
+  (md5 7d9dddc5e7b249875c1d25175b4cfd20), which asset/ramp.py already reads. So rampdb is already read.
+- Ledger: proposal P-187, revision B-189, evaluation.
 
 B-188: gpcrdb (GPCR family classification) -> +1 relation, 398 annotations; NEW DECODER `quoted_records`.
 - modules/quoted_records.py: reads only lines opening with `"`, parses each as a quoted record, maps each declared
@@ -926,7 +938,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (204 source relations; 30 DIRECTORIES still listed unread, of which 3 are byte-duplicates of read directories: tfcensus, psimi, cellchat): a directory under sources/ that no asset
+- The remaining unread catalogue sources (205 source relations; 29 DIRECTORIES still listed unread, of which 4 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

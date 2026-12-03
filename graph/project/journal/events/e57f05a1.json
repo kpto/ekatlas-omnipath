@@ -1,0 +1,19 @@
+{
+ "based_revision": "08efd44e",
+ "change": null,
+ "code": "P-187",
+ "created_time": "2026-12-03T20:56:43.093242Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "e57f05a1",
+ "rationale": "An adverse-event resource ships one delimited table with one row per drug pair and adverse event. The graph reads each reported pair once as a drug interaction, since the drug interaction record carries the pair and not the event.",
+ "references": [],
+ "subject": "the twosides source and the edges it adds",
+ "title": "Read an adverse-event resource's drug pairs"
+}
