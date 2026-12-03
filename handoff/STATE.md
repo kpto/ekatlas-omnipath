@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-185)
+HANDOFF STATE (after B-186)
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -40,8 +40,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 18,921,466 nodes / 20,742,608 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (201), Derived relations (488), Bindings (205).
+CURRENT BUILD: 24,463,752 nodes / 23,575,448 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (202), Derived relations (489), Bindings (205).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -68,6 +68,15 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-186: unichem (compound-identifier hub, ChEMBL-PubChem) -> +1 relation, 2,832,840 identity links.
+- BIGGEST edge jump since pubchem: nodes 18.92M -> 24.46M (+5.54M; 2,800,246 new CHEMBL molecule keys
+  and the new PubChem keys), edges +2,832,840. Does NOT move the differential.
+- identity lane, keyed CHEMBL:id -> PUBCHEM:cid. Introduced the CHEMBL namespace.
+- TRAP: the asset member MUST be keyed by the RELATION name (unichem_cross_references); keying it by a
+  descriptive label made the reader fall back to the locator DIRECTORY and fail with "No files found".
+- The exact link count is 2,832,840 (the recorded evaluation says 2,832,838; off by 2).
+- Ledger: proposal P-184, revision B-186, evaluation.
 
 B-185: baccin2019 (bone-marrow cell-atlas ligand-receptor pairs) -> +1 relation, 2,000 LIGAND_RECEPTOR edges.
 - ligand-receptor lane, keyed HGNC to HGNC (mouse symbols read as stated). Does NOT move the differential.
@@ -900,7 +909,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (201 source relations; 33 DIRECTORIES still listed unread, of which 3 are byte-duplicates of read directories: tfcensus, psimi, cellchat): a directory under sources/ that no asset
+- The remaining unread catalogue sources (202 source relations; 32 DIRECTORIES still listed unread, of which 3 are byte-duplicates of read directories: tfcensus, psimi, cellchat): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

@@ -52,6 +52,7 @@ from project.relation.source.uniprot_sec.rows import UniprotSecondaryRows
 from project.relation.source.phenol_explorer.compounds import PhenolCompoundRows
 from project.relation.source.lipidmaps.lipids import LipidmapsRows
 from project.relation.source.pubchem.preferred import PubchemPreferredRows
+from project.relation.source.unichem.cross_references import UnichemCrossReferences
 
 
 diseases = DisgenetAssociations.row_source()
@@ -93,6 +94,7 @@ lipids_inchikey = lipids.where(
     lambda row: row.inchi_key.default_to("").equals("").not_()
 )
 pubchem_preferred = PubchemPreferredRows.row_source()
+unichem_cross_references = UnichemCrossReferences.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -1488,6 +1490,36 @@ class PubchemToPreferredRows(Stage(pubchem_preferred)):
     canonical_symbol = computed_field(
         value_expression("PUBCHEM:").append(
             pubchem_preferred.shape.preferred_cid.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class UnichemChemblToPubchemRows(Stage(unichem_cross_references)):
+    options = StageOptions(
+        name="unichem_chembl_to_pubchem_rows",
+        definition=Definition(
+            grain="one row per ChEMBL identifier and the PubChem identifier it maps to",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        unichem_cross_references.shape.from_identifier.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(unichem_cross_references.shape.to_identifier.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("CHEMBL:").append(
+            unichem_cross_references.shape.from_identifier.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("PUBCHEM:").append(
+            unichem_cross_references.shape.to_identifier.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

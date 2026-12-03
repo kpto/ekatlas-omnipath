@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "2aa9ee92"
+ ],
+ "code": "B-186",
+ "created_time": "2026-12-03T19:11:57.785535Z",
+ "description": {
+  "message": "Added the Unichem asset (headered-text over a gz cross-reference file, positional fields with the descriptive header row skipped, all_varchar to keep the numeric identifiers as stated) and the unichem_cross_references source relation, the UnichemChemblToPubchemRows stage in molecule_identity (CHEMBL identifier to PUBCHEM identifier) and its union. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 202 source relations, 489 derived relations, 205 bindings; ekatlas run 24,463,752 nodes / 23,575,448 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; CHEMBL nodes +2,800,246. Differential unchanged (identity links are their own edge kind). TRAP: the asset member MUST be keyed by the RELATION name; keying it by a different label made the reader fall back to the locator directory and fail."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "33722565",
+ "references": [],
+ "subject": "a compound-identifier hub's chemical cross-references",
+ "title": "Added the Unichem asset (headered-text over a gz cross-reference file, positional fields with the descriptive header row skipped, all_varchar to keep the numeric identifiers as stated) and the unichem_cross_references source relation, the UnichemChemblToPubchemRows stage in molecule_identity (CHEMBL identifier to PUBCHEM identifier) and its union. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 202 source relations, 489 derived relations, 205 bindings; ekatlas run 24,463,752 nodes / 23,575,448 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; CHEMBL nodes +2,800,246. Differential unchanged (identity links are their own edge kind). TRAP: the asset member MUST be keyed by the RELATION name; keying it by a different label made the reader fall back to the locator directory and fail."
+}

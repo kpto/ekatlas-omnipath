@@ -1,0 +1,30 @@
+{
+ "code": "EV-176",
+ "created_time": "2026-12-03T19:11:58.142537Z",
+ "evaluated_revision": "33722565",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "629cbbd1",
+ "references": [],
+ "result": {
+  "breadth": "202 source relations; 32 directories still listed unread (3 are byte-duplicates of read directories)",
+  "edges": 23575448,
+  "identity_links": 2832838,
+  "layer": "molecule identity, keyed CHEMBL:id to PUBCHEM:cid, read into the identity lane",
+  "nodes": 24463752,
+  "record_kinds": 7,
+  "source": "unichem, a compound-identifier hub (2,832,838 ChEMBL-PubChem pairs)",
+  "source_relations": 202,
+  "trap_hit": "the asset member must be keyed by the RELATION name (unichem_cross_references), not a descriptive label",
+  "why_no_differential_move": "identity links are their own edge kind and are not counted in the interaction readings"
+ },
+ "subject": "B-186",
+ "title": "A compound-identifier hub's chemical cross-references: 2.8M identity links"
+}
