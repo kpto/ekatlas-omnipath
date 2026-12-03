@@ -19,6 +19,8 @@ from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.msigdb_members._expand import (
     MsigdbGoBpMemberRows,
+    MsigdbGoMfMemberRows,
+    MsigdbHpoMemberRows,
     MsigdbImmuneMemberRows,
     MsigdbKeggMemberRows,
     MsigdbMemberRows,
@@ -36,6 +38,8 @@ members = (
         cast(RowSource[MsigdbMemberRows], MsigdbReactomeMemberRows.row_source())
     )
     .union(cast(RowSource[MsigdbMemberRows], MsigdbImmuneMemberRows.row_source()))
+    .union(cast(RowSource[MsigdbMemberRows], MsigdbGoMfMemberRows.row_source()))
+    .union(cast(RowSource[MsigdbMemberRows], MsigdbHpoMemberRows.row_source()))
 )
 
 

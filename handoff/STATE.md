@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-148)
+HANDOFF STATE (after B-149)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,740,188 nodes / 14,806,586 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (155), Derived relations (400), Bindings (166).
+CURRENT BUILD: 11,747,000 nodes / 15,331,593 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (157), Derived relations (402), Bindings (166).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,014/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -69,6 +69,13 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-149 (last turn): msigdb GO molecular-function + phenotype collections -> +2 relations, +525,007 memberships.
+- Two more symbol files from the SAME archive; MSIGDB totals 22,321 sets / 2,252,768 memberships. Does NOT
+  move the differential.
+- Remaining symbol files in the archive (each ~+1 by the same pattern): c5.go.cc, c5.go.all, c1.all,
+  c2.cp.biocarta/kegg/pid/wikipathways, c2.cgp/c2.all, c3.cp/c3.mir/c3.tft, c4.cgn/c4.cm, c7.vax, c8, etc.
+- Ledger: proposal P-147, revision B-149, evaluation.
 
 B-148 (last turn): dorothea_git, the full transcription-factor regulon -> +1 relation, 1,019,220 REGULATES edges.
 - SIXTH differential-moving source: symbol expanded 70.5% -> 70.7% (HGNC to HGNC). Read via the rdata
@@ -571,7 +578,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (155 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (157 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

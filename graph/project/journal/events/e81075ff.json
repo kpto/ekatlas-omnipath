@@ -1,0 +1,19 @@
+{
+ "based_revision": "b49e0b37",
+ "change": null,
+ "code": "P-147",
+ "created_time": "2026-12-03T07:30:15.742852Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "e81075ff",
+ "rationale": "The curated gene-set collection ships two further symbol files the graph did not read: its GO molecular-function set and its phenotype set. The graph reads both through its archive-member gene-set reader as the same pathway layer, so a consumer can follow a gene to the functions and phenotypes that place it.",
+ "references": [],
+ "subject": "the GO molecular-function and phenotype files of the msigdb source",
+ "title": "Read two more gene-set collections of the curated collection"
+}

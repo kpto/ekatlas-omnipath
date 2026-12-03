@@ -1,0 +1,34 @@
+{
+ "code": "EV-139",
+ "created_time": "2026-12-03T07:30:16.451951Z",
+ "evaluated_revision": "b06b09d6",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "1f97e729",
+ "references": [],
+ "result": {
+  "added_memberships": 525007,
+  "added_sets": 6809,
+  "breadth": "157 of 199 available sources",
+  "edges": 15331593,
+  "layer": "pathway membership, keyed set identifier (MSIGDB) with genes keyed by HGNC",
+  "nodes": 11747000,
+  "record_kinds": 7,
+  "source": "msigdb, two further symbol collections (GO molecular function and phenotype sets) from the same archive",
+  "source_relations": 157,
+  "totals": {
+   "memberships": 2252768,
+   "pathways": 22321
+  },
+  "why_no_differential_move": "a participation edge runs HGNC to MSIGDB, two key systems"
+ },
+ "subject": "B-149",
+ "title": "Two more gene-set collections: 525,007 memberships"
+}
