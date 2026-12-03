@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "0bf41b01"
+ ],
+ "code": "B-130",
+ "created_time": "2026-12-03T02:11:56.499009Z",
+ "description": {
+  "message": "Added the ConnectomeDb asset, the connectomedb_rows source relation, the connectomedb_pairs derived relation (filters the empty and no-human-ortholog cells, strips the alias list with before_separator, keys the human pair), the two sides in ligand_receptor_molecules and the connectomedb_full_ligand_receptor binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 131 source relations, 350 derived relations, 149 bindings; ekatlas run 10,478,831 nodes / 10,889,024 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; connectomedb full ligand_receptor edges +3,550. Differential MOVED: symbol pairs any relation 33.1% -> 33.4%; complexes-expanded 70.1% -> 70.5%."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "e3d592d4",
+ "references": [],
+ "subject": "the integrated ligand-receptor database",
+ "title": "Added the ConnectomeDb asset, the connectomedb_rows source relation, the connectomedb_pairs derived relation (filters the empty and no-human-ortholog cells, strips the alias list with before_separator, keys the human pair), the two sides in ligand_receptor_molecules and the connectomedb_full_ligand_receptor binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 131 source relations, 350 derived relations, 149 bindings; ekatlas run 10,478,831 nodes / 10,889,024 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; connectomedb full ligand_receptor edges +3,550. Differential MOVED: symbol pairs any relation 33.1% -> 33.4%; complexes-expanded 70.1% -> 70.5%."
+}

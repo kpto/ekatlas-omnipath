@@ -14,6 +14,7 @@ from project.relation.source.connectomedb2020.ligand_receptor import (
 )
 from project.relation.source.cellcall.pairs import CellcallPairs
 from project.relation.derived.cellchat_members.relation import CellChatMembers
+from project.relation.derived.connectomedb_pairs.relation import ConnectomedbPairs
 from project.relation.derived.icellnet_members.relation import IcellnetMembers
 from project.relation.source.celltalkdb.pairs import CellTalkPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
@@ -37,6 +38,7 @@ literature = CellTalkPairs.row_source()
 grouped = CellChatMembers.row_source()
 icellnet = IcellnetMembers.row_source()
 named = ItalkPairs.row_source()
+full = ConnectomedbPairs.row_source()
 
 
 class LigandSideRows(Stage(pairs)):
@@ -532,6 +534,50 @@ class IcellnetReceptorRows(Stage(icellnet)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(icellnet.shape.right_symbol),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class ConnectomedbLigandRows(Stage(full)):
+    options = StageOptions(
+        name="connectomedb_ligand_rows",
+        definition=Definition(
+            grain="one row per pair, naming the ligand",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        full.shape.ligand_gene_symbol.append("::").append(
+            full.shape.receptor_gene_symbol
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(full.shape.ligand_gene_symbol),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class ConnectomedbReceptorRows(Stage(full)):
+    options = StageOptions(
+        name="connectomedb_receptor_rows",
+        definition=Definition(
+            grain="one row per pair, naming the receptor",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        full.shape.ligand_gene_symbol.append("::").append(
+            full.shape.receptor_gene_symbol
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(full.shape.receptor_gene_symbol),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

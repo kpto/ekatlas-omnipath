@@ -12,6 +12,7 @@ from ekatlas import (
 )
 
 from project.graph.molecule.ligand_receptor__molecule import LigandReceptorEdge
+from project.relation.derived.connectomedb_pairs.relation import ConnectomedbPairs
 from project.relation.source.cellcall.pairs import CellcallPairs
 from project.relation.derived.cellchat_members.relation import CellChatMembers
 from project.relation.derived.icellnet_members.relation import IcellnetMembers
@@ -514,6 +515,49 @@ icellnet_ligand_receptor_binding = edge_binding(
                         "not carried; a pair the resource states with several subunits "
                         "on a side is stated against each member, which is a weaker "
                         "claim than the resource's."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+full_pairs = ConnectomedbPairs.row_source()
+
+
+connectomedb_full_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=full_pairs,
+    bind=lambda row: EdgeValues(
+        build_key=row.ligand_gene_symbol.append("::LIGAND_RECEPTOR::")
+        .append(row.receptor_gene_symbol)
+        .append("::ConnectomeDB_full"),
+        source_build_key=value_expression("HGNC:").append(
+            row.ligand_gene_symbol
+        ),
+        target_build_key=value_expression("HGNC:").append(
+            row.receptor_gene_symbol
+        ),
+        properties=LigandReceptorEdge(
+            ligand_location=row.ligand_location,
+            asserted_by=value_expression("ConnectomeDB"),
+        ),
+    ),
+    name="connectomedb_full_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The connectomedb_pairs relation fulfils the LIGAND_RECEPTOR use as "
+                "the link from a human ligand to the human receptor the resource pairs "
+                "it with: each row supplies one edge, keyed by the two symbols and the "
+                "source, covering every human pair the resource states and carrying "
+                "the ligand's location.",
+                limitations=(
+                    Limitation(
+                        "The alias lists and the evidence type are not carried; a pair "
+                        "the resource states for several organisms is one human pair."
                     ),
                 ),
             ),
