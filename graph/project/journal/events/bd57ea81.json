@@ -1,0 +1,19 @@
+{
+ "based_revision": "365397c6",
+ "change": null,
+ "code": "P-134",
+ "created_time": "2026-12-03T03:27:16.884555Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "bd57ea81",
+ "rationale": "A text-mining resource predicts protein complexes and ships them as a headerless delimited file, one row per complex with its name and a space-separated gene list, keyed by gene identifier. The graph reads the columns by position and the genes as a complex layer, so a consumer can follow a predicted complex to its members.",
+ "references": [],
+ "subject": "the compleat source and the complexes it adds",
+ "title": "Read the text-mined predicted complexes"
+}

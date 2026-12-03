@@ -28,6 +28,9 @@ from project.relation.derived.havugimana_molecules.relation import (
     HavugimanaMolecules,
 )
 from project.relation.derived.humap_molecules.relation import HumapMolecules
+from project.relation.derived.compleat_molecules.relation import (
+    CompleatMolecules,
+)
 from project.relation.derived.expression_molecules.relation import (
     ExpressionMolecules,
 )
@@ -104,6 +107,9 @@ sources = (
         cast(RowSource[RegulationMolecules], HavugimanaMolecules.row_source())
     )
     .union(cast(RowSource[RegulationMolecules], HumapMolecules.row_source()))
+    .union(
+        cast(RowSource[RegulationMolecules], CompleatMolecules.row_source())
+    )
     .union(cast(RowSource[RegulationMolecules], AnnotationMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], InteractionMolecules.row_source()))
     .union(

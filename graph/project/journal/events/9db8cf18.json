@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "bd57ea81"
+ ],
+ "code": "B-136",
+ "created_time": "2026-12-03T03:27:17.238793Z",
+ "description": {
+  "message": "Added the Compleat asset (headered-text, positional, quote disabled because some values contain literal quotes), the compleat_rows source relation, the compleat_members derived relation with its expansion stage, the compleat_molecules relation and its two sides, the compleat_contains binding and the CompleatMolecules union in the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 140 source relations, 375 derived relations, 155 bindings; ekatlas run 10,514,314 nodes / 11,244,103 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; COMPLEAT complexes +9,703, CONTAINS edges +91,724. Differential unchanged (CONTAINS is COMPLEAT to ENTREZ, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "9db8cf18",
+ "references": [],
+ "subject": "the text-mined predicted complexes",
+ "title": "Added the Compleat asset (headered-text, positional, quote disabled because some values contain literal quotes), the compleat_rows source relation, the compleat_members derived relation with its expansion stage, the compleat_molecules relation and its two sides, the compleat_contains binding and the CompleatMolecules union in the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 140 source relations, 375 derived relations, 155 bindings; ekatlas run 10,514,314 nodes / 11,244,103 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; COMPLEAT complexes +9,703, CONTAINS edges +91,724. Differential unchanged (CONTAINS is COMPLEAT to ENTREZ, cross-namespace)."
+}
