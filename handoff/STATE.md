@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-145)
+HANDOFF STATE (after B-146)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,719,017 nodes / 12,826,431 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (151), Derived relations (393), Bindings (163).
+CURRENT BUILD: 11,734,239 nodes / 12,841,653 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (152), Derived relations (395), Bindings (165).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,014/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.5%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -69,6 +69,14 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-146 (last turn): li2012, predicted phosphotyrosine writers -> 15,222 annotations.
+- Read the predicted-set sheet (xls, sheet "File S2", skip 1) as an ANNOTATION about the substrate
+  (UNIPROT), value = the predicted writer. The writers mix genes and kinase GROUPS, so the writer is the
+  annotation's VALUE, not a keyed gene - this sidesteps the family-keying problem. The substrate accession
+  and position share one cell ("P11362/307"), split with before_separator("/")/after_separator("/").
+- Does NOT move the differential. File S1 (literature set) and S3/S5 (family tables) are unread.
+- Ledger: proposal P-144, revision B-146, evaluation.
 
 B-145 (last turn): macrophage, a curated cell-map -> 646 INTERACTS_WITH edges; xls reader gained 2 options.
 - DECODER: modules/xls.py gained `header_names` (a declared header replaces a sheet's repeated/blank header)
@@ -548,7 +556,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (151 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (152 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

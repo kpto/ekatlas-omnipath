@@ -1,0 +1,19 @@
+{
+ "based_revision": "9e196efd",
+ "change": null,
+ "code": "P-144",
+ "created_time": "2026-12-03T06:47:19.483750Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "04e637f5",
+ "rationale": "An in-silico phosphotyrosine resource predicts, for each substrate position, the kinase that writes it, shipped as a legacy workbook. The writers mix single kinases and kinase groups, so the graph reads the writer as the annotation's value rather than minting it as a gene, keying the annotation by substrate, position and writer. The substrate and its position share one cell, which the graph separates.",
+ "references": [],
+ "subject": "the li2012 source and the annotations it adds",
+ "title": "Read the predicted phosphotyrosine writers"
+}

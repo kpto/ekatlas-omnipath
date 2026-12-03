@@ -25,6 +25,7 @@ from project.relation.source.kinome.kinases import KinomeRows
 from project.relation.source.almen2009.classes import Almen2009Rows
 from project.relation.source.intogen.genes import IntogenGenes
 from project.relation.source.adrecs.drug_adr import AdrecsDrugAdr
+from project.relation.derived.li2012_annotations.relation import Li2012Annotations
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -42,6 +43,7 @@ kinases = KinomeRows.row_source()
 classes = Almen2009Rows.row_source()
 driver_genes = IntogenGenes.row_source()
 adverse_drugs = AdrecsDrugAdr.row_source()
+predicted_sites = Li2012Annotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -624,3 +626,26 @@ class AdrecsDrugRows(Stage(adverse_drugs)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("BADD"), meaning=Omitted)
+
+
+class Li2012SubstrateRows(Stage(predicted_sites)):
+    options = StageOptions(
+        name="li2012_substrate_rows",
+        definition=Definition(
+            grain="one row per substrate, position and writer, naming the substrate",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        predicted_sites.shape.substrate.append("::")
+        .append(predicted_sites.shape.position)
+        .append("::")
+        .append(predicted_sites.shape.writer),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(predicted_sites.shape.substrate),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
