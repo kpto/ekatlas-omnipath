@@ -1,0 +1,31 @@
+{
+ "code": "EV-132",
+ "created_time": "2026-12-03T05:41:50.008182Z",
+ "evaluated_revision": "a7cc63d2",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "ba0708e6",
+ "references": [],
+ "result": {
+  "breadth": "147 of 199 available sources",
+  "edges": 12192777,
+  "identity_links": 11836,
+  "layer": "identity link (IDENTIFIED_AS): BADD to each system, from a row that states both; a cell that states no value contributes no link",
+  "nodes": 11469223,
+  "record_kinds": 7,
+  "source": "adrecs drug_information (an xlsx), the cross-reference table of the same curated resource",
+  "source_relations": 147,
+  "systems": "BADD mapped to DrugBank, PubChem, MeSH, KEGG and TTD in five links per drug",
+  "value": "connects the BADD drugs the adverse-reaction annotations key onto the drug systems the graph other sources use",
+  "why_no_differential_move": "identity links are a separate, graph-internal measure"
+ },
+ "subject": "B-142",
+ "title": "The drug resource cross-references: 11,836 identity links"
+}

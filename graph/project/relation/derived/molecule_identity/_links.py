@@ -9,10 +9,12 @@ from typing import cast
 
 from ekatlas import (
     Definition,
+    Nullable,
     Omitted,
     Selection,
     Stage,
     StageOptions,
+    all_of,
     computed_field,
     value_expression,
 )
@@ -40,6 +42,9 @@ from project.relation.source.drugcentral.interactions import DrugCentralInteract
 from project.relation.source.ramp.identifiers import RampIdentifiers
 from project.relation.source.ipi.mapping import IpiMapping
 from project.relation.source.gene2ensembl.mapping import Gene2EnsemblMapping
+from project.relation.source.adrecs.drug_information import (
+    AdrecsDrugInformationRows,
+)
 from project.relation.source.refmet.metabolites import RefmetMetabolites
 from project.relation.source.signor.actions import SignorActions
 from project.relation.source.spike.genes import SpikeGeneRows
@@ -62,6 +67,7 @@ ramp_identifiers = RampIdentifiers.row_source()
 refmet = RefmetMetabolites.row_source()
 ipi_rows = IpiMapping.row_source()
 ensembl_map = Gene2EnsemblMapping.row_source()
+drug_info = AdrecsDrugInformationRows.row_source()
 components = AdhesomeComponentRows.row_source()
 variants = HumsavarVariants.row_source()
 polymer_rows = BindingDbPolymers.row_source()
@@ -1105,6 +1111,168 @@ class EnsemblGeneIdsToEntrezRows(Stage(ensembl_map)):
     canonical_symbol = computed_field(
         value_expression("ENTREZ:").append(
             ensembl_map.shape.geneid.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+def _stated(value: Selection[Nullable[str]]) -> Selection[bool]:
+    return all_of(
+        value.default_to("").equals("").not_(),
+        value.default_to("").equals("Not Available").not_(),
+    )
+
+
+class AdrecsDrugbankToAccessionRows(Stage(drug_info.where(
+    lambda row: _stated(row.drugbank_id)
+))):
+    options = StageOptions(
+        name="adrecs_drugbank_to_accession_rows",
+        definition=Definition(
+            grain="one row per drug identifier and the DrugBank identifier it maps to",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        drug_info.shape.drug_id.alter_rows().drop_null()
+        .append("::")
+        .append(drug_info.shape.drugbank_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("BADD:").append(
+            drug_info.shape.drug_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("DRUGBANK:").append(
+            drug_info.shape.drugbank_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class AdrecsPubchemToAccessionRows(Stage(drug_info.where(
+    lambda row: _stated(row.pubchem_id)
+))):
+    options = StageOptions(
+        name="adrecs_pubchem_to_accession_rows",
+        definition=Definition(
+            grain="one row per drug identifier and the PubChem identifier it maps to",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        drug_info.shape.drug_id.alter_rows().drop_null()
+        .append("::")
+        .append(drug_info.shape.pubchem_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("BADD:").append(
+            drug_info.shape.drug_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("PUBCHEM:").append(
+            drug_info.shape.pubchem_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class AdrecsMeshToAccessionRows(Stage(drug_info.where(
+    lambda row: _stated(row.mesh_id)
+))):
+    options = StageOptions(
+        name="adrecs_mesh_to_accession_rows",
+        definition=Definition(
+            grain="one row per drug identifier and the MeSH identifier it maps to",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        drug_info.shape.drug_id.alter_rows().drop_null()
+        .append("::")
+        .append(drug_info.shape.mesh_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("BADD:").append(
+            drug_info.shape.drug_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("MESH:").append(
+            drug_info.shape.mesh_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class AdrecsKeggToAccessionRows(Stage(drug_info.where(
+    lambda row: _stated(row.kegg_id)
+))):
+    options = StageOptions(
+        name="adrecs_kegg_to_accession_rows",
+        definition=Definition(
+            grain="one row per drug identifier and the KEGG identifier it maps to",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        drug_info.shape.drug_id.alter_rows().drop_null()
+        .append("::")
+        .append(drug_info.shape.kegg_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("BADD:").append(
+            drug_info.shape.drug_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("KEGG:").append(
+            drug_info.shape.kegg_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class AdrecsTtdToAccessionRows(Stage(drug_info.where(
+    lambda row: _stated(row.ttd_id)
+))):
+    options = StageOptions(
+        name="adrecs_ttd_to_accession_rows",
+        definition=Definition(
+            grain="one row per drug identifier and the TTD identifier it maps to",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        drug_info.shape.drug_id.alter_rows().drop_null()
+        .append("::")
+        .append(drug_info.shape.ttd_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("BADD:").append(
+            drug_info.shape.drug_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("TTD:").append(
+            drug_info.shape.ttd_id.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

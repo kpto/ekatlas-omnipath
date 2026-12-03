@@ -1,0 +1,19 @@
+{
+ "based_revision": "a7860ee2",
+ "change": null,
+ "code": "P-140",
+ "created_time": "2026-12-03T05:41:49.300720Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "dc97f9ee",
+ "rationale": "The curated adverse-reaction resource states, per drug, the identifiers it carries in DrugBank, PubChem, MeSH, KEGG and TTD. The graph reads the table as identity links, the same way it reads every other row that states two systems at once, so the BADD drugs it keys from the adverse-reaction annotations resolve onto the drug systems its other sources use. A cell that states no value contributes no link.",
+ "references": [],
+ "subject": "the adrecs drug-information table and the identity links it adds",
+ "title": "Read a drug resource's cross-references onto other systems"
+}

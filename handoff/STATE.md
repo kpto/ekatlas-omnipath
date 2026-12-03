@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-141)
+HANDOFF STATE (after B-142)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,460,681 nodes / 12,180,941 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (146), Derived relations (383), Bindings (161).
+CURRENT BUILD: 11,469,223 nodes / 12,192,777 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (147), Derived relations (388), Bindings (161).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,014/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.5%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -69,6 +69,15 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-142 (last turn): adrecs drug_information (xlsx) -> 11,836 IDENTIFIED_AS links.
+- The cross-reference table of the same resource: BADD mapped to DrugBank, PubChem, MeSH, KEGG, TTD (five
+  links per drug). Five identity stages in molecule_identity/_links.py (each filters a cell that states no
+  value with a shared `_stated` helper), unioned into molecule_identity. Connects the BADD drugs onto the
+  systems the graph carries. Does NOT move the differential.
+- A NOTE on the identity lane: an xlsx source needs its OWN asset (an asset has one format), so a resource
+  with a gz file and an xlsx needs two assets.
+- Ledger: proposal P-140, revision B-142, evaluation.
 
 B-141 (last turn): adrecs, a curated adverse-reaction resource -> 809,346 annotations.
 - Read as an annotation about the drug (label "adverse reaction", value the term name), keyed by a NEW
@@ -509,7 +518,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (146 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (147 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

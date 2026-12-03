@@ -60,6 +60,11 @@ from project.relation.derived.molecule_identity._links import (
     HmdbToChebiRows,
     IpiToAccessionRows,
     EnsemblGeneIdsToEntrezRows,
+    AdrecsDrugbankToAccessionRows,
+    AdrecsPubchemToAccessionRows,
+    AdrecsMeshToAccessionRows,
+    AdrecsKeggToAccessionRows,
+    AdrecsTtdToAccessionRows,
 
     DipIdentifierToAccessionRows,
     DipPartnerIdentifierToAccessionRows,
@@ -197,6 +202,21 @@ links = (
     .union(cast(RowSource[EntrezToSymbolRows], IpiToAccessionRows.row_source()))
     .union(
         cast(RowSource[EntrezToSymbolRows], EnsemblGeneIdsToEntrezRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], AdrecsDrugbankToAccessionRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], AdrecsPubchemToAccessionRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], AdrecsMeshToAccessionRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], AdrecsKeggToAccessionRows.row_source())
+    )
+    .union(
+        cast(RowSource[EntrezToSymbolRows], AdrecsTtdToAccessionRows.row_source())
     )
     .union(cast(RowSource[EntrezToSymbolRows], BiggToChebiRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], BiggToHmdbRows.row_source()))

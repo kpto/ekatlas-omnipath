@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "dc97f9ee"
+ ],
+ "code": "B-142",
+ "created_time": "2026-12-03T05:41:49.655264Z",
+ "description": {
+  "message": "Added the AdrecsDrugInformation asset (xlsx) and the adrecs_drug_information source relation, and five stages in the molecule_identity links (BADD to DrugBank, PubChem, MeSH, KEGG and TTD; a cell that states no value is filtered out) plus their unions into the molecule_identity relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 147 source relations, 388 derived relations, 161 bindings; ekatlas run 11,469,223 nodes / 12,192,777 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; BADD identified_as links +11,836. Differential unchanged (identity links are not counted)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "a7cc63d2",
+ "references": [],
+ "subject": "the drug resource cross-references",
+ "title": "Added the AdrecsDrugInformation asset (xlsx) and the adrecs_drug_information source relation, and five stages in the molecule_identity links (BADD to DrugBank, PubChem, MeSH, KEGG and TTD; a cell that states no value is filtered out) plus their unions into the molecule_identity relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 147 source relations, 388 derived relations, 161 bindings; ekatlas run 11,469,223 nodes / 12,192,777 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; BADD identified_as links +11,836. Differential unchanged (identity links are not counted)."
+}
