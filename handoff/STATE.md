@@ -1,15 +1,4 @@
 HANDOFF STATE (after B-180)
-IN PROGRESS (B-180, not yet committed): rami (FANTOM5 ligand-receptor pairs).
-- Declared: asset/rami.py (headered-text over fantom_url__PairsLigRec.txt, where both symbols non-empty),
-  relation/source/rami/{__init__,pairs}.py (fields pair_name, ligand_approvedsymbol,
-  receptor_approvedsymbol), binding/molecule/rami_ligand_receptor__molecule.py (LIGAND_RECEPTOR edge, keyed
-  HGNC:ligand::LIGAND_RECEPTOR::HGNC:receptor::FANTOM5), and the two side stages RamiLigandRows/
-  RamiReceptorRows in ligand_receptor_molecules/_sides.py + their unions in relation.py.
-- NOT YET RUN: pyright, ekatlas check, ekatlas run, pytest, differential, ledger, commit.
-- This is the 196th source relation. NOTE: ligand-receptor edges run HGNC->HGNC, so this MAY move the
-  symbol differential (the graph already has other ligand-receptor sources).
-
-
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
