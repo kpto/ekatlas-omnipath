@@ -39,6 +39,9 @@ from project.relation.derived.rhea_annotations.relation import RheaAnnotations
 from project.relation.derived.celltypist_annotations.relation import (
     CelltypistAnnotations,
 )
+from project.relation.derived.guidetopharma_annotations.relation import (
+    GuidetopharmaAnnotations,
+)
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -62,6 +65,7 @@ cancer_molecules = Zhong2015Annotations.row_source()
 orthologs = AllianceOrthologAnnotations.row_source()
 reactions = RheaAnnotations.row_source()
 cell_types = CelltypistAnnotations.row_source()
+ligand_targets = GuidetopharmaAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -777,6 +781,29 @@ class CelltypistGeneRows(Stage(cell_types)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(cell_types.shape.marker),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class GuidetopharmaGeneRows(Stage(ligand_targets)):
+    options = StageOptions(
+        name="guidetopharma_gene_rows",
+        definition=Definition(
+            grain="one row per target, ligand and action, naming the target gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        ligand_targets.shape.target_gene.append("::")
+        .append(ligand_targets.shape.ligand)
+        .append("::")
+        .append(ligand_targets.shape.action),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(ligand_targets.shape.target_gene),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

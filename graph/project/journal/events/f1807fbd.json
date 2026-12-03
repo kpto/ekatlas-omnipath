@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "b9dabce5"
+ ],
+ "code": "B-168",
+ "created_time": "2026-12-03T12:32:43.685903Z",
+ "description": {
+  "message": "Added the Guidetopharma asset (headered-text CSV, skip the commented version line), the guidetopharma_interaction_rows source relation, the guidetopharma_annotations derived relation (the target symbol captured symbol-shaped), the guidetopharma_annotation and guidetopharma_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 184 source relations, 455 derived relations, 185 bindings; ekatlas run 12,550,932 nodes / 17,034,461 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; GTP annotations +21,251. Differential unchanged (annotations)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "f1807fbd",
+ "references": [],
+ "subject": "a pharmacology guide's ligand-target pairs",
+ "title": "Added the Guidetopharma asset (headered-text CSV, skip the commented version line), the guidetopharma_interaction_rows source relation, the guidetopharma_annotations derived relation (the target symbol captured symbol-shaped), the guidetopharma_annotation and guidetopharma_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 184 source relations, 455 derived relations, 185 bindings; ekatlas run 12,550,932 nodes / 17,034,461 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; GTP annotations +21,251. Differential unchanged (annotations)."
+}

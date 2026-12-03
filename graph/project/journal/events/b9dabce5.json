@@ -1,0 +1,19 @@
+{
+ "based_revision": "a0df849a",
+ "change": null,
+ "code": "P-166",
+ "created_time": "2026-12-03T12:32:43.330952Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "b9dabce5",
+ "rationale": "A curated pharmacology guide ships a delimited interaction table, one row per associated ligand and protein target with the target's gene symbol, the ligand and the action. The graph reads the target's gene symbol and carries the ligand and action as an annotation on the target gene.",
+ "references": [],
+ "subject": "the guidetopharma source and the annotations it adds",
+ "title": "Read a pharmacology guide's ligand-target pairs"
+}
