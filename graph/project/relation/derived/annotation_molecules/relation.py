@@ -29,6 +29,7 @@ from project.relation.derived.annotation_molecules._genes import (
     PhobiusProteinRows,
     SlcGeneRows,
     PanglaodbGeneRows,
+    HumanCellMapGeneRows,
     HumsavarProteinRows,
     IptmnetProteinRows,
     PsiteRegulatoryProteinRows,
@@ -61,6 +62,7 @@ sides = (
     .union(cast(RowSource[AnnotatedGeneRows], PhobiusProteinRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], SlcGeneRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], PanglaodbGeneRows.row_source()))
+    .union(cast(RowSource[AnnotatedGeneRows], HumanCellMapGeneRows.row_source()))
     .union(
         cast(
             RowSource[AnnotatedGeneRows],

@@ -19,6 +19,7 @@ from project.relation.source.cgc.genes import CgcGenes
 from project.relation.source.diseases.associations import DiseasesRows
 from project.relation.source.phobius.topology import PhobiusRows
 from project.relation.source.panglaodb.markers import PanglaodbRows
+from project.relation.source.humancellmap.localizations import HumanCellMapRows
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -30,6 +31,7 @@ tf_census = VaquerizalesRows.row_source()
 diseases = DiseasesRows.row_source()
 topology = PhobiusRows.row_source()
 markers = PanglaodbRows.row_source()
+localizations = HumanCellMapRows.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -474,6 +476,27 @@ class PanglaodbGeneRows(Stage(markers)):
     symbol = computed_field(
         value_expression("HGNC:").append(
             markers.shape.official_gene_symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class HumanCellMapGeneRows(Stage(localizations)):
+    options = StageOptions(
+        name="humancellmap_gene_rows",
+        definition=Definition(
+            grain="one row per prey protein, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        localizations.shape.symbol.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            localizations.shape.symbol.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

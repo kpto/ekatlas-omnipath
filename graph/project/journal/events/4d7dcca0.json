@@ -1,0 +1,19 @@
+{
+ "based_revision": "ad912c77",
+ "change": null,
+ "code": "P-121",
+ "created_time": "2026-12-03T00:43:23.720436Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "4d7dcca0",
+ "rationale": "A proximity-labelling resource states, for each protein it detects, the subcellular localization it predicts, keyed by gene symbol and accession. The graph reads it as an annotation about the protein, carrying the localization; the molecule side is keyed by the gene symbol, which the annotation layer already accepts. It is a content type the graph did not carry.",
+ "references": [],
+ "subject": "the humancellmap source and the protein annotations it adds",
+ "title": "Read the subcellular localizations"
+}

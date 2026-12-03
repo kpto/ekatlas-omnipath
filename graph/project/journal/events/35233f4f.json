@@ -1,0 +1,30 @@
+{
+ "code": "EV-113",
+ "created_time": "2026-12-03T00:43:24.428090Z",
+ "evaluated_revision": "9bf19b06",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "35233f4f",
+ "references": [],
+ "result": {
+  "annotations": 4424,
+  "breadth": "123 of 199 available sources",
+  "edges": 10172281,
+  "layer": "annotation about the protein, keyed by gene symbol: label subcellular localization, value the resource predicted localization",
+  "nodes": 10375277,
+  "note": "the resource states two localization fields from two methods; the graph reads the multi-localization field and leaves the other",
+  "record_kinds": 7,
+  "source": "humancellmap, a proximity-labelling resource prey list, 4,424 proteins",
+  "source_relations": 123,
+  "why_no_differential_move": "an annotation is a molecule-to-node edge the differential does not count"
+ },
+ "subject": "B-123",
+ "title": "The subcellular localizations: 4,424 protein annotations"
+}
