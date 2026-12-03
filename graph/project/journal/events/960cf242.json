@@ -1,0 +1,19 @@
+{
+ "based_revision": "d88dc055",
+ "change": null,
+ "code": "P-133",
+ "created_time": "2026-12-03T03:13:05.095788Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "960cf242",
+ "rationale": "The same curated resource states its metabolite-protein links for mouse as well as human, in a receptor file and a transporter file. The graph reads the mouse files as it reads the human ones, keying the metabolite and the protein the same way and stacking the rows into one link relation, so a consumer can follow a mouse metabolite to the proteins it is linked to.",
+ "references": [],
+ "subject": "the two mouse files of the mrclinksdb source",
+ "title": "Read the mouse metabolite-protein links"
+}

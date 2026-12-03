@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-134)
+HANDOFF STATE (after B-135)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,504,437 nodes / 11,151,496 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (137), Derived relations (368), Bindings (154).
+CURRENT BUILD: 10,504,587 nodes / 11,152,379 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (139), Derived relations (370), Bindings (154).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,014/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.5%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -69,6 +69,13 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-135 (last turn): mrclinksdb mouse files -> +2 relations, +883 edges (MrLinkDB total 1,889).
+- The mouse receptor + transporter files, read the same way as the human ones (HMDB metabolite to UNIPROT
+  protein) and stacked into the same mrclinksdb_links relation. Does NOT move the differential.
+- UNREAD in this dir: metabolite_cell (metabolite to cell type - not a molecule pair; needs a role/annotation
+  layer, not attempted).
+- Ledger: proposal P-133, revision B-135, evaluation.
 
 B-134 (last turn): mrclinksdb, a curated metabolite-protein resource -> +2 relations, 1,006 INTERACTS_WITH edges.
 - Read the two human files (receptor links, transporter links) as physical interactions: metabolite keyed
@@ -450,7 +457,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (137 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (139 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

@@ -18,9 +18,9 @@ class Mrclinksdb(Asset):
         profile=AssetProfile(
             subject="the links a curated resource records between a metabolite and a protein",
             coverage=(
-                "one row per human metabolite and the receptor it is reported to bind, "
-                "and one row per human metabolite and the transporter it is reported to "
-                "use"
+                "one row per human or mouse metabolite and the receptor it is reported "
+                "to bind, and one row per metabolite and the transporter it is reported "
+                "to use"
             ),
             authority=AssetAuthority.PRIMARY,
             basis=(
@@ -42,6 +42,14 @@ class Mrclinksdb(Asset):
                     "mrclinksdb_human_transporters.txt__Homo_20sapiens_20transporter_"
                     "20protein.txt"
                 ),
+                "mrclinksdb_mouse_interactions": (
+                    "mrclinksdb_mouse_interactions.txt__Mus_20musculus_20metabolite_"
+                    "20L-R_20interaction.txt"
+                ),
+                "mrclinksdb_mouse_transporters": (
+                    "mrclinksdb_mouse_transporters.txt__Mus_20musculus_20transporter_"
+                    "20protein.txt"
+                ),
             },
         ),
         meaning=Meaning(
@@ -52,8 +60,8 @@ class Mrclinksdb(Asset):
                 limitations=(
                     Limitation(
                         "The resource records two kinds of link - a receptor it binds "
-                        "and a transporter it uses - in two files; the graph reads the "
-                        "human files and states the pair."
+                        "and a transporter it uses - in files for each organism; the "
+                        "graph reads the human and mouse files and states the pair."
                     ),
                     Limitation(
                         "A metabolite is keyed by the resource's metabolite identifier "

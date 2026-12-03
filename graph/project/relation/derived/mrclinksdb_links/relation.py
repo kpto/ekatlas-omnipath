@@ -18,15 +18,20 @@ from ekatlas import (
 from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.mrclinksdb_links._stage import (
+    MouseReceptorLinkRows,
+    MouseTransporterLinkRows,
     ReceptorLinkRows,
     TransporterLinkRows,
 )
 
 
-# The two link stages publish the same fields with the same types, so their rows
+# The link stages publish the same fields with the same types, so their rows
 # stack; the cast states that shared read contract.
-links = ReceptorLinkRows.row_source().union(
-    cast(RowSource[ReceptorLinkRows], TransporterLinkRows.row_source())
+links = (
+    ReceptorLinkRows.row_source()
+    .union(cast(RowSource[ReceptorLinkRows], TransporterLinkRows.row_source()))
+    .union(cast(RowSource[ReceptorLinkRows], MouseReceptorLinkRows.row_source()))
+    .union(cast(RowSource[ReceptorLinkRows], MouseTransporterLinkRows.row_source()))
 )
 
 
