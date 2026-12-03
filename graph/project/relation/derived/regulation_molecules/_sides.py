@@ -27,6 +27,7 @@ from project.relation.derived.pazar_regulations.relation import (
 from project.relation.derived.transmir_regulations.relation import (
     TransmirRegulations,
 )
+from project.relation.derived.wang_regulations.relation import WangRegulations
 from project.relation.source.collectri.targets import CollecTriTargets
 from project.relation.source.trrust.tf_targets import TrrustTargets
 
@@ -39,6 +40,7 @@ sites = PazarRegulations.row_source()
 regulons = DorotheaRegulations.row_source()
 full_regulons = DorotheaGitRegulations.row_source()
 merged = CollecTri2Regulations.row_source()
+network_links = WangRegulations.row_source()
 
 
 class RegulatingSideRows(Stage(regulations)):
@@ -362,4 +364,44 @@ class CollecTri2RegulatedSideRows(Stage(merged)):
         meaning=Omitted,
     )
     symbol = computed_field(merged.shape.right_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class WangRegulatingSideRows(Stage(network_links)):
+    options = StageOptions(
+        name="wang_regulating_side_rows",
+        definition=Definition(
+            grain="one row per network link, naming the molecule it runs from",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        network_links.shape.left_key.append("::REGULATES::")
+        .append(network_links.shape.right_key)
+        .append("::")
+        .append(network_links.shape.sign),
+        meaning=Omitted,
+    )
+    symbol = computed_field(network_links.shape.left_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class WangRegulatedSideRows(Stage(network_links)):
+    options = StageOptions(
+        name="wang_regulated_side_rows",
+        definition=Definition(
+            grain="one row per network link, naming the molecule it runs to",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        network_links.shape.left_key.append("::REGULATES::")
+        .append(network_links.shape.right_key)
+        .append("::")
+        .append(network_links.shape.sign),
+        meaning=Omitted,
+    )
+    symbol = computed_field(network_links.shape.right_key, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

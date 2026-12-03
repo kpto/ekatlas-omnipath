@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-151)
+HANDOFF STATE (after B-152)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,10 +41,10 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,750,637 nodes / 15,895,305 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (161), Derived relations (406), Bindings (166).
+CURRENT BUILD: 11,750,672 nodes / 15,958,242 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (163), Derived relations (411), Bindings (167).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
-  interactions symbol any relation 28,014/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
+  interactions symbol any relation 28,062/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
   enzsub accession pairs 13,034/21,119 (61.7%); accession triples 22,629/40,768 (55.5%);
   enzsub symbol pairs 16,944/21,104 (80.3%); symbol triples 32,754/40,746 (80.4%).
@@ -70,7 +70,17 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-151 (last turn): msigdb BioCarta + transcription-factor-target collections -> +2 relations, +1,128 sets.
+B-152 (last turn): wang, a curated human signalling network -> +2 relations, 62,937 REGULATES edges.
+- SEVENTH differential-moving source, a little: as-stated symbol numerator 28,014 -> 28,062 (+48). The
+  rounded reading stays 33.4%; expanded 70.7% (its export denominator is volatile).
+- ONE FILE, TWO TABLES: the node table's header is line 43, the link table's is line 6635. Read as two
+  assets over the same file: skip=42 + a declared `where` (function column non-empty) for nodes; skip=6634
+  for links. The link rows parse under the node header but the predicate drops them.
+- TRAP: the node header "Node Number in the  network" normalises to `node_number_in_the_network`, NOT
+  `node_number`; the reader exposed the source names and the fix was to declare the normalised name.
+- Ledger: proposal P-150, revision B-152, evaluation.
+
+B-151: msigdb BioCarta + transcription-factor-target collections -> +2 relations, +1,128 sets.
 - Two more symbol files from the SAME archive; MSIGDB totals 24,754 sets. Does NOT move the differential.
 - Remaining symbol files (each ~+1 by the same pattern): c2.all, c2.cgp, c2.cp.pid/wikipathways, c3.all/
   c3.mir.*, c4.all/c4.cgn/c4.cm, c5.all/c5.go, c6.all, c7.all/c7.vax, c8.all.
@@ -590,7 +600,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (161 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (163 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

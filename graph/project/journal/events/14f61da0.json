@@ -1,0 +1,19 @@
+{
+ "based_revision": "a7adc6e7",
+ "change": null,
+ "code": "P-150",
+ "created_time": "2026-12-03T08:18:41.119848Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "14f61da0",
+ "rationale": "A curated human signalling network ships as one file with two sections: a node table giving each molecule a number and a gene name, and a link table giving directed links as pairs of node numbers with a sign. The graph reads both sections, resolves each link's numbers against the node table and carries the links as the same directed-regulation layer it uses for its other regulation sources.",
+ "references": [],
+ "subject": "the wang source and the directed links it adds",
+ "title": "Read a curated human signalling network"
+}

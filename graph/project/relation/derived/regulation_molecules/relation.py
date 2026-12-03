@@ -36,6 +36,8 @@ from project.relation.derived.regulation_molecules._sides import (
     TransmirRegulatingSideRows,
     TrrustRegulatedSideRows,
     TrrustRegulatingSideRows,
+    WangRegulatedSideRows,
+    WangRegulatingSideRows,
 )
 
 
@@ -128,6 +130,18 @@ sides = (
         cast(
             RowSource[RegulatingSideRows],
             DorotheaGitRegulatedSideRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[RegulatingSideRows],
+            WangRegulatingSideRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[RegulatingSideRows],
+            WangRegulatedSideRows.row_source(),
         )
     )
 )
