@@ -1,0 +1,30 @@
+{
+ "code": "EV-146",
+ "created_time": "2026-12-03T09:20:18.267127Z",
+ "evaluated_revision": "7c834847",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "200ed106",
+ "references": [],
+ "result": {
+  "annotations": 467,
+  "breadth": "167 of 199 available sources",
+  "class_note": "the census ships no legend for its class code, so the code is carried as stated and not resolved onto a vocabulary",
+  "edges": 15963655,
+  "layer": "annotation about the gene, keyed by the gene symbol (HGNC) and carrying the class code the census states",
+  "nodes": 11752839,
+  "record_kinds": 7,
+  "source": "zhong2015, a curated census of cancer-associated molecules (467 human genes)",
+  "source_relations": 167,
+  "why_no_differential_move": "an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-156",
+ "title": "A census of cancer-associated molecules: 467 annotations"
+}

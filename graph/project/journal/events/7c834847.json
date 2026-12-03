@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "9ea14692"
+ ],
+ "code": "B-156",
+ "created_time": "2026-12-03T09:20:17.911223Z",
+ "description": {
+  "message": "Added the Zhong2015 asset (headered-text TSV), the zhong2015_rows source relation, the zhong2015_annotations derived relation (grouped by gene and class; the bare symbol is the key so a null row drops), the zhong2015_annotation and zhong2015_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 167 source relations, 423 derived relations, 173 bindings; ekatlas run 11,752,839 nodes / 15,963,655 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ZHONG2015 annotations +467. Differential unchanged (annotation, HGNC-keyed). TRAP: the header 'entrezID' normalises to 'entrezid' (no letter/digit boundary), so a declared field must use that exact name."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "7c834847",
+ "references": [],
+ "subject": "a census of cancer-associated molecules",
+ "title": "Added the Zhong2015 asset (headered-text TSV), the zhong2015_rows source relation, the zhong2015_annotations derived relation (grouped by gene and class; the bare symbol is the key so a null row drops), the zhong2015_annotation and zhong2015_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 167 source relations, 423 derived relations, 173 bindings; ekatlas run 11,752,839 nodes / 15,963,655 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ZHONG2015 annotations +467. Differential unchanged (annotation, HGNC-keyed). TRAP: the header 'entrezID' normalises to 'entrezid' (no letter/digit boundary), so a declared field must use that exact name."
+}

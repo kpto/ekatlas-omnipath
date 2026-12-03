@@ -29,6 +29,9 @@ from project.relation.derived.li2012_annotations.relation import Li2012Annotatio
 from project.relation.derived.gutmgene_annotations.relation import (
     GutmgeneAnnotations,
 )
+from project.relation.derived.zhong2015_annotations.relation import (
+    Zhong2015Annotations,
+)
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -48,6 +51,7 @@ driver_genes = IntogenGenes.row_source()
 adverse_drugs = AdrecsDrugAdr.row_source()
 predicted_sites = Li2012Annotations.row_source()
 microbe_effects = GutmgeneAnnotations.row_source()
+cancer_molecules = Zhong2015Annotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -678,3 +682,25 @@ class GutmgeneGeneRows(Stage(microbe_effects)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("ENTREZ"), meaning=Omitted)
+
+
+class Zhong2015GeneRows(Stage(cancer_molecules)):
+    options = StageOptions(
+        name="zhong2015_gene_rows",
+        definition=Definition(
+            grain="one row per classified gene and class, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        cancer_molecules.shape.symbol.append("::").append(
+            cancer_molecules.shape.cam_type
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(cancer_molecules.shape.symbol),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
