@@ -1,0 +1,32 @@
+{
+ "code": "EV-141",
+ "created_time": "2026-12-03T07:56:44.977201Z",
+ "evaluated_revision": "a7adc6e7",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "238e4316",
+ "references": [],
+ "result": {
+  "added_sets": 1128,
+  "breadth": "161 of 199 available sources",
+  "edges": 15895305,
+  "layer": "pathway membership, keyed set identifier (MSIGDB) with genes keyed by HGNC",
+  "nodes": 11750637,
+  "record_kinds": 7,
+  "source": "msigdb, two further symbol collections (BioCarta pathways and transcription-factor targets) from the same archive",
+  "source_relations": 161,
+  "totals": {
+   "pathways": 24754
+  },
+  "why_no_differential_move": "a participation edge runs HGNC to MSIGDB, two key systems"
+ },
+ "subject": "B-151",
+ "title": "Two more gene-set collections: 1,128 sets"
+}
