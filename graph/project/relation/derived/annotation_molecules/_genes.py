@@ -49,6 +49,9 @@ from project.relation.derived.lncdisease_annotations.relation import (
     LncdiseaseAnnotations,
 )
 from project.relation.derived.uniprot_annotations.relation import UniprotAnnotations
+from project.relation.derived.hormone2cell_annotations.relation import (
+    Hormone2cellAnnotations,
+)
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -76,6 +79,7 @@ ligand_targets = GuidetopharmaAnnotations.row_source()
 transcription_factors = LambertTfAnnotations.row_source()
 rna_associations = LncdiseaseAnnotations.row_source()
 enzyme_classes = UniprotAnnotations.row_source()
+endocrine_genes = Hormone2cellAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -884,3 +888,25 @@ class UniprotProteinRows(Stage(enzyme_classes)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class Hormone2cellGeneRows(Stage(endocrine_genes)):
+    options = StageOptions(
+        name="hormone2cell_gene_rows",
+        definition=Definition(
+            grain="one row per endocrine gene and category, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        endocrine_genes.shape.gene.append("::").append(
+            endocrine_genes.shape.category
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(endocrine_genes.shape.gene),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

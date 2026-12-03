@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "61f41fb1"
+ ],
+ "code": "B-174",
+ "created_time": "2026-12-03T14:19:52.462792Z",
+ "description": {
+  "message": "Added the Hormone2cell asset (xlsx, the endocrine-gene sheet, skip 2) and the hormone2cell_rows source relation, the hormone2cell_annotations derived relation (the symbol captured symbol-shaped), the hormone2cell_annotation and hormone2cell_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 190 source relations, 467 derived relations, 194 bindings; ekatlas run 14,506,803 nodes / 18,226,097 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HORMONE2CELL annotations +388. Differential unchanged. TRAP: the xlsx reader normalises a header plainly (status_in_h2c), while the framework boundary-normalises a declared field's attribute (status_in_h_2_c) - they disagree at a letter/digit boundary, so the field needs an explicit name=."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "daaacada",
+ "references": [],
+ "subject": "a hormone-to-cell atlas's endocrine genes",
+ "title": "Added the Hormone2cell asset (xlsx, the endocrine-gene sheet, skip 2) and the hormone2cell_rows source relation, the hormone2cell_annotations derived relation (the symbol captured symbol-shaped), the hormone2cell_annotation and hormone2cell_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 190 source relations, 467 derived relations, 194 bindings; ekatlas run 14,506,803 nodes / 18,226,097 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HORMONE2CELL annotations +388. Differential unchanged. TRAP: the xlsx reader normalises a header plainly (status_in_h2c), while the framework boundary-normalises a declared field's attribute (status_in_h_2_c) - they disagree at a letter/digit boundary, so the field needs an explicit name=."
+}
