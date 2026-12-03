@@ -1,0 +1,32 @@
+{
+ "code": "EV-147",
+ "created_time": "2026-12-03T09:35:14.171375Z",
+ "evaluated_revision": "e52f5f20",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "e74c08f7",
+ "references": [],
+ "result": {
+  "breadth": "168 of 199 available sources",
+  "complexes": 2440,
+  "edges": 15973222,
+  "identity_note": "the complex is keyed by its document name, which the resource gives the complex; the accession the document states is left, because it does not sit at a fixed position among the document cross-references",
+  "layer": "complex contains molecule, keyed COMPLEXPORTAL to UNIPROT; the same CONTAINS layer the other complex resource uses",
+  "memberships": 9567,
+  "nodes": 11755506,
+  "record_kinds": 7,
+  "source": "complex_portal, a curated complex resource shipped as one PSI-MI XML document per complex (2,440 human complexes)",
+  "source_relations": 168,
+  "unread": "the mouse and rat zips of the same resource are not yet read",
+  "why_no_differential_move": "a contains edge runs COMPLEXPORTAL to UNIPROT, two key systems"
+ },
+ "subject": "B-157",
+ "title": "A curated complex resource's human complexes: 2,440 complexes, 9,567 memberships"
+}

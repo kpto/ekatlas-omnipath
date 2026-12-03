@@ -20,6 +20,8 @@ from ekatlas import (
 from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.complex_molecules._sides import (
+    ComplexPortalMemberSideRows,
+    ComplexPortalSideRows,
     ComplexSideRows,
     MemberSideRows,
 )
@@ -34,6 +36,12 @@ class ComplexMoleculeKey(Shape):
 # of their rows is well formed; the cast states that shared read contract.
 sides = ComplexSideRows.row_source().union(
     cast(RowSource[ComplexSideRows], MemberSideRows.row_source())
+)
+sides = sides.union(
+    cast(RowSource[ComplexSideRows], ComplexPortalSideRows.row_source())
+)
+sides = sides.union(
+    cast(RowSource[ComplexSideRows], ComplexPortalMemberSideRows.row_source())
 )
 
 molecules = sides.group_by(

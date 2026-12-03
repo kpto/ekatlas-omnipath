@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "89fd6ced"
+ ],
+ "code": "B-157",
+ "created_time": "2026-12-03T09:35:13.816620Z",
+ "description": {
+  "message": "Added the ComplexPortal asset (xml_attributes over the human zip, a member glob over its per-complex documents, element interactor with the primary reference and organism), the complex_portal_interactor_rows source relation, the complex_portal_members derived relation, the complex_portal_contains binding and the two side stages in complex_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 168 source relations, 426 derived relations, 174 bindings; ekatlas run 11,755,506 nodes / 15,973,222 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; COMPLEXPORTAL nodes +2,440, CONTAINS edges +9,567. Differential unchanged (a contains edge runs COMPLEXPORTAL to UNIPROT, cross-namespace). The mouse and rat zips of the same resource remain unread."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "e52f5f20",
+ "references": [],
+ "subject": "a curated complex resource's human complexes",
+ "title": "Added the ComplexPortal asset (xml_attributes over the human zip, a member glob over its per-complex documents, element interactor with the primary reference and organism), the complex_portal_interactor_rows source relation, the complex_portal_members derived relation, the complex_portal_contains binding and the two side stages in complex_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 168 source relations, 426 derived relations, 174 bindings; ekatlas run 11,755,506 nodes / 15,973,222 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; COMPLEXPORTAL nodes +2,440, CONTAINS edges +9,567. Differential unchanged (a contains edge runs COMPLEXPORTAL to UNIPROT, cross-namespace). The mouse and rat zips of the same resource remain unread."
+}
