@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "ebeab1d9"
+ ],
+ "code": "B-194",
+ "created_time": "2026-12-03T23:57:24.766096Z",
+ "description": {
+  "message": "Added a new decoder, modules/archive_fields.py (reads one row per member file of a tar or zip with a declared suffix, taking the key from the file name and each declared field as the one capture group of its pattern), registered in manifest.py. Added the Hpmri asset (suffix .html, fields entrez/symbol/family by pattern) and the hpmri_receptors source relation, the hpmri_annotation and hpmri_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 210 source relations, 509 derived relations, 214 bindings; ekatlas run 31,216,643 nodes / 30,643,814 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HPMR annotations +901. Differential unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "02afa295",
+ "references": [],
+ "subject": "a receptome resource's receptor families",
+ "title": "Added a new decoder, modules/archive_fields.py (reads one row per member file of a tar or zip with a declared suffix, taking the key from the file name and each declared field as the one capture group of its pattern), registered in manifest.py. Added the Hpmri asset (suffix .html, fields entrez/symbol/family by pattern) and the hpmri_receptors source relation, the hpmri_annotation and hpmri_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 210 source relations, 509 derived relations, 214 bindings; ekatlas run 31,216,643 nodes / 30,643,814 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HPMR annotations +901. Differential unchanged."
+}

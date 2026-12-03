@@ -61,6 +61,7 @@ from project.relation.derived.kinclass_annotations.relation import (
 )
 from project.relation.source.compartments.human import CompartmentsHumanRows
 from project.relation.source.gpcrdb.receptors import GpcrdbReceptors
+from project.relation.source.hpmri.receptors import HpmriReceptors
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -94,6 +95,7 @@ locate_locations = LocateAnnotations.row_source()
 kinase_classes = KinclassAnnotations.row_source()
 localizations_integrated = CompartmentsHumanRows.row_source()
 receptors = GpcrdbReceptors.row_source()
+receptome = HpmriReceptors.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -1042,3 +1044,28 @@ class GpcrdbGeneRows(Stage(receptors)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class HpmriGeneRows(Stage(receptome)):
+    options = StageOptions(
+        name="hpmri_gene_rows",
+        definition=Definition(
+            grain="one row per receptor gene, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        receptome.shape.entrez.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(receptome.shape.family.default_to("")),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            receptome.shape.entrez.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("ENTREZ"), meaning=Omitted)

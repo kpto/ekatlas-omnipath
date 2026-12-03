@@ -72,6 +72,10 @@ from project.modules.uniprot_flatfile import (
     UniprotFlatFilePlanner,
 )
 from project.modules.rdf_members import RdfMembersExecutor, RdfMembersPlanner
+from project.modules.archive_fields import (
+    ArchiveFieldsExecutor,
+    ArchiveFieldsPlanner,
+)
 
 ROOT = Path(__file__).parent
 
@@ -108,6 +112,7 @@ toolchain = default_toolchain(
         QuotedRecordsPlanner(),
         UniprotFlatFilePlanner(),
         RdfMembersPlanner(),
+        ArchiveFieldsPlanner(),
         # A guard, not a stage: several source rows can produce one record key, so
         # every bound record component is reduced to its distinct rows.
         DeduplicationPlanner(),
@@ -130,6 +135,7 @@ toolchain = default_toolchain(
         QuotedRecordsExecutor(),
         UniprotFlatFileExecutor(),
         RdfMembersExecutor(),
+        ArchiveFieldsExecutor(),
     ),
     engine=engine,
 )

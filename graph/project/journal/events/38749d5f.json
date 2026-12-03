@@ -1,0 +1,30 @@
+{
+ "code": "EV-184",
+ "created_time": "2026-12-03T23:57:25.122123Z",
+ "evaluated_revision": "02afa295",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "38749d5f",
+ "references": [],
+ "result": {
+  "annotations": 901,
+  "breadth": "210 source relations; 24 directories still listed unread, of which 5 are byte-duplicates",
+  "edges": 30643814,
+  "layer": "annotation about the molecule, keyed by the gene-system identifier (ENTREZ) and the family, carrying the family name",
+  "new_decoder": "modules/archive_fields.py: one row per member file of a tar or zip, key and per-field pattern captures",
+  "nodes": 31216643,
+  "record_kinds": 7,
+  "source": "hpmri, a plasma-membrane receptome shipped as one HTML page per gene in a tar.gz (1,270 genes, 1,095 with a family, 901 distinct gene-family pairs)",
+  "source_relations": 210,
+  "why_no_differential_move": "an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-194",
+ "title": "A receptome resource's receptor families: 901 annotations"
+}

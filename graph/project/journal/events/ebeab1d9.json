@@ -1,0 +1,19 @@
+{
+ "based_revision": "4c6246c3",
+ "change": null,
+ "code": "P-192",
+ "created_time": "2026-12-03T23:57:24.408224Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "ebeab1d9",
+ "rationale": "A receptome resource ships one page per receptor gene inside an archive, each page naming the gene identifier, its symbol and the family it belongs to. The graph reads the gene identifier and the family and carries the family as an annotation on the gene.",
+ "references": [],
+ "subject": "the hpmri source, its new archive decoder and the annotations it adds",
+ "title": "Read a receptome resource's receptor families"
+}
