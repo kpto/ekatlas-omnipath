@@ -32,7 +32,10 @@ class Pfocr(Asset):
             locator=str(SOURCES),
             format="gmt",
             members={
-                "pfocr_gene_sets": "gmt__pfocr-20260701-gmt-Homo_sapiens.gmt"
+                "pfocr_gene_sets": "gmt__pfocr-20260701-gmt-Homo_sapiens.gmt",
+                "pfocr_chemical_sets": (
+                    "chemical_gmt__pfocr-20260701-chemical-gmt-Homo_sapiens.gmt"
+                ),
             },
         ),
         meaning=Meaning(

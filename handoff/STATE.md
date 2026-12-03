@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-128)
+HANDOFF STATE (after B-129)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,454,930 nodes / 10,717,140 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (129), Derived relations (341), Bindings (147).
+CURRENT BUILD: 10,478,831 nodes / 10,885,474 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (130), Derived relations (347), Bindings (148).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 27,763/83,952 (33.1%); consensus only 24.6%; symbol expanded 70.1%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -69,6 +69,19 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-129 (last turn): pfocr chemical gene-set file -> 168,334 chemical memberships; pathways now keyed from both files.
+- Added the chemical member to the Pfocr asset, pfocr_chemical_sets, pfocr_chemical_members (member case
+  normalised with the `upper` operation: `chebi:NNN` -> `CHEBI:NNN`), pfocr_chemical_molecules, the
+  pfocr_chemical_participates_in binding, and pfocr_pathways.
+- IMPORTANT TRAP: the framework dedups NODE records WITHIN a binding, NOT across two bindings. Emitting
+  the PFOCR pathway node from BOTH the gene and chemical bindings gave 22,204 DUPLICATE node keys. Fix:
+  key the pathway record from ONE relation (pfocr_pathways) = gene members UNION chemical-only members
+  (anti-join: chemical members LEFT JOIN distinct gene keys, keep the null-right rows). Do NOT bind the
+  same node key space from two bindings.
+- Sub-traps: a grouped shape's keys are under `.by` (flat access fails); a join result is a
+  LeftJoinedShape, so project it to the union shape with a Stage before unioning.
+- Ledger: proposal P-127, revision B-129, evaluation.
 
 B-128 (last turn): pfocr, a pathway-figure gene-set resource -> 62,066 pathways, 530,824 PARTICIPATES_IN edges.
 - Read the gene GMT through the existing GMT decoder (mirrors kegg_pws: asset + source relation + members
@@ -396,7 +409,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (129 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (130 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

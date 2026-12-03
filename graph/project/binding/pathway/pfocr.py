@@ -11,10 +11,10 @@ from ekatlas import (
 )
 
 from project.graph.pathway.node import PathwayNode
-from project.relation.derived.pfocr_members.relation import PfocrMembers
+from project.relation.derived.pfocr_pathways.relation import PfocrPathways
 
 
-members = PfocrMembers.row_source()
+members = PfocrPathways.row_source()
 
 
 pfocr_pathway_binding = node_binding(
@@ -28,15 +28,14 @@ pfocr_pathway_binding = node_binding(
     options=BindingOptions(
         meaning=Meaning(
             purpose=Purpose(
-                "The pfocr_members relation fulfils the pathway use as one figure the "
-                "file lists: each member row supplies the figure it belongs to, keyed "
-                "by the figure's own identifier, covering every figure the file lists, "
-                "once each.",
+                "The pfocr_pathways relation fulfils the pathway use as one figure "
+                "either file lists: each member row supplies the figure it belongs to, "
+                "keyed by the figure's own identifier, covering every figure that lists "
+                "a gene or a chemical, once each.",
                 limitations=(
                     Limitation(
-                        "The key is the figure identifier the file writes, and the name "
-                        "is the description the file states; the name is the pathway "
-                        "the figure depicts, not the figure's own title."
+                        "A figure the two files name differently is one record; the "
+                        "graph keeps one of the names."
                     ),
                 ),
             ),

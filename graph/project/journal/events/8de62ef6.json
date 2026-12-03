@@ -1,0 +1,19 @@
+{
+ "based_revision": "a466ba75",
+ "change": null,
+ "code": "P-127",
+ "created_time": "2026-12-03T02:00:22.467191Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "8de62ef6",
+ "rationale": "The pathway-figure resource also exports, per figure, the chemicals it depicts, as a second gene-set file keyed by a chemical vocabulary. The graph reads it as the same pathway layer, with chemicals keyed by their system, so a consumer can follow a chemical to the figures that place it. The two files name many of the same figures, so the pathway record is now keyed from the two memberships together rather than from either alone: a figure both files name is one pathway with one name.",
+ "references": [],
+ "subject": "the pfocr chemical gene-set file and the chemical memberships it adds",
+ "title": "Read the pathway-figure chemicals"
+}
