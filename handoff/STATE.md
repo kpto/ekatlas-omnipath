@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-172)
+HANDOFF STATE (after B-173)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 12,565,556 nodes / 17,049,938 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (188), Derived relations (464), Bindings (192).
+CURRENT BUILD: 14,506,415 nodes / 18,225,709 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (189), Derived relations (465), Bindings (192).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -70,7 +70,15 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-172 (last turn): uniprot (the entry table) -> +1 relation, 11,508 enzyme-class annotations.
+B-173 (last turn): uniprot_sec -> identity lane, +1 relation, ~1.18M identity links.
+- The knowledgebase's secondary-accession index (fixed-width, no tab; read as one column with skip=31 and a
+  regexp predicate) feeds the IDENTITY lane: a stage SecondaryAccessionToPrimaryRows emits source_symbol
+  UNIPROT:secondary -> canonical_symbol UNIPROT:primary, unioned into molecule_identity.
+- BIGGEST node jump so far: nodes 12.57M -> 14.51M (+1.94M, one molecule key per secondary accession);
+  identified_as edges 3,058,064. Does NOT move the differential (identity links are not counted).
+- Ledger: proposal P-171, revision B-173, evaluation.
+
+B-172: uniprot (the entry table) -> +1 relation, 11,508 enzyme-class annotations.
 - The `uniprot` dir ships uniprotkb_stream (a gzipped TSV, 45,961 entries, name does NOT state gzip). Read the
   entry's EC number as an ANNOTATION (label enzyme class) on the protein (UNIPROT). Does NOT move the diff.
 - TRAP (1 build cycle): a file whose NAME does not state its compression needs `compression=gzip` in the
@@ -792,7 +800,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (188 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (189 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

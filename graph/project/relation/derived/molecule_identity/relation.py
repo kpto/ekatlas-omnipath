@@ -82,6 +82,7 @@ from project.relation.derived.molecule_identity._links import (
     SpikeAccessionToIdentifierRows,
     SpikeIdentifierToSymbolRows,
     SymbolToAccessionRows,
+    SecondaryAccessionToPrimaryRows,
 )
 
 
@@ -245,6 +246,12 @@ links = (
         cast(
             RowSource[EntrezToSymbolRows],
             VesiclepediaGeneToSymbolRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[EntrezToSymbolRows],
+            SecondaryAccessionToPrimaryRows.row_source(),
         )
     )
 

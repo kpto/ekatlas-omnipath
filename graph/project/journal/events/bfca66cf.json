@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "537a319f"
+ ],
+ "code": "B-173",
+ "created_time": "2026-12-03T13:59:53.115628Z",
+ "description": {
+  "message": "Added the UniprotSec asset (headered-text, one column, skip the preamble, a regexp predicate keeping data lines) and the uniprot_secondary_rows source relation; added the SecondaryAccessionToPrimaryRows stage to the molecule_identity lane (source_symbol UNIPROT:secondary, canonical_symbol UNIPROT:primary) and unioned it into the molecule_identity relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 189 source relations, 465 derived relations, 192 bindings; ekatlas run 14,506,415 nodes / 18,225,709 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identified_as edges 3,058,064 (a large addition: every secondary accession becomes a molecule key that resolves onto its primary). Differential unchanged (identity links are not counted in the interaction readings)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "bfca66cf",
+ "references": [],
+ "subject": "a protein knowledgebase's secondary-accession index",
+ "title": "Added the UniprotSec asset (headered-text, one column, skip the preamble, a regexp predicate keeping data lines) and the uniprot_secondary_rows source relation; added the SecondaryAccessionToPrimaryRows stage to the molecule_identity lane (source_symbol UNIPROT:secondary, canonical_symbol UNIPROT:primary) and unioned it into the molecule_identity relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 189 source relations, 465 derived relations, 192 bindings; ekatlas run 14,506,415 nodes / 18,225,709 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identified_as edges 3,058,064 (a large addition: every secondary accession becomes a molecule key that resolves onto its primary). Differential unchanged (identity links are not counted in the interaction readings)."
+}
