@@ -21,6 +21,8 @@ from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.regulation_molecules._sides import (
     AdhesomeRegulatedSideRows,
+    CollecTri2RegulatedSideRows,
+    CollecTri2RegulatingSideRows,
     DorotheaRegulatedSideRows,
     DorotheaRegulatingSideRows,
     PazarFactorSideRows,
@@ -100,6 +102,18 @@ sides = (
         cast(
             RowSource[RegulatingSideRows],
             DorotheaRegulatedSideRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[RegulatingSideRows],
+            CollecTri2RegulatingSideRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[RegulatingSideRows],
+            CollecTri2RegulatedSideRows.row_source(),
         )
     )
 )

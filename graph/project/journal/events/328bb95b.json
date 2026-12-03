@@ -1,0 +1,19 @@
+{
+ "based_revision": "44fc5350",
+ "change": null,
+ "code": "P-120",
+ "created_time": "2026-12-03T00:32:16.071174Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "328bb95b",
+ "rationale": "A combined resource merges several curated and predicted transcription-factor target sets into one regulome: one row per factor and target, with the sign of regulation and the factor's category. The graph reads it as the same directed-regulation layer it already uses for other regulation sources, so a consumer can follow what a factor regulates and which way. The sign is stated as a signed number the graph reads as the word it denotes.",
+ "references": [],
+ "subject": "the collectri2 source and the regulation edges it adds",
+ "title": "Read the merged transcription-factor regulome"
+}

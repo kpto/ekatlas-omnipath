@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-121)
+HANDOFF STATE (after B-122)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,10 +41,10 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,370,825 nodes / 9,937,449 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (121), Derived relations (323), Bindings (134).
+CURRENT BUILD: 10,370,845 nodes / 10,167,857 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (122), Derived relations (326), Bindings (135).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
-  interactions symbol any relation 27,303/83,952 (32.5%); consensus only 24.6%; symbol expanded 69.2%;
+  interactions symbol any relation 27,763/83,952 (33.1%); consensus only 24.6%; symbol expanded 70.1%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
   enzsub accession pairs 13,034/21,119 (61.7%); accession triples 22,629/40,768 (55.5%);
   enzsub symbol pairs 16,944/21,104 (80.3%); symbol triples 32,754/40,746 (80.4%).
@@ -68,6 +68,13 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-122 (last turn): collectri2, a combined transcription-factor regulome -> 230,408 REGULATES edges.
+- THIRD consecutive differential-moving source: symbol pairs any relation 32.5% -> 33.1%, complexes-expanded
+  69.2% -> 70.1%. Headered-text with ONE leading provenance line (skip=1) then the `#ID` header (normalises
+  to `id`); `all_varchar` reads the sign column as text. sign: weight 1/-1 -> activation/repression.
+- distinct from the already-read `collectri` v1 (43,536 rows); this is the v2 regulome (230,408 pairs).
+- Ledger: proposal P-120, revision B-122, evaluation.
 
 B-121 (last turn): dorothea, a transcription-factor regulon resource -> 454,504 REGULATES edges.
 - SECOND consecutive differential-moving source: symbol pairs any relation 32.4% -> 32.5%,
@@ -322,7 +329,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (121 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (122 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
