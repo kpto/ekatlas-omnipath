@@ -335,6 +335,7 @@ class RdataPlanner:
                         "object": _property(table, "object"),
                         "position": _property(table, "position"),
                         "where": _property(table, "where"),
+                        "all_varchar": _property(table, "all_varchar"),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -396,7 +397,8 @@ class RdataExecutor:
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")
-        scan = f"read_csv('{escaped}', delim='\\t', header = true)"
+        option = ", all_varchar = true" if str(payload.get("all_varchar") or "").strip().lower() in ("1", "true", "yes") else ""
+        scan = f"read_csv('{escaped}', delim='\\t', header = true{option})"
         select = ", ".join(f'"{column}"' for column in columns)
         query = f"SELECT {select} FROM {scan}"
         # A declared row predicate restricts the rows the asset reads, the same

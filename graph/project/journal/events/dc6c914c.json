@@ -1,0 +1,19 @@
+{
+ "based_revision": "2668c114",
+ "change": null,
+ "code": "P-119",
+ "created_time": "2026-12-03T00:21:08.085234Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "dc6c914c",
+ "rationale": "A regulon resource ships as a serialised R object: one row per transcription factor and target gene, with a signed mode of regulation and a confidence letter. The graph reads it as the same directed-regulation layer it already uses for other regulation sources, so a consumer can follow what a factor regulates and which way. The mode is stated as a signed number the graph reads as the word it denotes; the reader gained an option to keep a column as text, so a numeric column can be carried as the resource wrote it.",
+ "references": [],
+ "subject": "the dorothea source and the decoder option it needed",
+ "title": "Read the transcription-factor regulons, and let the R-data reader keep columns as text"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "dc6c914c"
+ ],
+ "code": "B-121",
+ "created_time": "2026-12-03T00:21:08.437481Z",
+ "description": {
+  "message": "Added an all_varchar option to modules/rdata.py (a declared column may be kept as text instead of inferred numeric, the same option the delimited reader has); added the Dorothea asset (rdata, all_varchar), the dorothea_rows source relation, the dorothea_regulations derived relation, the two side stages in regulation_molecules, and the dorothea_regulates binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 121 source relations, 323 derived relations, 134 bindings; ekatlas run 10,370,825 nodes / 9,937,449 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; DoRothEA regulates edges +454,504. Differential MOVED: symbol pairs any relation 32.4% -> 32.5%; complexes-expanded 69.0% -> 69.2% (consensus, accession unchanged)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "44fc5350",
+ "references": [],
+ "subject": "the transcription-factor regulons",
+ "title": "Added an all_varchar option to modules/rdata.py (a declared column may be kept as text instead of inferred numeric, the same option the delimited reader has); added the Dorothea asset (rdata, all_varchar), the dorothea_rows source relation, the dorothea_regulations derived relation, the two side stages in regulation_molecules, and the dorothea_regulates binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 121 source relations, 323 derived relations, 134 bindings; ekatlas run 10,370,825 nodes / 9,937,449 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; DoRothEA regulates edges +454,504. Differential MOVED: symbol pairs any relation 32.4% -> 32.5%; complexes-expanded 69.0% -> 69.2% (consensus, accession unchanged)."
+}

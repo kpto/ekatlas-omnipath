@@ -1,0 +1,33 @@
+{
+ "code": "EV-111",
+ "created_time": "2026-12-03T00:21:08.789709Z",
+ "evaluated_revision": "44fc5350",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "0b90f5e4",
+ "references": [],
+ "result": {
+  "breadth": "121 of 199 available sources",
+  "confidence": "A-E letters carried on the relation",
+  "decoder_added": "modules/rdata.py gained an all_varchar option so a numeric column (mor) can be carried as the resource wrote it, the same option the delimited reader has",
+  "differential_move": "symbol pairs any relation 32.4% -> 32.5%; complexes-expanded 69.0% -> 69.2%",
+  "edges": 9937449,
+  "layer": "directed regulation, keyed by the two gene symbols (HGNC); the same REGULATES layer the other regulation sources use",
+  "mode_of_regulation": "mor 1.0 -> activation (410,583), -1.0 -> repression (43,921)",
+  "nodes": 10370825,
+  "note": "the second consecutive source whose addition moved the resource-level differential",
+  "record_kinds": 7,
+  "regulations": 454504,
+  "source": "dorothea, a transcription-factor regulon resource shipped as a serialised R object",
+  "source_relations": 121
+ },
+ "subject": "B-121",
+ "title": "The transcription-factor regulons: 454,504 regulations, and a second differential move"
+}

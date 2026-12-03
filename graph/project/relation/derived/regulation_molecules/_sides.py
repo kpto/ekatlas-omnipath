@@ -12,6 +12,9 @@ from ekatlas import (
 from project.relation.derived.adhesome_regulations.relation import (
     AdhesomeRegulations,
 )
+from project.relation.derived.dorothea_regulations.relation import (
+    DorotheaRegulations,
+)
 from project.relation.derived.pazar_regulations.relation import (
     PazarRegulations,
 )
@@ -27,6 +30,7 @@ directed = TrrustTargets.row_source()
 micro_rna = TransmirRegulations.row_source()
 adhesion = AdhesomeRegulations.row_source()
 sites = PazarRegulations.row_source()
+regulons = DorotheaRegulations.row_source()
 
 
 class RegulatingSideRows(Stage(regulations)):
@@ -241,3 +245,41 @@ class PazarTargetSideRows(Stage(sites)):
     )
     symbol = computed_field(sites.shape.right_key, meaning=Omitted)
     namespace = computed_field(value_expression("ENSEMBL"), meaning=Omitted)
+
+
+class DorotheaRegulatingSideRows(Stage(regulons)):
+    options = StageOptions(
+        name="dorothea_regulating_side_rows",
+        definition=Definition(
+            grain="one row per regulon, naming the factor that regulates",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        regulons.shape.left_key.append("::REGULATES::").append(
+            regulons.shape.right_key
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(regulons.shape.left_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class DorotheaRegulatedSideRows(Stage(regulons)):
+    options = StageOptions(
+        name="dorothea_regulated_side_rows",
+        definition=Definition(
+            grain="one row per regulon, naming the target that is regulated",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        regulons.shape.left_key.append("::REGULATES::").append(
+            regulons.shape.right_key
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(regulons.shape.right_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

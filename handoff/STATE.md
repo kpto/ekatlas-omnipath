@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-120)
+HANDOFF STATE (after B-121)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,10 +41,10 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,370,405 nodes / 9,482,945 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (120), Derived relations (320), Bindings (133).
+CURRENT BUILD: 10,370,825 nodes / 9,937,449 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (121), Derived relations (323), Bindings (134).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
-  interactions symbol any relation 27,228/83,952 (32.4%); consensus only 24.6%; symbol expanded 69.0%;
+  interactions symbol any relation 27,303/83,952 (32.5%); consensus only 24.6%; symbol expanded 69.2%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
   enzsub accession pairs 13,034/21,119 (61.7%); accession triples 22,629/40,768 (55.5%);
   enzsub symbol pairs 16,944/21,104 (80.3%); symbol triples 32,754/40,746 (80.4%).
@@ -56,7 +56,8 @@ so a new source contributes to "any relation" and not to "consensus" until it is
 accession-keyed edges move the accession reading; a symbol-keyed source moves only the symbol reading.
 
 DECODER INVENTORY (modules/): headered-text (glob/zip/tar members, positional, scan options, where,
-qualify, auto_detect), mitab, xlsx, obo (gz/bz2/xz AND a named ZIP MEMBER), rdata, xml_attributes,
+qualify, auto_detect), mitab, xlsx, obo (gz/bz2/xz AND a named ZIP MEMBER), rdata (an object by name or
+position, a `where`, and NOW an `all_varchar` to keep a column as text), xml_attributes,
 sqlite_query, gmt, fasta, fasta_records (a header line followed by delimited body rows, the header
 emitted as a first column; gz/bz2/xz/plain), line_code (one row per code-labelled block separated by a
 terminator; a column takes the lines whose code names it, repeats joined; gz/bz2/xz/plain and a zip
@@ -67,6 +68,16 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-121 (last turn): dorothea, a transcription-factor regulon resource -> 454,504 REGULATES edges.
+- SECOND consecutive differential-moving source: symbol pairs any relation 32.4% -> 32.5%,
+  complexes-expanded 69.0% -> 69.2%. Read via the RDATA decoder (columns tf, target, mor, confidence).
+- DECODER ADDED: modules/rdata.py gained an `all_varchar` option so a numeric column (mor, 1.0/-1.0) can
+  be carried as the resource wrote it; the derived relation maps it to activation/repression words.
+- DUPLICATE NOTE: sources/dorothea_git ships the SAME dorothea_hs.rda (identical size) plus an
+  entire_database.rda and a mouse file; reading `dorothea` covers the shared object. dorothea_git is a
+  later candidate (its entire_database adds the full confidence range and mouse).
+- Ledger: proposal P-119, revision B-121, evaluation.
 
 B-120 (last turn): inweb, an integrated human interactome -> 883,356 INTERACTS_WITH edges. THE FIRST
 SOURCE THIS SESSION (beyond the earlier differential-moving batch) WHOSE ADDITION MOVED THE DIFFERENTIAL:
@@ -311,7 +322,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (120 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (121 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
