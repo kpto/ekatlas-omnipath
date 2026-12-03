@@ -1,0 +1,19 @@
+{
+ "based_revision": "0b5c8e2d",
+ "change": null,
+ "code": "P-190",
+ "created_time": "2026-12-03T22:21:35.221950Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "8bcd63d0",
+ "rationale": "A protein knowledgebase ships one flat file of entries, each block stating the entry's accession and its cross-references to other systems. The graph reads the gene and reference-sequence cross-references and emits each as an identity link across every organism the file states.",
+ "references": [],
+ "subject": "the swissprot_full source, its new flat-file decoder and the identity links it adds",
+ "title": "Read a protein knowledgebase's entry cross-references"
+}

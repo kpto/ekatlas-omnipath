@@ -67,6 +67,10 @@ from project.modules.quoted_records import (
     QuotedRecordsExecutor,
     QuotedRecordsPlanner,
 )
+from project.modules.uniprot_flatfile import (
+    UniprotFlatFileExecutor,
+    UniprotFlatFilePlanner,
+)
 
 ROOT = Path(__file__).parent
 
@@ -101,6 +105,7 @@ toolchain = default_toolchain(
         XmlAttributesPlanner(),
         SqliteQueryPlanner(),
         QuotedRecordsPlanner(),
+        UniprotFlatFilePlanner(),
         # A guard, not a stage: several source rows can produce one record key, so
         # every bound record component is reduced to its distinct rows.
         DeduplicationPlanner(),
@@ -121,6 +126,7 @@ toolchain = default_toolchain(
         XmlAttributesExecutor(),
         SqliteQueryExecutor(),
         QuotedRecordsExecutor(),
+        UniprotFlatFileExecutor(),
     ),
     engine=engine,
 )

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "8bcd63d0"
+ ],
+ "code": "B-192",
+ "created_time": "2026-12-03T22:21:35.581624Z",
+ "description": {
+  "message": "Added a new decoder, modules/uniprot_flatfile.py (reads the entry blocks a flat file separates with //; each entry's primary accession from its AC line and each declared cross-reference from its DR lines, one row per accession and reference; a declared systems property restricts which DR systems are read), registered in manifest.py. Added the SwissprotFull asset (systems GeneID,RefSeq) and the swissprot_cross_references source relation, and two identity stages in molecule_identity (UNIPROT accession to ENTREZ and to REFSEQ) with their unions. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 208 source relations, 506 derived relations, 210 bindings; ekatlas run 31,202,263 nodes / 30,560,851 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links +889,231; REFSEQ nodes 498,484 (a new identifier system). Differential unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3ee869f5",
+ "references": [],
+ "subject": "a protein knowledgebase's entry cross-references",
+ "title": "Added a new decoder, modules/uniprot_flatfile.py (reads the entry blocks a flat file separates with //; each entry's primary accession from its AC line and each declared cross-reference from its DR lines, one row per accession and reference; a declared systems property restricts which DR systems are read), registered in manifest.py. Added the SwissprotFull asset (systems GeneID,RefSeq) and the swissprot_cross_references source relation, and two identity stages in molecule_identity (UNIPROT accession to ENTREZ and to REFSEQ) with their unions. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 208 source relations, 506 derived relations, 210 bindings; ekatlas run 31,202,263 nodes / 30,560,851 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links +889,231; REFSEQ nodes 498,484 (a new identifier system). Differential unchanged."
+}

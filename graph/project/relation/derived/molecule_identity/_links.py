@@ -55,6 +55,9 @@ from project.relation.source.pubchem.preferred import PubchemPreferredRows
 from project.relation.source.unichem.cross_references import UnichemCrossReferences
 from project.relation.source.hsm.metabolites import HsmMetabolites
 from project.relation.source.hmdb.metabolites import HmdbMetabolites
+from project.relation.source.swissprot_full.cross_references import (
+    SwissprotCrossReferences,
+)
 
 
 diseases = DisgenetAssociations.row_source()
@@ -128,6 +131,13 @@ hmdb_inchikey = hmdb_metabolites.where(
 )
 hmdb_drugbank = hmdb_metabolites.where(
     lambda row: row.drugbank.default_to("").equals("").not_()
+)
+swissprot_rows = SwissprotCrossReferences.row_source()
+swissprot_entrez = swissprot_rows.where(
+    lambda row: row.system.default_to("").equals("GeneID")
+)
+swissprot_refseq = swissprot_rows.where(
+    lambda row: row.system.default_to("").equals("RefSeq")
 )
 
 
@@ -1846,6 +1856,66 @@ class HmdbArchiveToDrugbankRows(Stage(hmdb_drugbank)):
     canonical_symbol = computed_field(
         value_expression("DRUGBANK:").append(
             hmdb_drugbank.shape.drugbank.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class SwissprotToEntrezRows(Stage(swissprot_entrez)):
+    options = StageOptions(
+        name="swissprot_to_entrez_rows",
+        definition=Definition(
+            grain="one row per entry and the gene identifier it states",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        swissprot_entrez.shape.accession.alter_rows()
+        .drop_null()
+        .append("::entrez::")
+        .append(swissprot_entrez.shape.value.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            swissprot_entrez.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            swissprot_entrez.shape.value.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class SwissprotToRefseqRows(Stage(swissprot_refseq)):
+    options = StageOptions(
+        name="swissprot_to_refseq_rows",
+        definition=Definition(
+            grain="one row per entry and the reference-sequence identifier it states",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        swissprot_refseq.shape.accession.alter_rows()
+        .drop_null()
+        .append("::refseq::")
+        .append(swissprot_refseq.shape.value.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            swissprot_refseq.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("REFSEQ:").append(
+            swissprot_refseq.shape.value.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

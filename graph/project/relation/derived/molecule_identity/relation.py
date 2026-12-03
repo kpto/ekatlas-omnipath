@@ -99,6 +99,8 @@ from project.relation.derived.molecule_identity._links import (
     HmdbArchiveToPubchemRows,
     HmdbArchiveToInchiKeyRows,
     HmdbArchiveToDrugbankRows,
+    SwissprotToEntrezRows,
+    SwissprotToRefseqRows,
 )
 
 
@@ -316,6 +318,8 @@ links = (
     .union(cast(RowSource[EntrezToSymbolRows], HmdbArchiveToPubchemRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], HmdbArchiveToInchiKeyRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], HmdbArchiveToDrugbankRows.row_source()))
+    .union(cast(RowSource[EntrezToSymbolRows], SwissprotToEntrezRows.row_source()))
+    .union(cast(RowSource[EntrezToSymbolRows], SwissprotToRefseqRows.row_source()))
 
     .union(
         cast(RowSource[EntrezToSymbolRows], IdmapSymbolToAccessionRows.row_source())

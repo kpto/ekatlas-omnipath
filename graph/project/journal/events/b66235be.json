@@ -1,0 +1,31 @@
+{
+ "code": "EV-182",
+ "created_time": "2026-12-03T22:21:35.940123Z",
+ "evaluated_revision": "3ee869f5",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "b66235be",
+ "references": [],
+ "result": {
+  "breadth": "208 source relations; 26 directories still listed unread, of which 4 are byte-duplicates",
+  "edges": 30560851,
+  "identity_links": 889231,
+  "layer": "molecule identity, keyed UNIPROT accession to ENTREZ and to REFSEQ, read into the identity lane",
+  "new_decoder": "modules/uniprot_flatfile.py: reads the // blocks, the AC accession and the declared DR systems",
+  "new_system": "REFSEQ (498,484 nodes)",
+  "nodes": 31202263,
+  "record_kinds": 7,
+  "source": "swissprot_full, a curated protein knowledgebase flat file (575,503 entries, every organism)",
+  "source_relations": 208,
+  "why_no_differential_move": "identity links are their own edge kind"
+ },
+ "subject": "B-192",
+ "title": "A protein knowledgebase's entry cross-references: 889,231 identity links"
+}
