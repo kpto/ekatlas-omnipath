@@ -32,6 +32,9 @@ from project.relation.derived.gutmgene_annotations.relation import (
 from project.relation.derived.zhong2015_annotations.relation import (
     Zhong2015Annotations,
 )
+from project.relation.derived.alliance_ortholog_annotations.relation import (
+    AllianceOrthologAnnotations,
+)
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -52,6 +55,7 @@ adverse_drugs = AdrecsDrugAdr.row_source()
 predicted_sites = Li2012Annotations.row_source()
 microbe_effects = GutmgeneAnnotations.row_source()
 cancer_molecules = Zhong2015Annotations.row_source()
+orthologs = AllianceOrthologAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -701,6 +705,29 @@ class Zhong2015GeneRows(Stage(cancer_molecules)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(cancer_molecules.shape.symbol),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class AllianceGeneRows(Stage(orthologs)):
+    options = StageOptions(
+        name="alliance_gene_rows",
+        definition=Definition(
+            grain="one row per ortholog pair, naming the human gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        orthologs.shape.symbol.append("::")
+        .append(orthologs.shape.ortholog)
+        .append("::")
+        .append(orthologs.shape.ortholog_species),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(orthologs.shape.symbol),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

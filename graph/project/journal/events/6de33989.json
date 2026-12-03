@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "17baca91"
+ ],
+ "code": "B-161",
+ "created_time": "2026-12-03T10:50:21.828248Z",
+ "description": {
+  "message": "Added the Alliance asset (headered-text gz TSV, skip the commented block, all_varchar because a boolean-like column holds a third value), the alliance_ortholog_rows source relation, the alliance_ortholog_annotations derived relation (a private stage per species order, unioned; keyed by the human gene, the ortholog and its species), the alliance_annotation and alliance_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 175 source relations, 438 derived relations, 177 bindings; ekatlas run 11,913,902 nodes / 16,561,376 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ALLIANCE annotations +153,492. Differential unchanged (annotations). TRAPS: the reader normalises camelCase headers with NO separator (Gene1SpeciesName -> gene_1_speciesname, not gene_1_species_name); and a column with a value beyond the sniffer's sample ('Yes_Adjusted' in a boolean column) needs all_varchar=true."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "6de33989",
+ "references": [],
+ "subject": "an alliance's gene ortholog pairs",
+ "title": "Added the Alliance asset (headered-text gz TSV, skip the commented block, all_varchar because a boolean-like column holds a third value), the alliance_ortholog_rows source relation, the alliance_ortholog_annotations derived relation (a private stage per species order, unioned; keyed by the human gene, the ortholog and its species), the alliance_annotation and alliance_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 175 source relations, 438 derived relations, 177 bindings; ekatlas run 11,913,902 nodes / 16,561,376 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ALLIANCE annotations +153,492. Differential unchanged (annotations). TRAPS: the reader normalises camelCase headers with NO separator (Gene1SpeciesName -> gene_1_speciesname, not gene_1_species_name); and a column with a value beyond the sniffer's sample ('Yes_Adjusted' in a boolean column) needs all_varchar=true."
+}
