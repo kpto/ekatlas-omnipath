@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "86a5e97b"
+ ],
+ "code": "B-167",
+ "created_time": "2026-12-03T12:18:02.303731Z",
+ "description": {
+  "message": "Extended modules/xlsx.py to extract a workbook held inside a zip (a  property, mirroring headered_text's _extracted). Added the Phosphatome asset (xlsx inside the archive, the substrate sheet), the phosphatome_substrate_rows source relation, the phosphatome_modifications derived relation (both partners captured symbol-shaped), the phosphatome_modifies binding and the two sides in modified_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 183 source relations, 453 derived relations, 183 bindings; ekatlas run 12,529,506 nodes / 17,013,210 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; phosphatome MODIFIES edges +8,990. Differential MOVED on two axes: interactions symbol any relation 28,062 -> 28,124 (33.5%), expanded 42,419 -> 42,481 (70.8%); enzyme-substrate symbol pairs 16,944 -> 17,010 (80.6%), triples 32,754 -> 32,861 (80.6%)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "a0df849a",
+ "references": [],
+ "subject": "a phosphatome resource's enzyme-substrate relations",
+ "title": "Extended modules/xlsx.py to extract a workbook held inside a zip (a  property, mirroring headered_text's _extracted). Added the Phosphatome asset (xlsx inside the archive, the substrate sheet), the phosphatome_substrate_rows source relation, the phosphatome_modifications derived relation (both partners captured symbol-shaped), the phosphatome_modifies binding and the two sides in modified_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 183 source relations, 453 derived relations, 183 bindings; ekatlas run 12,529,506 nodes / 17,013,210 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; phosphatome MODIFIES edges +8,990. Differential MOVED on two axes: interactions symbol any relation 28,062 -> 28,124 (33.5%), expanded 42,419 -> 42,481 (70.8%); enzyme-substrate symbol pairs 16,944 -> 17,010 (80.6%), triples 32,754 -> 32,861 (80.6%)."
+}

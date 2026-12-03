@@ -1,0 +1,19 @@
+{
+ "based_revision": "7ef1394a",
+ "change": null,
+ "code": "P-165",
+ "created_time": "2026-12-03T12:18:01.944802Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "86a5e97b",
+ "rationale": "A curated phosphatome resource ships its substrate table inside a workbook inside an archive, one row per enzyme and substrate with the enzyme's type, the substrate's accession and residue and the evidence. The graph reads the enzyme's and substrate's symbols and the residue and carries the pairs as the same enzyme-substrate layer it already uses; the workbook needs an inner-member extraction the xlsx decoder did not have.",
+ "references": [],
+ "subject": "the phosphatome source and the modifications it adds",
+ "title": "Read a phosphatome resource's enzyme-substrate relations"
+}

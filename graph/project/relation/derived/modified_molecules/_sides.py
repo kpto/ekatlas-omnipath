@@ -17,6 +17,9 @@ from project.relation.derived.phosphopoint_modifications.relation import (
 from project.relation.derived.phosphosite_modifications.relation import (
     PhosphositeModifications,
 )
+from project.relation.derived.phosphatome_modifications.relation import (
+    PhosphatomeModifications,
+)
 from project.relation.derived.phosnw_modifications.relation import (
     PhosnwModifications,
 )
@@ -38,6 +41,7 @@ normalised = ProtmapperModifications.row_source()
 named = ProtmapperSymbolModifications.row_source()
 point = PhosphoPointModifications.row_source()
 phosphosite = PhosphositeModifications.row_source()
+phosphatome = PhosphatomeModifications.row_source()
 network = PhosnwModifications.row_source()
 
 
@@ -365,3 +369,43 @@ class PhosphositeSubstrateSideRows(Stage(phosphosite)):
     )
     symbol = computed_field(phosphosite.shape.substrate_key, meaning=Omitted)
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class PhosphatomeEnzymeSideRows(Stage(phosphatome)):
+    options = StageOptions(
+        name="phosphatome_enzyme_side_rows",
+        definition=Definition(
+            grain="one row per relation, naming the enzyme",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        phosphatome.shape.enzyme_key.append("::")
+        .append(phosphatome.shape.substrate_key)
+        .append("::")
+        .append(phosphatome.shape.residue),
+        meaning=Omitted,
+    )
+    symbol = computed_field(phosphatome.shape.enzyme_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class PhosphatomeSubstrateSideRows(Stage(phosphatome)):
+    options = StageOptions(
+        name="phosphatome_substrate_side_rows",
+        definition=Definition(
+            grain="one row per relation, naming the substrate",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        phosphatome.shape.enzyme_key.append("::")
+        .append(phosphatome.shape.substrate_key)
+        .append("::")
+        .append(phosphatome.shape.residue),
+        meaning=Omitted,
+    )
+    symbol = computed_field(phosphatome.shape.substrate_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

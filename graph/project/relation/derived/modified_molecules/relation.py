@@ -31,6 +31,8 @@ from project.relation.derived.modified_molecules._sides import (
     PhosnwSubstrateSideRows,
     PhosphositeEnzymeSideRows,
     PhosphositeSubstrateSideRows,
+    PhosphatomeEnzymeSideRows,
+    PhosphatomeSubstrateSideRows,
     ProtmapperEnzymeSideRows,
     ProtmapperSubstrateSideRows,
     ProtmapperSymbolEnzymeSideRows,
@@ -81,6 +83,12 @@ sides = (
     )
     .union(
         cast(RowSource[EnzymeSideRows], PhosphositeSubstrateSideRows.row_source())
+    )
+    .union(
+        cast(RowSource[EnzymeSideRows], PhosphatomeEnzymeSideRows.row_source())
+    )
+    .union(
+        cast(RowSource[EnzymeSideRows], PhosphatomeSubstrateSideRows.row_source())
     )
 )
 

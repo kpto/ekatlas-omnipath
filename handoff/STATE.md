@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-166)
+HANDOFF STATE (after B-167)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,13 +41,13 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 12,529,499 nodes / 17,004,220 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (182), Derived relations (450), Bindings (182).
+CURRENT BUILD: 12,529,506 nodes / 17,013,210 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (183), Derived relations (453), Bindings (183).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
-  interactions symbol any relation 28,062/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
+  interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
   enzsub accession pairs 13,034/21,119 (61.7%); accession triples 22,629/40,768 (55.5%);
-  enzsub symbol pairs 16,944/21,104 (80.3%); symbol triples 32,754/40,746 (80.4%).
+  enzsub symbol pairs 17,010/21,104 (80.6%); symbol triples 32,861/40,746 (80.6%).
   CAVEAT: the as-stated
 readings and every shared NUMERATOR are stable across fetches, but the expanded export DENOMINATORS
 move with the export (F-47), so expanded percentages are not comparable across fetches.
@@ -70,7 +70,21 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-166 (last turn): msigdb c2.cp.wikipathways + c6.all (oncogenic signatures) -> +2 relations, +189 sets.
+B-167 (last turn): phosphatome, a curated enzyme-substrate workbook inside a zip -> +1 relation, 8,990 edges.
+- DECODER: modules/xlsx.py can now extract a workbook held inside a zip (a `member` property, mirroring
+  headered_text's `_extracted`), with the `sheet` naming the inner sheet (sheet22 = the substrate table).
+- EIGHTH differential-moving source, and it MOVED TWO AXES at once:
+    interactions symbol any relation 28,062 -> 28,124 (33.4% -> 33.5%); expanded 42,419 -> 42,481 (70.7% -> 70.8%)
+    enzyme-substrate SYMBOL pairs 16,944 -> 17,010 (80.3% -> 80.6%); symbol triples 32,754 -> 32,861 (80.4% -> 80.6%)
+  WHY TWO AXES: a MODIFIES edge between two HGNC symbols counts toward the interactions "any relation"
+  reading AND the enzyme-substrate reading. The residue is read ("Ser-660" -> "S660").
+- Both partners are captured symbol-shaped (a partner stated as an identifier only drops). Kinases and
+  phosphatases are read together as an enzyme acting on the substrate.
+- TRAP (shell, not code): a backtick inside a double-quoted --message runs command substitution; keep the
+  revision message free of backticks or single-quote it.
+- Ledger: proposal P-165, revision B-167, evaluation.
+
+B-166: msigdb c2.cp.wikipathways + c6.all (oncogenic signatures) -> +2 relations, +189 sets.
 - Two more symbol files via the well-worn msigdb pattern; MSIGDB totals 28,804 sets. Does NOT move the diff.
 - DEFERRED (inspected, not one turn): hormone2cell (a workbook with ~25 sheets, several 50k-258k rows; the
   core hormone-to-cell tables would each need an asset) and phosphatome (its .xlsx is INSIDE a zip; the xlsx
@@ -735,7 +749,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (182 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (183 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

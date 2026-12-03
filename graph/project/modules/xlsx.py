@@ -11,6 +11,7 @@ from __future__ import annotations
 import csv
 from collections.abc import Sequence
 from pathlib import Path
+from shutil import copyfileobj
 from tempfile import mkdtemp
 from xml.etree import ElementTree
 from zipfile import ZipFile
@@ -115,6 +116,7 @@ class XlsxPlanner:
                     {
                         "relation": table.relation,
                         "location": _location(table),
+                        "member": _member(table),
                         "sheet": _sheet(table),
                         "columns": [column.name for column in table.columns],
                     },
@@ -140,6 +142,9 @@ class XlsxExecutor:
             return skipped(context)
         payload = instruction_payload(instruction)
         location = str(payload["location"])
+        member = str(payload.get("member") or "").strip()
+        if member:
+            location = _extracted(location, member)
         declared = payload["columns"]
         if not isinstance(declared, list):
             raise ValueError("an xlsx step requires a column list")
@@ -202,6 +207,37 @@ def _location(table: AssetTable) -> str:
     if member is None:
         return str(layout.locator)
     return f"{str(layout.locator).rstrip('/')}/{member}"
+
+
+def _member(table: AssetTable) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        return ""
+    return str(layout.properties.get("member", ""))
+
+
+def _extracted(archive: str, member: str) -> str:
+    """Copy the named member of a zip archive to a scratch file and return its path.
+
+    A resource may ship its workbook inside a zip; the named member is matched
+    exactly, or by suffix when the archive names its member with a version the
+    declaration does not pin.
+    """
+    directory = Path(mkdtemp(prefix="ekatlas-xlsx-"))
+    with ZipFile(archive) as bundle:
+        names = bundle.namelist()
+        chosen = member if member in names else next(
+            (name for name in names if name.endswith(member)), ""
+        )
+        if not chosen:
+            raise RuntimeError(
+                f"the archive at '{archive}' has no member matching {member!r}; "
+                f"it holds {', '.join(sorted(map(repr, names)))}"
+            )
+        target = directory / Path(chosen).name
+        with bundle.open(chosen) as source, target.open("wb") as sink:
+            copyfileobj(source, sink, 1024 * 1024)
+    return str(target)
 
 
 __all__ = [
