@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "7301b6c4"
+ ],
+ "code": "B-126",
+ "created_time": "2026-12-03T01:17:06.905679Z",
+ "description": {
+  "message": "Added the Havugimana asset (xls, the data sheet named, two header rows skipped), the havugimana_rows source relation, the havugimana_members derived relation with its subunit-expansion stage, the havugimana_molecules relation and its two sides, the havugimana_contains binding and the HavugimanaMolecules union in the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 127 source relations, 337 derived relations, 143 bindings; ekatlas run 10,378,427 nodes / 10,179,599 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HAVUGIMANA complexes +622, CONTAINS edges +3,205. Differential unchanged (CONTAINS is HAVUGIMANA to UNIPROT, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "631ac846",
+ "references": [],
+ "subject": "the predicted protein complexes",
+ "title": "Added the Havugimana asset (xls, the data sheet named, two header rows skipped), the havugimana_rows source relation, the havugimana_members derived relation with its subunit-expansion stage, the havugimana_molecules relation and its two sides, the havugimana_contains binding and the HavugimanaMolecules union in the molecules relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 127 source relations, 337 derived relations, 143 bindings; ekatlas run 10,378,427 nodes / 10,179,599 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HAVUGIMANA complexes +622, CONTAINS edges +3,205. Differential unchanged (CONTAINS is HAVUGIMANA to UNIPROT, cross-namespace)."
+}

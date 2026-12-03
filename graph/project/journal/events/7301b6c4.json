@@ -1,0 +1,19 @@
+{
+ "based_revision": "3437ce8a",
+ "change": null,
+ "code": "P-124",
+ "created_time": "2026-12-03T01:17:06.549138Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "7301b6c4",
+ "rationale": "A proteomics resource predicts protein complexes from affinity-purification data: one row per complex, with the subunits it lists, shipped as a legacy Excel workbook. The graph reads it through its legacy-workbook reader as the same complex layer it already uses for a curated complex resource, splitting the subunit list, so a consumer can follow a predicted complex to its members.",
+ "references": [],
+ "subject": "the havugimana source and the complexes it adds",
+ "title": "Read the predicted protein complexes"
+}

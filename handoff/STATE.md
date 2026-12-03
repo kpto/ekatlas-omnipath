@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-125)
+HANDOFF STATE (after B-126)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,377,796 nodes / 10,176,394 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (126), Derived relations (332), Bindings (142).
+CURRENT BUILD: 10,378,427 nodes / 10,179,599 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (127), Derived relations (337), Bindings (143).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 27,763/83,952 (33.1%); consensus only 24.6%; symbol expanded 70.1%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -69,6 +69,17 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-126 (last turn): havugimana, a predicted-complex set -> 622 complexes, 3,205 CONTAINS edges.
+- Read through the legacy-XLS reader (sheet `Predicted_complexes`, TWO header rows skipped: `skip=2`). The
+  complex id is column 0, the subunit list is column 2 (`Co-complex membership_UniProtKB AC`,
+  comma-separated, all clean 6-char accessions). Built a PARALLEL complex pipeline (havugimana_members +
+  havugimana_molecules namespace HAVUGIMANA) rather than generalising the corum one; added
+  HavugimanaMolecules to the molecules relation union.
+- Does NOT move the differential (CONTAINS is HAVUGIMANA -> UNIPROT, cross-namespace).
+- The other .xls sources decodable but UNREAD (queued): li2012 (PTM sites with writers/readers),
+  almen2009, kirouac2010, macrophage, wang.
+- Ledger: proposal P-124, revision B-126, evaluation.
 
 B-125 (last turn): mirecords, a validated microRNA-target set -> 2,425 POST_TRANSCRIPTIONALLY_REGULATES edges.
 - Read through the legacy-XLS reader (sheet `miRecords_20130427`), restricted to human/mouse/rat to match
@@ -362,7 +373,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (126 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (127 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

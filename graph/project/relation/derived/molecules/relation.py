@@ -24,6 +24,9 @@ from project.relation.derived.annotation_molecules.relation import (
     AnnotationMolecules,
 )
 from project.relation.derived.complex_molecules.relation import ComplexMolecules
+from project.relation.derived.havugimana_molecules.relation import (
+    HavugimanaMolecules,
+)
 from project.relation.derived.expression_molecules.relation import (
     ExpressionMolecules,
 )
@@ -91,6 +94,9 @@ sources = (
     .union(cast(RowSource[RegulationMolecules], ActionMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], ModifiedMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], ComplexMolecules.row_source()))
+    .union(
+        cast(RowSource[RegulationMolecules], HavugimanaMolecules.row_source())
+    )
     .union(cast(RowSource[RegulationMolecules], AnnotationMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], InteractionMolecules.row_source()))
     .union(
