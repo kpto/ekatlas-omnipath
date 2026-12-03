@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "2c135a36"
+ ],
+ "code": "B-148",
+ "created_time": "2026-12-03T07:17:19.446471Z",
+ "description": {
+  "message": "Added the DorotheaGit asset (rdata, its entire database) and the dorothea_git_rows source relation, the dorothea_git_regulations derived relation (mode mapped from its signed number to activation/repression/unstated), the two side stages in regulation_molecules and the dorothea_git_regulates binding. A pair stated at two confidence levels is two edges, so the confidence is part of the key and the identity. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 155 source relations, 400 derived relations, 166 bindings; ekatlas run 11,740,188 nodes / 14,806,586 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; DoRothEA REGULATES edges +1,019,220. Differential MOVED: symbol pairs with the export's complexes expanded 70.5% -> 70.7% (HGNC to HGNC)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b49e0b37",
+ "references": [],
+ "subject": "the full transcription-factor regulon",
+ "title": "Added the DorotheaGit asset (rdata, its entire database) and the dorothea_git_rows source relation, the dorothea_git_regulations derived relation (mode mapped from its signed number to activation/repression/unstated), the two side stages in regulation_molecules and the dorothea_git_regulates binding. A pair stated at two confidence levels is two edges, so the confidence is part of the key and the identity. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 155 source relations, 400 derived relations, 166 bindings; ekatlas run 11,740,188 nodes / 14,806,586 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; DoRothEA REGULATES edges +1,019,220. Differential MOVED: symbol pairs with the export's complexes expanded 70.5% -> 70.7% (HGNC to HGNC)."
+}

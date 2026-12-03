@@ -1,0 +1,19 @@
+{
+ "based_revision": "cca0bb77",
+ "change": null,
+ "code": "P-146",
+ "created_time": "2026-12-03T07:17:19.092199Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "2c135a36",
+ "rationale": "A transcription-factor resource ships its entire database as a serialised R object: one row per factor and target, with the mode of regulation, the confidence and the evidence behind it. The graph reads it as the same directed-regulation layer it already uses for other regulation sources, so a consumer can follow what a factor regulates and which way.",
+ "references": [],
+ "subject": "the dorothea_git source and the regulation edges it adds",
+ "title": "Read the full transcription-factor regulon"
+}

@@ -18,6 +18,9 @@ from project.relation.derived.collectri2_regulations.relation import (
 from project.relation.derived.dorothea_regulations.relation import (
     DorotheaRegulations,
 )
+from project.relation.derived.dorothea_git_regulations.relation import (
+    DorotheaGitRegulations,
+)
 from project.relation.derived.pazar_regulations.relation import (
     PazarRegulations,
 )
@@ -34,6 +37,7 @@ micro_rna = TransmirRegulations.row_source()
 adhesion = AdhesomeRegulations.row_source()
 sites = PazarRegulations.row_source()
 regulons = DorotheaRegulations.row_source()
+full_regulons = DorotheaGitRegulations.row_source()
 merged = CollecTri2Regulations.row_source()
 
 
@@ -286,6 +290,44 @@ class DorotheaRegulatedSideRows(Stage(regulons)):
         meaning=Omitted,
     )
     symbol = computed_field(regulons.shape.right_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class DorotheaGitRegulatingSideRows(Stage(full_regulons)):
+    options = StageOptions(
+        name="dorothea_git_regulating_side_rows",
+        definition=Definition(
+            grain="one row per full regulon, naming the factor that regulates",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        full_regulons.shape.left_key.append("::REGULATES::").append(
+            full_regulons.shape.right_key
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(full_regulons.shape.left_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class DorotheaGitRegulatedSideRows(Stage(full_regulons)):
+    options = StageOptions(
+        name="dorothea_git_regulated_side_rows",
+        definition=Definition(
+            grain="one row per full regulon, naming the target that is regulated",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        full_regulons.shape.left_key.append("::REGULATES::").append(
+            full_regulons.shape.right_key
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(full_regulons.shape.right_key, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
 
 
