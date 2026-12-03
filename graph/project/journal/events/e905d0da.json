@@ -1,0 +1,30 @@
+{
+ "code": "EV-143",
+ "created_time": "2026-12-03T08:32:51.724565Z",
+ "evaluated_revision": "6e1ab8c1",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "e905d0da",
+ "references": [],
+ "result": {
+  "breadth": "164 of 199 available sources",
+  "case_note": "the map spells symbols inconsistently (Notch3, Akt1, NOTCH3); the graph raises each symbol to the upper-case form it keys molecules by",
+  "differential_move": "negligible: expanded symbol numerator 42,418 -> 42,419 (+1); as-stated unchanged",
+  "edges": 15960252,
+  "layer": "physical interaction, keyed HGNC to HGNC (symbols raised to upper case); the same INTERACTS_WITH layer the other interaction sources use",
+  "nodes": 11750672,
+  "record_kinds": 7,
+  "source": "ccmap, a curated cell map shipped as an edge table (4,006 edges) over human proteins",
+  "source_relations": 164,
+  "why_the_binding_rows_only": "the map also states co-membership, state-change and reaction rows; no single binding edge fits them"
+ },
+ "subject": "B-153",
+ "title": "A curated cell map's binding edges: 2,010 edges"
+}

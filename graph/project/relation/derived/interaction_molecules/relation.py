@@ -28,6 +28,8 @@ from project.relation.derived.interaction_molecules._sides import (
     AlzpathwaySecondInteractorRows,
     ArnFirstInteractorRows,
     ArnSecondInteractorRows,
+    CcmapFirstInteractorRows,
+    CcmapSecondInteractorRows,
     CpdbFirstInteractorRows,
     CpdbSecondInteractorRows,
     ExchangeFirstInteractorRows,
@@ -201,6 +203,18 @@ sides = (
         cast(
             RowSource[FirstInteractorRows],
             MacrophageSecondInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            CcmapFirstInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            CcmapSecondInteractorRows.row_source(),
         )
     )
 )

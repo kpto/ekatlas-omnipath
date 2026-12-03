@@ -14,6 +14,7 @@ from project.relation.derived.adhesome_pairs.relation import AdhesomePairs
 from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
+from project.relation.derived.ccmap_interactions.relation import CcmapInteractions
 from project.relation.derived.cpdb_interactions.relation import CpdbInteractions
 from project.relation.derived.inweb_pairs.relation import InwebPairs
 from project.relation.derived.mrclinksdb_links.relation import MrclinksdbLinks
@@ -33,6 +34,7 @@ exchange_interactions = InnateDbInteractions.row_source()
 adhesion = AdhesomePairs.row_source()
 netpath_interactions = NetPathInteractions.row_source()
 cpdb_interactions = CpdbInteractions.row_source()
+map_interactions = CcmapInteractions.row_source()
 mppi_interactions = MppiInteractions.row_source()
 motif_pairs = LmpidInteractions.row_source()
 acsn_pairs = AcsnInteractions.row_source()
@@ -606,4 +608,44 @@ class MacrophageSecondInteractorRows(Stage(macrophage_pairs)):
         meaning=Omitted,
     )
     symbol = computed_field(macrophage_pairs.shape.right_symbol, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class CcmapFirstInteractorRows(Stage(map_interactions)):
+    options = StageOptions(
+        name="ccmap_first_interactor_rows",
+        definition=Definition(
+            grain="one row per map pair and publication, naming the first protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        map_interactions.shape.left_symbol.append("::")
+        .append(map_interactions.shape.right_symbol)
+        .append("::")
+        .append(map_interactions.shape.reference),
+        meaning=Omitted,
+    )
+    symbol = computed_field(map_interactions.shape.left_symbol, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class CcmapSecondInteractorRows(Stage(map_interactions)):
+    options = StageOptions(
+        name="ccmap_second_interactor_rows",
+        definition=Definition(
+            grain="one row per map pair and publication, naming the second protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        map_interactions.shape.left_symbol.append("::")
+        .append(map_interactions.shape.right_symbol)
+        .append("::")
+        .append(map_interactions.shape.reference),
+        meaning=Omitted,
+    )
+    symbol = computed_field(map_interactions.shape.right_symbol, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

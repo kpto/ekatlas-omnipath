@@ -1,0 +1,19 @@
+{
+ "based_revision": "c5e07df3",
+ "change": null,
+ "code": "P-151",
+ "created_time": "2026-12-03T08:32:51.018530Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "318c7048",
+ "rationale": "A curated cell map ships an edge table whose rows give two proteins by symbol, the kind of relation and the publication behind it. The graph reads the binding kind as the same physical-interaction layer it already uses; the map also states co-membership, state-change and reaction rows, which no single binding edge fits.",
+ "references": [],
+ "subject": "the ccmap source and the interactions it adds",
+ "title": "Read a curated cell map's binding edges"
+}

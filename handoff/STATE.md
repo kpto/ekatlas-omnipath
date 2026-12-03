@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-152)
+HANDOFF STATE (after B-153)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,750,672 nodes / 15,958,242 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (163), Derived relations (411), Bindings (167).
+CURRENT BUILD: 11,750,672 nodes / 15,960,252 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (164), Derived relations (414), Bindings (168).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,062/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -70,7 +70,17 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-152 (last turn): wang, a curated human signalling network -> +2 relations, 62,937 REGULATES edges.
+B-153 (last turn): ccmap, a curated cell map -> +1 relation, 2,010 INTERACTS_WITH edges.
+- The edge table is a zip member read as headered-text (properties member = the inner name). A declared
+  predicate keeps INTERACTION_TYPE='INTERACTS_WITH' and drops a partner left NOT_SPECIFIED.
+- CASE: the map spells symbols inconsistently (Notch3 / Akt1 / NOTCH3), so the relation RAISES each symbol
+  with project.expression.upper.upper(...) before prefixing HGNC: (the one place the graph changes case).
+- Does NOT move the differential: expanded symbol numerator 42,418 -> 42,419 (+1).
+- UNREAD: the sibling NODE table (nodes__cell-map-node-attributes.txt.zip) is not yet read; its symbols are
+  also inconsistently cased and duplicate (Axin1 and AXIN1), so it was left for a later pass.
+- Ledger: proposal P-151, revision B-153, evaluation.
+
+B-152: wang, a curated human signalling network -> +2 relations, 62,937 REGULATES edges.
 - SEVENTH differential-moving source, a little: as-stated symbol numerator 28,014 -> 28,062 (+48). The
   rounded reading stays 33.4%; expanded 70.7% (its export denominator is volatile).
 - ONE FILE, TWO TABLES: the node table's header is line 43, the link table's is line 6635. Read as two
@@ -600,7 +610,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (163 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (164 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
