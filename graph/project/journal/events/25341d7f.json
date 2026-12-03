@@ -1,0 +1,19 @@
+{
+ "based_revision": "642faa3a",
+ "change": null,
+ "code": "P-130",
+ "created_time": "2026-12-03T02:37:58.412855Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "25341d7f",
+ "rationale": "A curated resource ships its gene-set collection as an archive of gene-set files, which the project's gene-set reader could not open. The reader now reads a named member of an archive, the same way the delimited and ontology readers already do. The canonical-pathway file is then read as the same pathway layer the graph uses for other gene-set sources, so a consumer can follow a gene to the pathways that place it.",
+ "references": [],
+ "subject": "the msigdb source and the decoder capability it needed",
+ "title": "Read a curated gene-set collection, and let the GMT reader open an archive member"
+}

@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-131)
+HANDOFF STATE (after B-132)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,501,140 nodes / 10,995,297 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (133), Derived relations (356), Bindings (150).
+CURRENT BUILD: 10,504,131 nodes / 11,144,335 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (134), Derived relations (359), Bindings (152).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,014/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.5%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -59,7 +59,7 @@ DECODER INVENTORY (modules/): headered-text (glob/zip/tar members, positional, s
 qualify, auto_detect), mitab, xlsx, xls (an OLE2 compound + BIFF legacy Excel workbook; a sheet by name
 or index; a skip), obo (gz/bz2/xz AND a named ZIP MEMBER), rdata (an object by name or
 position, a `where`, and NOW an `all_varchar` to keep a column as text), xml_attributes,
-sqlite_query, gmt, fasta, fasta_records (a header line followed by delimited body rows, the header
+sqlite_query, gmt (a named ZIP MEMBER now too), fasta, fasta_records (a header line followed by delimited body rows, the header
 emitted as a first column; gz/bz2/xz/plain), line_code (one row per code-labelled block separated by a
 terminator; a column takes the lines whose code names it, repeats joined; gz/bz2/xz/plain and a zip
 member).
@@ -69,6 +69,15 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-132 (last turn): msigdb, a curated gene-set collection -> 2,982 sets, 149,040 PARTICIPATES_IN edges.
+- DECODER: modules/gmt.py now reads a NAMED ZIP MEMBER (a new `member` property), the same capability the
+  delimited and ontology readers have. Read `c2.cp.v7.5.1.symbols.gmt` from the shipped archive.
+- Pathway name = the set identifier (the file's 2nd column is a web page, not a name); genes keyed HGNC.
+  Does NOT move the differential (HGNC -> MSIGDB, cross-namespace).
+- The zip has ~65 gene-set files; only c2.cp is read. Other collections (h.all, c5.go.*, c7.*) are
+  cheap extra relations for later turns.
+- Ledger: proposal P-130, revision B-132, evaluation.
 
 B-131 (last turn): humap, an integrated complex resource (two releases) -> 22,291 complexes, 106,273 CONTAINS edges.
 - Read hu.MAP2 + hu.MAP3 (delimited) as complexes (namespace HUMAP), parallel to the havugimana pipeline;
@@ -425,7 +434,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (133 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (134 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

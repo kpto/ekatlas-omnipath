@@ -61,6 +61,7 @@ from project.relation.derived.adhesome_molecules.relation import (
 )
 from project.relation.derived.kegg_molecules.relation import KeggMolecules
 from project.relation.derived.pfocr_molecules.relation import PfocrMolecules
+from project.relation.derived.msigdb_molecules.relation import MsigdbMolecules
 from project.relation.derived.pfocr_chemical_molecules.relation import (
     PfocrChemicalMolecules,
 )
@@ -138,6 +139,7 @@ sources = (
             PfocrChemicalMolecules.row_source(),
         )
     )
+    .union(cast(RowSource[RegulationMolecules], MsigdbMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], ReactomeMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], ProteomeMapMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], AdhesomeMolecules.row_source()))

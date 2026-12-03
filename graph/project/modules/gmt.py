@@ -15,6 +15,7 @@ import gzip
 from collections.abc import Sequence
 from pathlib import Path
 from tempfile import mkdtemp
+from zipfile import ZipFile
 
 from ekatlas.distribution import GraphBlueprint
 from ekatlas.distribution.model.public.artifacts import CoreArtifactTypes
@@ -40,20 +41,40 @@ GMT_KIND = InstructionKind("source_relation", "gmt")
 GMT_FORMAT = "gmt"
 
 
-def set_rows(path: str) -> list[tuple[str, str, str]]:
-    """Each set's identifier, description and tab-joined members, in file order."""
+def set_rows(path: str, member: str = "") -> list[tuple[str, str, str]]:
+    """Each set's identifier, description and tab-joined members, in file order.
+
+    When the file is a zip archive, ``member`` names the gene-set file inside it
+    to read; its absence takes the first file with a ``.gmt`` name.
+    """
+    raw = Path(path).read_bytes()
+    if raw[:2] == b"PK":
+        with ZipFile(path) as bundle:
+            names = [name for name in bundle.namelist() if not name.endswith("/")]
+            chosen = member if member in names else next(
+                (name for name in names if member and name.endswith(member)), ""
+            )
+            if not chosen:
+                chosen = next(
+                    (name for name in names if name.endswith(".gmt")),
+                    names[0] if names else "",
+                )
+            if not chosen:
+                raise RuntimeError(f"the archive at '{path}' holds no file")
+            raw = bundle.read(chosen)
+    if raw[:2] == b"\x1f\x8b":
+        text = gzip.decompress(raw).decode("utf-8", "replace")
+    else:
+        text = raw.decode("utf-8", "replace")
     rows: list[tuple[str, str, str]] = []
-    opener = gzip.open if path.endswith(".gz") else open
-    with opener(path, "rt", encoding="utf-8", errors="replace") as handle:
-        for line in handle:
-            stripped = line.rstrip("\n")
-            if not stripped:
-                continue
-            parts = stripped.split("\t")
-            identifier = parts[0]
-            description = parts[1] if len(parts) > 1 else ""
-            members = "\t".join(parts[2:])
-            rows.append((identifier, description, members))
+    for line in text.splitlines():
+        if not line:
+            continue
+        parts = line.split("\t")
+        identifier = parts[0]
+        description = parts[1] if len(parts) > 1 else ""
+        members = "\t".join(parts[2:])
+        rows.append((identifier, description, members))
     return rows
 
 
@@ -77,6 +98,7 @@ class GmtPlanner:
                     {
                         "relation": table.relation,
                         "location": _location(table),
+                        "member": _property(table, "member"),
                         "columns": [column.name for column in table.columns],
                     },
                 ),
@@ -106,7 +128,7 @@ class GmtExecutor:
             raise ValueError("a gmt step requires a column list")
         columns = [str(column) for column in declared]
 
-        rows = set_rows(location)
+        rows = set_rows(location, str(payload.get("member") or ""))
         if not rows:
             raise RuntimeError(f"the gene-set file at '{location}' holds no set")
         destination = Path(mkdtemp(prefix="ekatlas-gmt-")) / "sets.tsv"
@@ -139,6 +161,13 @@ def _handles(table: AssetTable) -> bool:
     if layout is None:
         return False
     return layout.format == GMT_FORMAT
+
+
+def _property(table: AssetTable, name: str) -> str:
+    layout = table.asset.layout
+    if layout is None:
+        return ""
+    return str(layout.properties.get(name, ""))
 
 
 def _location(table: AssetTable) -> str:

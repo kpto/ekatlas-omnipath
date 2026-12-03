@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "25341d7f"
+ ],
+ "code": "B-132",
+ "created_time": "2026-12-03T02:37:58.767534Z",
+ "description": {
+  "message": "Extended modules/gmt.py to read a named member of a zip archive (a new member property, the same capability the delimited and ontology readers have); added the Msigdb asset (gmt inside a zip, the member named, version 7.5.1), the msigdb_gene_sets source relation, the msigdb_members derived relation with its expansion stage, the msigdb_molecules relation added to the Molecules union, the msigdb_pathway and msigdb_participates_in bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 134 source relations, 359 derived relations, 152 bindings; ekatlas run 10,504,131 nodes / 11,144,335 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathway nodes +2,982, participates_in edges +149,040. Differential unchanged (PARTICIPATES_IN is HGNC to MSIGDB, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "8ef1c78c",
+ "references": [],
+ "subject": "the curated gene-set collection",
+ "title": "Extended modules/gmt.py to read a named member of a zip archive (a new member property, the same capability the delimited and ontology readers have); added the Msigdb asset (gmt inside a zip, the member named, version 7.5.1), the msigdb_gene_sets source relation, the msigdb_members derived relation with its expansion stage, the msigdb_molecules relation added to the Molecules union, the msigdb_pathway and msigdb_participates_in bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 134 source relations, 359 derived relations, 152 bindings; ekatlas run 10,504,131 nodes / 11,144,335 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathway nodes +2,982, participates_in edges +149,040. Differential unchanged (PARTICIPATES_IN is HGNC to MSIGDB, cross-namespace)."
+}
