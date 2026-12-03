@@ -23,6 +23,8 @@ from project.relation.source.msigdb_biocarta.gene_sets import (
     MsigdbBiocartaGeneSets,
 )
 from project.relation.source.msigdb_tft.gene_sets import MsigdbTftGeneSets
+from project.relation.source.msigdb_cgp.gene_sets import MsigdbCgpGeneSets
+from project.relation.source.msigdb_cgn.gene_sets import MsigdbCgnGeneSets
 
 
 sets = MsigdbGeneSets.row_source()
@@ -36,6 +38,8 @@ go_cc_sets = MsigdbGoCcGeneSets.row_source()
 c1_sets = MsigdbC1GeneSets.row_source()
 biocarta_sets = MsigdbBiocartaGeneSets.row_source()
 tft_sets = MsigdbTftGeneSets.row_source()
+cgp_sets = MsigdbCgpGeneSets.row_source()
+cgn_sets = MsigdbCgnGeneSets.row_source()
 
 
 class MsigdbMemberRows(Stage(sets)):
@@ -350,6 +354,64 @@ class MsigdbTftMemberRows(Stage(tft_sets)):
     member = computed_field(
         split_text(
             tft_sets.shape.members.alter_rows().drop_null(),
+            value_expression("\t"),
+        )
+        .alter_rows()
+        .expand(),
+        meaning=Omitted,
+    )
+
+
+class MsigdbCgpMemberRows(Stage(cgp_sets)):
+    options = StageOptions(
+        name="msigdb_cgp_member_rows",
+        definition=Definition(
+            grain="one row per set and listed gene",
+            identity=("pathway_key", "member"),
+        ),
+    )
+
+    pathway_key = computed_field(
+        value_expression("MSIGDB:").append(
+            cgp_sets.shape.set_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    pathway_name = computed_field(
+        cgp_sets.shape.set_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    member = computed_field(
+        split_text(
+            cgp_sets.shape.members.alter_rows().drop_null(),
+            value_expression("\t"),
+        )
+        .alter_rows()
+        .expand(),
+        meaning=Omitted,
+    )
+
+
+class MsigdbCgnMemberRows(Stage(cgn_sets)):
+    options = StageOptions(
+        name="msigdb_cgn_member_rows",
+        definition=Definition(
+            grain="one row per set and listed gene",
+            identity=("pathway_key", "member"),
+        ),
+    )
+
+    pathway_key = computed_field(
+        value_expression("MSIGDB:").append(
+            cgn_sets.shape.set_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    pathway_name = computed_field(
+        cgn_sets.shape.set_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    member = computed_field(
+        split_text(
+            cgn_sets.shape.members.alter_rows().drop_null(),
             value_expression("\t"),
         )
         .alter_rows()

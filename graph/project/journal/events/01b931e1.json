@@ -1,0 +1,32 @@
+{
+ "code": "EV-149",
+ "created_time": "2026-12-03T10:03:01.223944Z",
+ "evaluated_revision": "4bd37559",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "01b931e1",
+ "references": [],
+ "result": {
+  "added_sets": 3811,
+  "breadth": "172 of 199 available sources",
+  "edges": 16398996,
+  "layer": "pathway membership, keyed set identifier (MSIGDB) with genes keyed by HGNC",
+  "nodes": 11760388,
+  "record_kinds": 7,
+  "source": "msigdb, two further symbol collections (chemical/genetic perturbations and cancer-gene neighborhoods) from the same archive",
+  "source_relations": 172,
+  "totals": {
+   "pathways": 28565
+  },
+  "why_no_differential_move": "a participation edge runs HGNC to MSIGDB, two key systems"
+ },
+ "subject": "B-159",
+ "title": "Two more gene-set collections: 3,811 sets"
+}

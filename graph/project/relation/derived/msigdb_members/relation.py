@@ -20,6 +20,8 @@ from ekatlas.distribution.languages.data import RowSource
 from project.relation.derived.msigdb_members._expand import (
     MsigdbBiocartaMemberRows,
     MsigdbC1MemberRows,
+    MsigdbCgnMemberRows,
+    MsigdbCgpMemberRows,
     MsigdbGoBpMemberRows,
     MsigdbGoCcMemberRows,
     MsigdbGoMfMemberRows,
@@ -50,6 +52,8 @@ members = (
         cast(RowSource[MsigdbMemberRows], MsigdbBiocartaMemberRows.row_source())
     )
     .union(cast(RowSource[MsigdbMemberRows], MsigdbTftMemberRows.row_source()))
+    .union(cast(RowSource[MsigdbMemberRows], MsigdbCgpMemberRows.row_source()))
+    .union(cast(RowSource[MsigdbMemberRows], MsigdbCgnMemberRows.row_source()))
 )
 
 

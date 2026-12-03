@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-158)
+HANDOFF STATE (after B-159)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,756,577 nodes / 15,976,572 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (170), Derived relations (426), Bindings (174).
+CURRENT BUILD: 11,760,388 nodes / 16,398,996 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (172), Derived relations (428), Bindings (174).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,062/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -70,7 +70,23 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-158 (last turn): complex_portal mouse + rat -> +2 relations, +872 complexes and +3,350 CONTAINS edges.
+B-159 (last turn): msigdb c2.cgp (perturbations) + c4.cgn (cancer modules) -> +2 relations, +3,811 sets.
+- Two more symbol files via the well-worn msigdb pattern; MSIGDB totals 28,565 sets. Does NOT move the
+  differential.
+- Remaining symbol files (each ~+1): c2.all, c2.cp, c2.cp.pid, c2.cp.wikipathways, c3.all, c3.mir.*,
+  c3.tft.gtrd, c4.all, c4.cm, c5.all, c5.go, c6.all, c7.all, c7.vax, c8.all, h.all.
+- Ledger: proposal P-157, revision B-159, evaluation.
+
+B-159 INVESTIGATION (psite_bp, PhosphoSitePlus kinase-substrate): the OWL uses BioPAX intra-document
+REFERENCES heavily - a controller is often `<controller rdf:resource="#Protein_637"/>`, and a Protein's
+entityReference is itself a resource ref to a ProteinReference. Resolving these needs (a) the xml
+decoder to match attributes by LOCAL NAME (rdf:ID / rdf:resource) and (b) a 2-3 level lookup
+(controller ref -> Protein -> ProteinReference -> UniProt). Only ~316 of 21,837 catalyses resolve with a
+single-level lookup, so this is NOT a one-turn source; it needs a dedicated decoder capability
+(intra-document reference resolution). It remains the best remaining candidate to move the enzyme-substrate
+differential (the export's enzsub is PhosphoSite-derived).
+
+B-158: complex_portal mouse + rat -> +2 relations, +872 complexes and +3,350 CONTAINS edges.
 - Same reader as B-157 (xml_attributes, member glob "Mus_musculus/*.xml" / "Rattus_norvegicus/*.xml"). The two
   new source relations UNION into the existing complex_portal_members relation, so ONE derived relation, one
   binding and one pair of sides cover all three species. The source directory is now fully read.
@@ -657,7 +673,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (170 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (172 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
