@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-170)
+HANDOFF STATE (after B-171)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 12,553,719 nodes / 17,038,276 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (186), Derived relations (460), Bindings (188).
+CURRENT BUILD: 12,553,903 nodes / 17,038,430 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (187), Derived relations (462), Bindings (190).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -70,7 +70,16 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-170 (last turn): lambert2018, a human TF census workbook -> +1 relation, 2,764 annotations.
+B-171 (last turn): lncdisease, a long-non-coding-RNA association resource -> +1 relation, 154 annotations.
+- ANNOTATION lane: a human gene (HGNC) HAS_ANNOTATION an LNCDISEASE node carrying the RNA and the kind.
+  The file has NO header (positional fields, header=false + auto_detect=false). Scope: human rows whose gene
+  is an UPPER-CASE symbol (a symbol alone does not state its organism). Does NOT move the diff.
+- REJECTED/DEFFERED this turn: wikipathways (its RDF is 2,221 Turtle .ttl files - needs an RDF/Turtle
+  decoder the graph does not have); death (names are protein names not symbols); kinclass (embedded newlines
+  defeat the sniffer); gpcrdb (indented hierarchy + quoted rows, no gene symbols).
+- Ledger: proposal P-169, revision B-171, evaluation.
+
+B-170: lambert2018, a human TF census workbook -> +1 relation, 2,764 annotations.
 - DECODER: modules/xlsx.py gained a declared `skip` (the header row offset, for a sheet with a group header
   above it) and now FITS each row to the header width (a later row with MORE cells than the header used to
   make the sniffer read the whole header as one column - the "exposes 'id,name,...'" error).
@@ -772,7 +781,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (186 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (187 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

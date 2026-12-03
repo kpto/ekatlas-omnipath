@@ -45,6 +45,9 @@ from project.relation.derived.guidetopharma_annotations.relation import (
 from project.relation.derived.lambert_tf_annotations.relation import (
     LambertTfAnnotations,
 )
+from project.relation.derived.lncdisease_annotations.relation import (
+    LncdiseaseAnnotations,
+)
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -70,6 +73,7 @@ reactions = RheaAnnotations.row_source()
 cell_types = CelltypistAnnotations.row_source()
 ligand_targets = GuidetopharmaAnnotations.row_source()
 transcription_factors = LambertTfAnnotations.row_source()
+rna_associations = LncdiseaseAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -830,6 +834,29 @@ class LambertGeneRows(Stage(transcription_factors)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(transcription_factors.shape.name),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class LncdiseaseGeneRows(Stage(rna_associations)):
+    options = StageOptions(
+        name="lncdisease_gene_rows",
+        definition=Definition(
+            grain="one row per RNA association, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        rna_associations.shape.gene.append("::")
+        .append(rna_associations.shape.lncrna)
+        .append("::")
+        .append(rna_associations.shape.interaction_type),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(rna_associations.shape.gene),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
