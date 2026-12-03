@@ -14,10 +14,14 @@ from project.relation.source.drugcentral.interactions import (
     DrugCentralInteractions,
 )
 from project.relation.source.gtp.interactions import GtpInteractions
+from project.relation.derived.cancerdrugs_targets.relation import (
+    CancerdrugsTargets,
+)
 
 
 interactions = DgidbInteractions.row_source()
 drug_targets = DrugCentralInteractions.row_source()
+cancer_pairs = CancerdrugsTargets.row_source()
 ligand_targets = GtpInteractions.row_source()
 
 
@@ -185,3 +189,41 @@ class GtpTargetRows(Stage(ligand_targets)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class CancerdrugsDrugRows(Stage(cancer_pairs)):
+    options = StageOptions(
+        name="cancerdrugs_drug_rows",
+        definition=Definition(
+            grain="one row per drug and target, naming the drug",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        cancer_pairs.shape.drug_key.append("::").append(
+            cancer_pairs.shape.target_key
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(cancer_pairs.shape.drug_key, meaning=Omitted)
+    namespace = computed_field(value_expression("DRUGBANK"), meaning=Omitted)
+
+
+class CancerdrugsTargetRows(Stage(cancer_pairs)):
+    options = StageOptions(
+        name="cancerdrugs_target_rows",
+        definition=Definition(
+            grain="one row per drug and target, naming the target",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        cancer_pairs.shape.drug_key.append("::").append(
+            cancer_pairs.shape.target_key
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(cancer_pairs.shape.target_key, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

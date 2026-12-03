@@ -1,0 +1,19 @@
+{
+ "based_revision": "8ef1c78c",
+ "change": null,
+ "code": "P-131",
+ "created_time": "2026-12-03T02:51:21.878637Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "f1aea7fa",
+ "rationale": "A curated resource lists cancer drugs, one row per drug, with a target gene list in one cell and the drug's identifier written inside a link. The graph reads it as the same drug-target layer it already uses for other resources: the identifier is matched from the link text and the target cell is expanded and kept only where it is a gene symbol, so a consumer can follow a drug to what it acts on.",
+ "references": [],
+ "subject": "the cancerdrugs_db source and the drug-target edges it adds",
+ "title": "Read the cancer-drug target list"
+}

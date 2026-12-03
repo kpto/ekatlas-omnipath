@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "f1aea7fa"
+ ],
+ "code": "B-133",
+ "created_time": "2026-12-03T02:51:22.233248Z",
+ "description": {
+  "message": "Added the CancerDrugsDb asset, the cancerdrugs_rows source relation, the cancerdrugs_member_rows expansion stage and the cancerdrugs_targets derived relation (the identifier matched from the link, the target cell expanded and filtered to gene symbols), the two sides in target_molecules and the cancerdrugs_targets binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 135 source relations, 363 derived relations, 153 bindings; ekatlas run 10,504,435 nodes / 11,150,490 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; cancerdrugs TARGETS edges +6,155, DRUGBANK molecules +328. Differential unchanged (DRUGBANK to HGNC, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "1fae729c",
+ "references": [],
+ "subject": "the cancer-drug target list",
+ "title": "Added the CancerDrugsDb asset, the cancerdrugs_rows source relation, the cancerdrugs_member_rows expansion stage and the cancerdrugs_targets derived relation (the identifier matched from the link, the target cell expanded and filtered to gene symbols), the two sides in target_molecules and the cancerdrugs_targets binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 135 source relations, 363 derived relations, 153 bindings; ekatlas run 10,504,435 nodes / 11,150,490 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; cancerdrugs TARGETS edges +6,155, DRUGBANK molecules +328. Differential unchanged (DRUGBANK to HGNC, cross-namespace)."
+}

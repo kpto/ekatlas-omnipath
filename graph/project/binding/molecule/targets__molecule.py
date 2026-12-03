@@ -1,17 +1,23 @@
 """Bind the drug-gene interaction rows to the TARGETS edge."""
 
 from ekatlas import (
+    FLOAT,
+    STR,
     BindingOptions,
     Claim,
     EdgeValues,
     Limitation,
     Meaning,
+    NullableType,
     Purpose,
     edge_binding,
     value_expression,
 )
 
 from project.graph.molecule.targets__molecule import TargetsEdge
+from project.relation.derived.cancerdrugs_targets.relation import (
+    CancerdrugsTargets,
+)
 from project.relation.source.dgidb.interactions import DgidbInteractions
 from project.relation.source.drugcentral.interactions import (
     DrugCentralInteractions,
@@ -111,6 +117,45 @@ drugcentral_targets_binding = edge_binding(
                 ),
             ),
             claims=(Claim("One drug-target row produces one edge."),),
+        ),
+    ),
+)
+
+
+cancer_pairs = CancerdrugsTargets.row_source()
+
+
+cancerdrugs_targets_binding = edge_binding(
+    target=TargetsEdge,
+    rows=cancer_pairs,
+    bind=lambda row: EdgeValues(
+        build_key=row.drug_key.append("::TARGETS::")
+        .append(row.target_key)
+        .append("::CancerDrugs_DB"),
+        source_build_key=row.drug_key,
+        target_build_key=row.target_key,
+        properties=TargetsEdge(
+            action=value_expression(None, logical_type=NullableType(STR)),
+            score=value_expression(None, logical_type=NullableType(FLOAT)),
+            asserted_by=value_expression("CancerDrugs_DB"),
+        ),
+    ),
+    name="cancerdrugs_targets",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The cancerdrugs_targets relation fulfils the TARGETS use as the link "
+                "from a drug to a gene the resource lists it acting on: each row "
+                "supplies one edge, keyed by the drug identifier and the gene symbol, "
+                "covering every pair the resource lists.",
+                limitations=(
+                    Limitation(
+                        "The edge carries no action and no score, because the resource "
+                        "states a target list and not a reported action or potency."
+                    ),
+                ),
+            ),
+            claims=(Claim("One drug-target pair produces one TARGETS edge."),),
         ),
     ),
 )

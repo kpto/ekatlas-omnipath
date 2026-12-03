@@ -20,6 +20,8 @@ from ekatlas import (
 from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.derived.target_molecules._sides import (
+    CancerdrugsDrugRows,
+    CancerdrugsTargetRows,
     DrugCentralDrugRows,
     DrugCentralTargetRows,
     DrugSideRows,
@@ -43,6 +45,8 @@ sides = (
     .union(cast(RowSource[GeneSideRows], DrugCentralTargetRows.row_source()))
     .union(cast(RowSource[GeneSideRows], GtpLigandRows.row_source()))
     .union(cast(RowSource[GeneSideRows], GtpTargetRows.row_source()))
+    .union(cast(RowSource[GeneSideRows], CancerdrugsDrugRows.row_source()))
+    .union(cast(RowSource[GeneSideRows], CancerdrugsTargetRows.row_source()))
 )
 
 molecules = sides.group_by(
