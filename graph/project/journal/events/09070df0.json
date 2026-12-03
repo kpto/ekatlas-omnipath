@@ -1,0 +1,35 @@
+{
+ "code": "EV-133",
+ "created_time": "2026-12-03T06:03:57.794916Z",
+ "evaluated_revision": "21c7c7de",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "09070df0",
+ "references": [],
+ "result": {
+  "added_memberships": 633008,
+  "added_sets": 7658,
+  "breadth": "149 of 199 available sources",
+  "edges": 12825785,
+  "layer": "pathway membership, keyed set identifier (MSIGDB) with genes keyed by HGNC",
+  "nodes": 11476899,
+  "record_kinds": 7,
+  "source": "msigdb, two further symbol collections (GO biological process and KEGG pathways) from the same archive",
+  "source_relations": 149,
+  "totals": {
+   "memberships": 782048,
+   "pathways": 10640
+  },
+  "trap_hit": "a philosophy test forbids importing a Stage outside its package; the two new stages had to live in the msigdb_members package, not in separate packages",
+  "why_no_differential_move": "a participation edge runs HGNC to MSIGDB, two key systems"
+ },
+ "subject": "B-143",
+ "title": "Two more gene-set collections: 633,008 memberships"
+}

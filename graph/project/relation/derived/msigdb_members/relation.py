@@ -1,5 +1,7 @@
 """The genes each gene set lists, one row per member."""
 
+from typing import cast
+
 from ekatlas import (
     Claim,
     Contract,
@@ -13,11 +15,22 @@ from ekatlas import (
     Purpose,
     computed_field,
 )
+from ekatlas.distribution.languages.data import RowSource
 
-from project.relation.derived.msigdb_members._expand import MsigdbMemberRows
+from project.relation.derived.msigdb_members._expand import (
+    MsigdbGoBpMemberRows,
+    MsigdbKeggMemberRows,
+    MsigdbMemberRows,
+)
 
 
-members = MsigdbMemberRows.row_source()
+# The collection files' stages publish the same fields with the same types, so
+# their rows stack; the cast states that shared read contract.
+members = (
+    MsigdbMemberRows.row_source()
+    .union(cast(RowSource[MsigdbMemberRows], MsigdbGoBpMemberRows.row_source()))
+    .union(cast(RowSource[MsigdbMemberRows], MsigdbKeggMemberRows.row_source()))
+)
 
 
 class MsigdbMembers(DerivedRelation(members)):

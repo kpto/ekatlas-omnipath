@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "0bea001e"
+ ],
+ "code": "B-143",
+ "created_time": "2026-12-03T06:03:57.441163Z",
+ "description": {
+  "message": "Added the MsigdbGoBp and MsigdbKegg assets (gmt inside the same archive), the msigdb_go_bp_sets and msigdb_kegg_sets source relations, and the two stages in the msigdb_members package unioned into the msigdb_members relation. A philosophy test forced the stages to live in the package of the relation that uses them rather than in separate packages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 149 source relations, 390 derived relations, 161 bindings; ekatlas run 11,476,899 nodes / 12,825,785 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathways +7,658 (to 10,640), participates_in edges +633,008 (to 782,048). Differential unchanged (HGNC to MSIGDB, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "21c7c7de",
+ "references": [],
+ "subject": "two more gene-set collections",
+ "title": "Added the MsigdbGoBp and MsigdbKegg assets (gmt inside the same archive), the msigdb_go_bp_sets and msigdb_kegg_sets source relations, and the two stages in the msigdb_members package unioned into the msigdb_members relation. A philosophy test forced the stages to live in the package of the relation that uses them rather than in separate packages. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 149 source relations, 390 derived relations, 161 bindings; ekatlas run 11,476,899 nodes / 12,825,785 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathways +7,658 (to 10,640), participates_in edges +633,008 (to 782,048). Differential unchanged (HGNC to MSIGDB, cross-namespace)."
+}
