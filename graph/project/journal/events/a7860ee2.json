@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "469db95a"
+ ],
+ "code": "B-141",
+ "created_time": "2026-12-03T05:28:41.672978Z",
+ "description": {
+  "message": "Added the Adrecs asset and the adrecs_drug_adr source relation, the adrecs_annotation and adrecs_has_annotation bindings and the drug side in annotation_molecules (BADD namespace). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 146 source relations, 383 derived relations, 161 bindings; ekatlas run 11,460,681 nodes / 12,180,941 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ADRECS annotations +809,346. Differential unchanged (an annotation is a molecule-to-node edge)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "a7860ee2",
+ "references": [],
+ "subject": "the recorded adverse reactions",
+ "title": "Added the Adrecs asset and the adrecs_drug_adr source relation, the adrecs_annotation and adrecs_has_annotation bindings and the drug side in annotation_molecules (BADD namespace). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 146 source relations, 383 derived relations, 161 bindings; ekatlas run 11,460,681 nodes / 12,180,941 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ADRECS annotations +809,346. Differential unchanged (an annotation is a molecule-to-node edge)."
+}

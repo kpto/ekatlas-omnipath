@@ -1,0 +1,19 @@
+{
+ "based_revision": "2b2dfd27",
+ "change": null,
+ "code": "P-139",
+ "created_time": "2026-12-03T05:28:41.318490Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "469db95a",
+ "rationale": "A curated resource records, per drug, the adverse-reaction terms it is recorded with, keyed by both identifiers. The graph reads it as an annotation about the drug, the same shape it already uses for another adverse-reaction resource, so a consumer can read what reactions a drug is recorded with. The term is the resource's own vocabulary, which the graph does not publish, so the annotation carries no term identifier.",
+ "references": [],
+ "subject": "the adrecs source and the drug annotations it adds",
+ "title": "Read the recorded adverse reactions"
+}
