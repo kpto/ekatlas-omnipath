@@ -1,0 +1,35 @@
+{
+ "code": "EV-148",
+ "created_time": "2026-12-03T09:48:14.028422Z",
+ "evaluated_revision": "99d4ca49",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "0747441f",
+ "references": [],
+ "result": {
+  "breadth": "170 of 199 available sources",
+  "complexes_added": 872,
+  "design_note": "the two new source relations union into the one complex_portal_members relation, so one derived relation, one binding and one pair of sides cover all three species",
+  "edges": 15976572,
+  "layer": "complex contains molecule, keyed COMPLEXPORTAL to UNIPROT; the same CONTAINS layer the human documents use",
+  "memberships_added": 3350,
+  "nodes": 11756577,
+  "record_kinds": 7,
+  "source": "complex_portal, the mouse and rat per-complex documents of the same curated complex resource (737 mouse, 135 rat)",
+  "source_relations": 170,
+  "totals": {
+   "complexes": 3312,
+   "memberships": 12917
+  },
+  "why_no_differential_move": "a contains edge runs COMPLEXPORTAL to UNIPROT, two key systems"
+ },
+ "subject": "B-158",
+ "title": "A curated complex resource's mouse and rat complexes: +872 complexes, +3,350 memberships"
+}

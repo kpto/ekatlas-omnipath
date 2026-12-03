@@ -1,0 +1,19 @@
+{
+ "based_revision": "e52f5f20",
+ "change": null,
+ "code": "P-156",
+ "created_time": "2026-12-03T09:48:13.318619Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "937209b1",
+ "rationale": "The curated complex resource ships the same per-complex documents for mouse and rat. The graph reads both through the same reader as the human documents and unions their rows into the one complex-contains-molecule relation it already publishes, so a consumer can follow a mouse or rat complex to its molecules.",
+ "references": [],
+ "subject": "the complex_portal mouse and rat zips and the memberships they add",
+ "title": "Read a curated complex resource's mouse and rat complexes"
+}

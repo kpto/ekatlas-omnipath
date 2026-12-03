@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "937209b1"
+ ],
+ "code": "B-158",
+ "created_time": "2026-12-03T09:48:13.673617Z",
+ "description": {
+  "message": "Added the ComplexPortalMouse and ComplexPortalRat assets (xml_attributes over each zip with a species member glob), the complex_portal_mouse_interactor_rows and complex_portal_rat_interactor_rows source relations, and unioned their rows into the existing complex_portal_members relation (one derived relation, one binding, one pair of sides). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 170 source relations, 426 derived relations, 174 bindings; ekatlas run 11,756,577 nodes / 15,976,572 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; COMPLEXPORTAL nodes 3,312 (+872), CONTAINS edges 12,917 (+3,350). Differential unchanged (COMPLEXPORTAL to UNIPROT, cross-namespace). The source directory is now fully read."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "99d4ca49",
+ "references": [],
+ "subject": "a curated complex resource's mouse and rat complexes",
+ "title": "Added the ComplexPortalMouse and ComplexPortalRat assets (xml_attributes over each zip with a species member glob), the complex_portal_mouse_interactor_rows and complex_portal_rat_interactor_rows source relations, and unioned their rows into the existing complex_portal_members relation (one derived relation, one binding, one pair of sides). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 170 source relations, 426 derived relations, 174 bindings; ekatlas run 11,756,577 nodes / 15,976,572 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; COMPLEXPORTAL nodes 3,312 (+872), CONTAINS edges 12,917 (+3,350). Differential unchanged (COMPLEXPORTAL to UNIPROT, cross-namespace). The source directory is now fully read."
+}
