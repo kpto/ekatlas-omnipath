@@ -1,0 +1,30 @@
+{
+ "code": "EV-114",
+ "created_time": "2026-12-03T00:56:17.288398Z",
+ "evaluated_revision": "54ec3399",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "13d850d4",
+ "references": [],
+ "result": {
+  "annotations": 1688,
+  "breadth": "125 of 199 available sources",
+  "decoder_added": "modules/xls.py decodes an OLE2 compound document and its BIFF records from the raw bytes (shared string table with CONTINUE, RK/NUMBER/LABELSST/LABEL/FORMULA cells); a sheet is chosen by name or index; a skip row count is honoured",
+  "edges": 10173969,
+  "nodes": 10377302,
+  "record_kinds": 7,
+  "source": "matrisome (1,068 genes) and kinome (620 kinases), both legacy Excel workbooks",
+  "source_relations": 125,
+  "unlocks": "more catalogue sources shipping as .xls are now decodable (havugimana, li2012, almen2009, kirouac2010, macrophage, mirecords, wang)",
+  "why_no_differential_move": "an annotation is a molecule-to-node edge the differential does not count"
+ },
+ "subject": "B-124",
+ "title": "The legacy workbooks: 1,688 annotations, and a from-bytes XLS reader"
+}

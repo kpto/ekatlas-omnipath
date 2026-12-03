@@ -30,6 +30,8 @@ from project.relation.derived.annotation_molecules._genes import (
     SlcGeneRows,
     PanglaodbGeneRows,
     HumanCellMapGeneRows,
+    MatrisomeGeneRows,
+    KinomeGeneRows,
     HumsavarProteinRows,
     IptmnetProteinRows,
     PsiteRegulatoryProteinRows,
@@ -63,6 +65,8 @@ sides = (
     .union(cast(RowSource[AnnotatedGeneRows], SlcGeneRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], PanglaodbGeneRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], HumanCellMapGeneRows.row_source()))
+    .union(cast(RowSource[AnnotatedGeneRows], MatrisomeGeneRows.row_source()))
+    .union(cast(RowSource[AnnotatedGeneRows], KinomeGeneRows.row_source()))
     .union(
         cast(
             RowSource[AnnotatedGeneRows],

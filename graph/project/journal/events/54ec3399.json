@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "c82f32d4"
+ ],
+ "code": "B-124",
+ "created_time": "2026-12-03T00:56:09.385867Z",
+ "description": {
+  "message": "Added modules/xls.py (an OLE2 compound reader and a BIFF record reader: shared strings with continuations, RK/NUMBER/LABELSST/LABEL/FORMULA cells, a sheet chosen by name or index, a skip) and registered it in the manifest; added the Matrisome and Kinome assets and their source relations, the four annotation/has_annotation bindings and the two gene sides in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 125 source relations, 329 derived relations, 141 bindings; ekatlas run 10,377,302 nodes / 10,173,969 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MATRISOME annotations +1,068, KINOME annotations +620. Differential unchanged (annotations are molecule-to-node edges)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "54ec3399",
+ "references": [],
+ "subject": "the matrisome and kinase workbooks",
+ "title": "Added modules/xls.py (an OLE2 compound reader and a BIFF record reader: shared strings with continuations, RK/NUMBER/LABELSST/LABEL/FORMULA cells, a sheet chosen by name or index, a skip) and registered it in the manifest; added the Matrisome and Kinome assets and their source relations, the four annotation/has_annotation bindings and the two gene sides in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 125 source relations, 329 derived relations, 141 bindings; ekatlas run 10,377,302 nodes / 10,173,969 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MATRISOME annotations +1,068, KINOME annotations +620. Differential unchanged (annotations are molecule-to-node edges)."
+}

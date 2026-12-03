@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-123)
+HANDOFF STATE (after B-124)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,375,277 nodes / 10,172,281 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (123), Derived relations (327), Bindings (137).
+CURRENT BUILD: 10,377,302 nodes / 10,173,969 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (125), Derived relations (329), Bindings (141).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 27,763/83,952 (33.1%); consensus only 24.6%; symbol expanded 70.1%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -56,7 +56,8 @@ so a new source contributes to "any relation" and not to "consensus" until it is
 accession-keyed edges move the accession reading; a symbol-keyed source moves only the symbol reading.
 
 DECODER INVENTORY (modules/): headered-text (glob/zip/tar members, positional, scan options, where,
-qualify, auto_detect), mitab, xlsx, obo (gz/bz2/xz AND a named ZIP MEMBER), rdata (an object by name or
+qualify, auto_detect), mitab, xlsx, xls (an OLE2 compound + BIFF legacy Excel workbook; a sheet by name
+or index; a skip), obo (gz/bz2/xz AND a named ZIP MEMBER), rdata (an object by name or
 position, a `where`, and NOW an `all_varchar` to keep a column as text), xml_attributes,
 sqlite_query, gmt, fasta, fasta_records (a header line followed by delimited body rows, the header
 emitted as a first column; gz/bz2/xz/plain), line_code (one row per code-labelled block separated by a
@@ -68,6 +69,20 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-124 (last turn): matrisome + kinome, two legacy Excel workbooks -> 1,068 + 620 annotations.
+- NEW DECODER modules/xls.py: a from-bytes legacy Excel reader (OLE2 compound document + BIFF records:
+  SST with CONTINUE, RK/NUMBER/LABELSST/LABEL/FORMULA cells; a sheet chosen by NAME or INDEX; a `skip`).
+  Registered in manifest.py. THIS UNLOCKS the whole .xls family still unread: havugimana, li2012,
+  almen2009, kirouac2010, macrophage, mirecords, wang.
+- matrisome (MasterList_Hs: Division/Category/Gene Symbol/...) and kinome (Sheet1: Name/Group/Family/
+  Subfamily/...) read as annotations about the gene (HGNC), value joins two fields with ` / `.
+- Traps hit: pyright needs a typed dataclass for the directory entries (dict[str, object] fails);
+  use `.default_to("")` (NOT `.alter_rows().drop_null()`) when a value CONCATENATES a nullable field,
+  since drop_null would drop the whole row.
+- Shell trap: an apostrophe inside a SINGLE-quoted `--result` JSON breaks the command; the proposal
+  rationale is in DOUBLE quotes so its apostrophes are fine.
+- Ledger: proposal P-122, revision B-124, evaluation.
 
 B-123 (last turn): humancellmap, a proximity-labelling prey list -> 4,424 localization annotations.
 - Read as an annotation about the protein (label "subcellular localization", value the
@@ -337,7 +352,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (123 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (125 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
