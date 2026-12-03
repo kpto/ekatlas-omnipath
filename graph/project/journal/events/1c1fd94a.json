@@ -1,0 +1,19 @@
+{
+ "based_revision": "54ec3399",
+ "change": null,
+ "code": "P-123",
+ "created_time": "2026-12-03T01:06:41.203283Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "1c1fd94a",
+ "rationale": "A curated set validates microRNA-target interactions: one row per reported pair, with the organism, the reference and the reported effect, shipped as a legacy Excel workbook. The graph reads it through its legacy-workbook reader as the same post-transcriptional layer it already uses for another microRNA-target source, restricted to human, mouse and rat so it matches the graph's scope.",
+ "references": [],
+ "subject": "the mirecords source and the post-transcriptional edges it adds",
+ "title": "Read the validated microRNA-target interactions"
+}

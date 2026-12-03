@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "1c1fd94a"
+ ],
+ "code": "B-125",
+ "created_time": "2026-12-03T01:06:41.556904Z",
+ "description": {
+  "message": "Added the MiRecords asset (xls, the data sheet named), the mirecords_rows source relation, the mirecords_targets derived relation (restricted to human, mouse and rat), the mirecords_post_transcriptional binding and the two sides in microrna_target_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 126 source relations, 332 derived relations, 142 bindings; ekatlas run 10,377,796 nodes / 10,176,394 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MIRECORDS edges +2,425. Differential unchanged (a MIRNA to HGNC pair is cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3437ce8a",
+ "references": [],
+ "subject": "the validated microRNA-target interactions",
+ "title": "Added the MiRecords asset (xls, the data sheet named), the mirecords_rows source relation, the mirecords_targets derived relation (restricted to human, mouse and rat), the mirecords_post_transcriptional binding and the two sides in microrna_target_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 126 source relations, 332 derived relations, 142 bindings; ekatlas run 10,377,796 nodes / 10,176,394 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MIRECORDS edges +2,425. Differential unchanged (a MIRNA to HGNC pair is cross-namespace)."
+}

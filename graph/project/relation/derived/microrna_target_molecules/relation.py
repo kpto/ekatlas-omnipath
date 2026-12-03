@@ -23,6 +23,8 @@ from project.relation.derived.microrna_target_molecules._sides import (
     MicroRnaSideRows,
     Mir2DisGeneSideRows,
     Mir2DisRnaSideRows,
+    MirecordsGeneSideRows,
+    MirecordsRnaSideRows,
     NcRDeathGeneSideRows,
     NcRDeathRnaSideRows,
     TargetGeneSideRows,
@@ -43,6 +45,8 @@ sides = (
     .union(cast(RowSource[MicroRnaSideRows], NcRDeathGeneSideRows.row_source()))
     .union(cast(RowSource[MicroRnaSideRows], Mir2DisRnaSideRows.row_source()))
     .union(cast(RowSource[MicroRnaSideRows], Mir2DisGeneSideRows.row_source()))
+    .union(cast(RowSource[MicroRnaSideRows], MirecordsRnaSideRows.row_source()))
+    .union(cast(RowSource[MicroRnaSideRows], MirecordsGeneSideRows.row_source()))
 )
 
 molecules = sides.group_by(
