@@ -14,6 +14,9 @@ from project.relation.derived.mimp_modifications.relation import MimpModificatio
 from project.relation.derived.phosphopoint_modifications.relation import (
     PhosphoPointModifications,
 )
+from project.relation.derived.phosphosite_modifications.relation import (
+    PhosphositeModifications,
+)
 from project.relation.derived.phosnw_modifications.relation import (
     PhosnwModifications,
 )
@@ -34,6 +37,7 @@ sites = MimpModifications.row_source()
 normalised = ProtmapperModifications.row_source()
 named = ProtmapperSymbolModifications.row_source()
 point = PhosphoPointModifications.row_source()
+phosphosite = PhosphositeModifications.row_source()
 network = PhosnwModifications.row_source()
 
 
@@ -323,3 +327,41 @@ class PhosnwSubstrateSideRows(Stage(network)):
     )
     symbol = computed_field(network.shape.substrate_key, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class PhosphositeEnzymeSideRows(Stage(phosphosite)):
+    options = StageOptions(
+        name="phosphosite_enzyme_side_rows",
+        definition=Definition(
+            grain="one row per pair, naming the enzyme",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        phosphosite.shape.enzyme_key.append("::").append(
+            phosphosite.shape.substrate_key
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(phosphosite.shape.enzyme_key, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class PhosphositeSubstrateSideRows(Stage(phosphosite)):
+    options = StageOptions(
+        name="phosphosite_substrate_side_rows",
+        definition=Definition(
+            grain="one row per pair, naming the substrate",
+            identity=("modification_key",),
+        ),
+    )
+
+    modification_key = computed_field(
+        phosphosite.shape.enzyme_key.append("::").append(
+            phosphosite.shape.substrate_key
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(phosphosite.shape.substrate_key, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

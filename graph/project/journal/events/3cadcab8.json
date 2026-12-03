@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "461c6a56"
+ ],
+ "code": "B-160",
+ "created_time": "2026-12-03T10:27:57.635615Z",
+ "description": {
+  "message": "Extended modules/xml_attributes.py so a declared attribute matches by LOCAL NAME, reading namespaced attributes (rdf:ID, rdf:resource). Added the PhosphositeReferences and PhosphositeCatalysis assets, the phosphosite_reference_rows and phosphosite_catalysis_rows source relations, the phosphosite_modifications derived relation (a private stage naming each endpoint's reference, then two joins against the reference table) and the phosphosite_modifies binding plus the two sides in modified_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 174 source relations, 434 derived relations, 175 bindings; ekatlas run 11,760,396 nodes / 16,407,884 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; phosphosite MODIFIES edges +8,888 (8,888 pairs). Differential: enzyme-substrate accession pairs 13,034/21,119 (61.7%) UNCHANGED; 4,828 of the new pairs are in the export but were already covered by the existing psite_kin source. TRAP: regex_capture emits regexp_extract(text, pattern, 1), so the pattern MUST carry a capturing group."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3cadcab8",
+ "references": [],
+ "subject": "a phosphosite resource's kinase-substrate catalyses",
+ "title": "Extended modules/xml_attributes.py so a declared attribute matches by LOCAL NAME, reading namespaced attributes (rdf:ID, rdf:resource). Added the PhosphositeReferences and PhosphositeCatalysis assets, the phosphosite_reference_rows and phosphosite_catalysis_rows source relations, the phosphosite_modifications derived relation (a private stage naming each endpoint's reference, then two joins against the reference table) and the phosphosite_modifies binding plus the two sides in modified_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 174 source relations, 434 derived relations, 175 bindings; ekatlas run 11,760,396 nodes / 16,407,884 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; phosphosite MODIFIES edges +8,888 (8,888 pairs). Differential: enzyme-substrate accession pairs 13,034/21,119 (61.7%) UNCHANGED; 4,828 of the new pairs are in the export but were already covered by the existing psite_kin source. TRAP: regex_capture emits regexp_extract(text, pattern, 1), so the pattern MUST carry a capturing group."
+}

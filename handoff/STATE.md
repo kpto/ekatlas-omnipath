@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-159)
+HANDOFF STATE (after B-160)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,760,388 nodes / 16,398,996 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (172), Derived relations (428), Bindings (174).
+CURRENT BUILD: 11,760,396 nodes / 16,407,884 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (174), Derived relations (434), Bindings (175).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,062/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -70,14 +70,29 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-159 (last turn): msigdb c2.cgp (perturbations) + c4.cgn (cancer modules) -> +2 relations, +3,811 sets.
+B-160 (last turn): psite_bp (PhosphoSitePlus kinase-substrate OWL) -> +2 relations, 8,888 MODIFIES pairs.
+- DECODER: modules/xml_attributes.py now matches a declared attribute by LOCAL NAME, so a document can read
+  namespaced attributes (rdf:ID, rdf:resource). Backward compatible (existing attrs are unqualified).
+- The export names each molecule by a reference, inline OR by a resource ref to a shared definition. The
+  graph reads the ProteinReference table (ID -> uniprot) and the catalysis rows, names each endpoint's
+  reference in a private stage, and resolves with TWO joins. The naming rule Protein_N <-> po_N holds for
+  every Protein definition (verified), so the reference id is derived from the endpoint id.
+- TRAP (1 build cycle): regex_capture emits `regexp_extract(text, pattern, 1)`, so the pattern MUST carry a
+  capturing group; a pattern without one returns '' silently.
+- TRAP: a source relation field whose source column is uppercase (header "ID") needs
+  `field(name="ID")` AND the identity must name the OUTPUT ("ID"), not the attribute.
+- Does NOT move the differential: the enzyme-substrate accession PAIRS stay 13,034/21,119 (61.7%); 4,828 of
+  the new pairs are in the export but were already covered by the existing psite_kin source.
+- Ledger: proposal P-158, revision B-160, evaluation.
+
+B-159: msigdb c2.cgp (perturbations) + c4.cgn (cancer modules) -> +2 relations, +3,811 sets.
 - Two more symbol files via the well-worn msigdb pattern; MSIGDB totals 28,565 sets. Does NOT move the
   differential.
 - Remaining symbol files (each ~+1): c2.all, c2.cp, c2.cp.pid, c2.cp.wikipathways, c3.all, c3.mir.*,
   c3.tft.gtrd, c4.all, c4.cm, c5.all, c5.go, c6.all, c7.all, c7.vax, c8.all, h.all.
 - Ledger: proposal P-157, revision B-159, evaluation.
 
-B-159 INVESTIGATION (psite_bp, PhosphoSitePlus kinase-substrate): the OWL uses BioPAX intra-document
+B-160 NOTE (psite_bp DONE - see B-160; the earlier investigation): the OWL uses BioPAX intra-document
 REFERENCES heavily - a controller is often `<controller rdf:resource="#Protein_637"/>`, and a Protein's
 entityReference is itself a resource ref to a ProteinReference. Resolving these needs (a) the xml
 decoder to match attributes by LOCAL NAME (rdf:ID / rdf:resource) and (b) a 2-3 level lookup
@@ -673,7 +688,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (172 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (174 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

@@ -74,6 +74,22 @@ def _local(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
+def _attribute(node, name: str) -> str:
+    """The attribute the declared name selects, by its local name.
+
+    A document may state an attribute in a namespace, as RDF states ``rdf:ID``
+    and ``rdf:resource``; the declared name matches the attribute's local name,
+    so a source's reference attributes are readable without naming the namespace.
+    """
+    value = node.get(name)
+    if value is not None:
+        return value
+    for key, candidate in node.attrib.items():
+        if key.rsplit("}", 1)[-1] == name:
+            return candidate
+    return ""
+
+
 def _resolve(node, path: str):
     """Follow a relative path of element names, one level per segment.
 
@@ -108,7 +124,7 @@ def _child_value(node, child: _Child) -> str:
         return ""
     if child.attribute is None:
         return found.text or ""
-    return found.get(child.attribute, "")
+    return _attribute(found, child.attribute)
 
 
 def _child_tokens(spec: str) -> list[_Child]:
@@ -176,7 +192,7 @@ def attribute_rows(
                 row.append(source_file)
             if context:
                 row.append(str(ordinal))
-            row.extend(node.get(name, "") for name in attributes)
+            row.extend(_attribute(node, name) for name in attributes)
             row.extend(_child_value(node, child) for child in children)
             rows.append(row)
             node.clear()
