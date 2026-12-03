@@ -30,6 +30,8 @@ from project.relation.derived.interaction_molecules._sides import (
     ArnSecondInteractorRows,
     CcmapFirstInteractorRows,
     CcmapSecondInteractorRows,
+    DeathFirstInteractorRows,
+    DeathSecondInteractorRows,
     WojtowiczFirstInteractorRows,
     WojtowiczSecondInteractorRows,
     CpdbFirstInteractorRows,
@@ -229,6 +231,18 @@ sides = (
         cast(
             RowSource[FirstInteractorRows],
             WojtowiczSecondInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            DeathFirstInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            DeathSecondInteractorRows.row_source(),
         )
     )
 )

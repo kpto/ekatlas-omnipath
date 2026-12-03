@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "c04659d8"
+ ],
+ "code": "B-182",
+ "created_time": "2026-12-03T17:50:54.190627Z",
+ "description": {
+  "message": "Added the Death asset (headered-text over the death-domain pair table, a declared predicate keeping rows with both symbols) and the death_pairs source relation (declared fields proteina/proteinb/methods/references, name flattened by the reader normalisation), the death_interacts_with binding (INTERACTS_WITH keyed HGNC to HGNC) and the two side stages DeathFirstInteractorRows/DeathSecondInteractorRows in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 198 source relations, 482 derived relations, 202 bindings; ekatlas run 18,921,106 nodes / 20,735,399 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; death INTERACTS_WITH edges +184. Differential unchanged. TRAP: the reader's boundary_normalised only splits at a letter/digit boundary, so a header ProteinA -> proteina (not protein_a); the declared field must carry the flattened name."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "ec48b9d7",
+ "references": [],
+ "subject": "a curated death-domain interactome",
+ "title": "Added the Death asset (headered-text over the death-domain pair table, a declared predicate keeping rows with both symbols) and the death_pairs source relation (declared fields proteina/proteinb/methods/references, name flattened by the reader normalisation), the death_interacts_with binding (INTERACTS_WITH keyed HGNC to HGNC) and the two side stages DeathFirstInteractorRows/DeathSecondInteractorRows in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 198 source relations, 482 derived relations, 202 bindings; ekatlas run 18,921,106 nodes / 20,735,399 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; death INTERACTS_WITH edges +184. Differential unchanged. TRAP: the reader's boundary_normalised only splits at a letter/digit boundary, so a header ProteinA -> proteina (not protein_a); the declared field must carry the flattened name."
+}

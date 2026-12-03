@@ -23,6 +23,7 @@ from project.relation.derived.inweb_pairs.relation import InwebPairs
 from project.relation.derived.mrclinksdb_links.relation import MrclinksdbLinks
 from project.relation.source.alzpathway.pairs import AlzpathwayRows
 from project.relation.source.arn.pairs import ArnRows
+from project.relation.source.death.pairs import DeathPairs
 from project.relation.derived.macrophage_pairs.relation import MacrophagePairs
 from project.relation.derived.lmpid_interactions.relation import LmpidInteractions
 from project.relation.derived.mppi_interactions.relation import MppiInteractions
@@ -47,6 +48,7 @@ links = MrclinksdbLinks.row_source()
 disease_pairs = AlzpathwayRows.row_source()
 sl_pairs = ArnRows.row_source()
 macrophage_pairs = MacrophagePairs.row_source()
+deathdomain_pairs = DeathPairs.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -690,4 +692,54 @@ class WojtowiczSecondInteractorRows(Stage(screen_pairs)):
         meaning=Omitted,
     )
     symbol = computed_field(screen_pairs.shape.right_symbol, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class DeathFirstInteractorRows(Stage(deathdomain_pairs)):
+    options = StageOptions(
+        name="death_first_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the first protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        deathdomain_pairs.shape.proteina.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(deathdomain_pairs.shape.proteinb.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            deathdomain_pairs.shape.proteina.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class DeathSecondInteractorRows(Stage(deathdomain_pairs)):
+    options = StageOptions(
+        name="death_second_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the second protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        deathdomain_pairs.shape.proteina.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(deathdomain_pairs.shape.proteinb.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            deathdomain_pairs.shape.proteinb.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

@@ -1,0 +1,19 @@
+{
+ "based_revision": "6f37853d",
+ "change": null,
+ "code": "P-180",
+ "created_time": "2026-12-03T17:50:53.835002Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "c04659d8",
+ "rationale": "A curated interactome ships one delimited pair table of physically interacting proteins, each row stating the two symbols, the methods that showed the pair and the references. The graph reads the pair as the bidirectional physical-interaction layer it already uses.",
+ "references": [],
+ "subject": "the death source and the edges it adds",
+ "title": "Read a curated death-domain interactome"
+}
