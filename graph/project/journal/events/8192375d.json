@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "1da4a3a1"
+ ],
+ "code": "B-175",
+ "created_time": "2026-12-03T14:43:13.472597Z",
+ "description": {
+  "message": "Added the Oreganno asset (headered-text TSV; the file's last row is short, so ignore_errors keeps the complying rows), the oreganno_rows source relation, the oreganno_annotations derived relation (human rows with a symbol-shaped gene), the oreganno_annotation and oreganno_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 191 source relations, 469 derived relations, 196 bindings; ekatlas run 14,511,865 nodes / 18,230,700 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; OREGANNO annotations +4,603. Differential unchanged (annotations). TRAP: a ragged last row needs ignore_errors=true (the read keeps the rows that comply)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "8192375d",
+ "references": [],
+ "subject": "a regulatory-annotation resource",
+ "title": "Added the Oreganno asset (headered-text TSV; the file's last row is short, so ignore_errors keeps the complying rows), the oreganno_rows source relation, the oreganno_annotations derived relation (human rows with a symbol-shaped gene), the oreganno_annotation and oreganno_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 191 source relations, 469 derived relations, 196 bindings; ekatlas run 14,511,865 nodes / 18,230,700 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; OREGANNO annotations +4,603. Differential unchanged (annotations). TRAP: a ragged last row needs ignore_errors=true (the read keeps the rows that comply)."
+}

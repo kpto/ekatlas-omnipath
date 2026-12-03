@@ -52,6 +52,9 @@ from project.relation.derived.uniprot_annotations.relation import UniprotAnnotat
 from project.relation.derived.hormone2cell_annotations.relation import (
     Hormone2cellAnnotations,
 )
+from project.relation.derived.oreganno_annotations.relation import (
+    OregannoAnnotations,
+)
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -80,6 +83,7 @@ transcription_factors = LambertTfAnnotations.row_source()
 rna_associations = LncdiseaseAnnotations.row_source()
 enzyme_classes = UniprotAnnotations.row_source()
 endocrine_genes = Hormone2cellAnnotations.row_source()
+regulatory_elements = OregannoAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -907,6 +911,29 @@ class Hormone2cellGeneRows(Stage(endocrine_genes)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(endocrine_genes.shape.gene),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class OregannoGeneRows(Stage(regulatory_elements)):
+    options = StageOptions(
+        name="oreganno_gene_rows",
+        definition=Definition(
+            grain="one row per regulatory element, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        regulatory_elements.shape.gene.append("::")
+        .append(regulatory_elements.shape.element_type)
+        .append("::")
+        .append(regulatory_elements.shape.pmid),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(regulatory_elements.shape.gene),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

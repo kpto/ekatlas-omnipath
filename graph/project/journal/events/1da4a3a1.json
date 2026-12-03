@@ -1,0 +1,19 @@
+{
+ "based_revision": "daaacada",
+ "change": null,
+ "code": "P-173",
+ "created_time": "2026-12-03T14:43:13.112851Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "1da4a3a1",
+ "rationale": "A curated regulatory-annotation resource records regulatory elements per gene, one row per element and build. The graph reads the human rows, the associated gene, the element type and the publication, and carries the element as an annotation on the gene.",
+ "references": [],
+ "subject": "the oreganno source and the annotations it adds",
+ "title": "Read a regulatory-annotation resource"
+}
