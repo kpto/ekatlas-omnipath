@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "e1df7397"
+ ],
+ "code": "B-178",
+ "created_time": "2026-12-03T15:51:22.287841Z",
+ "description": {
+  "message": "Added the Pubchem asset (headered-text gz TSV, no header, positional fields) and the pubchem_preferred_rows source relation; added the PubchemToPreferredRows stage to the molecule_identity lane (PUBCHEM:id to PUBCHEM:preferred) and unioned it. Also improved modules/rdata.py: an atomic vector's attribute pairlist is now consumed in step (a matrix/attributed vector no longer misaligns the stream) and a factor's integer codes are resolved to their levels. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 194 source relations, 474 derived relations, 196 bindings; ekatlas run 18,917,009 nodes / 20,729,122 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links from PUBCHEM +2,383,591. Differential unchanged (identity links are not counted)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "19bbc251",
+ "references": [],
+ "subject": "a chemical database's preferred-identifier map",
+ "title": "Added the Pubchem asset (headered-text gz TSV, no header, positional fields) and the pubchem_preferred_rows source relation; added the PubchemToPreferredRows stage to the molecule_identity lane (PUBCHEM:id to PUBCHEM:preferred) and unioned it. Also improved modules/rdata.py: an atomic vector's attribute pairlist is now consumed in step (a matrix/attributed vector no longer misaligns the stream) and a factor's integer codes are resolved to their levels. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 194 source relations, 474 derived relations, 196 bindings; ekatlas run 18,917,009 nodes / 20,729,122 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links from PUBCHEM +2,383,591. Differential unchanged (identity links are not counted)."
+}

@@ -51,6 +51,7 @@ from project.relation.source.spike.genes import SpikeGeneRows
 from project.relation.source.uniprot_sec.rows import UniprotSecondaryRows
 from project.relation.source.phenol_explorer.compounds import PhenolCompoundRows
 from project.relation.source.lipidmaps.lipids import LipidmapsRows
+from project.relation.source.pubchem.preferred import PubchemPreferredRows
 
 
 diseases = DisgenetAssociations.row_source()
@@ -91,6 +92,7 @@ lipids_pubchem = lipids.where(
 lipids_inchikey = lipids.where(
     lambda row: row.inchi_key.default_to("").equals("").not_()
 )
+pubchem_preferred = PubchemPreferredRows.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -1456,6 +1458,36 @@ class LipidmapsToInchiKeyRows(Stage(lipids_inchikey)):
     canonical_symbol = computed_field(
         value_expression("INCHIKEY:").append(
             lipids_inchikey.shape.inchi_key.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class PubchemToPreferredRows(Stage(pubchem_preferred)):
+    options = StageOptions(
+        name="pubchem_to_preferred_rows",
+        definition=Definition(
+            grain="one row per recorded identifier and its preferred identifier",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        pubchem_preferred.shape.cid.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(pubchem_preferred.shape.preferred_cid.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("PUBCHEM:").append(
+            pubchem_preferred.shape.cid.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("PUBCHEM:").append(
+            pubchem_preferred.shape.preferred_cid.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

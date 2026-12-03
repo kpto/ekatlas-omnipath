@@ -1,0 +1,19 @@
+{
+ "based_revision": "88b7736d",
+ "change": null,
+ "code": "P-176",
+ "created_time": "2026-12-03T15:51:21.930315Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "e1df7397",
+ "rationale": "A chemical database publishes a map from every recorded identifier to the preferred identifier it resolves to. The graph reads the map and emits each pair as an identity link, so a consumer can resolve a recorded identifier onto the database's preferred one.",
+ "references": [],
+ "subject": "the pubchem source and the identity links it adds",
+ "title": "Read a chemical database's preferred-identifier map"
+}

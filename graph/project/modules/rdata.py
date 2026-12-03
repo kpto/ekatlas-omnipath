@@ -146,6 +146,19 @@ def _register(reader: _Reader, kind: int, value: object) -> object:
     return value
 
 
+def _atomic(reader: _Reader, kind: int, items: list, flags: int) -> object:
+    """A registered atomic vector, with its attribute pairlist read if it states one.
+
+    A matrix is a vector that states ``dim``; the attributes must be consumed in
+    step with the stream, or a later object misaligns.
+    """
+    _register(reader, kind, items)
+    attributes = _attributes(reader) if flags & HAS_ATTR else {}
+    if attributes:
+        return {"__items__": items, "__attrs__": attributes}
+    return items
+
+
 def _read_object(reader: _Reader) -> object:
     flags = reader.integer()
     kind = flags & 0xFF
@@ -181,19 +194,25 @@ def _read_object(reader: _Reader) -> object:
                 raise ValueError(f"unexpected pairlist node type {sub}")
     if kind in (LGLSXP, INTSXP):
         length = reader.integer()
-        return _register(reader, kind, [reader.integer() for _ in range(length)])
+        items = [reader.integer() for _ in range(length)]
+        return _atomic(reader, kind, items, flags)
     if kind == REALSXP:
         length = reader.integer()
-        return _register(reader, kind, [reader.double() for _ in range(length)])
+        items = [reader.double() for _ in range(length)]
+        return _atomic(reader, kind, items, flags)
     if kind == RAWSXP:
         length = reader.integer()
-        return _register(reader, kind, list(reader.chunk(length)))
+        items = list(reader.chunk(length))
+        return _atomic(reader, kind, items, flags)
     if kind == STRSXP:
         length = reader.integer()
-        items: list[object] = []
+        items = []
         _register(reader, kind, items)
         for _ in range(length):
             items.append(_read_object(reader))
+        attributes = _attributes(reader) if flags & HAS_ATTR else {}
+        if attributes:
+            return {"__items__": items, "__attrs__": attributes}
         return items
     if kind in (VECSXP, EXPRSXP):
         length = reader.integer()
@@ -208,20 +227,16 @@ def _read_object(reader: _Reader) -> object:
     raise ValueError(f"unreadable object type {kind}")
 
 
-def data_frame(
-    path: str, object_name: str = "", position: int | None = None
-) -> tuple[list[str], list[list[str]]]:
-    """The data frame the file holds, as column names and rows.
+def _loaded(path: str, object_name: str = "", position: int | None = None) -> dict:
+    """Read the file's object and select the named or positional table.
 
     Two containers reach R the same way: a saved workspace names itself with
     ``RDX2`` or ``RDX3`` before the serialisation header, and a single saved
     object states the header alone. A workspace written by R 3.5 or later also
     states the native encoding it used, as a length-prefixed string after the
-    version numbers.
-
-    A resource that saves several tables in one object is read by the table's
-    name where the object carries names, and otherwise by its declared position
-    in the list, which is the weaker statement because a reordered file moves it.
+    version numbers. A resource that saves several objects in one container is
+    read by the object's name where it carries names, and otherwise by its
+    declared position, which is the weaker statement.
     """
     reader = _Reader(_container(path))
     magic = reader.chunk(5)
@@ -229,8 +244,6 @@ def data_frame(
         if reader.chunk(2) != b"X\n":
             raise ValueError("the file is not in the XDR serialisation")
     elif magic[:2] == b"X\n":
-        # A single saved object states no workspace magic; the header began at
-        # the first byte, which has already been read.
         reader.position = 2
     else:
         raise ValueError(f"not an R data file: header {magic!r}")
@@ -238,12 +251,9 @@ def data_frame(
     reader.integer()
     reader.integer()
     if version >= 3:
-        # The native encoding the writer used, as a length-prefixed string.
         reader.chunk(reader.integer())
 
     value = _read_object(reader)
-    # A saved workspace is a pairlist of name to object; the table is the one
-    # object it binds.
     while isinstance(value, dict) and "__items__" not in value:
         if len(value) != 1:
             raise ValueError("the file does not hold one object")
@@ -268,6 +278,79 @@ def data_frame(
         value = items[position]
     if not isinstance(value, dict) or "__items__" not in value:
         raise ValueError("the file does not hold one named object")
+    return value
+
+
+def _cell(value: object) -> str:
+    if isinstance(value, float):
+        return "" if value != value else repr(value)
+    if isinstance(value, int):
+        return "" if value == -2147483648 else str(value)
+    return "" if value is None else str(value)
+
+
+def matrix_table(
+    path: str, object_name: str = "", position: int | None = None
+) -> tuple[list[str], list[list[str]]]:
+    """The matrix the file holds, one row per cell, by its row and column names.
+
+    A matrix is a vector that states ``dim`` and ``dimnames``; the graph reads it
+    as one row per cell, naming the cell's row and column, so a consumer can read
+    a weight a resource states for a row and column pair.
+    """
+    value = _loaded(path, object_name, position)
+    items = value["__items__"]
+    attrs = value.get("__attrs__") or {}
+    dim = attrs.get("dim")
+    if not isinstance(dim, list) or len(dim) != 2:
+        raise ValueError("the object is not a two-dimensional matrix")
+    row_count = int(dim[0])
+    column_count = int(dim[1])
+    dimnames = attrs.get("dimnames")
+    dimnames = dimnames if isinstance(dimnames, list) else []
+    row_names = (
+        dimnames[0]
+        if len(dimnames) > 0 and isinstance(dimnames[0], list)
+        else [str(index + 1) for index in range(row_count)]
+    )
+    column_names = (
+        dimnames[1]
+        if len(dimnames) > 1 and isinstance(dimnames[1], list)
+        else [str(index + 1) for index in range(column_count)]
+    )
+    rows: list[list[str]] = []
+    for column in range(column_count):
+        for row in range(row_count):
+            index = row + column * row_count
+            cell = items[index] if index < len(items) else None
+            rows.append(
+                [
+                    _cell(row_names[row]) if row < len(row_names) else "",
+                    _cell(column_names[column])
+                    if column < len(column_names)
+                    else "",
+                    _cell(cell),
+                ]
+            )
+    return ["row_name", "column_name", "value"], rows
+
+
+def data_frame(
+    path: str, object_name: str = "", position: int | None = None
+) -> tuple[list[str], list[list[str]]]:
+    """The data frame the file holds, as column names and rows.
+
+    Two containers reach R the same way: a saved workspace names itself with
+    ``RDX2`` or ``RDX3`` before the serialisation header, and a single saved
+    object states the header alone. A workspace written by R 3.5 or later also
+    states the native encoding it used, as a length-prefixed string after the
+    version numbers.
+
+    A resource that saves several tables in one object is read by the table's
+    name where the object carries names, and otherwise by its declared position
+    in the list, which is the weaker statement because a reordered file moves it.
+    """
+    value = _loaded(path, object_name, position)
     items = value["__items__"]
     attrs = value["__attrs__"]
     if not isinstance(items, list) or not isinstance(attrs, dict):
@@ -280,7 +363,20 @@ def data_frame(
     for item in items:
         if isinstance(item, dict) and "__items__" in item:
             inner = item["__items__"]
-            columns.append(inner if isinstance(inner, list) else [])
+            values: list[object] = inner if isinstance(inner, list) else []
+            # A factor states its values as integer codes and its labels as the
+            # `levels` attribute; the graph reads the label, not the code.
+            item_attributes = item.get("__attrs__") or {}
+            levels = item_attributes.get("levels")
+            if isinstance(levels, list):
+                resolved: list[object] = []
+                for code in values:
+                    if isinstance(code, int) and 1 <= code <= len(levels):
+                        resolved.append(levels[code - 1])
+                    else:
+                        resolved.append("")
+                values = resolved
+            columns.append(values)
         elif isinstance(item, list):
             columns.append(item)
         else:
@@ -334,6 +430,7 @@ class RdataPlanner:
                         "location": _location(table),
                         "object": _property(table, "object"),
                         "position": _property(table, "position"),
+                        "matrix": _property(table, "matrix"),
                         "where": _property(table, "where"),
                         "all_varchar": _property(table, "all_varchar"),
                         "columns": [column.name for column in table.columns],
@@ -367,11 +464,11 @@ class RdataExecutor:
 
         declared_object = str(payload.get("object") or "").strip()
         declared_position = str(payload.get("position") or "").strip()
-        names, rows = data_frame(
-            location,
-            declared_object,
-            int(declared_position) if declared_position else None,
-        )
+        position = int(declared_position) if declared_position else None
+        if str(payload.get("matrix") or "").strip().lower() in ("1", "true", "yes"):
+            names, rows = matrix_table(location, declared_object, position)
+        else:
+            names, rows = data_frame(location, declared_object, position)
         by_name = {_normalised(name): name for name in names}
         picked: list[int] = []
         missing: list[str] = []
@@ -433,6 +530,7 @@ __all__ = [
     "RdataExecutor",
     "RdataPlanner",
     "data_frame",
+    "matrix_table",
 ]
 
 
