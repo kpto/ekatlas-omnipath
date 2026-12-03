@@ -1,0 +1,30 @@
+{
+ "code": "EV-173",
+ "created_time": "2026-12-03T18:10:16.954908Z",
+ "evaluated_revision": "3b036a16",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "1922ddc5",
+ "references": [],
+ "result": {
+  "breadth": "199 of 199 source relations; 36 of the 199 directories still unread (relation count != directory count)",
+  "edges": 20736173,
+  "layer": "interaction, keyed by the resource prefixed UNIPROT identifiers, the same INTERACTS_WITH layer the other physical-interaction sources use",
+  "nodes": 18921135,
+  "record_kinds": 7,
+  "scoping": "the resource states a switch between two proteins, a protein and a domain, or a protein and a small molecule; the graph reads the switches between two proteins (792 rows, 774 distinct switch keys)",
+  "source": "switches.elm, a curated ELM switch resource (839 switches)",
+  "source_relations": 199,
+  "trap_hit": "the file separates records with carriage returns and no newline; the where predicate names the DECLARED columns",
+  "why_no_differential_move": "the pairs are largely covered by other interaction sources and the differential is unchanged"
+ },
+ "subject": "B-183",
+ "title": "A motif resource's regulatory switches: 774 edges"
+}

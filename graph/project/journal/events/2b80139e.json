@@ -1,0 +1,19 @@
+{
+ "based_revision": "ec48b9d7",
+ "change": null,
+ "code": "P-181",
+ "created_time": "2026-12-03T18:10:16.238864Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "2b80139e",
+ "rationale": "A curated motif resource ships one delimited switch table with carriage-return line endings, each row stating two participants in the resource's own prefixed systems, the switch's type and mechanism, the affected side, the modification and the references. The graph reads the switches between two proteins as the physical-interaction layer it already uses, carrying the type and mechanism.",
+ "references": [],
+ "subject": "the switches.elm source and the edges it adds",
+ "title": "Read a motif resource's regulatory switches"
+}

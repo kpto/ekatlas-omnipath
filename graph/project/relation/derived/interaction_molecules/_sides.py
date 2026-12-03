@@ -24,6 +24,7 @@ from project.relation.derived.mrclinksdb_links.relation import MrclinksdbLinks
 from project.relation.source.alzpathway.pairs import AlzpathwayRows
 from project.relation.source.arn.pairs import ArnRows
 from project.relation.source.death.pairs import DeathPairs
+from project.relation.source.switches_elm.rows import SwitchesElmRows
 from project.relation.derived.macrophage_pairs.relation import MacrophagePairs
 from project.relation.derived.lmpid_interactions.relation import LmpidInteractions
 from project.relation.derived.mppi_interactions.relation import MppiInteractions
@@ -49,6 +50,7 @@ disease_pairs = AlzpathwayRows.row_source()
 sl_pairs = ArnRows.row_source()
 macrophage_pairs = MacrophagePairs.row_source()
 deathdomain_pairs = DeathPairs.row_source()
+switch_rows = SwitchesElmRows.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -743,3 +745,51 @@ class DeathSecondInteractorRows(Stage(deathdomain_pairs)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class SwitchesElmFirstInteractorRows(Stage(switch_rows)):
+    options = StageOptions(
+        name="switches_elm_first_interactor_rows",
+        definition=Definition(
+            grain="one row per switch, naming the first protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        switch_rows.shape.id_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(switch_rows.shape.id_b.alter_rows().drop_null())
+        .append("::")
+        .append(switch_rows.shape.switch_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        switch_rows.shape.id_a.alter_rows().drop_null(), meaning=Omitted
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class SwitchesElmSecondInteractorRows(Stage(switch_rows)):
+    options = StageOptions(
+        name="switches_elm_second_interactor_rows",
+        definition=Definition(
+            grain="one row per switch, naming the second protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        switch_rows.shape.id_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(switch_rows.shape.id_b.alter_rows().drop_null())
+        .append("::")
+        .append(switch_rows.shape.switch_id.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        switch_rows.shape.id_b.alter_rows().drop_null(), meaning=Omitted
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

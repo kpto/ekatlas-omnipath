@@ -52,6 +52,8 @@ from project.relation.derived.interaction_molecules._sides import (
     NetPathFirstInteractorRows,
     NetPathSecondInteractorRows,
     SecondInteractorRows,
+    SwitchesElmFirstInteractorRows,
+    SwitchesElmSecondInteractorRows,
 )
 
 
@@ -243,6 +245,18 @@ sides = (
         cast(
             RowSource[FirstInteractorRows],
             DeathSecondInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            SwitchesElmFirstInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            SwitchesElmSecondInteractorRows.row_source(),
         )
     )
 )

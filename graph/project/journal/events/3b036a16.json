@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "2b80139e"
+ ],
+ "code": "B-183",
+ "created_time": "2026-12-03T18:10:16.596272Z",
+ "description": {
+  "message": "Added the SwitchesElm asset (headered-text over a carriage-return-delimited tab table, a declared predicate keeping the rows whose two participants are both UNIPROT) and the switches_elm_rows source relation (declared fields switch_id/id_a/id_b/switch_type/switch_mechanism/affected_interactor/modification/pmid), the switches_elm_interacts_with binding (INTERACTS_WITH keyed by the resource's prefixed UNIPROT identifiers) and the two side stages SwitchesElmFirstInteractorRows/SwitchesElmSecondInteractorRows in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 199 source relations, 484 derived relations, 203 bindings; ekatlas run 18,921,135 nodes / 20,736,173 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; switches.elm INTERACTS_WITH edges +774 (839 rows total, 792 between two proteins, 18 collapse to the same switch key). Differential unchanged. The file separates records with carriage returns and no newline, which DuckDB's reader handles."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3b036a16",
+ "references": [],
+ "subject": "a motif resource's regulatory switches",
+ "title": "Added the SwitchesElm asset (headered-text over a carriage-return-delimited tab table, a declared predicate keeping the rows whose two participants are both UNIPROT) and the switches_elm_rows source relation (declared fields switch_id/id_a/id_b/switch_type/switch_mechanism/affected_interactor/modification/pmid), the switches_elm_interacts_with binding (INTERACTS_WITH keyed by the resource's prefixed UNIPROT identifiers) and the two side stages SwitchesElmFirstInteractorRows/SwitchesElmSecondInteractorRows in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 199 source relations, 484 derived relations, 203 bindings; ekatlas run 18,921,135 nodes / 20,736,173 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; switches.elm INTERACTS_WITH edges +774 (839 rows total, 792 between two proteins, 18 collapse to the same switch key). Differential unchanged. The file separates records with carriage returns and no newline, which DuckDB's reader handles."
+}
