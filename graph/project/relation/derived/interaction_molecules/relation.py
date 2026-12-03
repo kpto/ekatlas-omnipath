@@ -24,6 +24,10 @@ from project.relation.derived.interaction_molecules._sides import (
     AcsnSecondInteractorRows,
     AdhesomeFirstInteractorRows,
     AdhesomeSecondInteractorRows,
+    AlzpathwayFirstInteractorRows,
+    AlzpathwaySecondInteractorRows,
+    ArnFirstInteractorRows,
+    ArnSecondInteractorRows,
     CpdbFirstInteractorRows,
     CpdbSecondInteractorRows,
     ExchangeFirstInteractorRows,
@@ -159,6 +163,30 @@ sides = (
         cast(
             RowSource[FirstInteractorRows],
             MrclinksdbProteinRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            AlzpathwayFirstInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            AlzpathwaySecondInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            ArnFirstInteractorRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[FirstInteractorRows],
+            ArnSecondInteractorRows.row_source(),
         )
     )
 )

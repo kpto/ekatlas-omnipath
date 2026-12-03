@@ -1,0 +1,19 @@
+{
+ "based_revision": "fe93ebfe",
+ "change": null,
+ "code": "P-138",
+ "created_time": "2026-12-03T05:13:22.115461Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "f000b637",
+ "rationale": "Two curated resources state protein interactions as pairs of UniProt accessions: a disease-pathway map and a curated interaction set. The graph reads both through its documented position-based delimited read as the same physical-interaction layer it already uses, one row per pair, so a consumer can follow what binds what.",
+ "references": [],
+ "subject": "the alzpathway and arn sources and the edges they add",
+ "title": "Read two curated interaction sets"
+}

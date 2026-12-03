@@ -17,6 +17,8 @@ from project.relation.derived.binary_interactions.relation import (
 from project.relation.derived.cpdb_interactions.relation import CpdbInteractions
 from project.relation.derived.inweb_pairs.relation import InwebPairs
 from project.relation.derived.mrclinksdb_links.relation import MrclinksdbLinks
+from project.relation.source.alzpathway.pairs import AlzpathwayRows
+from project.relation.source.arn.pairs import ArnRows
 from project.relation.derived.lmpid_interactions.relation import LmpidInteractions
 from project.relation.derived.mppi_interactions.relation import MppiInteractions
 from project.relation.derived.netpath_interactions.relation import (
@@ -35,6 +37,8 @@ motif_pairs = LmpidInteractions.row_source()
 acsn_pairs = AcsnInteractions.row_source()
 inweb_pairs = InwebPairs.row_source()
 links = MrclinksdbLinks.row_source()
+disease_pairs = AlzpathwayRows.row_source()
+sl_pairs = ArnRows.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -462,4 +466,104 @@ class MrclinksdbProteinRows(Stage(links)):
         meaning=Omitted,
     )
     symbol = computed_field(links.shape.protein_key, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class AlzpathwayFirstInteractorRows(Stage(disease_pairs)):
+    options = StageOptions(
+        name="alzpathway_first_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the first protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        disease_pairs.shape.source_accession.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(disease_pairs.shape.target_accession.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            disease_pairs.shape.source_accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class AlzpathwaySecondInteractorRows(Stage(disease_pairs)):
+    options = StageOptions(
+        name="alzpathway_second_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the second protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        disease_pairs.shape.source_accession.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(disease_pairs.shape.target_accession.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            disease_pairs.shape.target_accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class ArnFirstInteractorRows(Stage(sl_pairs)):
+    options = StageOptions(
+        name="arn_first_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the first protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        sl_pairs.shape.protein_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(sl_pairs.shape.protein_b.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            sl_pairs.shape.protein_a.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class ArnSecondInteractorRows(Stage(sl_pairs)):
+    options = StageOptions(
+        name="arn_second_interactor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the second protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        sl_pairs.shape.protein_a.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(sl_pairs.shape.protein_b.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            sl_pairs.shape.protein_b.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

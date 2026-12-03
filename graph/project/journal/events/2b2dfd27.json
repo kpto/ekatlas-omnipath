@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "f000b637"
+ ],
+ "code": "B-140",
+ "created_time": "2026-12-03T05:13:22.469352Z",
+ "description": {
+  "message": "Added the Alzpathway and Arn assets (headerless files read by position), the alzpathway_rows and arn_rows source relations, the four interactor stages in interaction_molecules and the alzpathway_interacts_with and arn_interacts_with bindings. The edge key includes the reference, so a pair stated under two references is two edges rather than a duplicate key. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 145 source relations, 382 derived relations, 159 bindings; ekatlas run 10,648,809 nodes / 11,371,595 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; alzpathway INTERACTS_WITH edges +106, arn +95. Differential MOVED on the accession reading: accession pairs with the export's complexes expanded 39.3% -> 39.4% (both ends are UniProt accessions)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "2b2dfd27",
+ "references": [],
+ "subject": "two curated interaction sets",
+ "title": "Added the Alzpathway and Arn assets (headerless files read by position), the alzpathway_rows and arn_rows source relations, the four interactor stages in interaction_molecules and the alzpathway_interacts_with and arn_interacts_with bindings. The edge key includes the reference, so a pair stated under two references is two edges rather than a duplicate key. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 145 source relations, 382 derived relations, 159 bindings; ekatlas run 10,648,809 nodes / 11,371,595 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; alzpathway INTERACTS_WITH edges +106, arn +95. Differential MOVED on the accession reading: accession pairs with the export's complexes expanded 39.3% -> 39.4% (both ends are UniProt accessions)."
+}
