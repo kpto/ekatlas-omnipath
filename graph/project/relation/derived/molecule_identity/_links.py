@@ -54,6 +54,7 @@ from project.relation.source.lipidmaps.lipids import LipidmapsRows
 from project.relation.source.pubchem.preferred import PubchemPreferredRows
 from project.relation.source.unichem.cross_references import UnichemCrossReferences
 from project.relation.source.hsm.metabolites import HsmMetabolites
+from project.relation.source.hmdb.metabolites import HmdbMetabolites
 
 
 diseases = DisgenetAssociations.row_source()
@@ -110,6 +111,22 @@ hsm_inchikey = hsm_metabolites.where(
     lambda row: row.inchikey.default_to("").equals("").not_()
 )
 hsm_drugbank = hsm_metabolites.where(
+    lambda row: row.drugbank.default_to("").equals("").not_()
+)
+hmdb_metabolites = HmdbMetabolites.row_source()
+hmdb_chebi = hmdb_metabolites.where(
+    lambda row: row.chebi.default_to("").equals("").not_()
+)
+hmdb_kegg = hmdb_metabolites.where(
+    lambda row: row.kegg.default_to("").equals("").not_()
+)
+hmdb_pubchem = hmdb_metabolites.where(
+    lambda row: row.pubchem.default_to("").equals("").not_()
+)
+hmdb_inchikey = hmdb_metabolites.where(
+    lambda row: row.inchikey.default_to("").equals("").not_()
+)
+hmdb_drugbank = hmdb_metabolites.where(
     lambda row: row.drugbank.default_to("").equals("").not_()
 )
 
@@ -1679,6 +1696,156 @@ class HsmToDrugbankRows(Stage(hsm_drugbank)):
     canonical_symbol = computed_field(
         value_expression("DRUGBANK:").append(
             hsm_drugbank.shape.drugbank.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class HmdbArchiveToChebiRows(Stage(hmdb_chebi)):
+    options = StageOptions(
+        name="hmdb_archive_to_chebi_rows",
+        definition=Definition(
+            grain="one row per metabolite and the chemical ontology identifier",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        hmdb_chebi.shape.accession.alter_rows()
+        .drop_null()
+        .append("::chebi::")
+        .append(hmdb_chebi.shape.chebi.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HMDB:").append(
+            hmdb_chebi.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("CHEBI:").append(
+            hmdb_chebi.shape.chebi.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class HmdbArchiveToKeggRows(Stage(hmdb_kegg)):
+    options = StageOptions(
+        name="hmdb_archive_to_kegg_rows",
+        definition=Definition(
+            grain="one row per metabolite and the pathway-system identifier",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        hmdb_kegg.shape.accession.alter_rows()
+        .drop_null()
+        .append("::kegg::")
+        .append(hmdb_kegg.shape.kegg.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HMDB:").append(
+            hmdb_kegg.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("KEGG:").append(
+            hmdb_kegg.shape.kegg.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class HmdbArchiveToPubchemRows(Stage(hmdb_pubchem)):
+    options = StageOptions(
+        name="hmdb_archive_to_pubchem_rows",
+        definition=Definition(
+            grain="one row per metabolite and the compound-system identifier",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        hmdb_pubchem.shape.accession.alter_rows()
+        .drop_null()
+        .append("::pubchem::")
+        .append(hmdb_pubchem.shape.pubchem.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HMDB:").append(
+            hmdb_pubchem.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("PUBCHEM:").append(
+            hmdb_pubchem.shape.pubchem.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class HmdbArchiveToInchiKeyRows(Stage(hmdb_inchikey)):
+    options = StageOptions(
+        name="hmdb_archive_to_inchikey_rows",
+        definition=Definition(
+            grain="one row per metabolite and the structure key",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        hmdb_inchikey.shape.accession.alter_rows()
+        .drop_null()
+        .append("::inchikey::")
+        .append(hmdb_inchikey.shape.inchikey.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HMDB:").append(
+            hmdb_inchikey.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("INCHIKEY:").append(
+            hmdb_inchikey.shape.inchikey.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class HmdbArchiveToDrugbankRows(Stage(hmdb_drugbank)):
+    options = StageOptions(
+        name="hmdb_archive_to_drugbank_rows",
+        definition=Definition(
+            grain="one row per metabolite and the drug-system identifier",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        hmdb_drugbank.shape.accession.alter_rows()
+        .drop_null()
+        .append("::drugbank::")
+        .append(hmdb_drugbank.shape.drugbank.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("HMDB:").append(
+            hmdb_drugbank.shape.accession.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("DRUGBANK:").append(
+            hmdb_drugbank.shape.drugbank.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

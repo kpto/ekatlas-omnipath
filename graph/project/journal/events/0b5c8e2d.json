@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "5bcf2215"
+ ],
+ "code": "B-191",
+ "created_time": "2026-12-03T21:51:53.118290Z",
+ "description": {
+  "message": "Added the Hmdb asset (xml_attributes over the 6.5GB zip member, element metabolite with the accession, name and five cross-reference children) and the hmdb_metabolites source relation, and five identity stages in molecule_identity (HMDB accession to CHEBI/KEGG/PUBCHEM/INCHIKEY/DRUGBANK), named HmdbArchive* because the graph already reads the same links from the reference-metabolite table. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 207 source relations, 504 derived relations, 210 bindings; ekatlas run 30,298,600 nodes / 29,671,620 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links +263,230. Differential unchanged. TRAP: a stage name (and class name) must not collide with an existing stage; the refmet source already publishes hmdb_to_chebi_rows, so the archive stages were renamed HmdbArchive*."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "0b5c8e2d",
+ "references": [],
+ "subject": "a metabolite resource's full chemical identifier set",
+ "title": "Added the Hmdb asset (xml_attributes over the 6.5GB zip member, element metabolite with the accession, name and five cross-reference children) and the hmdb_metabolites source relation, and five identity stages in molecule_identity (HMDB accession to CHEBI/KEGG/PUBCHEM/INCHIKEY/DRUGBANK), named HmdbArchive* because the graph already reads the same links from the reference-metabolite table. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 207 source relations, 504 derived relations, 210 bindings; ekatlas run 30,298,600 nodes / 29,671,620 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; identity links +263,230. Differential unchanged. TRAP: a stage name (and class name) must not collide with an existing stage; the refmet source already publishes hmdb_to_chebi_rows, so the archive stages were renamed HmdbArchive*."
+}

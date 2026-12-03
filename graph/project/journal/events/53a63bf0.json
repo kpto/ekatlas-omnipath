@@ -1,0 +1,31 @@
+{
+ "code": "EV-181",
+ "created_time": "2026-12-03T21:51:53.477708Z",
+ "evaluated_revision": "0b5c8e2d",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "53a63bf0",
+ "references": [],
+ "result": {
+  "breadth": "207 source relations; 27 directories still listed unread, of which 4 are byte-duplicates",
+  "edges": 29671620,
+  "identity_links": 263230,
+  "layer": "molecule identity, keyed HMDB:id to CHEBI/KEGG/PUBCHEM/INCHIKEY/DRUGBANK, read into the identity lane",
+  "nodes": 30298600,
+  "partial_overlap": "the graph already reads some HMDB cross-references from the reference-metabolite table (refmet); this archive covers the metabolites that table does not state",
+  "record_kinds": 7,
+  "source": "hmdb, a metabolite resource shipped as one 6.5GB HMDB-format XML (the serum subset was read as hsm)",
+  "source_relations": 207,
+  "trap_hit": "a stage name/class must not collide with an existing stage (refmet already publishes hmdb_to_chebi_rows)",
+  "why_no_differential_move": "identity links are their own edge kind"
+ },
+ "subject": "B-191",
+ "title": "A metabolite resource's full chemical identifier set: 263,230 identity links"
+}

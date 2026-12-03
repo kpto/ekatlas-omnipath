@@ -1,0 +1,19 @@
+{
+ "based_revision": "0cbadcb2",
+ "change": null,
+ "code": "P-189",
+ "created_time": "2026-12-03T21:51:52.761047Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "5bcf2215",
+ "rationale": "A metabolite resource ships one large XML document, each metabolite element stating its own identifier and the identifiers it carries in the chemical ontology, the pathway system, the compound system, the structure key form and the drug system. The graph reads each cross-reference as an identity link, covering the metabolites the reference-metabolite table does not state.",
+ "references": [],
+ "subject": "the hmdb source and the identity links it adds",
+ "title": "Read a metabolite resource's full chemical identifier set"
+}
