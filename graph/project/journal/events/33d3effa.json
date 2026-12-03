@@ -1,0 +1,19 @@
+{
+ "based_revision": "f738cda4",
+ "change": null,
+ "code": "P-163",
+ "created_time": "2026-12-03T11:47:25.224318Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "33d3effa",
+ "rationale": "A protein-protein interaction screen ships a workbook, one row per tested pair with the two proteins' gene names, the replicate measurements and a binding call. The graph reads the pairs the screen calls bound in both orientations and carries them as the same physical-interaction layer it already uses.",
+ "references": [],
+ "subject": "the wojtowicz2020 source and the interactions it adds",
+ "title": "Read a signalling screen's binding pairs"
+}

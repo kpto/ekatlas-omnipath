@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "33d3effa"
+ ],
+ "code": "B-165",
+ "created_time": "2026-12-03T11:47:25.580582Z",
+ "description": {
+  "message": "Added the Wojtowicz2020 asset (xlsx, the first sheet), the wojtowicz_rows source relation, the wojtowicz_interactions derived relation (a row predicate keeps the both-orientation binding call; the captured gene name is the key so a construct drops), the wojtowicz_interacts_with binding and the two sides in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 180 source relations, 448 derived relations, 182 bindings; ekatlas run 12,529,310 nodes / 16,973,654 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; wojtowicz INTERACTS_WITH edges +142. Differential unchanged: the 142 HGNC-HGNC pairs are not in the export's covered set."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "1b0d10d4",
+ "references": [],
+ "subject": "a signalling screen's binding pairs",
+ "title": "Added the Wojtowicz2020 asset (xlsx, the first sheet), the wojtowicz_rows source relation, the wojtowicz_interactions derived relation (a row predicate keeps the both-orientation binding call; the captured gene name is the key so a construct drops), the wojtowicz_interacts_with binding and the two sides in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 180 source relations, 448 derived relations, 182 bindings; ekatlas run 12,529,310 nodes / 16,973,654 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; wojtowicz INTERACTS_WITH edges +142. Differential unchanged: the 142 HGNC-HGNC pairs are not in the export's covered set."
+}

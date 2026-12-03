@@ -15,6 +15,9 @@ from project.relation.derived.binary_interactions.relation import (
     BinaryInteractions,
 )
 from project.relation.derived.ccmap_interactions.relation import CcmapInteractions
+from project.relation.derived.wojtowicz_interactions.relation import (
+    WojtowiczInteractions,
+)
 from project.relation.derived.cpdb_interactions.relation import CpdbInteractions
 from project.relation.derived.inweb_pairs.relation import InwebPairs
 from project.relation.derived.mrclinksdb_links.relation import MrclinksdbLinks
@@ -35,6 +38,7 @@ adhesion = AdhesomePairs.row_source()
 netpath_interactions = NetPathInteractions.row_source()
 cpdb_interactions = CpdbInteractions.row_source()
 map_interactions = CcmapInteractions.row_source()
+screen_pairs = WojtowiczInteractions.row_source()
 mppi_interactions = MppiInteractions.row_source()
 motif_pairs = LmpidInteractions.row_source()
 acsn_pairs = AcsnInteractions.row_source()
@@ -648,4 +652,42 @@ class CcmapSecondInteractorRows(Stage(map_interactions)):
         meaning=Omitted,
     )
     symbol = computed_field(map_interactions.shape.right_symbol, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class WojtowiczFirstInteractorRows(Stage(screen_pairs)):
+    options = StageOptions(
+        name="wojtowicz_first_interactor_rows",
+        definition=Definition(
+            grain="one row per screen pair, naming the first protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        screen_pairs.shape.left_symbol.append("::").append(
+            screen_pairs.shape.right_symbol
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(screen_pairs.shape.left_symbol, meaning=Omitted)
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class WojtowiczSecondInteractorRows(Stage(screen_pairs)):
+    options = StageOptions(
+        name="wojtowicz_second_interactor_rows",
+        definition=Definition(
+            grain="one row per screen pair, naming the second protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        screen_pairs.shape.left_symbol.append("::").append(
+            screen_pairs.shape.right_symbol
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(screen_pairs.shape.right_symbol, meaning=Omitted)
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

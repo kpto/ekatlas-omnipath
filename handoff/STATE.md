@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-164)
+HANDOFF STATE (after B-165)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 12,529,310 nodes / 16,973,512 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (179), Derived relations (445), Bindings (181).
+CURRENT BUILD: 12,529,310 nodes / 16,973,654 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (180), Derived relations (448), Bindings (182).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,062/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.7%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -70,7 +70,14 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-164 (last turn): celltypist, a cell-type atlas workbook -> +1 relation, 294 annotations.
+B-165 (last turn): wojtowicz2020, a PPI screen workbook -> +1 relation, 142 INTERACTS_WITH edges.
+- Physical-interaction lane (like ccmap): read the pairs the screen calls bound in BOTH orientations
+  (binding_bothorientations='yes'); a row predicate filters, and a symbol-shaped regex capture drops a
+  construct partner (the bare capture is the key so a null row drops - the prefixed-key trap).
+- Does NOT move the differential: the 142 HGNC-HGNC pairs are not in the export's covered set.
+- Ledger: proposal P-163, revision B-165, evaluation.
+
+B-164: celltypist, a cell-type atlas workbook -> +1 relation, 294 annotations.
 - ANNOTATION lane (like panglaodb): a marker gene (HGNC) HAS_ANNOTATION a cell type. The marker list is
   one cell; a private stage splits it (split_text ", ") and expands. Does NOT move the differential.
 - The atlas states a CELL-ONTOLOGY id, but the graph does not publish that vocabulary, so the id is NOT
@@ -719,7 +726,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (179 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (180 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

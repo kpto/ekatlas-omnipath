@@ -1,0 +1,30 @@
+{
+ "code": "EV-155",
+ "created_time": "2026-12-03T11:47:25.935392Z",
+ "evaluated_revision": "1b0d10d4",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "9c66ccf4",
+ "references": [],
+ "result": {
+  "breadth": "180 of 199 available sources",
+  "edges": 16973654,
+  "layer": "physical interaction, keyed HGNC to HGNC; the same INTERACTS_WITH layer the other interaction sources use",
+  "nodes": 12529310,
+  "partner_note": "a few pairs state a non-human construct rather than a gene name; the symbol-shaped capture drops those rows",
+  "record_kinds": 7,
+  "scope": "the screen states a binding call per pair; the graph reads the pairs it calls bound in both orientations",
+  "source": "wojtowicz2020, a protein-protein interaction screen shipped as one workbook (495 tested pairs)",
+  "source_relations": 180,
+  "why_no_differential_move": "the 142 pairs are not in the export's covered set, so no reading moved"
+ },
+ "subject": "B-165",
+ "title": "A signalling screen's binding pairs: 142 edges"
+}
