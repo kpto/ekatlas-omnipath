@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "29a4320e"
+ ],
+ "code": "B-164",
+ "created_time": "2026-12-03T11:32:55.346546Z",
+ "description": {
+  "message": "Added the Celltypist asset (xlsx, the first sheet), the celltypist_rows source relation, the celltypist_annotations derived relation (a private stage that splits and expands each cell type's marker list), the celltypist_annotation and celltypist_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 179 source relations, 445 derived relations, 181 bindings; ekatlas run 12,529,310 nodes / 16,973,512 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; CELLTYPIST annotations +294. Differential unchanged (annotations). The cell type's ontology identifier is carried but not resolved (the graph does not publish that vocabulary, and a stated identifier must resolve to a published term)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "f738cda4",
+ "references": [],
+ "subject": "a reference atlas's cell-type markers",
+ "title": "Added the Celltypist asset (xlsx, the first sheet), the celltypist_rows source relation, the celltypist_annotations derived relation (a private stage that splits and expands each cell type's marker list), the celltypist_annotation and celltypist_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 179 source relations, 445 derived relations, 181 bindings; ekatlas run 12,529,310 nodes / 16,973,512 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; CELLTYPIST annotations +294. Differential unchanged (annotations). The cell type's ontology identifier is carried but not resolved (the graph does not publish that vocabulary, and a stated identifier must resolve to a published term)."
+}
