@@ -1,0 +1,31 @@
+{
+ "code": "EV-117",
+ "created_time": "2026-12-03T01:27:54.422718Z",
+ "evaluated_revision": "2b490025",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "7fbc9f76",
+ "references": [],
+ "result": {
+  "annotations": 6717,
+  "breadth": "128 of 199 available sources",
+  "edges": 10186316,
+  "layer": "annotation about the protein, keyed by the resource interaction-partner identifier (a new key system, IPI): label protein class, value the main class",
+  "molecules": 6717,
+  "nodes": 10391861,
+  "note": "read through the legacy-XLS reader",
+  "record_kinds": 7,
+  "source": "almen2009, a curated human-proteome classification in a legacy Excel workbook",
+  "source_relations": 128,
+  "why_no_differential_move": "an annotation is a molecule-to-node edge the differential does not count"
+ },
+ "subject": "B-127",
+ "title": "The protein classes: 6,717 annotations"
+}
