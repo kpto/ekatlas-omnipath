@@ -48,6 +48,7 @@ from project.relation.derived.lambert_tf_annotations.relation import (
 from project.relation.derived.lncdisease_annotations.relation import (
     LncdiseaseAnnotations,
 )
+from project.relation.derived.uniprot_annotations.relation import UniprotAnnotations
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -74,6 +75,7 @@ cell_types = CelltypistAnnotations.row_source()
 ligand_targets = GuidetopharmaAnnotations.row_source()
 transcription_factors = LambertTfAnnotations.row_source()
 rna_associations = LncdiseaseAnnotations.row_source()
+enzyme_classes = UniprotAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -860,3 +862,25 @@ class LncdiseaseGeneRows(Stage(rna_associations)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class UniprotProteinRows(Stage(enzyme_classes)):
+    options = StageOptions(
+        name="uniprot_protein_rows",
+        definition=Definition(
+            grain="one row per entry and class, naming the protein",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        enzyme_classes.shape.entry.append("::").append(
+            enzyme_classes.shape.ec_number
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(enzyme_classes.shape.entry),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

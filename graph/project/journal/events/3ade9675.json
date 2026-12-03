@@ -1,0 +1,30 @@
+{
+ "code": "EV-162",
+ "created_time": "2026-12-03T13:42:40.027338Z",
+ "evaluated_revision": "7737f223",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "3ade9675",
+ "references": [],
+ "result": {
+  "annotations": 11508,
+  "breadth": "188 of 199 available sources",
+  "edges": 17049938,
+  "layer": "annotation about the protein, keyed by the accession (UNIPROT), carrying the enzyme class",
+  "nodes": 12565556,
+  "record_kinds": 7,
+  "source": "uniprot, a protein knowledgebase shipped as one delimited entry table (45,961 entries, gzipped with a name that does not state it)",
+  "source_relations": 188,
+  "trap_hit": "the file name does not state its compression, so the layout must state compression=gzip",
+  "why_no_differential_move": "an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-172",
+ "title": "A protein knowledgebase's enzyme classes: 11,508 annotations"
+}

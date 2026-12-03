@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "fd8b6a98"
+ ],
+ "code": "B-172",
+ "created_time": "2026-12-03T13:42:39.670249Z",
+ "description": {
+  "message": "Added the Uniprot asset (headered-text TSV; the file's name does not state its compression, so the layout states compression=gzip), the uniprot_entry_rows source relation, the uniprot_annotations derived relation (the rows with an enzyme class), the uniprot_annotation and uniprot_has_annotation bindings and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 188 source relations, 464 derived relations, 192 bindings; ekatlas run 12,565,556 nodes / 17,049,938 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; UNIPROTENTRY annotations +11,508. Differential unchanged (annotations). TRAP: a file whose NAME does not state its compression needs compression=gzip stated, or the sniffer fails."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "7737f223",
+ "references": [],
+ "subject": "a protein knowledgebase's enzyme classes",
+ "title": "Added the Uniprot asset (headered-text TSV; the file's name does not state its compression, so the layout states compression=gzip), the uniprot_entry_rows source relation, the uniprot_annotations derived relation (the rows with an enzyme class), the uniprot_annotation and uniprot_has_annotation bindings and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 188 source relations, 464 derived relations, 192 bindings; ekatlas run 12,565,556 nodes / 17,049,938 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; UNIPROTENTRY annotations +11,508. Differential unchanged (annotations). TRAP: a file whose NAME does not state its compression needs compression=gzip stated, or the sniffer fails."
+}
