@@ -1,0 +1,30 @@
+{
+ "code": "EV-174",
+ "created_time": "2026-12-03T18:28:33.264949Z",
+ "evaluated_revision": "058d925c",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "5d8b54c0",
+ "references": [],
+ "result": {
+  "breadth": "200 of 199 source-relation slots; 34 of the 199 directories still unread",
+  "edges": 20740608,
+  "layer": "interaction, keyed KEGG metabolite to UNIPROT accession, the same INTERACTS_WITH layer the other physical-interaction sources use",
+  "nodes": 18921157,
+  "note": "6,530 verified rows collapse to 4,435 edges: one edge per metabolite, accession and reference; the collapsed rows differ only in a probe/mean the graph does not read",
+  "record_kinds": 7,
+  "scoping": "the file states a verdict for every tested pair; the graph keeps the pairs it calls an interaction and reads no false pair",
+  "source": "pmidb, a proteomics protein-metabolite interaction resource (49,286 tested pairs, 6,530 called interactions)",
+  "source_relations": 200,
+  "why_no_differential_move": "the pairs are protein-metabolite (KEGG, not a protein symbol) so they do not enter the protein-pair readings; unchanged"
+ },
+ "subject": "B-184",
+ "title": "A proteomics resource's protein-metabolite interactions: 4,435 edges"
+}

@@ -1,0 +1,19 @@
+{
+ "based_revision": "3b036a16",
+ "change": null,
+ "code": "P-182",
+ "created_time": "2026-12-03T18:28:32.549322Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "8f6eb3f2",
+ "rationale": "A proteomics resource ships one delimited tested-pair table, each row stating a metabolite, a protein accession, the resource's verdict, the technology, the sample source and the reference. The graph reads the pairs the resource calls an interaction as the physical-interaction layer it already uses.",
+ "references": [],
+ "subject": "the pmidb source and the edges it adds",
+ "title": "Read a proteomics resource's protein-metabolite interactions"
+}

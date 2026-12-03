@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-183)
+HANDOFF STATE (after B-184)
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -40,8 +40,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 18,921,135 nodes / 20,736,173 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (199), Derived relations (484), Bindings (203).
+CURRENT BUILD: 18,921,157 nodes / 20,740,608 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (200), Derived relations (486), Bindings (204).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -68,6 +68,15 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-184: pmidb (proteomics protein-metabolite interactions) -> +1 relation, 4,435 INTERACTS_WITH edges.
+- interaction lane, keyed KEGG metabolite to UNIPROT accession. Does NOT move the differential.
+- 6,530 verified pairs collapse to 4,435 edges: one edge per (metabolite, accession, reference); the collided
+  rows differ only in a `probe`/`mean` the graph does not read (not a build_key defect).
+- BYTE-DUPLICATE DIRECTORIES (same bytes as a read directory, so already read): tfcensus == vaquerizales2009,
+  psimi == psi_mi, cellchat == cellchatdb (human/mouse/zebrafish all identical). The unread script still lists
+  them because it looks for the directory name in asset text; treat them as read.
+- Ledger: proposal P-182, revision B-184, evaluation.
 
 B-183: switches.elm (ELM regulatory switches) -> +1 relation, 774 INTERACTS_WITH edges. NOW 199 of 199 SOURCE RELATIONS.
 - interaction lane, keyed by the resource's PREFIXED UNIPROT identifiers (id_a is already "UNIPROT:O43561").
@@ -885,7 +894,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (199 of 199 source RELATIONS read; 36 DIRECTORIES still unread): a directory under sources/ that no asset
+- The remaining unread catalogue sources (200 source relations; 34 DIRECTORIES still listed unread, of which 3 are byte-duplicates of read directories: tfcensus, psimi, cellchat): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

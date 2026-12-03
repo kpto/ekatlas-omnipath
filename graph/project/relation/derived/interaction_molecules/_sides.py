@@ -25,6 +25,7 @@ from project.relation.source.alzpathway.pairs import AlzpathwayRows
 from project.relation.source.arn.pairs import ArnRows
 from project.relation.source.death.pairs import DeathPairs
 from project.relation.source.switches_elm.rows import SwitchesElmRows
+from project.relation.source.pmidb.interactions import PmidbInteractions
 from project.relation.derived.macrophage_pairs.relation import MacrophagePairs
 from project.relation.derived.lmpid_interactions.relation import LmpidInteractions
 from project.relation.derived.mppi_interactions.relation import MppiInteractions
@@ -51,6 +52,7 @@ sl_pairs = ArnRows.row_source()
 macrophage_pairs = MacrophagePairs.row_source()
 deathdomain_pairs = DeathPairs.row_source()
 switch_rows = SwitchesElmRows.row_source()
+metabolite_interactions = PmidbInteractions.row_source()
 
 
 class FirstInteractorRows(Stage(interactions)):
@@ -791,5 +793,59 @@ class SwitchesElmSecondInteractorRows(Stage(switch_rows)):
     )
     symbol = computed_field(
         switch_rows.shape.id_b.alter_rows().drop_null(), meaning=Omitted
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class PmidbMetaboliteRows(Stage(metabolite_interactions)):
+    options = StageOptions(
+        name="pmidb_metabolite_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the metabolite",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        metabolite_interactions.shape.kegg.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(metabolite_interactions.shape.uniprot_kb_id.alter_rows().drop_null())
+        .append("::")
+        .append(metabolite_interactions.shape.literature.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("KEGG:").append(
+            metabolite_interactions.shape.kegg.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("KEGG"), meaning=Omitted)
+
+
+class PmidbProteinRows(Stage(metabolite_interactions)):
+    options = StageOptions(
+        name="pmidb_protein_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the protein",
+            identity=("interaction_key",),
+        ),
+    )
+
+    interaction_key = computed_field(
+        metabolite_interactions.shape.kegg.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(metabolite_interactions.shape.uniprot_kb_id.alter_rows().drop_null())
+        .append("::")
+        .append(metabolite_interactions.shape.literature.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            metabolite_interactions.shape.uniprot_kb_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

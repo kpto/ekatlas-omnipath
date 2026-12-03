@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "8f6eb3f2"
+ ],
+ "code": "B-184",
+ "created_time": "2026-12-03T18:28:32.908021Z",
+ "description": {
+  "message": "Added the Pmidb asset (headered-text over the tested-pair table, a declared predicate keeping the rows the resource calls an interaction) and the pmidb_interactions source relation (fields kegg/uniprot_kb_id/interaction/literature/technology/sample_source), the pmidb_interacts_with binding (INTERACTS_WITH keyed KEGG to UNIPROT) and the two side stages PmidbMetaboliteRows/PmidbProteinRows in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 200 source relations, 486 derived relations, 204 bindings; ekatlas run 18,921,157 nodes / 20,740,608 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; pmidb INTERACTS_WITH edges +4,435 (6,530 verified pairs collapse to one edge per metabolite, accession and reference; the collapsed rows differ only in a probe/mean the graph does not read). Differential unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "058d925c",
+ "references": [],
+ "subject": "a proteomics resource's protein-metabolite interactions",
+ "title": "Added the Pmidb asset (headered-text over the tested-pair table, a declared predicate keeping the rows the resource calls an interaction) and the pmidb_interactions source relation (fields kegg/uniprot_kb_id/interaction/literature/technology/sample_source), the pmidb_interacts_with binding (INTERACTS_WITH keyed KEGG to UNIPROT) and the two side stages PmidbMetaboliteRows/PmidbProteinRows in interaction_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 200 source relations, 486 derived relations, 204 bindings; ekatlas run 18,921,157 nodes / 20,740,608 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; pmidb INTERACTS_WITH edges +4,435 (6,530 verified pairs collapse to one edge per metabolite, accession and reference; the collapsed rows differ only in a probe/mean the graph does not read). Differential unchanged."
+}
