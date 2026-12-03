@@ -1,0 +1,19 @@
+{
+ "code": "F-51",
+ "created_time": "2026-12-03T04:28:22.972413Z",
+ "event_type": "finding.created",
+ "evidence": "handoff/STATE.md DECODER INVENTORY lists 'headered-text (glob/zip/tar members, ...)'; modules/headered_text.py already has _member and _extracted.",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas finding add",
+   "type": "cli"
+  }
+ ],
+ "id": "3ea530bf",
+ "metric": null,
+ "observation": "The headered-text reader already supported a named member of a zip/tar archive before this turn (its member property and _extracted helper were present, and the decoder inventory listed it). The intogen proposal's rationale said the reader 'now extracts an archive member for the delimited format, which it previously did only for the other formats'; that claim is wrong. The source was read by USE of the existing capability, not by adding it. The evaluation's phrasing 'the delimited reader now extracts a named member' is likewise too strong.",
+ "references": [],
+ "subject": "F-51",
+ "title": "The delimited reader already read archive members"
+}

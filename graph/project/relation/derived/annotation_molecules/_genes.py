@@ -23,6 +23,7 @@ from project.relation.source.humancellmap.localizations import HumanCellMapRows
 from project.relation.source.matrisome.genes import MatrisomeRows
 from project.relation.source.kinome.kinases import KinomeRows
 from project.relation.source.almen2009.classes import Almen2009Rows
+from project.relation.source.intogen.genes import IntogenGenes
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -38,6 +39,7 @@ localizations = HumanCellMapRows.row_source()
 matrix_genes = MatrisomeRows.row_source()
 kinases = KinomeRows.row_source()
 classes = Almen2009Rows.row_source()
+driver_genes = IntogenGenes.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -570,3 +572,29 @@ class Almen2009ProteinRows(Stage(classes)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("IPI"), meaning=Omitted)
+
+
+class IntogenGeneRows(Stage(driver_genes)):
+    options = StageOptions(
+        name="intogen_gene_rows",
+        definition=Definition(
+            grain="one row per gene and cancer type, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        driver_genes.shape.symbol.alter_rows().drop_null()
+        .append("::")
+        .append(driver_genes.shape.cancer_type.default_to(""))
+        .append("::")
+        .append(driver_genes.shape.role.default_to("")),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            driver_genes.shape.symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
