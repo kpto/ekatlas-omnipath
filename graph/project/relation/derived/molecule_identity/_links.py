@@ -39,6 +39,7 @@ from project.relation.source.htri.regulations import HtriRegulations
 from project.relation.source.drugcentral.interactions import DrugCentralInteractions
 from project.relation.source.ramp.identifiers import RampIdentifiers
 from project.relation.source.ipi.mapping import IpiMapping
+from project.relation.source.gene2ensembl.mapping import Gene2EnsemblMapping
 from project.relation.source.refmet.metabolites import RefmetMetabolites
 from project.relation.source.signor.actions import SignorActions
 from project.relation.source.spike.genes import SpikeGeneRows
@@ -60,6 +61,7 @@ chembl_targets = ChemblTargetRows.row_source()
 ramp_identifiers = RampIdentifiers.row_source()
 refmet = RefmetMetabolites.row_source()
 ipi_rows = IpiMapping.row_source()
+ensembl_map = Gene2EnsemblMapping.row_source()
 components = AdhesomeComponentRows.row_source()
 variants = HumsavarVariants.row_source()
 polymer_rows = BindingDbPolymers.row_source()
@@ -1073,6 +1075,36 @@ class IpiToAccessionRows(Stage(ipi_rows)):
     canonical_symbol = computed_field(
         value_expression("UNIPROT:").append(
             ipi_rows.shape.uniprot.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class EnsemblGeneIdsToEntrezRows(Stage(ensembl_map)):
+    options = StageOptions(
+        name="ensembl_gene_ids_to_entrez_rows",
+        definition=Definition(
+            grain="one row per genome-system identifier and the gene identifier it maps to",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        ensembl_map.shape.ensembl_gene_identifier.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(ensembl_map.shape.geneid.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("ENSEMBL:").append(
+            ensembl_map.shape.ensembl_gene_identifier.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            ensembl_map.shape.geneid.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

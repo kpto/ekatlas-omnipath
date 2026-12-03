@@ -1,0 +1,19 @@
+{
+ "based_revision": "8027e415",
+ "change": null,
+ "code": "P-137",
+ "created_time": "2026-12-03T04:44:39.685361Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "3d603e30",
+ "rationale": "A genome authority maps gene identifiers to genome-system identifiers in one row. The graph reads the human rows as an identity link, the same way it reads every other row that states two systems at once, so a consumer can resolve a molecule key onto the identifier system the graph's gene sources use.",
+ "references": [],
+ "subject": "the gene2ensembl source and the identity links it adds",
+ "title": "Read a genome authority's gene cross-reference onto Entrez"
+}

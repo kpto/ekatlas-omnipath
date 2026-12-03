@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-138)
+HANDOFF STATE (after B-139)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 10,628,905 nodes / 11,332,937 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (142), Derived relations (377), Bindings (157).
+CURRENT BUILD: 10,648,809 nodes / 11,371,394 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (143), Derived relations (378), Bindings (157).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,014/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.5%;
   accession any relation 20,035/84,556 (23.7%); accession expanded 23,867/60,681 (39.3%).
@@ -69,6 +69,14 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-139 (last turn): gene2ensembl, a genome authority cross-reference -> 87,588 IDENTIFIED_AS links.
+- Read into the IDENTITY lane: a stage emitting ENSEMBL -> ENTREZ, unioned into molecule_identity. The file
+  is 302MB gz and mixes organisms; a declared row predicate `tax_id = '9606'` reads the human slice. The
+  predicate uses the DECLARED name (the executor aliases raw columns to declared names BEFORE the WHERE).
+  Build only +0.1 min (duckdb pushes the filter down). Does NOT move the differential.
+- The identity lane remains the cheapest: another identity table adds a stage + a union only.
+- Ledger: proposal P-137, revision B-139, evaluation.
 
 B-138 (last turn): intogen, an integrated cancer-driver resource -> 2,080 gene annotations.
 - Read the compendium file INSIDE the shipped archive (the headered-text reader already supported a zip
@@ -482,7 +490,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (142 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (143 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

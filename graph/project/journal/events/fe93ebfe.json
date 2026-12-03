@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "3d603e30"
+ ],
+ "code": "B-139",
+ "created_time": "2026-12-03T04:44:40.042814Z",
+ "description": {
+  "message": "Added the Gene2Ensembl asset (headered-text, the human rows via a declared row predicate), the gene2ensembl_mapping source relation, the ensembl_gene_ids_to_entrez_rows stage in the molecule_identity links, and its union into the molecule_identity relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 143 source relations, 378 derived relations, 157 bindings; ekatlas run 10,648,809 nodes / 11,371,394 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ENSEMBL identified_as links +87,588. Differential unchanged (identity links are not counted)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "fe93ebfe",
+ "references": [],
+ "subject": "the genome authority cross-reference",
+ "title": "Added the Gene2Ensembl asset (headered-text, the human rows via a declared row predicate), the gene2ensembl_mapping source relation, the ensembl_gene_ids_to_entrez_rows stage in the molecule_identity links, and its union into the molecule_identity relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 143 source relations, 378 derived relations, 157 bindings; ekatlas run 10,648,809 nodes / 11,371,394 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ENSEMBL identified_as links +87,588. Differential unchanged (identity links are not counted)."
+}
