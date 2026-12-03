@@ -56,6 +56,9 @@ from project.relation.derived.oreganno_annotations.relation import (
     OregannoAnnotations,
 )
 from project.relation.derived.locate_annotations.relation import LocateAnnotations
+from project.relation.derived.kinclass_annotations.relation import (
+    KinclassAnnotations,
+)
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -86,6 +89,7 @@ enzyme_classes = UniprotAnnotations.row_source()
 endocrine_genes = Hormone2cellAnnotations.row_source()
 regulatory_elements = OregannoAnnotations.row_source()
 locate_locations = LocateAnnotations.row_source()
+kinase_classes = KinclassAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -961,3 +965,26 @@ class LocateProteinRows(Stage(localizations)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class KinclassGeneRows(Stage(kinase_classes)):
+    options = StageOptions(
+        name="kinclass_gene_rows",
+        definition=Definition(
+            grain="one row per kinase classification, naming the kinase",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        kinase_classes.shape.name.append("::")
+        .append(kinase_classes.shape.group)
+        .append("::")
+        .append(kinase_classes.shape.family),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(kinase_classes.shape.name),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

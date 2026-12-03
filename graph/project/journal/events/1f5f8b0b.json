@@ -1,0 +1,19 @@
+{
+ "based_revision": "389534d0",
+ "change": null,
+ "code": "P-179",
+ "created_time": "2026-12-03T17:32:02.582542Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "1f5f8b0b",
+ "rationale": "A curated kinome resource classifies each kinase into a group, a family and a subfamily, in a delimited table whose header states quoted multi-line names. The graph reads the kinase's symbol and its group and family by position and carries the family as an annotation on the kinase.",
+ "references": [],
+ "subject": "the kinclass source and the annotations it adds",
+ "title": "Read a kinome resource's kinase classification"
+}

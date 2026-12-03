@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "1f5f8b0b"
+ ],
+ "code": "B-181",
+ "created_time": "2026-12-03T17:32:02.941287Z",
+ "description": {
+  "message": "Added the Kinclass asset (headered-text, header=false, skip=1, strict_mode=false, ignore_errors=true, positional fields) and the kinclass_rows source relation, the kinclass_annotations derived relation (the symbol captured symbol-shaped), the kinclass_annotation and kinclass_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 197 source relations, 480 derived relations, 201 bindings; ekatlas run 18,921,084 nodes / 20,735,215 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; KINCLASS annotations +618. Differential unchanged. The file's quoted multi-line header defeats the sniffer unless strict_mode=false + ignore_errors=true, and the fields must be read by POSITION."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "6f37853d",
+ "references": [],
+ "subject": "a kinome resource's kinase classification",
+ "title": "Added the Kinclass asset (headered-text, header=false, skip=1, strict_mode=false, ignore_errors=true, positional fields) and the kinclass_rows source relation, the kinclass_annotations derived relation (the symbol captured symbol-shaped), the kinclass_annotation and kinclass_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 197 source relations, 480 derived relations, 201 bindings; ekatlas run 18,921,084 nodes / 20,735,215 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; KINCLASS annotations +618. Differential unchanged. The file's quoted multi-line header defeats the sniffer unless strict_mode=false + ignore_errors=true, and the fields must be read by POSITION."
+}

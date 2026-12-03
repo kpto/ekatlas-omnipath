@@ -1,0 +1,30 @@
+{
+ "code": "EV-171",
+ "created_time": "2026-12-03T17:32:03.299176Z",
+ "evaluated_revision": "6f37853d",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "2c5f530f",
+ "references": [],
+ "result": {
+  "annotations": 618,
+  "breadth": "197 of 199 available sources",
+  "edges": 20735215,
+  "layer": "annotation about the kinase, keyed by the gene symbol (HGNC), the group and the family, carrying the family",
+  "nodes": 18921084,
+  "record_kinds": 7,
+  "source": "kinclass, a curated kinome classification (623 kinases)",
+  "source_relations": 197,
+  "trap_hit": "the file quoted multi-line header defeats the sniffer unless strict_mode=false + ignore_errors=true; the fields must be read by position (header=false)",
+  "why_no_differential_move": "an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-181",
+ "title": "A kinome resource's kinase classification: 618 annotations"
+}
