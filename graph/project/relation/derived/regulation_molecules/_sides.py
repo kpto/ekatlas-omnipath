@@ -12,6 +12,7 @@ from ekatlas import (
 from project.relation.derived.adhesome_regulations.relation import (
     AdhesomeRegulations,
 )
+from project.relation.derived.ca1_regulations.relation import Ca1Regulations
 from project.relation.derived.collectri2_regulations.relation import (
     CollecTri2Regulations,
 )
@@ -45,6 +46,7 @@ full_regulons = DorotheaGitRegulations.row_source()
 encode_pairs = EncodeRegulations.row_source()
 merged = CollecTri2Regulations.row_source()
 network_links = WangRegulations.row_source()
+map_relations = Ca1Regulations.row_source()
 
 
 class RegulatingSideRows(Stage(regulations)):
@@ -449,3 +451,43 @@ class EncodeRegulatedSideRows(Stage(encode_pairs)):
     )
     symbol = computed_field(encode_pairs.shape.right_key, meaning=Omitted)
     namespace = computed_field(value_expression("MIRNA"), meaning=Omitted)
+
+
+class Ca1RegulatingSideRows(Stage(map_relations)):
+    options = StageOptions(
+        name="ca1_regulating_side_rows",
+        definition=Definition(
+            grain="one row per map relation, naming the molecule that regulates",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        map_relations.shape.left_key.append("::REGULATES::")
+        .append(map_relations.shape.right_key)
+        .append("::")
+        .append(map_relations.shape.sign),
+        meaning=Omitted,
+    )
+    symbol = computed_field(map_relations.shape.left_key, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)
+
+
+class Ca1RegulatedSideRows(Stage(map_relations)):
+    options = StageOptions(
+        name="ca1_regulated_side_rows",
+        definition=Definition(
+            grain="one row per map relation, naming the molecule that is regulated",
+            identity=("regulation_key",),
+        ),
+    )
+
+    regulation_key = computed_field(
+        map_relations.shape.left_key.append("::REGULATES::")
+        .append(map_relations.shape.right_key)
+        .append("::")
+        .append(map_relations.shape.sign),
+        meaning=Omitted,
+    )
+    symbol = computed_field(map_relations.shape.right_key, meaning=Omitted)
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

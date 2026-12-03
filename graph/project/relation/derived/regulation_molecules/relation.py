@@ -29,6 +29,8 @@ from project.relation.derived.regulation_molecules._sides import (
     DorotheaGitRegulatingSideRows,
     EncodeRegulatedSideRows,
     EncodeRegulatingSideRows,
+    Ca1RegulatedSideRows,
+    Ca1RegulatingSideRows,
     PazarFactorSideRows,
     PazarTargetSideRows,
     AdhesomeRegulatingSideRows,
@@ -156,6 +158,18 @@ sides = (
         cast(
             RowSource[RegulatingSideRows],
             EncodeRegulatedSideRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[RegulatingSideRows],
+            Ca1RegulatingSideRows.row_source(),
+        )
+    )
+    .union(
+        cast(
+            RowSource[RegulatingSideRows],
+            Ca1RegulatedSideRows.row_source(),
         )
     )
 )

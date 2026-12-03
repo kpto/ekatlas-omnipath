@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "6984ca81"
+ ],
+ "code": "B-169",
+ "created_time": "2026-12-03T12:49:44.524976Z",
+ "description": {
+  "message": "Added the Ca1 asset (headered-text over a zip member, positional fields with a declared row predicate), the ca1_interaction_rows source relation, the ca1_regulations derived relation (the effect marker read as a word), the ca1_regulates binding and the two sides in regulation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 185 source relations, 458 derived relations, 186 bindings; ekatlas run 12,550,947 nodes / 17,035,512 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ca1 REGULATES edges +1,051. Differential MOVED the ACCESSION axis: interactions accession pairs 20,079 -> 20,368 (23.7% -> 24.1%), expanded 23,912 -> 24,201 (39.4% -> 39.9%). The symbol readings and the enzyme-substrate readings are unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3003cb07",
+ "references": [],
+ "subject": "a cell-signalling map's directed relations",
+ "title": "Added the Ca1 asset (headered-text over a zip member, positional fields with a declared row predicate), the ca1_interaction_rows source relation, the ca1_regulations derived relation (the effect marker read as a word), the ca1_regulates binding and the two sides in regulation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 185 source relations, 458 derived relations, 186 bindings; ekatlas run 12,550,947 nodes / 17,035,512 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; ca1 REGULATES edges +1,051. Differential MOVED the ACCESSION axis: interactions accession pairs 20,079 -> 20,368 (23.7% -> 24.1%), expanded 23,912 -> 24,201 (39.4% -> 39.9%). The symbol readings and the enzyme-substrate readings are unchanged."
+}

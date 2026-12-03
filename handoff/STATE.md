@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-168)
+HANDOFF STATE (after B-169)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,11 +41,11 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 12,550,932 nodes / 17,034,461 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (184), Derived relations (455), Bindings (185).
+CURRENT BUILD: 12,550,947 nodes / 17,035,512 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (185), Derived relations (458), Bindings (186).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
-  accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
+  accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
   enzsub accession pairs 13,034/21,119 (61.7%); accession triples 22,629/40,768 (55.5%);
   enzsub symbol pairs 17,010/21,104 (80.6%); symbol triples 32,861/40,746 (80.6%).
   CAVEAT: the as-stated
@@ -70,7 +70,15 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-168 (last turn): guidetopharma (GtoPdb) -> +1 relation, 21,251 annotations.
+B-169 (last turn): ca1, the maayan2005 cell-signalling map -> +1 relation, 1,051 REGULATES edges.
+- NINTH differential-moving source, and it moved the ACCESSION axis (stuck at 23.7% since early):
+    interactions accession pairs 20,079 -> 20,368 (23.7% -> 24.1%); expanded 23,912 -> 24,201 (39.4% -> 39.9%)
+  WHY: the map states BOTH partners by Human accession, so the pair is same-system in the accession reading.
+- The file is a zip member read positionally (header=false, skip=1, delimiter=" ", auto_detect=false) with a
+  declared row predicate keeping the effect column in {+,-,_,0}; one malformed 12-token row is dropped.
+- Ledger: proposal P-167, revision B-169, evaluation.
+
+B-168: guidetopharma (GtoPdb) -> +1 relation, 21,251 annotations.
 - ANNOTATION lane: a target gene (HGNC) HAS_ANNOTATION a GTP node carrying the ligand and its action. The
   ligand is often a small molecule the graph does not hold. Does NOT move the diff.
 - DUPLICATE DIRS noted: guidetopharma == gtp (same 3 files) and wikipathways == wikipw (same zip). Reading
@@ -756,7 +764,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (184 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (185 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
