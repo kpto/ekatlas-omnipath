@@ -29,6 +29,10 @@ from project.relation.source.msigdb_pid.gene_sets import MsigdbPidGeneSets
 from project.relation.source.msigdb_hallmark.gene_sets import (
     MsigdbHallmarkGeneSets,
 )
+from project.relation.source.msigdb_wikipathways.gene_sets import (
+    MsigdbWikipathwaysGeneSets,
+)
+from project.relation.source.msigdb_c6.gene_sets import MsigdbC6GeneSets
 
 
 sets = MsigdbGeneSets.row_source()
@@ -46,6 +50,8 @@ cgp_sets = MsigdbCgpGeneSets.row_source()
 cgn_sets = MsigdbCgnGeneSets.row_source()
 pid_sets = MsigdbPidGeneSets.row_source()
 hallmark_sets = MsigdbHallmarkGeneSets.row_source()
+wiki_sets = MsigdbWikipathwaysGeneSets.row_source()
+c6_sets = MsigdbC6GeneSets.row_source()
 
 
 class MsigdbMemberRows(Stage(sets)):
@@ -476,6 +482,64 @@ class MsigdbHallmarkMemberRows(Stage(hallmark_sets)):
     member = computed_field(
         split_text(
             hallmark_sets.shape.members.alter_rows().drop_null(),
+            value_expression("\t"),
+        )
+        .alter_rows()
+        .expand(),
+        meaning=Omitted,
+    )
+
+
+class MsigdbWikipathwaysMemberRows(Stage(wiki_sets)):
+    options = StageOptions(
+        name="msigdb_wikipathways_member_rows",
+        definition=Definition(
+            grain="one row per set and listed gene",
+            identity=("pathway_key", "member"),
+        ),
+    )
+
+    pathway_key = computed_field(
+        value_expression("MSIGDB:").append(
+            wiki_sets.shape.set_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    pathway_name = computed_field(
+        wiki_sets.shape.set_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    member = computed_field(
+        split_text(
+            wiki_sets.shape.members.alter_rows().drop_null(),
+            value_expression("\t"),
+        )
+        .alter_rows()
+        .expand(),
+        meaning=Omitted,
+    )
+
+
+class MsigdbC6MemberRows(Stage(c6_sets)):
+    options = StageOptions(
+        name="msigdb_c6_member_rows",
+        definition=Definition(
+            grain="one row per set and listed gene",
+            identity=("pathway_key", "member"),
+        ),
+    )
+
+    pathway_key = computed_field(
+        value_expression("MSIGDB:").append(
+            c6_sets.shape.set_id.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    pathway_name = computed_field(
+        c6_sets.shape.set_id.alter_rows().drop_null(), meaning=Omitted
+    )
+    member = computed_field(
+        split_text(
+            c6_sets.shape.members.alter_rows().drop_null(),
             value_expression("\t"),
         )
         .alter_rows()

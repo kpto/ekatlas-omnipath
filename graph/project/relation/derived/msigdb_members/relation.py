@@ -31,6 +31,8 @@ from project.relation.derived.msigdb_members._expand import (
     MsigdbMemberRows,
     MsigdbPidMemberRows,
     MsigdbHallmarkMemberRows,
+    MsigdbWikipathwaysMemberRows,
+    MsigdbC6MemberRows,
     MsigdbReactomeMemberRows,
     MsigdbTftMemberRows,
 )
@@ -60,6 +62,12 @@ members = (
     .union(
         cast(RowSource[MsigdbMemberRows], MsigdbHallmarkMemberRows.row_source())
     )
+    .union(
+        cast(
+            RowSource[MsigdbMemberRows], MsigdbWikipathwaysMemberRows.row_source()
+        )
+    )
+    .union(cast(RowSource[MsigdbMemberRows], MsigdbC6MemberRows.row_source()))
 )
 
 
