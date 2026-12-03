@@ -1,0 +1,19 @@
+{
+ "based_revision": "19bbc251",
+ "change": null,
+ "code": "P-177",
+ "created_time": "2026-12-03T16:50:00.687638Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "db524ca5",
+ "rationale": "A curated protein-localization resource ships one XML document per organism inside an archive, each protein carrying references that cite a source, an accession and the subcellular locations they state. The graph reads the references the resource cites from UniProt and carries each stated location as an annotation on the protein.",
+ "references": [],
+ "subject": "the locate source and the annotations it adds",
+ "title": "Read a protein-localization resource"
+}

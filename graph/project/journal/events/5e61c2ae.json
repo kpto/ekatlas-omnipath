@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "db524ca5"
+ ],
+ "code": "B-179",
+ "created_time": "2026-12-03T16:50:01.045900Z",
+ "description": {
+  "message": "Added the Locate asset (xml_attributes over a large zip member, element reference with the source, accession and location descendants) and the locate_rows source relation, the locate_annotations derived relation (the references from UniProt/SPTrEMBL and UniProtKB-SwissProt), the locate_annotation and locate_has_annotation bindings and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 195 source relations, 476 derived relations, 198 bindings; ekatlas run 18,920,458 nodes / 20,732,040 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; LOCATE annotations +2,918. Differential unchanged. TRAP: a Python variable-name collision (an existing localizations binding) was renamed to locate_locations."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "5e61c2ae",
+ "references": [],
+ "subject": "a protein-localization resource",
+ "title": "Added the Locate asset (xml_attributes over a large zip member, element reference with the source, accession and location descendants) and the locate_rows source relation, the locate_annotations derived relation (the references from UniProt/SPTrEMBL and UniProtKB-SwissProt), the locate_annotation and locate_has_annotation bindings and the protein side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 195 source relations, 476 derived relations, 198 bindings; ekatlas run 18,920,458 nodes / 20,732,040 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; LOCATE annotations +2,918. Differential unchanged. TRAP: a Python variable-name collision (an existing localizations binding) was renamed to locate_locations."
+}

@@ -55,6 +55,7 @@ from project.relation.derived.hormone2cell_annotations.relation import (
 from project.relation.derived.oreganno_annotations.relation import (
     OregannoAnnotations,
 )
+from project.relation.derived.locate_annotations.relation import LocateAnnotations
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -84,6 +85,7 @@ rna_associations = LncdiseaseAnnotations.row_source()
 enzyme_classes = UniprotAnnotations.row_source()
 endocrine_genes = Hormone2cellAnnotations.row_source()
 regulatory_elements = OregannoAnnotations.row_source()
+locate_locations = LocateAnnotations.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -937,3 +939,25 @@ class OregannoGeneRows(Stage(regulatory_elements)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class LocateProteinRows(Stage(localizations)):
+    options = StageOptions(
+        name="locate_protein_rows",
+        definition=Definition(
+            grain="one row per protein and location, naming the protein",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        locate_locations.shape.accn.append("::").append(
+            locate_locations.shape.location
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("UNIPROT:").append(locate_locations.shape.accn),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("UNIPROT"), meaning=Omitted)

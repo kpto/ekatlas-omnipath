@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-178)
+HANDOFF STATE (after B-179)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 18,917,009 nodes / 20,729,122 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (194), Derived relations (474), Bindings (196).
+CURRENT BUILD: 18,920,458 nodes / 20,732,040 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (195), Derived relations (476), Bindings (198).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -70,7 +70,17 @@ a `context` element whose one-based occurrence becomes a column; and a `member` 
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
 
-B-178 (last turn): pubchem preferred-identifier map -> identity lane, +1 relation, 2.38M identity links.
+B-179 (last turn): locate, a protein-localization resource -> +1 relation, 2,918 annotations.
+- Read the resource's 668MB XML (a zip member) via xml_attributes: element `reference` with a source, an
+  accession and a location descendant. A reference has TWO <source> elements (the first empty); `source/x`
+  resolves to the SECOND (the named one), so no filter capability was needed.
+- Scoping: keep references whose source_name is UniProt/SPTrEMBL or UniProtKB-SwissProt (the accessions the
+  graph can key a molecule by). Does NOT move the diff.
+- TRAP: a Python variable-name collision in annotation_molecules/_genes.py (an existing `localizations`
+  binding) - renamed mine to `locate_locations`.
+- Ledger: proposal P-177, revision B-179, evaluation.
+
+B-178: pubchem preferred-identifier map -> identity lane, +1 relation, 2.38M identity links.
 - SECOND-BIGGEST node jump: nodes 14.63M -> 18.92M (+4.28M, a molecule key per PubChem CID); identified_as
   from PUBCHEM 2,383,591. Does NOT move the differential.
 - DECODER (rdata): `_atomic` now consumes an atomic vector's attribute pairlist in step (a matrix/attributed
@@ -846,7 +856,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (194 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (195 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
