@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "37822372"
+ ],
+ "code": "B-144",
+ "created_time": "2026-12-03T06:15:50.850013Z",
+ "description": {
+  "message": "Added the Pro asset (the ontology's reasoned file, restricted to its own namespace by a declared row predicate) and the pro_terms source relation and pro_term binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 150 source relations, 390 derived relations, 162 bindings; ekatlas run 11,718,991 nodes / 12,825,785 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; OBO:PR: terms +242,092. Differential unchanged (a term is a node no edge reads)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "6474b509",
+ "references": [],
+ "subject": "the protein ontology vocabulary",
+ "title": "Added the Pro asset (the ontology's reasoned file, restricted to its own namespace by a declared row predicate) and the pro_terms source relation and pro_term binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 150 source relations, 390 derived relations, 162 bindings; ekatlas run 11,718,991 nodes / 12,825,785 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; OBO:PR: terms +242,092. Differential unchanged (a term is a node no edge reads)."
+}

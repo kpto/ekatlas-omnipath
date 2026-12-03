@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-143)
+HANDOFF STATE (after B-144)
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -41,8 +41,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 11,476,899 nodes / 12,825,785 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (149), Derived relations (390), Bindings (161).
+CURRENT BUILD: 11,718,991 nodes / 12,825,785 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (150), Derived relations (390), Bindings (162).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,014/83,952 (33.4%); consensus only 24.6%; symbol expanded 70.5%;
   accession any relation 20,079/84,556 (23.7%); accession expanded 23,912/60,681 (39.4%).
@@ -69,6 +69,15 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-144 (last turn): pro, the protein ontology -> 242,092 OBO:PR: term nodes.
+- The reasoned OBO bundles MANY vocabularies (HGNC, CHEBI, NCBI gene, Araport, MGI, ...); reading it
+  unfiltered would collide with the graph's existing CHEBI: etc. term nodes. Fix: a declared row predicate
+  `term_id LIKE 'PR:%'` reads only this ontology's own namespace (the mondo/chemont pattern).
+- Does NOT move the differential. The 494,864-row promapping (PR to HGNC/NCBIGene/UniProt/...) is UNREAD:
+  its rows are PR->other, and PR is not a molecule namespace, so it is NOT a clean identity lane (and
+  emitting OBO:PR: as a molecule would collide with these term nodes).
+- Ledger: proposal P-142, revision B-144, evaluation.
 
 B-143 (last turn): msigdb GO biological-process + KEGG collections -> +2 relations, +633,008 memberships.
 - Two more symbol files from the SAME archive, read as MSIGDB pathways (totals 10,640 sets / 782,048
@@ -529,7 +538,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (149 of 199 read): a directory under sources/ that no asset
+- The remaining unread catalogue sources (150 of 199 read): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

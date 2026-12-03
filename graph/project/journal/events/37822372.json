@@ -1,0 +1,19 @@
+{
+ "based_revision": "21c7c7de",
+ "change": null,
+ "code": "P-142",
+ "created_time": "2026-12-03T06:15:50.497945Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "37822372",
+ "rationale": "The protein ontology file states the terms that name protein forms, one term per identifier with its name and first parent. It also bundles terms of other vocabularies the graph already publishes, so the graph reads this ontology's own terms and not the bundled ones, publishing them as the readable vocabulary its protein annotations are written in.",
+ "references": [],
+ "subject": "the pro source and the terms it adds",
+ "title": "Read the protein ontology's vocabulary"
+}

@@ -1,0 +1,30 @@
+{
+ "code": "EV-134",
+ "created_time": "2026-12-03T06:15:51.199148Z",
+ "evaluated_revision": "6474b509",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "e58e6879",
+ "references": [],
+ "result": {
+  "breadth": "150 of 199 available sources",
+  "edges": 12825785,
+  "layer": "ontology term (OBO:PR:...), name and first parent",
+  "nodes": 11718991,
+  "record_kinds": 7,
+  "scope": "restricted to the ontology own PR: namespace by a declared row predicate, because the file also bundles HGNC, CHEBI, NCBI gene and other terms the graph already publishes",
+  "source": "pro, the protein ontology reasoned file (which bundles other vocabularies too)",
+  "source_relations": 150,
+  "terms": 242092,
+  "why_no_differential_move": "a term is a node no edge reads"
+ },
+ "subject": "B-144",
+ "title": "The protein ontology vocabulary: 242,092 terms"
+}
