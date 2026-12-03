@@ -1,0 +1,19 @@
+{
+ "based_revision": "2b490025",
+ "change": null,
+ "code": "P-126",
+ "created_time": "2026-12-03T01:38:42.389056Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "17e349ef",
+ "rationale": "A text-mining resource reads pathway figures from the literature and exports, per figure, the pathway it depicts and the genes it places in it, as a gene-set file. The graph reads it as the same pathway layer it already uses for a curated pathway database, one figure per pathway with its genes, so a consumer can follow a gene to the figures that place it.",
+ "references": [],
+ "subject": "the pfocr source and the pathways it adds",
+ "title": "Read the pathway figures"
+}

@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "17e349ef"
+ ],
+ "code": "B-128",
+ "created_time": "2026-12-03T01:38:42.743119Z",
+ "description": {
+  "message": "Added the Pfocr asset (gmt, one plain gene-set file) and the pfocr_gene_sets source relation, the pfocr_members derived relation with its expansion stage, the pfocr_molecules relation added to the Molecules union, the pfocr_pathway and pfocr_participates_in bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 129 source relations, 341 derived relations, 147 bindings; ekatlas run 10,454,930 nodes / 10,717,140 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; PFOCR pathway nodes +62,066, participates_in edges +530,824. Differential unchanged (PARTICIPATES_IN is ENTREZ to PFOCR, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "a466ba75",
+ "references": [],
+ "subject": "the pathway figures",
+ "title": "Added the Pfocr asset (gmt, one plain gene-set file) and the pfocr_gene_sets source relation, the pfocr_members derived relation with its expansion stage, the pfocr_molecules relation added to the Molecules union, the pfocr_pathway and pfocr_participates_in bindings. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 129 source relations, 341 derived relations, 147 bindings; ekatlas run 10,454,930 nodes / 10,717,140 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; PFOCR pathway nodes +62,066, participates_in edges +530,824. Differential unchanged (PARTICIPATES_IN is ENTREZ to PFOCR, cross-namespace)."
+}
