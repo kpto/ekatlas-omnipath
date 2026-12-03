@@ -1,0 +1,19 @@
+{
+ "based_revision": "b06b09d6",
+ "change": null,
+ "code": "P-148",
+ "created_time": "2026-12-03T07:43:22.967120Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "99cef539",
+ "rationale": "The curated gene-set collection ships two further symbol files the graph did not read: its GO cellular-component set and its positional (cytogenetic band) set. The graph reads both through its archive-member gene-set reader as the same pathway layer, so a consumer can follow a gene to the compartments and regions that place it.",
+ "references": [],
+ "subject": "the GO cellular-component and positional files of the msigdb source",
+ "title": "Read two more gene-set collections of the curated collection"
+}

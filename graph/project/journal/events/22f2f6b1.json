@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "99cef539"
+ ],
+ "code": "B-150",
+ "created_time": "2026-12-03T07:43:23.320867Z",
+ "description": {
+  "message": "Added the MsigdbGoCc and MsigdbC1 assets (gmt inside the same archive), the msigdb_go_cc_sets and msigdb_c1_sets source relations, and the two stages in the msigdb_members package unioned into the msigdb_members relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 159 source relations, 404 derived relations, 166 bindings; ekatlas run 11,749,508 nodes / 15,471,766 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathways +1,305 (to 23,626). Differential unchanged (HGNC to MSIGDB, cross-namespace)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "22f2f6b1",
+ "references": [],
+ "subject": "two more gene-set collections",
+ "title": "Added the MsigdbGoCc and MsigdbC1 assets (gmt inside the same archive), the msigdb_go_cc_sets and msigdb_c1_sets source relations, and the two stages in the msigdb_members package unioned into the msigdb_members relation. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 159 source relations, 404 derived relations, 166 bindings; ekatlas run 11,749,508 nodes / 15,471,766 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MSIGDB pathways +1,305 (to 23,626). Differential unchanged (HGNC to MSIGDB, cross-namespace)."
+}
