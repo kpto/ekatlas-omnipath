@@ -47,6 +47,7 @@ from project.relation.derived.annotation_molecules._genes import (
     LncrnadbGeneRows,
     KirouacSelfRenewalGeneRows,
     KirouacSecretedGeneRows,
+    MacdbCompoundRows,
     UniprotProteinRows,
     Hormone2cellGeneRows,
     OregannoGeneRows,
@@ -107,6 +108,7 @@ sides = (
     .union(cast(RowSource[AnnotatedGeneRows], LncrnadbGeneRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], KirouacSelfRenewalGeneRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], KirouacSecretedGeneRows.row_source()))
+    .union(cast(RowSource[AnnotatedGeneRows], MacdbCompoundRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], UniprotProteinRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], Hormone2cellGeneRows.row_source()))
     .union(cast(RowSource[AnnotatedGeneRows], OregannoGeneRows.row_source()))

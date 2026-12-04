@@ -1,0 +1,31 @@
+{
+ "code": "EV-197",
+ "created_time": "2026-12-04T05:15:13.135528Z",
+ "evaluated_revision": "3bbc5ee8",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "2706056f",
+ "references": [],
+ "result": {
+  "annotations": 36750,
+  "breadth": "224 source relations; 12 directories still listed unread, of which 3 exact duplicates and 2 supersets",
+  "decoder": "a new decoder reads only the wide compound rows; the download also carries a 270-row trait table and unlabelled per-row measurement columns, neither read",
+  "duplicate_correction": "of the 5 catalogue duplicates only 3 are exact (tfcensus=vaquerizales2009, psimi=psi_mi, wikipw=wikipathways); cellchat is a superset of cellchatdb and ramp adds an id-types file",
+  "edges_total": 36631312,
+  "layer": "annotation about a compound, keyed by the PubChem identifier and the group",
+  "nodes": 33055194,
+  "record_kinds": 7,
+  "source": "macdb, a metabolomics resource compound download (5,174 distinct PubChem compounds, 1,039 groups, 36,750 distinct compound-group pairs across 38,295 rows)",
+  "source_relations": 224,
+  "why_no_differential_move": "an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-207",
+ "title": "A metabolomics resource's compound groups: 36,750 annotations"
+}

@@ -53,6 +53,7 @@ from project.relation.derived.lncrnadb_annotations.relation import (
 )
 from project.relation.source.kirouac2010_selfrenewal.rows import KirouacSelfRenewal
 from project.relation.source.kirouac2010_secreted.rows import KirouacSecreted
+from project.relation.derived.macdb_groups.relation import MacdbGroups
 from project.relation.derived.uniprot_annotations.relation import UniprotAnnotations
 from project.relation.derived.hormone2cell_annotations.relation import (
     Hormone2cellAnnotations,
@@ -98,6 +99,7 @@ rna_associations = LncdiseaseAnnotations.row_source()
 rna_components = LncrnadbAnnotations.row_source()
 self_renewal_genes = KirouacSelfRenewal.row_source()
 secreted_genes = KirouacSecreted.row_source()
+compound_groups = MacdbGroups.row_source()
 enzyme_classes = UniprotAnnotations.row_source()
 endocrine_genes = Hormone2cellAnnotations.row_source()
 regulatory_elements = OregannoAnnotations.row_source()
@@ -1190,3 +1192,25 @@ class KirouacSecretedGeneRows(Stage(secreted_genes)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class MacdbCompoundRows(Stage(compound_groups)):
+    options = StageOptions(
+        name="macdb_compound_rows",
+        definition=Definition(
+            grain="one row per compound and group, naming the compound",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        compound_groups.shape.pubchem_cid.append("::").append(
+            compound_groups.shape.group
+        ),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("PUBCHEM:").append(compound_groups.shape.pubchem_cid),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("PUBCHEM"), meaning=Omitted)

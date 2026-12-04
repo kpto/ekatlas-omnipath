@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "ddccd82a"
+ ],
+ "code": "B-207",
+ "created_time": "2026-12-04T05:15:12.772943Z",
+ "description": {
+  "message": "Added a decoder project/modules/macdb.py (reads only the wide compound rows, skipping the download's differently shaped trait table and its unlabelled measurement columns; registered in manifest), the Macdb asset, the macdb_metabolites source relation (name, pubchem_cid, group; positional identity), the macdb_groups derived relation (distinct compound and group), the macdb annotation and HAS_ANNOTATION bindings, and the MacdbCompoundRows stage in annotation_molecules (PUBCHEM key). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 224 source relations, 534 derived relations, 231 bindings; ekatlas run 33,055,194 nodes / 36,631,312 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 36,750 annotations. Differential unchanged. Also corrected the duplicate finding: only 3 of the 5 catalogue duplicates are exact; cellchat is a superset of cellchatdb (adds a zebrafish file the human-only read leaves) and ramp adds an id-types file."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3bbc5ee8",
+ "references": [],
+ "subject": "a metabolomics resource's compound groups",
+ "title": "Added a decoder project/modules/macdb.py (reads only the wide compound rows, skipping the download's differently shaped trait table and its unlabelled measurement columns; registered in manifest), the Macdb asset, the macdb_metabolites source relation (name, pubchem_cid, group; positional identity), the macdb_groups derived relation (distinct compound and group), the macdb annotation and HAS_ANNOTATION bindings, and the MacdbCompoundRows stage in annotation_molecules (PUBCHEM key). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 224 source relations, 534 derived relations, 231 bindings; ekatlas run 33,055,194 nodes / 36,631,312 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 36,750 annotations. Differential unchanged. Also corrected the duplicate finding: only 3 of the 5 catalogue duplicates are exact; cellchat is a superset of cellchatdb (adds a zebrafish file the human-only read leaves) and ramp adds an id-types file."
+}

@@ -1,16 +1,14 @@
-HANDOFF STATE (after B-206)
-IN PROGRESS (next turn, nothing uncommitted): the next source after B-206. 12 dirs listed unread; 7 genuine.
-- GENUINE UNREAD now: cpad, elm_depr, goslim_gen, macdb, metatlas, pfam_up, uniprot_basic.
-  (5 byte-dups: tfcensus, psimi, cellchat, rampdb, wikipw.)
-- elm_depr (ELM rename map) and macdb (trait->EFO/MONDO) need a TERM-TO-TERM edge; ELM terms are keyed by
-  identifier NAMES (CLV_NRD_NRD_1) and only 54/71 rename targets exist, all sources absent -> the edge needs
-  endpoint-node creation/aliasing that conflicts with the ELM node binding. macdb's EFO_ID mixes EFO/MONDO.
-- goslim_gen states NO parents -> conflicts with go.obo in the OBO: lane; a clean read needs a derived filter
-  over go_terms (no graph change) or a node-property decision.
-- cpad's regulator is heterogeneous (drug AA861 tagged Upregulation) -> spurious HGNC nodes; no regulation edge.
-- metatlas (JSON repo index), uniprot_basic (deleted-accession + species lists), pfam_up (environmental seqs)
+HANDOFF STATE (after B-207)
+IN PROGRESS (next turn, nothing uncommitted): the next source after B-207.
+- GENUINE UNREAD (6 after macdb read): cpad, elm_depr, goslim_gen, metatlas, pfam_up, uniprot_basic.
+  Plus cellchat (adds a zebrafish rda) and ramp (adds a 427-byte id-types file) carry extra files beyond
+  their read counterparts.
+- goslim_gen: 140 ids, all in go.obo, but the slim states NO parents -> a direct OBO: union conflicts.
+  Clean read = a derived filter over go_terms (no graph change) or a node-property decision.
+- elm_depr/macdb-trait/cpad need model decisions (term->term with endpoint nodes; regulation edge+nomenclature).
+- metatlas (GEM repo JSON), uniprot_basic (deleted-accession + species lists), pfam_up (environmental seqs)
   have no fitting relation.
-- LAST VERIFIED: B-206 (223 source relations; diff symbol-expanded 71.0%).
+- LAST VERIFIED: B-207 (224 source relations; diff symbol-expanded 71.0%).
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -53,8 +51,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 33,017,683 nodes / 36,594,562 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (223), Derived relations (532), Bindings (229).
+CURRENT BUILD: 33,055,194 nodes / 36,631,312 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (224), Derived relations (534), Bindings (231).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -81,6 +79,18 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-207: macdb (metabolomics compound groups) -> +1 relation, 36,750 annotations. Diff unchanged.
+- NEW decoder project/modules/macdb.py: reads ONLY the wide compound rows (15 tab fields), skipping the
+  download's 270-row trait table and its unlabelled measurement columns (cols 3-14). Emits (line, name,
+  pubchem_cid, group); positional identity. Registered in manifest.
+- macdb_groups: distinct (pubchem_cid, group); annotation on PUBCHEM:<cid>; MacdbCompoundRows stage in
+  annotation_molecules.
+- IMPORTANT DUPLICATE CORRECTION: only 3 of the 5 catalogue "duplicates" are EXACT byte-duplicates
+  (tfcensus==vaquerizales2009, psimi==psi_mi, wikipw==wikipathways). cellchat is a SUPERSET of cellchatdb
+  (3 rda vs 2: adds zebrafish; the human-only read leaves it), and ramp is a SUPERSET of rampdb (adds a
+  427-byte id-types file). So cellchat/ramp are NOT pure aliases; they carry extra files.
+- Ledger: proposal P-205, revision B-207, evaluation.
 
 B-206: kirouac2010 (study supplement gene tables) -> +2 relations, 180 annotations. Diff unchanged.
 - The xls decoder reads ONE sheet per ASSET (layout property `sheet`), so one workbook sheet = one asset. Added
@@ -1110,7 +1120,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (223 source relations; 12 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
+- The remaining unread catalogue sources (224 source relations; 12 DIRECTORIES still listed unread: 3 exact duplicates (tfcensus, psimi, wikipw) + 2 supersets whose extra files are non-human/unread (cellchat, rampdb) + 7 genuinely unread (cpad, elm_depr, goslim_gen, macdb[READ], metatlas, pfam_up, uniprot_basic)): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
