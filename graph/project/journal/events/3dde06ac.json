@@ -1,0 +1,29 @@
+{
+ "code": "EV-187",
+ "created_time": "2026-12-04T01:43:18.651547Z",
+ "evaluated_revision": "74b8bb3f",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "3dde06ac",
+ "references": [],
+ "result": {
+  "breadth": "214 source relations; 20 directories still listed unread, of which 5 are byte-duplicates",
+  "edges": 35211389,
+  "layer": "interaction, keyed HGNC gene symbol to PUBCHEM compound identifier, the same INTERACTS_WITH layer the other physical-interaction sources use",
+  "nodes": 31907878,
+  "record_kinds": 7,
+  "resolver": "the protein comes from the authority Ensembl_PRO mapping joined to the gene-name mapping (a derived-relation join, not a binding), so the protein resolves to a symbol without a hub join in the identity lane",
+  "source": "stitch, a pharmacology resource shipped as one 192MB action table (21.8M rows, 8.9M human binding rows protein-first)",
+  "source_relations": 214,
+  "why_no_differential_move": "the pairs are protein-chemical (a compound, not a protein pair)"
+ },
+ "subject": "B-197",
+ "title": "A pharmacology resource's chemical-protein bindings: 3,979,141 edges"
+}

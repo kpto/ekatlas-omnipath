@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-196)
+HANDOFF STATE (after B-197)
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -40,8 +40,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 31,870,640 nodes / 31,232,248 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (213), Derived relations (513), Bindings (216).
+CURRENT BUILD: 31,907,878 nodes / 35,211,389 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (214), Derived relations (517), Bindings (217).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -68,6 +68,18 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-197: stitch (chemical-protein bindings) -> +1 relation, 3,979,141 INTERACTS_WITH edges.
+- The protein is an Ensembl protein; a derived relation INNER-JOINS the actions with EnsemblProteinSymbols on the
+  ENSP -> gene symbol (a derived-relation join, not a binding), then regex_captures the compound `^CIDm0*(\d+)$`.
+  Keyed HGNC symbol -> PUBCHEM. Does NOT move the diff.
+- DECODER CACHE (user asked): there is NO cross-build cache. Every decoder writes to a fresh mkdtemp, so the big
+  sources (hmdb 6.5GB, compartments 843MB, stitch, swissprot, hsm, topdb) are re-decoded EVERY build (~5-6 min of
+  the ~11 min build). A content-keyed cache (like sqlite_query) would save ~5-6 min/build; NOT implemented.
+- TRAPS: a source relation identity names the DECLARED field (item_id_a), not the Python attribute; a computed
+  nullable field (regex_capture) cannot be `.alter_rows().drop_null()`-ed nor `.default_to()`-ed at runtime, so
+  append the Selection directly.
+- Ledger: proposal P-195, revision B-197, evaluation.
 
 B-196: topdb (protein-topology database) -> +1 relation, 9,358 annotations; and a UniProt ENTRY-NAME resolver.
 - Extended modules/uniprot_flatfile.py with `name_system`: it now also emits each entry's ID-line name beside
@@ -995,7 +1007,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (213 source relations; 21 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
+- The remaining unread catalogue sources (214 source relations; 20 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

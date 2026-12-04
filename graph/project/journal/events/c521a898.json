@@ -1,0 +1,19 @@
+{
+ "based_revision": "25699fad",
+ "change": null,
+ "code": "P-195",
+ "created_time": "2026-12-04T01:43:17.938600Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "c521a898",
+ "rationale": "A pharmacology resource ships one action table per organism, each row naming a protein in the authority's protein system, a chemical in the compound system and the action's mode. The graph joins the protein onto a gene symbol through the authority's identifier map, reads each chemical's compound identifier, and links the two as a binding.",
+ "references": [],
+ "subject": "the stitch source and the interactions it adds",
+ "title": "Read a pharmacology resource's chemical-protein bindings"
+}

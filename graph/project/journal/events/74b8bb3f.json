@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "c521a898"
+ ],
+ "code": "B-197",
+ "created_time": "2026-12-04T01:43:18.295268Z",
+ "description": {
+  "message": "Added the Stitch asset (headered-text over 9606.actions.v5.0.tsv.gz, a declared predicate keeping the human binding rows with the protein stated first), the stitch_actions source relation, the stitch_pairs derived relation (an inner join of the actions with the Ensembl-protein-to-symbol map on the protein identifier, then a regex capture of the compound identifier), the stitch_interacts_with binding (INTERACTS_WITH HGNC symbol to PUBCHEM compound) and a stitch_molecules package unioned into molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 214 source relations, 517 derived relations, 217 bindings; ekatlas run 31,907,878 nodes / 35,211,389 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; STITCH edges 3,979,141. Differential unchanged. TRAPS: a source relation identity names the DECLARED field, not the Python attribute; a computed nullable field cannot be dropped or defaulted at runtime, so the Selection is appended directly."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "74b8bb3f",
+ "references": [],
+ "subject": "a pharmacology resource's chemical-protein bindings",
+ "title": "Added the Stitch asset (headered-text over 9606.actions.v5.0.tsv.gz, a declared predicate keeping the human binding rows with the protein stated first), the stitch_actions source relation, the stitch_pairs derived relation (an inner join of the actions with the Ensembl-protein-to-symbol map on the protein identifier, then a regex capture of the compound identifier), the stitch_interacts_with binding (INTERACTS_WITH HGNC symbol to PUBCHEM compound) and a stitch_molecules package unioned into molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 214 source relations, 517 derived relations, 217 bindings; ekatlas run 31,907,878 nodes / 35,211,389 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; STITCH edges 3,979,141. Differential unchanged. TRAPS: a source relation identity names the DECLARED field, not the Python attribute; a computed nullable field cannot be dropped or defaulted at runtime, so the Selection is appended directly."
+}

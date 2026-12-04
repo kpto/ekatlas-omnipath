@@ -55,6 +55,7 @@ from project.relation.derived.twosides_molecules.relation import TwosidesMolecul
 from project.relation.derived.wikipathways_molecules.relation import (
     WikipathwaysMolecules,
 )
+from project.relation.derived.stitch_molecules.relation import StitchMolecules
 from project.relation.derived.dbptm_molecules.relation import DbptmMolecules
 from project.relation.derived.depod_molecules.relation import DepodMolecules
 from project.relation.derived.goa_molecules.relation import GoaMolecules
@@ -133,6 +134,7 @@ sources = (
     .union(cast(RowSource[RegulationMolecules], DdinterMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], TwosidesMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], WikipathwaysMolecules.row_source()))
+    .union(cast(RowSource[RegulationMolecules], StitchMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], OffsidesMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], ClinVarMolecules.row_source()))
     .union(cast(RowSource[RegulationMolecules], GoaMolecules.row_source()))
