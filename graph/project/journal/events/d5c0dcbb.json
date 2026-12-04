@@ -1,0 +1,31 @@
+{
+ "code": "EV-200",
+ "created_time": "2026-12-04T07:11:05.979980Z",
+ "evaluated_revision": "85fc630c",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "d5c0dcbb",
+ "references": [],
+ "result": {
+  "breadth": "227 source relations; 8 directories still listed unread",
+  "edges": 54,
+  "edges_total": 36632673,
+  "endpoints": "a term record is created for each superseded identifier (71), keyed OBO:<old>; the target is the existing motif class, so both ends exist",
+  "filter": "an inner join with the motif classes keeps only a rename whose new identifier the resource defines",
+  "new_edge": "RENAMED_TO, OntologyTerm to OntologyTerm; the graph now publishes 16 edge kinds",
+  "nodes": 33056572,
+  "record_kinds": 7,
+  "source": "elm_depr, a motif rename list (71 renames; 54 whose new identifier the resource defines)",
+  "source_relations": 227,
+  "why_no_differential_move": "a term-to-term edge, not a molecule interaction"
+ },
+ "subject": "B-210",
+ "title": "A vocabulary's motif renames: 54 RENAMED_TO edges"
+}

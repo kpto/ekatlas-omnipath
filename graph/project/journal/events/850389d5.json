@@ -1,0 +1,19 @@
+{
+ "based_revision": "3d063cb4",
+ "change": null,
+ "code": "P-208",
+ "created_time": "2026-12-04T07:11:05.262747Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "850389d5",
+ "rationale": "A motif resource states the identifiers it has renamed, old to new. The graph reads each rename and records it as an edge from the superseded identifier to the one the resource now uses, creating a term record for each old identifier so both ends exist.",
+ "references": [],
+ "subject": "the elm_depr source and the RENAMED_TO edge it adds",
+ "title": "Read a vocabulary's motif renames as a term-to-term edge"
+}

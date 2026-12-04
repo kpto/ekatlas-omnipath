@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "850389d5"
+ ],
+ "code": "B-210",
+ "created_time": "2026-12-04T07:11:05.619814Z",
+ "description": {
+  "message": "Added the RenamedToEdge (OntologyTerm to OntologyTerm, label RENAMED_TO), the ElmDepr asset (headered-text, skip=4, quote pinned) and the elm_renames source relation, the elm_renamed_classes derived relation (an inner join of the renames with the motif classes, so only a target the vocabulary defines survives), the elm_superseded_term node binding (a term record for each old identifier, keyed OBO:) and the elm_renamed_to edge binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 16 edges, 227 source relations, 537 derived relations, 235 bindings; ekatlas run 33,056,572 nodes / 36,632,673 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 54 edges and 71 superseded term records. Differential unchanged. The four superseded identifiers that are also targets of another rename are not in the current index, so no binding overlap arises."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "85fc630c",
+ "references": [],
+ "subject": "a vocabulary's motif renames",
+ "title": "Added the RenamedToEdge (OntologyTerm to OntologyTerm, label RENAMED_TO), the ElmDepr asset (headered-text, skip=4, quote pinned) and the elm_renames source relation, the elm_renamed_classes derived relation (an inner join of the renames with the motif classes, so only a target the vocabulary defines survives), the elm_superseded_term node binding (a term record for each old identifier, keyed OBO:) and the elm_renamed_to edge binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 16 edges, 227 source relations, 537 derived relations, 235 bindings; ekatlas run 33,056,572 nodes / 36,632,673 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 54 edges and 71 superseded term records. Differential unchanged. The four superseded identifiers that are also targets of another rename are not in the current index, so no binding overlap arises."
+}

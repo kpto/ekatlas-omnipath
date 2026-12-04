@@ -1,11 +1,13 @@
-HANDOFF STATE (after B-209)
-IN PROGRESS (next turn, nothing uncommitted): the next source after B-209.
-- GENUINE UNREAD (3): elm_depr (ELM rename map), metatlas (GEM repo JSON), pfam_up (8.5GB environmental seqs),
-  and uniprot_basic (deleted-accession + species lists). That is 4 - of which metatlas/uniprot_basic/pfam_up
-  have NO fitting relation; elm_depr needs a TERM->TERM edge (endpoints absent/conflicting).
-- Plus the supersets cellchat (adds a zebrafish rda, non-human) and ramp (adds a 427-byte id-types file), and
-  3 exact duplicates (tfcensus, psimi, wikipw).
-- LAST VERIFIED: B-209 (226 source relations; diff symbol-expanded 71.0%).
+HANDOFF STATE (after B-210)
+IN PROGRESS (next turn, nothing uncommitted): the next source after B-210.
+- GENUINE UNREAD (3): metatlas (GEM repo JSON), uniprot_basic (deleted-accession + species lists), pfam_up
+  (8.5GB environmental seqs). All THREE have no fitting relation (metatlas has no molecules; uniprot_basic is
+  plain deletion lists with no replacement; pfam_up is dominated by non-UniProt environmental sequences).
+- Plus 3 exact byte-duplicates (psimi, tfcensus, wikipw) and 2 supersets whose extra files are non-human/unread
+  (cellchat adds a zebrafish rda; rampdb's file is a subset of the read ramp).
+- So the only remaining work is either (a) read the supersets' extra files, or (b) declare the 3 no-fit
+  directories as inspected with no relation - a DECISION for the user, since it changes what 'read' means.
+- LAST VERIFIED: B-210 (227 source relations; 16 edge kinds; diff symbol-expanded 71.0%).
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -48,8 +50,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 33,056,501 nodes / 36,632,619 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (226), Derived relations (536), Bindings (233).
+CURRENT BUILD: 33,056,572 nodes / 36,632,673 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (16), Source relations (227), Derived relations (537), Bindings (235).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -76,6 +78,16 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-210: elm_depr (motif renames) -> +1 edge kind, 54 RENAMED_TO edges + 71 superseded term records. Diff unchanged.
+- NEW edge RenamedToEdge (OntologyTerm -> OntologyTerm, label RENAMED_TO); the graph now has 16 edge kinds.
+- Endpoints: the target (new id) is an existing elm_class node for 54/71; the source (old id) is absent for ALL 71,
+  so a node binding creates a term record per old id (key OBO:<old>, name/parent null). No binding overlap because
+  no old id is a current class (7 old ids are also *targets* of another rename but not classes).
+- DECODER TRAP: the sniffer failed on the comment lines + quotes; fixed with layout properties skip=4, quote='"',
+  strict_mode=false.
+- elm_renamed_classes join -> only a rename whose new id the resource defines supplies a row.
+- Ledger: proposal P-208, revision B-210, evaluation.
 
 B-209: cpad (curated cancer pathway regulations) -> +1 relation, 1,307 annotations. Diff unchanged.
 - The regulator column mixes genes, drugs and microRNAs. FILTER: an inner join of cpad_rows with the `molecules`
@@ -1140,7 +1152,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (226 source relations; 10 DIRECTORIES still listed unread: 3 exact duplicates (tfcensus, psimi, wikipw) + 2 supersets whose extra files are non-human/unread (cellchat, rampdb) + 7 genuinely unread (cpad, elm_depr, goslim_gen, macdb[READ], metatlas, pfam_up, uniprot_basic)): a directory under sources/ that no asset
+- The remaining unread catalogue sources (227 source relations; 8 DIRECTORIES still listed unread: 3 exact duplicates (tfcensus, psimi, wikipw) + 2 supersets whose extra files are non-human/unread (cellchat, rampdb) + 7 genuinely unread (cpad, elm_depr, goslim_gen, macdb[READ], metatlas, pfam_up, uniprot_basic)): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
