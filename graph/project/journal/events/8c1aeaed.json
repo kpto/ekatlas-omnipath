@@ -1,0 +1,32 @@
+{
+ "code": "EV-194",
+ "created_time": "2026-12-04T04:15:46.299944Z",
+ "evaluated_revision": "c8dcaa24",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "8c1aeaed",
+ "references": [],
+ "result": {
+  "breadth": "220 source relations; 14 directories still listed unread, of which 5 are byte-duplicates",
+  "coverage": "a pair is present only where both chains resolve through the structure-to-protein table",
+  "decoder": "a new block-format decoder (project/modules/three_did.py) reads the #=ID domain-pair blocks and #=3D structure instances",
+  "edges": 132600,
+  "edges_total": 36589021,
+  "join": "two inner joins to the pdb-chains-to-protein table on the composite structure:chain key (the same derived-relation join pattern as stitch), then a distinct projection and a self-pair filter",
+  "layer": "interaction, keyed UNIPROT accession to UNIPROT accession with the structure as the reference",
+  "nodes": 33017496,
+  "record_kinds": 7,
+  "source": "3did_ddi, a domain-domain interaction resource shipped as a block flat file (20,644 domain pairs, 1,038,439 structure instances)",
+  "source_relations": 220,
+  "why_no_differential_move": "the export is curated signalling, mostly gene-symbol; the structural pairs are accession-keyed and do not match"
+ },
+ "subject": "B-204",
+ "title": "A structure-derived domain-interaction resource: 132,600 protein pairs"
+}

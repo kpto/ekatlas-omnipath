@@ -78,6 +78,7 @@ from project.modules.archive_fields import (
 )
 from project.modules.pdb_uniprot import PdbUniprotExecutor, PdbUniprotPlanner
 from project.modules.json_records import JsonRecordsExecutor, JsonRecordsPlanner
+from project.modules.three_did import ThreeDidExecutor, ThreeDidPlanner
 
 ROOT = Path(__file__).parent
 
@@ -117,6 +118,7 @@ toolchain = default_toolchain(
         ArchiveFieldsPlanner(),
         PdbUniprotPlanner(),
         JsonRecordsPlanner(),
+        ThreeDidPlanner(),
         # A guard, not a stage: several source rows can produce one record key, so
         # every bound record component is reduced to its distinct rows.
         DeduplicationPlanner(),
@@ -142,6 +144,7 @@ toolchain = default_toolchain(
         ArchiveFieldsExecutor(),
         PdbUniprotExecutor(),
         JsonRecordsExecutor(),
+        ThreeDidExecutor(),
     ),
     engine=engine,
 )

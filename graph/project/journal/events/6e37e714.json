@@ -1,0 +1,19 @@
+{
+ "based_revision": "07cc1956",
+ "change": null,
+ "code": "P-202",
+ "created_time": "2026-12-04T04:15:45.575057Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "6e37e714",
+ "rationale": "A resource states domain-domain interactions extracted from structures in a block flat file: a block per domain pair, a line per structure instance naming the two chains it was observed in. The graph reads each instance and resolves both chains to the proteins they map to, so a consumer can follow a molecule to another the same structure places with it.",
+ "references": [],
+ "subject": "the 3did_ddi source and the interactions it adds",
+ "title": "Read a structure-derived domain-interaction resource"
+}

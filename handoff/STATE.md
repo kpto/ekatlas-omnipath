@@ -1,20 +1,15 @@
-HANDOFF STATE (after B-203)
-IN PROGRESS (next turn, nothing uncommitted): the next source after B-203. 15 dirs listed unread; 10 genuine.
-- GENUINE UNREAD now: metatlas, elm_depr, goslim_gen, kirouac2010, 3did_dmi, macdb, cpad, 3did_ddi,
-  uniprot_basic, pfam_up. (5 byte-dups: tfcensus, psimi, cellchat, rampdb, wikipw.)
-- All remaining need a model shape or a judgement:
-  * elm_depr / macdb / 3did_dmi / 3did_ddi need a TERM-TO-TERM edge (graph/ontology has only a node, no edge;
-    and term-term edges need their endpoints to be published term nodes - old ELM ids / 3did Pfam names may
-    not be nodes). 3did also needs a BLOCK-format decoder (#=ID/#=3D/#=PT) and name->accession resolution.
-  * goslim_gen is a subset of go.obo BUT states NO parents, so binding it into OBO: the same lane CONFLICTS
-    with go.obo (127/140 differ in parent_id). Not a trivial ontology read.
-  * cpad: regulator is heterogeneous (drugs pass a gene-symbol regex: ABT-737, AA861), so an annotation/molecule
-    key would create spurious HGNC nodes; no molecule->pathway regulation edge exists.
-  * lncrnadb is READ (B-203) via the lncdisease shape.
-  * metatlas = JSON GEM-repo index (no molecular relation); uniprot_basic = deleted-accession + species lists
-    (no mapping to a current accession); pfam_up mostly non-UniProt environmental sequences; kirouac2010 a
-    heterogeneous 14-sheet xls supplement.
-- LAST VERIFIED: B-203 (219 source relations; diff symbol-expanded 71.0%).
+HANDOFF STATE (after B-204)
+IN PROGRESS (next turn, nothing uncommitted): the next source after B-204. 14 dirs listed unread; 9 genuine.
+- GENUINE UNREAD now: metatlas, elm_depr, goslim_gen, kirouac2010, 3did_dmi, macdb, cpad, uniprot_basic,
+  pfam_up. (5 byte-dups: tfcensus, psimi, cellchat, rampdb, wikipw.)
+- 3did_dmi: SAME block decoder (three_did.py) reads it; the #=ID line is `<domain> (Pfam) <motif> (pub)` and
+  #=3D is `<pdb> <dom-range> <motif-range> <seq> <score>`. The two sides are a Pfam DOMAIN and an ELM MOTIF,
+  so it is a domain-MOTIF pair, not protein-protein; modelling it needs either a term-term edge or resolution
+  of both sides to proteins. The decoder will need a variant (different #=ID fields) or a shared parser.
+- elm_depr / macdb need a TERM-TO-TERM edge (none exists; graph/ontology has only a node). goslim_gen states
+  NO parents so it conflicts with go.obo in the OBO: lane. cpad's regulator is heterogeneous (drugs pass a
+  gene regex). metatlas/uniprot_basic/pfam_up/kirouac2010 have no fitting relation.
+- LAST VERIFIED: B-204 (220 source relations; diff symbol-expanded 71.0%).
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -57,8 +52,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 33,017,496 nodes / 36,456,421 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (219), Derived relations (527), Bindings (224).
+CURRENT BUILD: 33,017,496 nodes / 36,589,021 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (220), Derived relations (530), Bindings (225).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -85,6 +80,17 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-204: 3did_ddi (structure-derived domain interactions) -> +1 relation, 132,600 INTERACTS_WITH edges.
+- NEW block-format decoder project/modules/three_did.py (#=ID domain-pair blocks; #=3D structure instances with
+  chains+ranges+score; contact lines skipped). Registered in manifest. Streams the .gz (3.4GB) and caches.
+- ddi_pairs: TWO inner joins of ddi_structures to pdb_chains on the COMPOSITE key `pdb||':'||chain`
+  (join is single-key, so concatenate), then a distinct (pdb, protein_a, protein_b) and a self-pair filter
+  (protein_a != protein_b via `.alter_rows().drop_null().equals(...)` because the joined field is NULLABLE -
+  plain `.equals` fails on a Nullable[str]). Endpoints are UNIPROT: accessions already molecules via
+  structure_molecules (pdb_chains). Binding mirrors alzpathway (UNIPROT-keyed INTERACTS_WITH).
+- 20,644 domain pairs / 1,038,439 instances -> 132,600 distinct structure+protein-pair edges. Diff unchanged.
+- Ledger: proposal P-202, revision B-204, evaluation.
 
 B-203: lncrnadb (long-non-coding-RNA associations) -> +1 relation, 98 annotations. Diff unchanged.
 - XML (xml_attributes): element=Results, attributes=id, children paths incl. association/association[1]/... .
@@ -1083,7 +1089,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (219 source relations; 15 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
+- The remaining unread catalogue sources (220 source relations; 14 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
