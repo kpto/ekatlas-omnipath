@@ -13,5 +13,7 @@ graph/build/
 # Decoder cache: decoded tables for unchanged inputs, keyed by input content
 graph/.cache/
 
-# Exported static viewer sites (generated; re-export to publish)
-graph/exports/
+# Exported static viewer sites are committed so GitHub Pages can serve them.
+# The console's per-revision detail views are dropped before committing: each
+# embeds the whole ledger, so 683 of them would be ~1.4 GB (over the Pages limit).
+graph/exports/site/console/api/revisions/
