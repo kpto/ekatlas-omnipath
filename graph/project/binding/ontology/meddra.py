@@ -11,6 +11,7 @@ from ekatlas import (
     Purpose,
     node_binding,
     value_expression,
+    BOOL,
 )
 
 from project.graph.ontology.node import OntologyTermNode
@@ -30,6 +31,7 @@ meddra_term_binding = node_binding(
         properties=OntologyTermNode(
             name=row.term_name,
             parent_id=value_expression(None, logical_type=NullableType(STR)),
+            generic_slim=value_expression(None, logical_type=NullableType(BOOL)),
         ),
     ),
     name="meddra_term",

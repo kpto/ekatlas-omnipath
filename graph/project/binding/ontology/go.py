@@ -6,10 +6,10 @@ from ekatlas import (
 )
 
 from project.graph.ontology.node import OntologyTermNode
-from project.relation.source.go_ontology.terms import GoTerms
+from project.relation.derived.go_slim_membership.relation import GoSlimMembership
 
 
-terms = GoTerms.row_source()
+terms = GoSlimMembership.row_source()
 
 
 go_term_binding = node_binding(
@@ -17,15 +17,26 @@ go_term_binding = node_binding(
     rows=terms,
     bind=lambda row: NodeValues(
         build_key=value_expression("OBO:").append(row.term_id.alter_rows().drop_null()),
-        properties=OntologyTermNode(name=row.term_name, parent_id=row.parent_id),
+        properties=OntologyTermNode(
+            name=row.term_name,
+            parent_id=row.parent_id,
+            generic_slim=row.generic_slim,
+        ),
     ),
     name="go_term",
     options=BindingOptions(
         meaning=Meaning(
             purpose=Purpose(
-                "The go_terms relation fulfils the term use as one term the vocabulary "
-                "defines: each row supplies one record, keyed by the identifier.",
-                limitations=(Limitation("A term with no parent still supplies a record."),),
+                "The go_slim_membership relation fulfils the term use as one term the "
+                "vocabulary defines: each row supplies one record, keyed by the "
+                "identifier, covering every term once and stating whether the generic "
+                "slim selects it.",
+                limitations=(
+                    Limitation(
+                        "A term with no parent still supplies a record; the slim's "
+                        "selection is carried as a flag and not as a separate term."
+                    ),
+                ),
             ),
             claims=(Claim("One term row yields one term record."),),
         ),

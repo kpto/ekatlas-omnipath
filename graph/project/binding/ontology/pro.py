@@ -9,6 +9,7 @@ from ekatlas import (
     Purpose,
     node_binding,
     value_expression,
+    BOOL, NullableType,
 )
 
 from project.graph.ontology.node import OntologyTermNode
@@ -28,6 +29,7 @@ pro_term_binding = node_binding(
         properties=OntologyTermNode(
             name=row.term_name,
             parent_id=row.parent_id,
+            generic_slim=value_expression(None, logical_type=NullableType(BOOL)),
         ),
     ),
     name="pro_term",

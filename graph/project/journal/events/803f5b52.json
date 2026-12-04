@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "0d6ed957"
+ ],
+ "code": "B-208",
+ "created_time": "2026-12-04T06:12:06.903243Z",
+ "description": {
+  "message": "Added the GoslimGen asset (obo) and the goslim_terms source relation, the GoSlimMembership derived relation (a left join of go_terms with the slim's ids), and a generic_slim property on OntologyTermNode set by the go_term binding, which now reads the membership relation. Because every binding of a node must set each property, the six other ontology bindings that construct a term were updated to state the property as unstated. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 225 source relations, 535 derived relations, 231 bindings; ekatlas run 33,055,194 nodes / 36,631,312 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 140 terms selected. Differential unchanged. Note: a first attempt bound the slim's terms to the term record directly and produced 140 duplicate node keys; two bindings must not share a node key space."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "803f5b52",
+ "references": [],
+ "subject": "the generic GO slim as a term property",
+ "title": "Added the GoslimGen asset (obo) and the goslim_terms source relation, the GoSlimMembership derived relation (a left join of go_terms with the slim's ids), and a generic_slim property on OntologyTermNode set by the go_term binding, which now reads the membership relation. Because every binding of a node must set each property, the six other ontology bindings that construct a term were updated to state the property as unstated. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 225 source relations, 535 derived relations, 231 bindings; ekatlas run 33,055,194 nodes / 36,631,312 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 140 terms selected. Differential unchanged. Note: a first attempt bound the slim's terms to the term record directly and produced 140 duplicate node keys; two bindings must not share a node key space."
+}

@@ -3,6 +3,7 @@
 from ekatlas import (
     STR, BindingOptions, Claim, Limitation, Meaning, NodeValues, NullableType,
     Purpose, node_binding, value_expression,
+    BOOL,
 )
 
 from project.graph.ontology.node import OntologyTermNode
@@ -22,6 +23,7 @@ elm_term_binding = node_binding(
         properties=OntologyTermNode(
             name=row.functional_site_name,
             parent_id=value_expression(None, logical_type=NullableType(STR)),
+            generic_slim=value_expression(None, logical_type=NullableType(BOOL)),
         ),
     ),
     name="elm_term",

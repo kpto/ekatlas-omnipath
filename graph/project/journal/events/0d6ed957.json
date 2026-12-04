@@ -1,0 +1,19 @@
+{
+ "based_revision": "3bbc5ee8",
+ "change": null,
+ "code": "P-206",
+ "created_time": "2026-12-04T06:12:06.549243Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "0d6ed957",
+ "rationale": "A generic GO slim states the high-level terms a broad annotation is written in. Its terms are a subset of the ontology the graph already reads, so the graph records the selection as a property of the term rather than a second record.",
+ "references": [],
+ "subject": "the goslim_gen source and the term property it adds",
+ "title": "Record which GO terms the generic slim selects"
+}

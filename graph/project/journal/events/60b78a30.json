@@ -1,0 +1,31 @@
+{
+ "code": "EV-198",
+ "created_time": "2026-12-04T06:12:07.259226Z",
+ "evaluated_revision": "803f5b52",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "60b78a30",
+ "references": [],
+ "result": {
+  "also": "adding a node property required every binding of the node to set it, so the six other ontology bindings now state generic_slim as unstated",
+  "breadth": "225 source relations; 11 directories still listed unread",
+  "edges_total": 36631312,
+  "nodes": 33055194,
+  "record_kinds": 7,
+  "representation": "a generic_slim property on the ontology_term record, set by the term binding from a left join of go_terms with the slim ids, because the slim is a subset of the ontology the graph already reads",
+  "source": "goslim_gen, the generic GO slim (140 terms)",
+  "source_relations": 225,
+  "terms_selected": 140,
+  "trap_hit": "binding the slim terms to the term record directly gave 140 duplicate node keys; two bindings must not share a node key space",
+  "why_no_differential_move": "no new claim, a selection of existing terms"
+ },
+ "subject": "B-208",
+ "title": "The generic GO slim: 140 terms selected, recorded as a property"
+}

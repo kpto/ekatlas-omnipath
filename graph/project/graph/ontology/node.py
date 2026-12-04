@@ -46,3 +46,14 @@ class OntologyTermNode(Node):
             ),
         ),
     )
+
+    generic_slim: PropertySlot[bool | None] = property(
+        meaning=Meaning(
+            claims=(
+                Claim(
+                    "Whether the generic GO slim selects the term; unstated for a term "
+                    "the graph reads from another vocabulary."
+                ),
+            ),
+        ),
+    )

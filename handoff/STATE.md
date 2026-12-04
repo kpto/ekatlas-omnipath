@@ -1,14 +1,12 @@
-HANDOFF STATE (after B-207)
-IN PROGRESS (next turn, nothing uncommitted): the next source after B-207.
-- GENUINE UNREAD (6 after macdb read): cpad, elm_depr, goslim_gen, metatlas, pfam_up, uniprot_basic.
-  Plus cellchat (adds a zebrafish rda) and ramp (adds a 427-byte id-types file) carry extra files beyond
-  their read counterparts.
-- goslim_gen: 140 ids, all in go.obo, but the slim states NO parents -> a direct OBO: union conflicts.
-  Clean read = a derived filter over go_terms (no graph change) or a node-property decision.
-- elm_depr/macdb-trait/cpad need model decisions (term->term with endpoint nodes; regulation edge+nomenclature).
-- metatlas (GEM repo JSON), uniprot_basic (deleted-accession + species lists), pfam_up (environmental seqs)
-  have no fitting relation.
-- LAST VERIFIED: B-207 (224 source relations; diff symbol-expanded 71.0%).
+HANDOFF STATE (after B-208)
+IN PROGRESS (next turn, nothing uncommitted): the next source after B-208.
+- GENUINE UNREAD (6): cpad, elm_depr, metatlas, pfam_up, uniprot_basic. (goslim_gen READ; plus exact duplicates
+  tfcensus/psimi/wikipw, and the supersets cellchat (adds a zebrafish rda) and ramp (adds id-types).)
+- elm_depr (ELM rename) and the macdb trait table need a TERM->TERM edge (none exists; endpoints may be absent).
+- cpad's regulator is heterogeneous (a drug passes a gene-symbol regex); no molecule->pathway regulation edge.
+- metatlas (GEM repo JSON), uniprot_basic (deleted-accession + species lists), pfam_up (environmental seqs) have
+  no fitting relation.
+- LAST VERIFIED: B-208 (225 source relations; diff symbol-expanded 71.0%).
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -52,7 +50,7 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
 CURRENT BUILD: 33,055,194 nodes / 36,631,312 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (224), Derived relations (534), Bindings (231).
+ekatlas check: Nodes (7), Edges (15), Source relations (225), Derived relations (535), Bindings (231).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -79,6 +77,18 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-208: goslim_gen (generic GO slim) -> +1 relation, 140 terms selected. Diff unchanged.
+- The slim is a SUBSET of go.obo (all 140 ids already defined) and states NO parents, so it CANNOT be bound as
+  a second source of ontology_term nodes: a first attempt produced 140 DUPLICATE NODE KEYS. LESSON: two bindings
+  must never share a node key space (the DeduplicationPlanner does not collapse across bindings).
+- REPRESENTATION: a new `generic_slim: bool|None` property on OntologyTermNode, set by the go_term binding from
+  GoSlimMembership (a LEFT JOIN of go_terms with the slim ids): true for the 140, false for the other 48,200 GO
+  terms, null (unstated) for the 640,891 terms of other vocabularies. The slim_terms relation that fed it is gone.
+- ADDING A NODE PROPERTY requires EVERY binding of that node to set it: the other 6 bindings that construct an
+  OntologyTermNode (chebi, chemont, elm, expasy, hpo, interpro, meddra, mondo, pfam, pro, binding) were updated to
+  pass generic_slim=null and import BOOL/NullableType.
+- Ledger: proposal P-206, revision B-208, evaluation.
 
 B-207: macdb (metabolomics compound groups) -> +1 relation, 36,750 annotations. Diff unchanged.
 - NEW decoder project/modules/macdb.py: reads ONLY the wide compound rows (15 tab fields), skipping the
@@ -1120,7 +1130,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (224 source relations; 12 DIRECTORIES still listed unread: 3 exact duplicates (tfcensus, psimi, wikipw) + 2 supersets whose extra files are non-human/unread (cellchat, rampdb) + 7 genuinely unread (cpad, elm_depr, goslim_gen, macdb[READ], metatlas, pfam_up, uniprot_basic)): a directory under sources/ that no asset
+- The remaining unread catalogue sources (225 source relations; 11 DIRECTORIES still listed unread: 3 exact duplicates (tfcensus, psimi, wikipw) + 2 supersets whose extra files are non-human/unread (cellchat, rampdb) + 7 genuinely unread (cpad, elm_depr, goslim_gen, macdb[READ], metatlas, pfam_up, uniprot_basic)): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
