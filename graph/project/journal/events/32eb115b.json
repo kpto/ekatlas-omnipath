@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "4f4563d8"
+ ],
+ "code": "B-212",
+ "created_time": "2026-12-04T07:47:21.108759Z",
+ "description": {
+  "message": "Declared seven assets with no source relation, each recording what its directory states: psimi, tfcensus and wikipw are byte-identical copies of psi_mi, vaquerizales2009 and wikipathways; rampdb holds a byte-identical copy of the ramp database; metatlas states repository names and uniprot_basic states deleted accessions and species lists, neither a relation the graph asserts; pfam_up states protein-domain regions at more than two hundred million rows, which the graph inspects and does not read. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 16 edges, 229 source relations, 537 derived relations, 235 bindings; ekatlas run 33,057,052 nodes / 36,636,701 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges (unchanged: the declarations add no relation). Differential unchanged. All 199 catalogue directories are now accounted for: 192 read into relations, 7 declared."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "32eb115b",
+ "references": [],
+ "subject": "the seven unread directories declared",
+ "title": "Declared seven assets with no source relation, each recording what its directory states: psimi, tfcensus and wikipw are byte-identical copies of psi_mi, vaquerizales2009 and wikipathways; rampdb holds a byte-identical copy of the ramp database; metatlas states repository names and uniprot_basic states deleted accessions and species lists, neither a relation the graph asserts; pfam_up states protein-domain regions at more than two hundred million rows, which the graph inspects and does not read. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 16 edges, 229 source relations, 537 derived relations, 235 bindings; ekatlas run 33,057,052 nodes / 36,636,701 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges (unchanged: the declarations add no relation). Differential unchanged. All 199 catalogue directories are now accounted for: 192 read into relations, 7 declared."
+}

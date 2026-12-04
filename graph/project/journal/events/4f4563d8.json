@@ -1,0 +1,19 @@
+{
+ "based_revision": "281a5a3f",
+ "change": null,
+ "code": "P-210",
+ "created_time": "2026-12-04T07:47:20.750842Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "4f4563d8",
+ "rationale": "Seven catalogue directories remain: three byte-identical duplicates, one byte-identical database copy, two that state nothing the graph asserts, and one whose table is at a scale the graph does not read. Each is declared as an asset whose meaning records what it states and why the graph adds no relation.",
+ "references": [],
+ "subject": "the seven remaining directories and what each states",
+ "title": "Account for the catalogue directories the graph does not read into relations"
+}

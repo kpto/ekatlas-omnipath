@@ -1,0 +1,32 @@
+{
+ "code": "EV-202",
+ "created_time": "2026-12-04T07:47:21.465909Z",
+ "evaluated_revision": "32eb115b",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "3774fd87",
+ "references": [],
+ "result": {
+  "accounted": 199,
+  "declared_breakdown": "3 byte-identical duplicates (psimi, tfcensus, wikipw); 1 byte-identical database copy (rampdb); 2 no-fit (metatlas states repository names, uniprot_basic states deleted accessions and species lists); 1 at scale (pfam_up states protein-domain regions at 200M+ rows, not read)",
+  "declared_only": 7,
+  "differential": "symbol-expanded 71.0%",
+  "edge_kinds": 16,
+  "edges_total": 36636701,
+  "nodes": 33057052,
+  "note": "192 directories produce source relations; a resource may ship several relations, so the relation count differs from the directory count",
+  "read_into_relations": 159,
+  "record_kinds": 7,
+  "source_relations": 229,
+  "why_no_graph_change": "a declaration-only asset has no source relation, so no step and no record"
+ },
+ "subject": "B-212",
+ "title": "All 199 catalogue directories accounted for: 192 read, 7 declared"
+}

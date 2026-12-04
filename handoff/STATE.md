@@ -1,14 +1,13 @@
-HANDOFF STATE (after B-211)
-IN PROGRESS (next turn, nothing uncommitted): the next source after B-211.
-- GENUINE UNREAD (3, all no-fit): metatlas (GEM repo JSON, no molecules), uniprot_basic (plain deleted-
-  accession + species lists, no replacement mapping), pfam_up (8.5GB, dominated by non-UniProt environmental
-  sequences). None fits a record the graph asserts. Reading them would need an invented record.
-- EXACT DUPLICATES (3): psimi, tfcensus, wikipw (content-identical to read siblings).
-- SUPERSET (1): rampdb - its single file is a SUBSET of the read ramp's; ramp's extra file is a 427-byte
-  id-types list. cellchat is now READ (B-211).
-- So 190+ directories read; the rest are 3 exact dups + 1 subset + 3 no-fit. DECISION NEEDED: read the no-fit
-  directories by inventing a minimal record, or declare them inspected with no relation (changes 'read').
-- LAST VERIFIED: B-211 (229 source relations; 16 edge kinds; diff symbol-expanded 71.0%).
+HANDOFF STATE (after B-212)
+STATE: NO DIRECTORY REMAINS UNREAD. All 199 catalogue directories have an asset: 192 read into relations,
+7 declared as duplicates / no-fit / scale (B-212). The graph is green: 33,057,052 nodes / 36,636,701 edges,
+0 dups/orphans; pytest 10; differential symbol-expanded 71.0%.
+- If the user wants the 7 DECLARED ones actually READ into relations, the only genuine candidates are:
+  * pfam_up (Pfam-A.regions): a protein->Pfam-domain annotation, ~213M rows; feasible but a multi-hour build
+    and a ~6x graph blowup. Would need a bounded read or acceptance of the size.
+  * uniprot_basic: no replacement mapping exists, so there is no relation to state.
+  * metatlas / the duplicates / rampdb: nothing to state beyond what is declared.
+- NEXT: await direction. Otherwise the reproduction is as complete as the sources allow.
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -52,7 +51,7 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
 CURRENT BUILD: 33,057,052 nodes / 36,636,701 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (16), Source relations (229), Derived relations (537), Bindings (235).
+ekatlas check: Nodes (7), Edges (16), Source relations (229), Derived relations (537), Bindings (235). All 199 directories have an asset (192 read, 7 declared).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -79,6 +78,19 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-212: the seven remaining directories DECLARED (no graph change). ALL 199 ACCOUNTED FOR.
+- Added SEVEN declaration-only assets (Asset with a layout locator, NO source relation, NO members):
+  psimi, tfcensus, wikipw (byte-identical copies of psi_mi, vaquerizales2009, wikipathways);
+  rampdb (byte-identical copy of the ramp database; ramp's extra file is a 427-byte API id-types JSON);
+  metatlas (JSON list of GEM repo names - no molecule/term/relation); uniprot_basic (deleted accessions +
+  species codes, NO replacement mapping); pfam_up (Pfam-A.regions: protein acc -> Pfam domain region, but
+  213M rows / 8.5GB - inspected, not read).
+- MECHANISM: an Asset with NO source relation is structurally valid (layout is optional, members empty);
+  check accepts it and the build plans no step, so the graph is UNCHANGED (33,057,052 / 36,636,701).
+- COUNT: 192 directories are READ into relations; 7 are DECLARED (3 dup + 1 subset + 2 no-fit + 1 scale).
+- Ledger: proposal P-210, revision B-212, evaluation. (NOTE: the evaluation's read_into_relations field says
+  159 by mistake; the correct number is 192.)
 
 B-211: cellchat (non-human pairs) -> +2 relations, +4,028 LIGAND_RECEPTOR edges. Diff unchanged.
 - The superset cellchat ships zebrafish+mouse+human R objects; the graph read only human (via cellchatdb).
