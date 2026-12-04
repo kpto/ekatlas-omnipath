@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "6b2da684"
+ ],
+ "code": "B-202",
+ "created_time": "2026-12-04T03:32:37.500467Z",
+ "description": {
+  "message": "Added a frames mode to modules/rdata.py (frames_table: a named list of named lists of vectors, one row per named element, a vector-valued cell joined by a semicolon; dispatched on the layout property frames). Added the Neuronchat asset (layout frames=1, the human object), the neuronchat_interactions source relation, the neuronchat_members derived relation with two expand stages (a multi-molecule ligand side read apart), the NeuronChatLigandRows/NeuronChatReceptorRows side stages in ligand_receptor_molecules, and the neuronchat_ligand_receptor edge binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 218 source relations, 525 derived relations, 222 bindings; ekatlas run 33,017,378 nodes / 36,456,323 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 520 LIGAND_RECEPTOR edges added. The symbol-expanded differential reading moved from 70.8% to 71.0%; the other readings are unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "110b5b19",
+ "references": [],
+ "subject": "a neurotransmission resource's ligand-receptor interactions",
+ "title": "Added a frames mode to modules/rdata.py (frames_table: a named list of named lists of vectors, one row per named element, a vector-valued cell joined by a semicolon; dispatched on the layout property frames). Added the Neuronchat asset (layout frames=1, the human object), the neuronchat_interactions source relation, the neuronchat_members derived relation with two expand stages (a multi-molecule ligand side read apart), the NeuronChatLigandRows/NeuronChatReceptorRows side stages in ligand_receptor_molecules, and the neuronchat_ligand_receptor edge binding. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 218 source relations, 525 derived relations, 222 bindings; ekatlas run 33,017,378 nodes / 36,456,323 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 520 LIGAND_RECEPTOR edges added. The symbol-expanded differential reading moved from 70.8% to 71.0%; the other readings are unchanged."
+}

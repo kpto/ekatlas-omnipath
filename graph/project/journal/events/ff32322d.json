@@ -1,0 +1,31 @@
+{
+ "code": "EV-192",
+ "created_time": "2026-12-04T03:32:37.859428Z",
+ "evaluated_revision": "110b5b19",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "ff32322d",
+ "references": [],
+ "result": {
+  "breadth": "218 source relations; 16 directories still listed unread, of which 5 are byte-duplicates",
+  "decoder": "a new frames mode in modules/rdata.py reads a named list of named lists of vectors as one row per element",
+  "differential_move": "the symbol-expanded reading moved from 70.8% to 71.0% (only-in-export 17,392); the other readings unchanged",
+  "edges": 520,
+  "edges_total": 36456323,
+  "layer": "ligand-receptor, keyed a ligand contributor symbol to a receptor subunit symbol",
+  "nodes": 33017378,
+  "record_kinds": 7,
+  "source": "neuronchat, a neurotransmission resource shipped as an R object (190 human interactions, 64 ligand contributors and 158 receptor subunits, 520 contributor-receptor pairs)",
+  "source_relations": 218,
+  "why_weaker": "the resource records several molecules that contribute a ligand (for a neurotransmitter, the producing enzymes); the graph states the pair against each contributor"
+ },
+ "subject": "B-202",
+ "title": "A neurotransmission resource: 520 ligand-receptor pairs, the first differential move in several revisions"
+}

@@ -14,6 +14,7 @@ from project.relation.source.connectomedb2020.ligand_receptor import (
 )
 from project.relation.source.cellcall.pairs import CellcallPairs
 from project.relation.derived.cellchat_members.relation import CellChatMembers
+from project.relation.derived.neuronchat_members.relation import NeuronChatMembers
 from project.relation.derived.connectomedb_pairs.relation import ConnectomedbPairs
 from project.relation.derived.icellnet_members.relation import IcellnetMembers
 from project.relation.source.celltalkdb.pairs import CellTalkPairs
@@ -38,6 +39,7 @@ later = ConnectomeDb2025Pairs.row_source()
 factor_pairs = CellcallPairs.row_source()
 literature = CellTalkPairs.row_source()
 grouped = CellChatMembers.row_source()
+neurotransmission = NeuronChatMembers.row_source()
 icellnet = IcellnetMembers.row_source()
 named = ItalkPairs.row_source()
 full = ConnectomedbPairs.row_source()
@@ -498,6 +500,54 @@ class CellChatReceptorRows(Stage(grouped)):
         value_expression("HGNC:").append(
             grouped.shape.right_symbol
         ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class NeuronChatLigandRows(Stage(neurotransmission)):
+    options = StageOptions(
+        name="neuronchat_ligand_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the ligand contributor",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        neurotransmission.shape.interaction_name
+        .append("::")
+        .append(neurotransmission.shape.left_symbol)
+        .append("::")
+        .append(neurotransmission.shape.right_symbol),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(neurotransmission.shape.left_symbol),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class NeuronChatReceptorRows(Stage(neurotransmission)):
+    options = StageOptions(
+        name="neuronchat_receptor_rows",
+        definition=Definition(
+            grain="one row per interaction, naming the receptor subunit",
+            identity=("pair_key",),
+        ),
+    )
+
+    pair_key = computed_field(
+        neurotransmission.shape.interaction_name
+        .append("::")
+        .append(neurotransmission.shape.left_symbol)
+        .append("::")
+        .append(neurotransmission.shape.right_symbol),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(neurotransmission.shape.right_symbol),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

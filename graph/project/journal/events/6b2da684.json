@@ -1,0 +1,19 @@
+{
+ "based_revision": "21ecfc29",
+ "change": null,
+ "code": "P-200",
+ "created_time": "2026-12-04T03:32:37.139157Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "6b2da684",
+ "rationale": "A neurotransmission resource ships one object holding a named list, one element per interaction, each stating the molecules that contribute the ligand and the receptor subunits. The graph reads the collective structure as one row per interaction, a relation reads a multi-molecule side apart, and each contributor is linked to the receptor subunit the resource places with it.",
+ "references": [],
+ "subject": "the neuronchat source and the ligand-receptor edges it adds",
+ "title": "Read a neurotransmission resource's ligand-receptor interactions"
+}

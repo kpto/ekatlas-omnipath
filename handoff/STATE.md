@@ -1,4 +1,15 @@
-HANDOFF STATE (after B-201)
+HANDOFF STATE (after B-202)
+IN PROGRESS (next turn, nothing uncommitted): the next source after B-202.
+- neuronchat is READ (B-202). NEXT DIRECTED STEP: another genuinely unread directory. Candidates and their state:
+  * 3did_dmi / 3did_ddi (term-to-term: domain-domain and domain-motif interactions) and elm_depr (motif
+    instances) need a TERM-TO-TERM relation the model currently LACKS. Adding one would unlock all three.
+  * cpad / kirouac2010 / lncrnadb are free text (need a curated-position or line decoder decision).
+  * macdb (2.4MB) - not yet inspected closely.
+  * metatlas (JSON index of GEM repo names; no molecular relation), goslim_gen (a GO-slim SUBSET of go.obo),
+    uniprot_basic (deleted-accession lists + species list), pfam_up (mostly non-UniProt environmental seqs).
+- LAST VERIFIED: B-202 = neuronchat (218 source relations; diff symbol-expanded 70.8->71.0). 16 dirs listed
+  unread (11 genuine + 5 byte-duplicates: tfcensus, psimi, cellchat, rampdb, wikipw).
+
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -40,8 +51,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 33,017,378 nodes / 36,455,803 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (217), Derived relations (520), Bindings (221).
+CURRENT BUILD: 33,017,378 nodes / 36,456,323 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (218), Derived relations (525), Bindings (222).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -68,6 +79,17 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-202: neuronchat (neurotransmission ligand-receptor) -> +1 relation, 520 LIGAND_RECEPTOR edges. FIRST DIFF MOVE IN SEVERAL REVISIONS.
+- NEW rdata mode `frames` (frames_table): reads a named list whose elements are named lists of VECTORS (NOT a
+  data frame: the vectors have unequal lengths). One row per named element; a vector-valued cell joined by ";".
+  Dispatched on layout property `frames`. This is the mode neuronchat needed: the top object is 190 interactions,
+  each a named list of 14 vectors; lig_contributor (1-6 symbols) and receptor_subunit (always 1) are the pair.
+- neuronchat_members: two expand stages (split_text ";".expand() + regex_capture SYMBOL) unioned, both sides
+  non-empty. SYMBOL = ^([A-Za-z0-9._-]+)$ (accepts hyphen, unlike cellchat). Then 2 side stages in
+  ligand_receptor_molecules and 1 edge binding in binding/molecule/ligand_receptor__molecule.py.
+- DIFFERENTIAL: symbol-expanded 70.8% -> 71.0% (only-in-export 17,392). Other readings unchanged.
+- Ledger: proposal P-200, revision B-202, evaluation.
 
 B-201: rdata FIX + progeny (signalling-pathway weights) -> +1 relation, 274,143 annotations.
 - ROOT CAUSE (found against R's serialize.c via the web): (1) R enters ONLY a symbol / environment / external
@@ -1046,7 +1068,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (217 source relations; 17 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
+- The remaining unread catalogue sources (218 source relations; 16 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

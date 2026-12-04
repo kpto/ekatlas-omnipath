@@ -397,6 +397,68 @@ def data_frame(
     return [str(name) for name in names], rows
 
 
+def _vector_values(item: object) -> list[object]:
+    """The values one element states, resolving a factor's labels for its codes."""
+    if isinstance(item, dict) and "__items__" in item:
+        values = item["__items__"]
+        values = values if isinstance(values, list) else [values]
+        levels = (item.get("__attrs__") or {}).get("levels")
+        if isinstance(levels, list):
+            resolved: list[object] = []
+            for code in values:
+                if isinstance(code, int) and 1 <= code <= len(levels):
+                    resolved.append(levels[code - 1])
+                else:
+                    resolved.append("")
+            return resolved
+        return values
+    if isinstance(item, list):
+        return item
+    return [item]
+
+
+def frames_table(
+    path: str, object_name: str = "", position: int | None = None
+) -> tuple[list[str], list[list[str]]]:
+    """The named collection the file holds, one row per named element.
+
+    A resource saves a collection as a named list whose elements are themselves
+    named lists of vectors: one element per interaction, stating the molecules and
+    categories the resource records for it. An element's vector holds several
+    values; the graph joins them with a semicolon so a table cell can carry them,
+    and a later relation takes them apart. The grain is one row per named element.
+    """
+    value = _loaded(path, object_name, position)
+    items = value["__items__"]
+    attrs = value.get("__attrs__") or {}
+    names = attrs.get("names")
+    if not isinstance(items, list) or not isinstance(names, list):
+        raise ValueError("the object is not a named list of named lists")
+
+    header: list[str] = []
+    prepared: list[tuple[str, dict[str, str]]] = []
+    for name, element in zip(names, items):
+        if not isinstance(element, dict) or "__items__" not in element:
+            raise ValueError("the object holds an element that is not a named list")
+        element_names = (element.get("__attrs__") or {}).get("names")
+        columns = element["__items__"]
+        if not isinstance(element_names, list) or not isinstance(columns, list):
+            raise ValueError("the object holds an element with no names")
+        cells: dict[str, str] = {}
+        for column_name, column in zip(element_names, columns):
+            key = _normalised(str(column_name))
+            if key not in header:
+                header.append(key)
+            cells[key] = ";".join(_cell(part) for part in _vector_values(column))
+        prepared.append((str(name), cells))
+
+    rows: list[list[str]] = [
+        [name] + [cells.get(column, "") for column in header]
+        for name, cells in prepared
+    ]
+    return ["frame"] + header, rows
+
+
 def _normalised(name: str) -> str:
     runs: list[str] = []
     for character in name:
@@ -430,6 +492,7 @@ class RdataPlanner:
                         "object": _property(table, "object"),
                         "position": _property(table, "position"),
                         "matrix": _property(table, "matrix"),
+                        "frames": _property(table, "frames"),
                         "where": _property(table, "where"),
                         "all_varchar": _property(table, "all_varchar"),
                         "columns": [column.name for column in table.columns],
@@ -466,6 +529,8 @@ class RdataExecutor:
         position = int(declared_position) if declared_position else None
         if str(payload.get("matrix") or "").strip().lower() in ("1", "true", "yes"):
             names, rows = matrix_table(location, declared_object, position)
+        elif str(payload.get("frames") or "").strip().lower() in ("1", "true", "yes"):
+            names, rows = frames_table(location, declared_object, position)
         else:
             names, rows = data_frame(location, declared_object, position)
         by_name = {_normalised(name): name for name in names}
@@ -529,6 +594,7 @@ __all__ = [
     "RdataExecutor",
     "RdataPlanner",
     "data_frame",
+    "frames_table",
     "matrix_table",
 ]
 

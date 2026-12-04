@@ -15,6 +15,7 @@ from project.graph.molecule.ligand_receptor__molecule import LigandReceptorEdge
 from project.relation.derived.connectomedb_pairs.relation import ConnectomedbPairs
 from project.relation.source.cellcall.pairs import CellcallPairs
 from project.relation.derived.cellchat_members.relation import CellChatMembers
+from project.relation.derived.neuronchat_members.relation import NeuronChatMembers
 from project.relation.derived.icellnet_members.relation import IcellnetMembers
 from project.relation.source.celltalkdb.pairs import CellTalkPairs
 from project.relation.source.cellinker.pairs import CellinkerPairs
@@ -473,6 +474,50 @@ cellchat_ligand_receptor_binding = edge_binding(
                         "states with each pair are not carried; a pair the resource "
                         "states with a complex is stated against each member, which is "
                         "a weaker claim than the resource's."
+                    ),
+                ),
+            ),
+            claims=(Claim("One resource row produces one edge."),),
+        ),
+    ),
+)
+
+
+neurotransmission = NeuronChatMembers.row_source()
+
+
+neurotransmission_ligand_receptor_binding = edge_binding(
+    target=LigandReceptorEdge,
+    rows=neurotransmission,
+    bind=lambda row: EdgeValues(
+        build_key=row.left_symbol
+        .append("::LIGAND_RECEPTOR::")
+        .append(row.right_symbol)
+        .append("::NeuronChat::")
+        .append(row.interaction_name),
+        source_build_key=value_expression("HGNC:").append(row.left_symbol),
+        target_build_key=value_expression("HGNC:").append(row.right_symbol),
+        properties=LigandReceptorEdge(
+            ligand_location=value_expression("unstated"),
+            asserted_by=value_expression("NeuronChat"),
+        ),
+    ),
+    name="neuronchat_ligand_receptor",
+    options=BindingOptions(
+        meaning=Meaning(
+            purpose=Purpose(
+                "The neuronchat_members relation fulfils the LIGAND_RECEPTOR use as "
+                "the link from a ligand contributor to the receptor subunit the "
+                "resource places with it: each row supplies one edge, keyed by the two "
+                "symbols, the source and the interaction, covering every contributor "
+                "the resource states, with a multi-molecule side read apart.",
+                limitations=(
+                    Limitation(
+                        "The coefficient, the activator, the inhibitor and the "
+                        "interacting proteins the resource states are not carried; a "
+                        "ligand the resource records with several contributors is "
+                        "stated against each, which is a weaker claim than the "
+                        "resource's."
                     ),
                 ),
             ),

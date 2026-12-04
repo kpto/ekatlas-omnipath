@@ -23,6 +23,8 @@ from project.relation.derived.ligand_receptor_molecules._sides import (
     CellcallLigandRows,
     CellChatLigandRows,
     CellChatReceptorRows,
+    NeuronChatLigandRows,
+    NeuronChatReceptorRows,
     ConnectomedbLigandRows,
     ConnectomedbReceptorRows,
     RamiLigandRows,
@@ -79,6 +81,8 @@ sides = (
     .union(cast(RowSource[LigandSideRows], ItalkReceptorRows.row_source()))
     .union(cast(RowSource[LigandSideRows], CellChatLigandRows.row_source()))
     .union(cast(RowSource[LigandSideRows], CellChatReceptorRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], NeuronChatLigandRows.row_source()))
+    .union(cast(RowSource[LigandSideRows], NeuronChatReceptorRows.row_source()))
     .union(cast(RowSource[LigandSideRows], IcellnetLigandRows.row_source()))
     .union(cast(RowSource[LigandSideRows], IcellnetReceptorRows.row_source()))
     .union(cast(RowSource[LigandSideRows], ConnectomedbLigandRows.row_source()))
