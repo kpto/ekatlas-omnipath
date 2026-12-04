@@ -1,12 +1,11 @@
-HANDOFF STATE (after B-208)
-IN PROGRESS (next turn, nothing uncommitted): the next source after B-208.
-- GENUINE UNREAD (6): cpad, elm_depr, metatlas, pfam_up, uniprot_basic. (goslim_gen READ; plus exact duplicates
-  tfcensus/psimi/wikipw, and the supersets cellchat (adds a zebrafish rda) and ramp (adds id-types).)
-- elm_depr (ELM rename) and the macdb trait table need a TERM->TERM edge (none exists; endpoints may be absent).
-- cpad's regulator is heterogeneous (a drug passes a gene-symbol regex); no molecule->pathway regulation edge.
-- metatlas (GEM repo JSON), uniprot_basic (deleted-accession + species lists), pfam_up (environmental seqs) have
-  no fitting relation.
-- LAST VERIFIED: B-208 (225 source relations; diff symbol-expanded 71.0%).
+HANDOFF STATE (after B-209)
+IN PROGRESS (next turn, nothing uncommitted): the next source after B-209.
+- GENUINE UNREAD (3): elm_depr (ELM rename map), metatlas (GEM repo JSON), pfam_up (8.5GB environmental seqs),
+  and uniprot_basic (deleted-accession + species lists). That is 4 - of which metatlas/uniprot_basic/pfam_up
+  have NO fitting relation; elm_depr needs a TERM->TERM edge (endpoints absent/conflicting).
+- Plus the supersets cellchat (adds a zebrafish rda, non-human) and ramp (adds a 427-byte id-types file), and
+  3 exact duplicates (tfcensus, psimi, wikipw).
+- LAST VERIFIED: B-209 (226 source relations; diff symbol-expanded 71.0%).
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -49,8 +48,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 33,055,194 nodes / 36,631,312 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (225), Derived relations (535), Bindings (231).
+CURRENT BUILD: 33,056,501 nodes / 36,632,619 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (226), Derived relations (536), Bindings (233).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -77,6 +76,17 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-209: cpad (curated cancer pathway regulations) -> +1 relation, 1,307 annotations. Diff unchanged.
+- The regulator column mixes genes, drugs and microRNAs. FILTER: an inner join of cpad_rows with the `molecules`
+  relation on "HGNC:"+regulator == symbol keeps only regulators the graph already names as genes (no new molecule
+  nodes; endpoints exist). Then grouped distinct.
+- DECODER: added an `encoding` option to headered_text. cpad mixes ascii with latin-1 drug names (1,196/4,710
+  lines are non-utf8); reading it as latin-1 keeps all rows (ignore_errors would drop 25%). The declared fields
+  for gene rows are ascii, so the encoding only affects filtered drug rows.
+- TRAP: the annotation key first omitted regulation_type/cancer -> 3 DUPLICATE NODE KEYS (same regulator+pathway+
+  pmid, different direction/cancer). Key must distinguish every row: include all identity fields.
+- Ledger: proposal P-207, revision B-209, evaluation.
 
 B-208: goslim_gen (generic GO slim) -> +1 relation, 140 terms selected. Diff unchanged.
 - The slim is a SUBSET of go.obo (all 140 ids already defined) and states NO parents, so it CANNOT be bound as
@@ -1130,7 +1140,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (225 source relations; 11 DIRECTORIES still listed unread: 3 exact duplicates (tfcensus, psimi, wikipw) + 2 supersets whose extra files are non-human/unread (cellchat, rampdb) + 7 genuinely unread (cpad, elm_depr, goslim_gen, macdb[READ], metatlas, pfam_up, uniprot_basic)): a directory under sources/ that no asset
+- The remaining unread catalogue sources (226 source relations; 10 DIRECTORIES still listed unread: 3 exact duplicates (tfcensus, psimi, wikipw) + 2 supersets whose extra files are non-human/unread (cellchat, rampdb) + 7 genuinely unread (cpad, elm_depr, goslim_gen, macdb[READ], metatlas, pfam_up, uniprot_basic)): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

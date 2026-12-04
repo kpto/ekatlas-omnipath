@@ -110,6 +110,7 @@ class HeaderedTextPlanner:
                         "where": _property(table, "where"),
                         "qualify": _property(table, "qualify"),
                         "compression": _property(table, "compression"),
+                        "encoding": _property(table, "encoding"),
                         "quote": _property(table, "quote"),
                         "escape": _property(table, "escape"),
                         "columns": [column.name for column in table.columns],
@@ -165,6 +166,11 @@ class HeaderedTextExecutor:
         compression = str(payload.get("compression") or "").strip()
         if compression:
             options += f", compression = '{compression}'"
+        # A file that mixes encodings - ascii rows beside a few latin-1 names -
+        # is decoded by the stated encoding rather than skipped row by row.
+        encoding = str(payload.get("encoding") or "").strip()
+        if encoding:
+            options += f", encoding = '{encoding}'"
         # 'none' states that the file quotes nothing, which the reader needs when
         # its sniffer would otherwise reject a column value as an open quote.
         quote = str(payload.get("quote") or "").strip()

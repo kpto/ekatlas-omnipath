@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "0d09f27c"
+ ],
+ "code": "B-209",
+ "created_time": "2026-12-04T06:46:27.444804Z",
+ "description": {
+  "message": "Added the Cpad asset and the cpad_rows source relation, the cpad_regulations derived relation (an inner join of the rows with the molecules relation on the regulator, so only a regulator the graph names as a gene survives, then a distinct projection), the cpad annotation and HAS_ANNOTATION bindings, and an encoding option to the headered-text decoder (the resource mixes encodings). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 226 source relations, 536 derived relations, 233 bindings; ekatlas run 33,056,501 nodes / 36,632,619 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 1,307 annotations. Differential unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "3d063cb4",
+ "references": [],
+ "subject": "a curated cancer resource's pathway regulations",
+ "title": "Added the Cpad asset and the cpad_rows source relation, the cpad_regulations derived relation (an inner join of the rows with the molecules relation on the regulator, so only a regulator the graph names as a gene survives, then a distinct projection), the cpad annotation and HAS_ANNOTATION bindings, and an encoding option to the headered-text decoder (the resource mixes encodings). Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 226 source relations, 536 derived relations, 233 bindings; ekatlas run 33,056,501 nodes / 36,632,619 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 1,307 annotations. Differential unchanged."
+}

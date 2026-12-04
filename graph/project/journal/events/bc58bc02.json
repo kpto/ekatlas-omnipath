@@ -1,0 +1,31 @@
+{
+ "code": "EV-199",
+ "created_time": "2026-12-04T06:46:27.802755Z",
+ "evaluated_revision": "3d063cb4",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "bc58bc02",
+ "references": [],
+ "result": {
+  "annotations": 1307,
+  "breadth": "226 source relations; 10 directories still listed unread",
+  "decoder": "added an encoding option to the headered-text reader; the file mixes ascii with latin-1 drug names, so it is read as latin-1 rather than dropping 1,196 rows",
+  "edges_total": 36632619,
+  "layer": "annotation about a gene, carrying the pathway it is reported to regulate, the direction and the cancer",
+  "nodes": 33056501,
+  "record_kinds": 7,
+  "regulator_filter": "the regulator column mixes genes, drugs and microRNAs; an inner join with the molecules relation keeps only the regulators the graph already names as genes",
+  "source": "cpad, a curated cancer pathway resource (4,709 statements; 1,307 whose regulator the graph already names as a gene)",
+  "source_relations": 226,
+  "why_no_differential_move": "an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-209",
+ "title": "A curated cancer resource's pathway regulations: 1,307 annotations"
+}
