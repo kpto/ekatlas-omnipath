@@ -1,0 +1,19 @@
+{
+ "based_revision": "1b5de491",
+ "change": null,
+ "code": "P-194",
+ "created_time": "2026-12-04T01:05:46.801683Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "8773186b",
+ "rationale": "A protein-topology database ships one XML document, one entry element per protein with the entry's own name and its topology class. The graph reads the entry's name and topology as an annotation, and the knowledgebase the entry derives from states the same name beside the accession, so the entry name resolves to an accession by a stated identity link.",
+ "references": [],
+ "subject": "the topdb source, the entry-name identity links and the annotations",
+ "title": "Read a topology database and resolve its entry names"
+}

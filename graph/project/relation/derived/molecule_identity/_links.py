@@ -141,6 +141,9 @@ swissprot_entrez = swissprot_rows.where(
 swissprot_refseq = swissprot_rows.where(
     lambda row: row.system.default_to("").equals("RefSeq")
 )
+swissprot_name = swissprot_rows.where(
+    lambda row: row.system.default_to("").equals("ID")
+)
 recon3d_genes = Recon3dGenes.row_source()
 imm1415_genes = Imm1415Genes.row_source()
 
@@ -1920,6 +1923,36 @@ class SwissprotToRefseqRows(Stage(swissprot_refseq)):
     canonical_symbol = computed_field(
         value_expression("REFSEQ:").append(
             swissprot_refseq.shape.value.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class SwissprotNameToAccessionRows(Stage(swissprot_name)):
+    options = StageOptions(
+        name="swissprot_name_to_accession_rows",
+        definition=Definition(
+            grain="one row per entry name and the accession it states",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        swissprot_name.shape.value.alter_rows()
+        .drop_null()
+        .append("::accession::")
+        .append(swissprot_name.shape.accession.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("UNIPROT_ENTRY:").append(
+            swissprot_name.shape.value.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("UNIPROT:").append(
+            swissprot_name.shape.accession.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

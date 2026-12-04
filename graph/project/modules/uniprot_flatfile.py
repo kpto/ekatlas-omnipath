@@ -61,20 +61,28 @@ def _opened(path: str, member: str = ""):
 
 
 def cross_reference_rows(
-    path: str, systems: Sequence[str], member: str = ""
+    path: str,
+    systems: Sequence[str],
+    member: str = "",
+    name_system: str = "",
 ) -> list[tuple[str, str, str]]:
     """Each declared cross-reference's accession, system and first field.
 
     The entry's primary accession is the first on its ``AC`` line; a ``DR`` line
     whose system the declaration names supplies one row, its first field after the
-    system the identifier the entry states in that system.
+    system the identifier the entry states in that system. When ``name_system`` is
+    stated, the entry's own name (the first field of its ``ID`` line) also supplies
+    one row, keyed by that system, so a consumer can resolve the entry's name.
     """
     wanted = {system.strip().upper() for system in systems if system.strip()}
     rows: list[tuple[str, str, str]] = []
     accession = ""
+    entry_name = ""
     with _opened(path, member) as stream:
         for line in stream:
-            if line.startswith("AC   "):
+            if line.startswith("ID   "):
+                entry_name = line[5:].split()[0] if line[5:].split() else ""
+            elif line.startswith("AC   "):
                 accession = line[5:].split(";", 1)[0].strip()
             elif line.startswith("DR   "):
                 body = line[5:]
@@ -85,7 +93,10 @@ def cross_reference_rows(
                     if accession and value:
                         rows.append((accession, system, value))
             elif line.startswith("//"):
+                if name_system and accession and entry_name:
+                    rows.append((accession, name_system, entry_name))
                 accession = ""
+                entry_name = ""
     return rows
 
 
@@ -111,6 +122,7 @@ class UniprotFlatFilePlanner:
                         "location": _location(table),
                         "member": _property(table, "member"),
                         "systems": _property(table, "systems"),
+                        "name_system": _property(table, "name_system"),
                         "where": _property(table, "where"),
                         "columns": [column.name for column in table.columns],
                     },
@@ -146,7 +158,10 @@ class UniprotFlatFileExecutor:
             if part.strip()
         ]
         rows = cross_reference_rows(
-            location, systems, str(payload.get("member") or "")
+            location,
+            systems,
+            str(payload.get("member") or ""),
+            str(payload.get("name_system") or ""),
         )
         if not rows:
             raise RuntimeError(

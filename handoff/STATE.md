@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-195)
+HANDOFF STATE (after B-196)
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -40,8 +40,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 31,220,255 nodes / 30,647,387 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (212), Derived relations (511), Bindings (214).
+CURRENT BUILD: 31,870,640 nodes / 31,232,248 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (213), Derived relations (513), Bindings (216).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -68,6 +68,15 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-196: topdb (protein-topology database) -> +1 relation, 9,358 annotations; and a UniProt ENTRY-NAME resolver.
+- Extended modules/uniprot_flatfile.py with `name_system`: it now also emits each entry's ID-line name beside
+  its accession. New stage SwissprotNameToAccessionRows links UNIPROT_ENTRY:<name> -> UNIPROT:<accession> (~578k
+  links), so an entry-name-keyed source resolves to an accession WITHOUT a join.
+- topdb: xml_attributes element TOPDB, attributes ID,type (9,558 entries). Annotation on UNIPROT_ENTRY:<name>.
+- TRAP: an xml-attributes declared field MUST carry the attribute's exact local name (name="ID"), because the
+  identity names the DECLARED field, not the Python attribute (error: "identity names unknown output 'ID'").
+- Ledger: proposal P-194, revision B-196, evaluation.
 
 B-195: recon3d + imm1415 (two genome-scale metabolic models, JSON) -> +2 relations, 3,573 identity links;
 NEW DECODER `json_records`.
@@ -986,7 +995,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (212 source relations; 23 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
+- The remaining unread catalogue sources (213 source relations; 21 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

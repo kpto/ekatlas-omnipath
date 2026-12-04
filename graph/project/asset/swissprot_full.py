@@ -19,7 +19,7 @@ class SwissprotFull(Asset):
             subject="the cross-references a curated protein knowledgebase states",
             coverage=(
                 "one row per entry and cross-reference the knowledgebase states in "
-                "the gene and reference-sequence systems"
+                "the gene, reference-sequence and entry-name systems"
             ),
             authority=AssetAuthority.REFERENCE,
             basis=(
@@ -33,6 +33,7 @@ class SwissprotFull(Asset):
             format="uniprot_flatfile",
             properties={
                 "systems": "GeneID,RefSeq",
+                "name_system": "ID",
             },
             members={
                 "swissprot_cross_references": "url__uniprot_sprot.dat.gz"
@@ -46,9 +47,9 @@ class SwissprotFull(Asset):
                 limitations=(
                     Limitation(
                         "The knowledgebase states many more lines per entry; the "
-                        "graph reads the accession and the two cross-reference "
-                        "systems and leaves the sequence, the features and the other "
-                        "cross-references."
+                        "graph reads the accession, the entry's own name and the "
+                        "two cross-reference systems and leaves the sequence, the "
+                        "features and the other cross-references."
                     ),
                     Limitation(
                         "The knowledgebase states every organism; the graph reads "

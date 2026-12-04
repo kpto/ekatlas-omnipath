@@ -101,6 +101,7 @@ from project.relation.derived.molecule_identity._links import (
     HmdbArchiveToDrugbankRows,
     SwissprotToEntrezRows,
     SwissprotToRefseqRows,
+    SwissprotNameToAccessionRows,
     Recon3dGeneToEntrezRows,
     Imm1415GeneToEntrezRows,
 )
@@ -322,6 +323,7 @@ links = (
     .union(cast(RowSource[EntrezToSymbolRows], HmdbArchiveToDrugbankRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], SwissprotToEntrezRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], SwissprotToRefseqRows.row_source()))
+    .union(cast(RowSource[EntrezToSymbolRows], SwissprotNameToAccessionRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], Recon3dGeneToEntrezRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], Imm1415GeneToEntrezRows.row_source()))
 

@@ -1,0 +1,32 @@
+{
+ "code": "EV-186",
+ "created_time": "2026-12-04T01:05:47.518867Z",
+ "evaluated_revision": "25699fad",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "a64d8238",
+ "references": [],
+ "result": {
+  "annotations": 9358,
+  "breadth": "213 source relations; 21 directories still listed unread, of which 5 are byte-duplicates",
+  "edges": 31232248,
+  "layer": "membrane-topology annotation keyed by the entry name (UNIPROT_ENTRY); the entry name resolves to an accession by the knowledgebase entry-name identity link, so no join is needed",
+  "name_links": 578528,
+  "nodes": 31870640,
+  "record_kinds": 7,
+  "resolver": "modules/uniprot_flatfile.py now also emits each entry ID-line name beside its accession; the SwissprotNameToAccessionRows stage links UNIPROT_ENTRY to UNIPROT",
+  "source": "topdb, a protein-topology database shipped as one 256MB XML (9,558 entries)",
+  "source_relations": 213,
+  "trap_hit": "an xml-attributes declared field must carry the attribute exact local name (name=ID)",
+  "why_no_differential_move": "an annotation and an identity link are not interaction edges"
+ },
+ "subject": "B-196",
+ "title": "A topology database and its entry names: 9,358 annotations, ~578k name links"
+}
