@@ -1,0 +1,32 @@
+{
+ "code": "EV-204",
+ "created_time": "2026-12-04T13:23:10.556801Z",
+ "evaluated_revision": "c8ca1541",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "afe404c9",
+ "references": [],
+ "result": {
+  "declared": "psimi, tfcensus, wikipw (byte-identical duplicates); rampdb (byte-identical database copy); metatlas (repository-name JSON); uniprot_basic (deleted accessions with no replacement mapping; a species vocabulary nothing reads)",
+  "declared_only": 6,
+  "differential": "symbol-expanded 71.0%; the build and differential remain separate from the breadth accounting",
+  "directories": 199,
+  "edge_kinds": 16,
+  "edges_total": 38718254,
+  "graph_unchanged": "no declaration or graph change; the six were declared at B-212",
+  "nodes": 35138605,
+  "read_into_relations": 193,
+  "record_kinds": 7,
+  "ruling": "the user ruled a verified byte-duplicate or no-fit declaration counts as read for the breadth requirement",
+  "source_relations": 230
+ },
+ "subject": "B-214",
+ "title": "Breadth: all 199 catalogue directories accounted for (193 read, 6 declared)"
+}

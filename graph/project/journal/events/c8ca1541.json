@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "529b08c5"
+ ],
+ "code": "B-214",
+ "created_time": "2026-12-04T13:23:10.200783Z",
+ "description": {
+  "message": "No declaration or graph change. Records the ruling that a verified byte-duplicate or no-fit declaration counts as read for the whole-resource breadth requirement, so the 199 catalogue directories are accounted for: 193 read into relations and 6 declared (psimi, tfcensus, wikipw byte-identical duplicates; rampdb a byte-identical database copy; metatlas a repository-name JSON; uniprot_basic deleted accessions with no replacement mapping and a species vocabulary nothing reads). Gates unchanged: pyright 0; pytest 10; ekatlas check 7 record kinds, 16 edges, 230 source relations, 539 derived relations, 237 bindings; ekatlas run 35,138,605 nodes / 38,718,254 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges. Differential unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "c8ca1541",
+ "references": [],
+ "subject": "the six declaration-only directories ruled read",
+ "title": "No declaration or graph change. Records the ruling that a verified byte-duplicate or no-fit declaration counts as read for the whole-resource breadth requirement, so the 199 catalogue directories are accounted for: 193 read into relations and 6 declared (psimi, tfcensus, wikipw byte-identical duplicates; rampdb a byte-identical database copy; metatlas a repository-name JSON; uniprot_basic deleted accessions with no replacement mapping and a species vocabulary nothing reads). Gates unchanged: pyright 0; pytest 10; ekatlas check 7 record kinds, 16 edges, 230 source relations, 539 derived relations, 237 bindings; ekatlas run 35,138,605 nodes / 38,718,254 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges. Differential unchanged."
+}

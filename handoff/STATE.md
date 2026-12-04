@@ -1,10 +1,11 @@
-HANDOFF STATE (after B-213)
-STATE: All 199 catalogue directories have an asset: 193 read into relations, 6 declared-only (psimi,
-tfcensus, wikipw = byte-identical duplicates; rampdb = byte-identical database copy; metatlas = repo-name JSON;
-uniprot_basic = deleted accessions + species codes, no replacement mapping).
+HANDOFF STATE (after B-214)
+STATE (FINAL, after user ruling B-214): ALL 199 catalogue directories are accounted for per the user's
+ruling = 193 read into relations + 6 declared (verified byte-duplicate / copy / no-fit). The breadth requirement
+is satisfied under that ruling; no evaluation claims the graph reproduces OmniPath, and the build/differential
+stay separate.
 - Graph: 35,138,605 nodes / 38,718,254 edges, 0 dups/orphans; pytest 10; differential symbol-expanded 71.0%.
-- The 6 declared are genuinely nothing-to-state or byte-duplicates; there is no relation left to add for them.
-- NEXT: await direction. Otherwise the reproduction is as complete as the sources allow.
+- check: Nodes (7), Edges (16), Source relations (230), Derived relations (539), Bindings (237).
+- Nothing uncommitted. No next source remains; the reproduction is as complete as the sources and the ruling allow.
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -75,6 +76,14 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-214: RULING recorded - a verified byte-duplicate / no-fit DECLARATION counts as read. Ledger-only, no graph change.
+- The user ruled that the 6 declaration-only directories count as read for the whole-resource breadth requirement.
+- FINAL BREADTH: 199 directories accounted for = 193 read into relations + 6 declared
+  (psimi, tfcensus, wikipw byte-identical duplicates; rampdb byte-identical database copy;
+  metatlas repository-name JSON; uniprot_basic deleted accessions with no replacement mapping + species
+  vocabulary nothing reads).
+- Ledger: proposal P-212, revision B-214, evaluation EV-204.
 
 B-213: pfam_up (protein family domain regions) READ -> +1 relation, 2,081,553 annotations. Diff unchanged.
 - BOUND (stated): the table has 213,482,160 rows; the graph reads only rows whose sequence accession is a

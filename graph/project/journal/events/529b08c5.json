@@ -1,0 +1,19 @@
+{
+ "based_revision": "a2186605",
+ "change": null,
+ "code": "P-212",
+ "created_time": "2026-12-04T13:23:09.843459Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "529b08c5",
+ "rationale": "Six of the 199 catalogue directories state nothing the graph can assert as a relation without a record kind the signalling purpose does not authorise: three are byte-identical duplicates, one is a byte-identical database copy, and two state repository names or deleted accessions. The breadth requirement treats a verified byte-duplicate or no-fit declaration as read.",
+ "references": [],
+ "subject": "the breadth requirement and the six directories that state no relation",
+ "title": "Rule on the six declaration-only catalogue directories"
+}
