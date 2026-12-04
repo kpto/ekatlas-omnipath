@@ -1,0 +1,19 @@
+{
+ "based_revision": "85fc630c",
+ "change": null,
+ "code": "P-209",
+ "created_time": "2026-12-04T07:28:43.945152Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "679d0b7b",
+ "rationale": "A cell-cell communication resource ships one serialised object per organism; the graph read the human one through the resource's sibling asset. The non-human objects are read too, raising each lower-case symbol to the upper case the graph keys molecules by, and unioned into the same ligand-receptor relation.",
+ "references": [],
+ "subject": "the cellchat source and the edges it adds",
+ "title": "Read a communication resource's non-human pairs"
+}

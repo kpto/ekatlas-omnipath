@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "679d0b7b"
+ ],
+ "code": "B-211",
+ "created_time": "2026-12-04T07:28:44.303421Z",
+ "description": {
+  "message": "Added the Cellchat asset (the zebrafish and mouse objects at position 0) and the cellchat_zebrafish_pairs and cellchat_mouse_pairs source relations, and unioned them into the cellchat_members expansion, raising each member with the upper operation so a non-human symbol keys the molecule as its human counterpart does. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 16 edges, 229 source relations, 537 derived relations, 235 bindings; ekatlas run 33,057,052 nodes / 36,636,701 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; the CellChatDB ligand-receptor edges grew from 3,596 to 7,624. Differential unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "281a5a3f",
+ "references": [],
+ "subject": "a communication resource's non-human pairs",
+ "title": "Added the Cellchat asset (the zebrafish and mouse objects at position 0) and the cellchat_zebrafish_pairs and cellchat_mouse_pairs source relations, and unioned them into the cellchat_members expansion, raising each member with the upper operation so a non-human symbol keys the molecule as its human counterpart does. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 16 edges, 229 source relations, 537 derived relations, 235 bindings; ekatlas run 33,057,052 nodes / 36,636,701 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; the CellChatDB ligand-receptor edges grew from 3,596 to 7,624. Differential unchanged."
+}

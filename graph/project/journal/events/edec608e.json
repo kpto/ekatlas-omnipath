@@ -1,0 +1,31 @@
+{
+ "code": "EV-201",
+ "created_time": "2026-12-04T07:28:44.670176Z",
+ "evaluated_revision": "281a5a3f",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "edec608e",
+ "references": [],
+ "result": {
+  "breadth": "229 source relations; 7 directories still listed unread",
+  "case": "non-human symbols are lower case; the upper operation raises each so it keys the molecule as the human counterpart does",
+  "cellchat_edges_total": 7624,
+  "edges_added": 4028,
+  "edges_total": 36636701,
+  "nodes": 33057052,
+  "record_kinds": 7,
+  "representation": "unioned into the existing cellchat_members expansion rather than a parallel relation",
+  "source": "cellchat, a cell-cell communication resource shipped as one R object per organism (zebrafish 2,774 rows, mouse analog); the human object was already read as the byte-identical sibling cellchatdb",
+  "source_relations": 229,
+  "why_no_differential_move": "the export is human; the added pairs are zebrafish and mouse"
+ },
+ "subject": "B-211",
+ "title": "A communication resource's non-human pairs: 4,028 more ligand-receptor edges"
+}

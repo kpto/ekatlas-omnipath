@@ -1,5 +1,7 @@
 """Expand each pair row to one row per member of a complex side."""
 
+from typing import cast
+
 from ekatlas import (
     Definition,
     Omitted,
@@ -8,13 +10,24 @@ from ekatlas import (
     computed_field,
     value_expression,
 )
+from ekatlas.distribution.languages.data import RowSource
 
 from project.expression.regex_capture import regex_capture
 from project.expression.split_text import split_text
+from project.expression.upper import upper
+from project.relation.source.cellchat.mouse import CellChatMousePairs
+from project.relation.source.cellchat.zebrafish import CellChatZebrafishPairs
 from project.relation.source.cellchatdb.pairs import CellChatPairs
 
 
-grouped = CellChatPairs.row_source()
+# The resource states the human pairs and, for its other organisms, the zebrafish
+# and mouse pairs as byte-identical sibling objects; the three state the same
+# fields, so their rows stack.
+grouped = (
+    CellChatPairs.row_source()
+    .union(cast(RowSource[CellChatPairs], CellChatZebrafishPairs.row_source()))
+    .union(cast(RowSource[CellChatPairs], CellChatMousePairs.row_source()))
+)
 
 # The resource writes a complex as its members joined by an underscore, such as
 # 'ITGA3_ITGB1', and a single member as itself. It also writes a gene bound to a
@@ -38,21 +51,25 @@ class LigandMemberRows(Stage(grouped)):
         grouped.shape.interaction_name.alter_rows().drop_null(), meaning=Omitted
     )
     left_symbol = computed_field(
-        regex_capture(
-            split_text(
-                grouped.shape.ligand.alter_rows().drop_null(),
-                value_expression("_"),
+        upper(
+            regex_capture(
+                split_text(
+                    grouped.shape.ligand.alter_rows().drop_null(),
+                    value_expression("_"),
+                )
+                .alter_rows()
+                .expand(),
+                SYMBOL,
             )
-            .alter_rows()
-            .expand(),
-            SYMBOL,
         ),
         meaning=Omitted,
     )
     right_symbol = computed_field(
-        regex_capture(
-            grouped.shape.receptor.alter_rows().drop_null(),
-            SYMBOL,
+        upper(
+            regex_capture(
+                grouped.shape.receptor.alter_rows().drop_null(),
+                SYMBOL,
+            )
         ),
         meaning=Omitted,
     )
@@ -71,21 +88,25 @@ class ReceptorMemberRows(Stage(grouped)):
         grouped.shape.interaction_name.alter_rows().drop_null(), meaning=Omitted
     )
     left_symbol = computed_field(
-        regex_capture(
-            grouped.shape.ligand.alter_rows().drop_null(),
-            SYMBOL,
+        upper(
+            regex_capture(
+                grouped.shape.ligand.alter_rows().drop_null(),
+                SYMBOL,
+            )
         ),
         meaning=Omitted,
     )
     right_symbol = computed_field(
-        regex_capture(
-            split_text(
-                grouped.shape.receptor.alter_rows().drop_null(),
-                value_expression("_"),
+        upper(
+            regex_capture(
+                split_text(
+                    grouped.shape.receptor.alter_rows().drop_null(),
+                    value_expression("_"),
+                )
+                .alter_rows()
+                .expand(),
+                SYMBOL,
             )
-            .alter_rows()
-            .expand(),
-            SYMBOL,
         ),
         meaning=Omitted,
     )

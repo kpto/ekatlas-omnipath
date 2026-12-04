@@ -48,10 +48,10 @@ class CellChatMembers(DerivedRelation(rows)):
             ),
             meaning=Meaning(
                 purpose=Purpose(
-                    "Read the pairs the resource states with a complex side read as "
-                    "its members, so a consumer can follow a ligand to a receptor the "
-                    "resource places with it, whether the resource names one molecule "
-                    "or a complex of them.",
+                    "Read the human, zebrafish and mouse pairs the resource states "
+                    "with a complex side read as its members, so a consumer can follow "
+                    "a ligand to a receptor the resource places with it, whether the "
+                    "resource names one molecule or a complex of them.",
                     limitations=(
                         Limitation(
                             "The resource writes a complex as its members joined by an "
@@ -63,6 +63,12 @@ class CellChatMembers(DerivedRelation(rows)):
                             "A member token that is not a gene symbol contributes no "
                             "row, so a complex the resource names with reagent names "
                             "is absent."
+                        ),
+                        Limitation(
+                            "The resource writes a non-human symbol in lower case; the "
+                            "graph raises it to the upper case it keys molecules by, so "
+                            "a non-human symbol whose case does not match its human "
+                            "counterpart stays its own key."
                         ),
                     ),
                 ),

@@ -1,13 +1,14 @@
-HANDOFF STATE (after B-210)
-IN PROGRESS (next turn, nothing uncommitted): the next source after B-210.
-- GENUINE UNREAD (3): metatlas (GEM repo JSON), uniprot_basic (deleted-accession + species lists), pfam_up
-  (8.5GB environmental seqs). All THREE have no fitting relation (metatlas has no molecules; uniprot_basic is
-  plain deletion lists with no replacement; pfam_up is dominated by non-UniProt environmental sequences).
-- Plus 3 exact byte-duplicates (psimi, tfcensus, wikipw) and 2 supersets whose extra files are non-human/unread
-  (cellchat adds a zebrafish rda; rampdb's file is a subset of the read ramp).
-- So the only remaining work is either (a) read the supersets' extra files, or (b) declare the 3 no-fit
-  directories as inspected with no relation - a DECISION for the user, since it changes what 'read' means.
-- LAST VERIFIED: B-210 (227 source relations; 16 edge kinds; diff symbol-expanded 71.0%).
+HANDOFF STATE (after B-211)
+IN PROGRESS (next turn, nothing uncommitted): the next source after B-211.
+- GENUINE UNREAD (3, all no-fit): metatlas (GEM repo JSON, no molecules), uniprot_basic (plain deleted-
+  accession + species lists, no replacement mapping), pfam_up (8.5GB, dominated by non-UniProt environmental
+  sequences). None fits a record the graph asserts. Reading them would need an invented record.
+- EXACT DUPLICATES (3): psimi, tfcensus, wikipw (content-identical to read siblings).
+- SUPERSET (1): rampdb - its single file is a SUBSET of the read ramp's; ramp's extra file is a 427-byte
+  id-types list. cellchat is now READ (B-211).
+- So 190+ directories read; the rest are 3 exact dups + 1 subset + 3 no-fit. DECISION NEEDED: read the no-fit
+  directories by inventing a minimal record, or declare them inspected with no relation (changes 'read').
+- LAST VERIFIED: B-211 (229 source relations; 16 edge kinds; diff symbol-expanded 71.0%).
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -50,8 +51,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 33,056,572 nodes / 36,632,673 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (16), Source relations (227), Derived relations (537), Bindings (235).
+CURRENT BUILD: 33,057,052 nodes / 36,636,701 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (16), Source relations (229), Derived relations (537), Bindings (235).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -78,6 +79,13 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-211: cellchat (non-human pairs) -> +2 relations, +4,028 LIGAND_RECEPTOR edges. Diff unchanged.
+- The superset cellchat ships zebrafish+mouse+human R objects; the graph read only human (via cellchatdb).
+  Now reads zebrafish+mouse (position 0) and UNIONS them into the existing cellchat_members expansion
+  (no parallel relation). Non-human symbols are lower case, so the `upper` operation raises each.
+  CellChatDB L-R edges: 3,596 -> 7,624 (+4,028). Nodes +480 (new non-human symbols).
+- Ledger: proposal P-209, revision B-211, evaluation.
 
 B-210: elm_depr (motif renames) -> +1 edge kind, 54 RENAMED_TO edges + 71 superseded term records. Diff unchanged.
 - NEW edge RenamedToEdge (OntologyTerm -> OntologyTerm, label RENAMED_TO); the graph now has 16 edge kinds.
@@ -1152,7 +1160,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (227 source relations; 8 DIRECTORIES still listed unread: 3 exact duplicates (tfcensus, psimi, wikipw) + 2 supersets whose extra files are non-human/unread (cellchat, rampdb) + 7 genuinely unread (cpad, elm_depr, goslim_gen, macdb[READ], metatlas, pfam_up, uniprot_basic)): a directory under sources/ that no asset
+- The remaining unread catalogue sources (229 source relations; 6 DIRECTORIES still listed unread: 3 exact duplicates (tfcensus, psimi, wikipw) + 2 supersets whose extra files are non-human/unread (cellchat, rampdb) + 7 genuinely unread (cpad, elm_depr, goslim_gen, macdb[READ], metatlas, pfam_up, uniprot_basic)): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or
