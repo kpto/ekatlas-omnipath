@@ -51,6 +51,8 @@ from project.relation.derived.lncdisease_annotations.relation import (
 from project.relation.derived.lncrnadb_annotations.relation import (
     LncrnadbAnnotations,
 )
+from project.relation.source.kirouac2010_selfrenewal.rows import KirouacSelfRenewal
+from project.relation.source.kirouac2010_secreted.rows import KirouacSecreted
 from project.relation.derived.uniprot_annotations.relation import UniprotAnnotations
 from project.relation.derived.hormone2cell_annotations.relation import (
     Hormone2cellAnnotations,
@@ -94,6 +96,8 @@ ligand_targets = GuidetopharmaAnnotations.row_source()
 transcription_factors = LambertTfAnnotations.row_source()
 rna_associations = LncdiseaseAnnotations.row_source()
 rna_components = LncrnadbAnnotations.row_source()
+self_renewal_genes = KirouacSelfRenewal.row_source()
+secreted_genes = KirouacSecreted.row_source()
 enzyme_classes = UniprotAnnotations.row_source()
 endocrine_genes = Hormone2cellAnnotations.row_source()
 regulatory_elements = OregannoAnnotations.row_source()
@@ -1141,6 +1145,48 @@ class LncrnadbGeneRows(Stage(rna_components)):
     )
     symbol = computed_field(
         value_expression("HGNC:").append(rna_components.shape.lncrna),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class KirouacSelfRenewalGeneRows(Stage(self_renewal_genes)):
+    options = StageOptions(
+        name="kirouac_selfrenewal_gene_rows",
+        definition=Definition(
+            grain="one row per gene the screen states, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        self_renewal_genes.shape.symbol.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            self_renewal_genes.shape.symbol.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class KirouacSecretedGeneRows(Stage(secreted_genes)):
+    options = StageOptions(
+        name="kirouac_secreted_gene_rows",
+        definition=Definition(
+            grain="one row per gene the screen states, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        secreted_genes.shape.gene.alter_rows().drop_null(), meaning=Omitted
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            secreted_genes.shape.gene.alter_rows().drop_null()
+        ),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
