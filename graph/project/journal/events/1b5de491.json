@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "efdb8547"
+ ],
+ "code": "B-195",
+ "created_time": "2026-12-04T00:33:35.866570Z",
+ "description": {
+  "message": "Added a new decoder, modules/json_records.py (reads a JSON document whose top level names a record list, taking each record's identifier and one row per cross-reference identifier of the declared systems), registered in manifest.py. Added the Recon3d and Imm1415 assets (record_key genes, systems ncbigene) and the recon3d_genes and imm1415_genes source relations, and two identity stages in molecule_identity (BIGG_GENE to ENTREZ) with their unions. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 212 source relations, 511 derived relations, 214 bindings; ekatlas run 31,220,255 nodes / 30,647,387 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; BIGG_GENE nodes 3,573; identity links +3,573. Differential unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "1b5de491",
+ "references": [],
+ "subject": "two metabolic models' gene cross-references",
+ "title": "Added a new decoder, modules/json_records.py (reads a JSON document whose top level names a record list, taking each record's identifier and one row per cross-reference identifier of the declared systems), registered in manifest.py. Added the Recon3d and Imm1415 assets (record_key genes, systems ncbigene) and the recon3d_genes and imm1415_genes source relations, and two identity stages in molecule_identity (BIGG_GENE to ENTREZ) with their unions. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 212 source relations, 511 derived relations, 214 bindings; ekatlas run 31,220,255 nodes / 30,647,387 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; BIGG_GENE nodes 3,573; identity links +3,573. Differential unchanged."
+}

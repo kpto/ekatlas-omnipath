@@ -1,0 +1,19 @@
+{
+ "based_revision": "02afa295",
+ "change": null,
+ "code": "P-193",
+ "created_time": "2026-12-04T00:33:35.509777Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "efdb8547",
+ "rationale": "A genome-scale model ships as one JSON document with a gene list, each gene stating its identifier and the identifiers it carries in other systems. The graph reads each gene's gene-system identifier and emits it as an identity link, because the collection the models belong to states the metabolites.",
+ "references": [],
+ "subject": "the recon3d and imm1415 sources, the new JSON decoder and the identity links they add",
+ "title": "Read two metabolic models' gene cross-references"
+}

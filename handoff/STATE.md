@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-194)
+HANDOFF STATE (after B-195)
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -40,8 +40,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 31,216,643 nodes / 30,643,814 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (210), Derived relations (509), Bindings (214).
+CURRENT BUILD: 31,220,255 nodes / 30,647,387 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (212), Derived relations (511), Bindings (214).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -68,6 +68,14 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-195: recon3d + imm1415 (two genome-scale metabolic models, JSON) -> +2 relations, 3,573 identity links;
+NEW DECODER `json_records`.
+- modules/json_records.py: a JSON document with a top-level record list; each record's id and one row per
+  cross-reference of the declared systems. Registered in manifest.py.
+- Read the GENES (BIGG_GENE -> ENTREZ); the metabolites are already in the read `bigg` collection TSV. The two
+  models' gene id sets are disjoint, so one BIGG_GENE key space is safe. Does NOT move the diff.
+- Ledger: proposal P-193, revision B-195, evaluation.
 
 B-194: hpmri (plasma-membrane receptome) -> +1 relation, 901 annotations; NEW DECODER `archive_fields`.
 - modules/archive_fields.py: one row per member file of a tar or zip with a declared suffix; key from the file name,
@@ -978,7 +986,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (210 source relations; 24 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
+- The remaining unread catalogue sources (212 source relations; 23 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

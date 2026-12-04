@@ -1,0 +1,32 @@
+{
+ "code": "EV-185",
+ "created_time": "2026-12-04T00:33:36.223924Z",
+ "evaluated_revision": "1b5de491",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "ed3b19af",
+ "references": [],
+ "result": {
+  "breadth": "212 source relations; 23 directories still listed unread, of which 5 are byte-duplicates",
+  "collision_check": "the two models gene identifier sets are disjoint, so one key space is safe",
+  "edges": 30647387,
+  "identity_links": 3573,
+  "layer": "molecule identity, keyed BIGG_GENE (the model gene identifier) to ENTREZ, read into the identity lane",
+  "new_decoder": "modules/json_records.py: a JSON record list with a declared id key, reference key and systems",
+  "nodes": 31220255,
+  "record_kinds": 7,
+  "scope": "the graph reads the genes; the metabolites are left because the collection the models belong to (bigg) states them",
+  "source": "recon3d and imm1415, two genome-scale metabolic models shipped as JSON (2,229 and 1,344 gene identifiers)",
+  "source_relations": 212,
+  "why_no_differential_move": "identity links are their own edge kind"
+ },
+ "subject": "B-195",
+ "title": "Two metabolic models' gene cross-references: 3,573 identity links"
+}

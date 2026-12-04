@@ -58,6 +58,8 @@ from project.relation.source.hmdb.metabolites import HmdbMetabolites
 from project.relation.source.swissprot_full.cross_references import (
     SwissprotCrossReferences,
 )
+from project.relation.source.recon3d.genes import Recon3dGenes
+from project.relation.source.imm1415.genes import Imm1415Genes
 
 
 diseases = DisgenetAssociations.row_source()
@@ -139,6 +141,8 @@ swissprot_entrez = swissprot_rows.where(
 swissprot_refseq = swissprot_rows.where(
     lambda row: row.system.default_to("").equals("RefSeq")
 )
+recon3d_genes = Recon3dGenes.row_source()
+imm1415_genes = Imm1415Genes.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -1916,6 +1920,66 @@ class SwissprotToRefseqRows(Stage(swissprot_refseq)):
     canonical_symbol = computed_field(
         value_expression("REFSEQ:").append(
             swissprot_refseq.shape.value.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class Recon3dGeneToEntrezRows(Stage(recon3d_genes)):
+    options = StageOptions(
+        name="recon3d_gene_to_entrez_rows",
+        definition=Definition(
+            grain="one row per model gene and the gene identifier it states",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        recon3d_genes.shape.record.alter_rows()
+        .drop_null()
+        .append("::entrez::")
+        .append(recon3d_genes.shape.value.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("BIGG_GENE:").append(
+            recon3d_genes.shape.record.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            recon3d_genes.shape.value.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class Imm1415GeneToEntrezRows(Stage(imm1415_genes)):
+    options = StageOptions(
+        name="imm1415_gene_to_entrez_rows",
+        definition=Definition(
+            grain="one row per model gene and the gene identifier it states",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        imm1415_genes.shape.record.alter_rows()
+        .drop_null()
+        .append("::entrez::")
+        .append(imm1415_genes.shape.value.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        value_expression("BIGG_GENE:").append(
+            imm1415_genes.shape.record.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("ENTREZ:").append(
+            imm1415_genes.shape.value.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )
