@@ -1,0 +1,19 @@
+{
+ "based_revision": "110b5b19",
+ "change": null,
+ "code": "P-201",
+ "created_time": "2026-12-04T03:55:25.796753Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "b547b87d",
+ "rationale": "A curated database ships one XML document, one element per long non-coding RNA, each naming its organism and the component it associates. The graph reads the human rows whose RNA is stated as a symbol and records each as an annotation about the RNA, carrying the component.",
+ "references": [],
+ "subject": "the lncrnadb source and the annotations it adds",
+ "title": "Read a curated database of long-non-coding-RNA associations"
+}

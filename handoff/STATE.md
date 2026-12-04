@@ -1,14 +1,20 @@
-HANDOFF STATE (after B-202)
-IN PROGRESS (next turn, nothing uncommitted): the next source after B-202.
-- neuronchat is READ (B-202). NEXT DIRECTED STEP: another genuinely unread directory. Candidates and their state:
-  * 3did_dmi / 3did_ddi (term-to-term: domain-domain and domain-motif interactions) and elm_depr (motif
-    instances) need a TERM-TO-TERM relation the model currently LACKS. Adding one would unlock all three.
-  * cpad / kirouac2010 / lncrnadb are free text (need a curated-position or line decoder decision).
-  * macdb (2.4MB) - not yet inspected closely.
-  * metatlas (JSON index of GEM repo names; no molecular relation), goslim_gen (a GO-slim SUBSET of go.obo),
-    uniprot_basic (deleted-accession lists + species list), pfam_up (mostly non-UniProt environmental seqs).
-- LAST VERIFIED: B-202 = neuronchat (218 source relations; diff symbol-expanded 70.8->71.0). 16 dirs listed
-  unread (11 genuine + 5 byte-duplicates: tfcensus, psimi, cellchat, rampdb, wikipw).
+HANDOFF STATE (after B-203)
+IN PROGRESS (next turn, nothing uncommitted): the next source after B-203. 15 dirs listed unread; 10 genuine.
+- GENUINE UNREAD now: metatlas, elm_depr, goslim_gen, kirouac2010, 3did_dmi, macdb, cpad, 3did_ddi,
+  uniprot_basic, pfam_up. (5 byte-dups: tfcensus, psimi, cellchat, rampdb, wikipw.)
+- All remaining need a model shape or a judgement:
+  * elm_depr / macdb / 3did_dmi / 3did_ddi need a TERM-TO-TERM edge (graph/ontology has only a node, no edge;
+    and term-term edges need their endpoints to be published term nodes - old ELM ids / 3did Pfam names may
+    not be nodes). 3did also needs a BLOCK-format decoder (#=ID/#=3D/#=PT) and name->accession resolution.
+  * goslim_gen is a subset of go.obo BUT states NO parents, so binding it into OBO: the same lane CONFLICTS
+    with go.obo (127/140 differ in parent_id). Not a trivial ontology read.
+  * cpad: regulator is heterogeneous (drugs pass a gene-symbol regex: ABT-737, AA861), so an annotation/molecule
+    key would create spurious HGNC nodes; no molecule->pathway regulation edge exists.
+  * lncrnadb is READ (B-203) via the lncdisease shape.
+  * metatlas = JSON GEM-repo index (no molecular relation); uniprot_basic = deleted-accession + species lists
+    (no mapping to a current accession); pfam_up mostly non-UniProt environmental sequences; kirouac2010 a
+    heterogeneous 14-sheet xls supplement.
+- LAST VERIFIED: B-203 (219 source relations; diff symbol-expanded 71.0%).
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -51,8 +57,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 33,017,378 nodes / 36,456,323 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (218), Derived relations (525), Bindings (222).
+CURRENT BUILD: 33,017,496 nodes / 36,456,421 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (219), Derived relations (527), Bindings (224).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -79,6 +85,15 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-203: lncrnadb (long-non-coding-RNA associations) -> +1 relation, 98 annotations. Diff unchanged.
+- XML (xml_attributes): element=Results, attributes=id, children paths incl. association/association[1]/... .
+  Ground truth: 298 entries, 333 associations; 182 human, 103 symbol-like. Reads the FIRST association per entry
+  (the decoder reads one element per entry, not each nested association) - STATED limitation.
+- New: asset/lncrnadb.py, relation/source/lncrnadb/associations.py, relation/derived/lncrnadb_annotations/,
+  LncrnadbGeneRows in annotation_molecules/_genes.py, binding/annotation/lncrnadb.py +
+  binding/molecule/has_annotation_lncrnadb.py. Mirrors the lncdisease shape.
+- Ledger: proposal P-201, revision B-203, evaluation.
 
 B-202: neuronchat (neurotransmission ligand-receptor) -> +1 relation, 520 LIGAND_RECEPTOR edges. FIRST DIFF MOVE IN SEVERAL REVISIONS.
 - NEW rdata mode `frames` (frames_table): reads a named list whose elements are named lists of VECTORS (NOT a
@@ -1068,7 +1083,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (218 source relations; 16 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
+- The remaining unread catalogue sources (219 source relations; 15 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

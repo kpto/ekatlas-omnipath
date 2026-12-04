@@ -1,0 +1,30 @@
+{
+ "code": "EV-193",
+ "created_time": "2026-12-04T03:55:26.518413Z",
+ "evaluated_revision": "07cc1956",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "e63f95fb",
+ "references": [],
+ "result": {
+  "annotations": 98,
+  "breadth": "219 source relations; 15 directories still listed unread, of which 5 are byte-duplicates",
+  "edges_total": 36456421,
+  "layer": "annotation about a human long non-coding RNA, carrying the component the database associates and the citation in the key",
+  "nodes": 33017496,
+  "read": "the first association of each entry, because the decoder reads one element per entry and not each nested association",
+  "record_kinds": 7,
+  "source": "lncrnadb, a curated database shipped as one XML document (298 entries, 333 associations; 182 human entries, 103 with an upper-case RNA symbol)",
+  "source_relations": 219,
+  "why_no_differential_move": "an annotation is a molecule-to-node edge, not an interaction"
+ },
+ "subject": "B-203",
+ "title": "A curated long-non-coding-RNA database: 98 human RNA-component annotations"
+}

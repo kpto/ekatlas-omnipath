@@ -48,6 +48,9 @@ from project.relation.derived.lambert_tf_annotations.relation import (
 from project.relation.derived.lncdisease_annotations.relation import (
     LncdiseaseAnnotations,
 )
+from project.relation.derived.lncrnadb_annotations.relation import (
+    LncrnadbAnnotations,
+)
 from project.relation.derived.uniprot_annotations.relation import UniprotAnnotations
 from project.relation.derived.hormone2cell_annotations.relation import (
     Hormone2cellAnnotations,
@@ -90,6 +93,7 @@ cell_types = CelltypistAnnotations.row_source()
 ligand_targets = GuidetopharmaAnnotations.row_source()
 transcription_factors = LambertTfAnnotations.row_source()
 rna_associations = LncdiseaseAnnotations.row_source()
+rna_components = LncrnadbAnnotations.row_source()
 enzyme_classes = UniprotAnnotations.row_source()
 endocrine_genes = Hormone2cellAnnotations.row_source()
 regulatory_elements = OregannoAnnotations.row_source()
@@ -1114,6 +1118,29 @@ class ProgenyGeneRows(Stage(pathway_weights)):
         value_expression("HGNC:").append(
             pathway_weights.shape.gene.alter_rows().drop_null()
         ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
+
+
+class LncrnadbGeneRows(Stage(rna_components)):
+    options = StageOptions(
+        name="lncrnadb_gene_rows",
+        definition=Definition(
+            grain="one row per RNA and component, naming the RNA",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        rna_components.shape.lncrna.append("::")
+        .append(rna_components.shape.component)
+        .append("::")
+        .append(rna_components.shape.pubmed),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(rna_components.shape.lncrna),
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("HGNC"), meaning=Omitted)
