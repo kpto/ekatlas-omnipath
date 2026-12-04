@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "213e1abd"
+ ],
+ "code": "B-213",
+ "created_time": "2026-12-04T08:35:47.439146Z",
+ "description": {
+  "message": "Added the PfamUp asset (headered-text over Pfam-A.regions.tsv.gz) and the pfam_regions source relation, the pfam_domain_annotations derived relation (an inner join of the regions with the molecules relation keeps only named proteins, then a left join with the published family vocabulary), and the pfam_region annotation and HAS_ANNOTATION bindings. The family term is stated only where the graph publishes it, so a family outside the vocabulary leaves the term unstated; without that, the philosophy test refused the annotation as naming an unpublished term. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 16 edges, 230 source relations, 539 derived relations, 237 bindings; ekatlas run 35,138,605 nodes / 38,718,254 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 2,081,553 annotations, 1,851,481 carrying a published term. Differential unchanged. Bounded read: of 213,482,160 rows, 2,433,258 fall on a named protein."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "a2186605",
+ "references": [],
+ "subject": "a protein family resource's regions for named proteins",
+ "title": "Added the PfamUp asset (headered-text over Pfam-A.regions.tsv.gz) and the pfam_regions source relation, the pfam_domain_annotations derived relation (an inner join of the regions with the molecules relation keeps only named proteins, then a left join with the published family vocabulary), and the pfam_region annotation and HAS_ANNOTATION bindings. The family term is stated only where the graph publishes it, so a family outside the vocabulary leaves the term unstated; without that, the philosophy test refused the annotation as naming an unpublished term. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 16 edges, 230 source relations, 539 derived relations, 237 bindings; ekatlas run 35,138,605 nodes / 38,718,254 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 2,081,553 annotations, 1,851,481 carrying a published term. Differential unchanged. Bounded read: of 213,482,160 rows, 2,433,258 fall on a named protein."
+}

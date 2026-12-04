@@ -1,4 +1,4 @@
-"""A protein family resource's domain regions, at a scale the graph leaves."""
+"""The domain regions a protein family resource states, read for named proteins."""
 
 from pathlib import Path
 
@@ -25,7 +25,7 @@ class PfamUp(Asset):
         profile=AssetProfile(
             subject="the domain regions a protein family resource states",
             coverage=(
-                "a protein sequence accession, the family it matches and the region it "
+                "a sequence accession, the family it matches and the region the family "
                 "matches in, for the resource's whole sequence model"
             ),
             authority=AssetAuthority.PRIMARY,
@@ -34,18 +34,28 @@ class PfamUp(Asset):
                 "region"
             ),
         ),
-        layout=AssetLayout(kind="csv", locator=str(SOURCES)),
+        layout=AssetLayout(
+            kind="csv",
+            locator=str(SOURCES),
+            format="headered-text",
+            properties={"delimiter": "\t", "all_varchar": "true"},
+            members={"pfam_regions": "url__Pfam-A.regions.tsv.gz"},
+        ),
         meaning=Meaning(
             purpose=Purpose(
-                "Inspect the domain regions a protein family resource states, so the "
-                "graph records what it states: a sequence accession, a family and the "
-                "region the family matches.",
+                "Read the domain regions a protein family resource states for the "
+                "proteins the graph names, so a consumer can read a named protein's "
+                "parts.",
                 limitations=(
                     Limitation(
                         "The table states more than two hundred million regions over the "
-                        "resource's whole sequence model, most of them sequences that are "
-                        "not the proteins the graph names; the graph inspects it and "
-                        "declares no relation rather than read a table of that scale."
+                        "resource's whole sequence model, most of them sequences the "
+                        "graph does not name; a relation keeps the regions whose sequence "
+                        "accession is a protein the graph names."
+                    ),
+                    Limitation(
+                        "The table states the family accession and no family name, so the "
+                        "annotation carries the accession as its term."
                     ),
                 ),
             ),

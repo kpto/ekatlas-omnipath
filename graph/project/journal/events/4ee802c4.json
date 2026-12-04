@@ -1,0 +1,32 @@
+{
+ "code": "EV-203",
+ "created_time": "2026-12-04T08:35:47.796109Z",
+ "evaluated_revision": "a2186605",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "4ee802c4",
+ "references": [],
+ "result": {
+  "annotations": 2081553,
+  "bound": "the graph reads only the regions whose sequence accession is one of the 8.38M proteins it names (2,433,258 rows fall on a named protein; 2,081,553 distinct protein-family pairs)",
+  "breadth": "230 source relations; 6 directories declared (3 dup + 1 subset + 2 no-fit)",
+  "decoder": "headered-text; the 8.5GB table is scanned each build (~9 min)",
+  "edges_total": 38718254,
+  "nodes": 35138605,
+  "record_kinds": 7,
+  "source": "pfam_up, a protein family regions table (213,482,160 rows / 8.5GB)",
+  "source_relations": 230,
+  "term_resolution": "the family is read against the published vocabulary; a family outside it leaves the term unstated, as the philosophy test requires",
+  "why_no_differential_move": "an annotation is a molecule-to-node edge",
+  "with_published_term": 1851481
+ },
+ "subject": "B-213",
+ "title": "A protein family resource's regions: 2,081,553 annotations on named proteins"
+}

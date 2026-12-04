@@ -1,12 +1,9 @@
-HANDOFF STATE (after B-212)
-STATE: NO DIRECTORY REMAINS UNREAD. All 199 catalogue directories have an asset: 192 read into relations,
-7 declared as duplicates / no-fit / scale (B-212). The graph is green: 33,057,052 nodes / 36,636,701 edges,
-0 dups/orphans; pytest 10; differential symbol-expanded 71.0%.
-- If the user wants the 7 DECLARED ones actually READ into relations, the only genuine candidates are:
-  * pfam_up (Pfam-A.regions): a protein->Pfam-domain annotation, ~213M rows; feasible but a multi-hour build
-    and a ~6x graph blowup. Would need a bounded read or acceptance of the size.
-  * uniprot_basic: no replacement mapping exists, so there is no relation to state.
-  * metatlas / the duplicates / rampdb: nothing to state beyond what is declared.
+HANDOFF STATE (after B-213)
+STATE: All 199 catalogue directories have an asset: 193 read into relations, 6 declared-only (psimi,
+tfcensus, wikipw = byte-identical duplicates; rampdb = byte-identical database copy; metatlas = repo-name JSON;
+uniprot_basic = deleted accessions + species codes, no replacement mapping).
+- Graph: 35,138,605 nodes / 38,718,254 edges, 0 dups/orphans; pytest 10; differential symbol-expanded 71.0%.
+- The 6 declared are genuinely nothing-to-state or byte-duplicates; there is no relation left to add for them.
 - NEXT: await direction. Otherwise the reproduction is as complete as the sources allow.
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
@@ -50,8 +47,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 33,057,052 nodes / 36,636,701 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (16), Source relations (229), Derived relations (537), Bindings (235). All 199 directories have an asset (192 read, 7 declared).
+CURRENT BUILD: 35,138,605 nodes / 38,718,254 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (16), Source relations (230), Derived relations (539), Bindings (237). All 199 directories have an asset (193 read, 6 declared).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -78,6 +75,16 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-213: pfam_up (protein family domain regions) READ -> +1 relation, 2,081,553 annotations. Diff unchanged.
+- BOUND (stated): the table has 213,482,160 rows; the graph reads only rows whose sequence accession is a
+  protein it already names. MEASURED: 2,433,258 rows fall on a named protein; 2,081,553 distinct (protein,family).
+- pfam_domain_annotations: regions INNER JOIN molecules (keeps named proteins), then LEFT JOIN PfamTerms (the
+  published family vocabulary). TRAP: term must resolve (philosophy test refused 1000s of unpublished PFxxxxx);
+  the term is stated only where published (1,851,481 of 2,081,553), else unstated while the accession is the value.
+- DECODER: headered-text over Pfam-A.regions.tsv.gz; note `pfamA_acc` normalises to `pfama_acc` (reader lowercases).
+  The 8.5GB table is re-scanned each build (~9 min total, still fine). Declaration-only asset REPLACED by a real one.
+- Ledger: proposal P-211, revision B-213, evaluation.
 
 B-212: the seven remaining directories DECLARED (no graph change). ALL 199 ACCOUNTED FOR.
 - Added SEVEN declaration-only assets (Asset with a layout locator, NO source relation, NO members):
