@@ -1,0 +1,31 @@
+{
+ "code": "EV-191",
+ "created_time": "2026-12-04T03:08:11.608549Z",
+ "evaluated_revision": "21ecfc29",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "1f478936",
+ "references": [],
+ "result": {
+  "affected_sources": "progeny, dorothea, dorothea_git, inweb, cellchatdb, italk, celltalkdb, talklr",
+  "annotations": 274143,
+  "breadth": "217 source relations; 17 directories still listed unread, of which 5 are byte-duplicates",
+  "decoder_fix": "modules/rdata.py now registers only a symbol in the reference table (R enters only symbol/env/extptr/weakref/persistent) and reads a pairlist cell attributes-before-tag; this is why the factor levels were mis-resolved",
+  "edges": 36455803,
+  "layer": "annotation about a gene, keyed by the gene symbol and the pathway, carrying the pathway name and the weight as the edge score",
+  "nodes": 33017378,
+  "record_kinds": 7,
+  "source": "progeny, a signalling-pathway resource shipped as an R data file (274,143 human gene-pathway rows)",
+  "source_relations": 217,
+  "why_no_differential_move": "the rdata sources symbols were already resolved through their other findings; an annotation is a molecule-to-node edge"
+ },
+ "subject": "B-201",
+ "title": "A signalling-pathway resource and a corrected R reader: 274,143 annotations"
+}

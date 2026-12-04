@@ -63,6 +63,7 @@ from project.relation.source.compartments.human import CompartmentsHumanRows
 from project.relation.source.gpcrdb.receptors import GpcrdbReceptors
 from project.relation.source.hpmri.receptors import HpmriReceptors
 from project.relation.source.topdb.entries import TopdbEntries
+from project.relation.source.progeny.model import ProgenyRows
 from project.relation.derived.slc_substrates.relation import SlcSubstrates
 from project.relation.source.vaquerizales2009.transcription_factors import (
     VaquerizalesRows,
@@ -98,6 +99,7 @@ localizations_integrated = CompartmentsHumanRows.row_source()
 receptors = GpcrdbReceptors.row_source()
 receptome = HpmriReceptors.row_source()
 topologies = TopdbEntries.row_source()
+pathway_weights = ProgenyRows.row_source()
 carriers = SlcSubstrates.row_source()
 from project.relation.source.iptmnet.ptm_sites import IptmnetSites
 from project.relation.source.psite_reg.sites import PsiteRegulatorySites
@@ -1090,3 +1092,28 @@ class TopdbProteinRows(Stage(topologies)):
         meaning=Omitted,
     )
     namespace = computed_field(value_expression("UNIPROT_ENTRY"), meaning=Omitted)
+
+
+class ProgenyGeneRows(Stage(pathway_weights)):
+    options = StageOptions(
+        name="progeny_gene_rows",
+        definition=Definition(
+            grain="one row per gene and pathway, naming the gene",
+            identity=("anchor_key",),
+        ),
+    )
+
+    anchor_key = computed_field(
+        pathway_weights.shape.gene.alter_rows()
+        .drop_null()
+        .append("::")
+        .append(pathway_weights.shape.pathway.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    symbol = computed_field(
+        value_expression("HGNC:").append(
+            pathway_weights.shape.gene.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+    namespace = computed_field(value_expression("HGNC"), meaning=Omitted)

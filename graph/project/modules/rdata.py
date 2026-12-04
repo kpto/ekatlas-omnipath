@@ -109,7 +109,11 @@ class _Reader:
 
 
 def _attributes(reader: _Reader) -> dict[str, object]:
-    """Read the attribute pairlist that follows an object's payload."""
+    """Read the attribute pairlist that follows an object's payload.
+
+    A pairlist cell states its own attributes first, then its tag and its value;
+    the cells carry no reference-table entry.
+    """
     found: dict[str, object] = {}
     while True:
         flags = reader.integer()
@@ -118,26 +122,20 @@ def _attributes(reader: _Reader) -> dict[str, object]:
             return found
         if kind not in (LISTSXP, ATTRLISTSXP):
             raise ValueError(f"unexpected attribute node type {kind}")
+        if flags & HAS_ATTR:
+            _attributes(reader)
         tag = _read_object(reader)
         value = _read_object(reader)
         if isinstance(tag, str):
             found[tag] = value
 
 
-# R's reference table holds every object it may later refer to by index: a
-# vector, a string, a string vector, a pairlist and a symbol are all registered
-# as they are created, before their elements are read. A reader that registers
-# only some of them resolves an index to the wrong object.
-REGISTERED_KINDS = (
-    CHARSXP,
-    STRSXP,
-    VECSXP,
-    LISTSXP,
-    ATTRLISTSXP,
-    LANGSXP,
-    SYMSXP,
-    EXPRSXP,
-)
+# R's reference table holds only the objects it may later refer to by index, and
+# the writer enters only a symbol, an environment, an external pointer, a weak
+# reference or a persistent object. A vector, a string, a string vector and a
+# pairlist are not entered, so a reader that registers them resolves a later index
+# to the wrong object.
+REGISTERED_KINDS = (SYMSXP,)
 
 
 def _register(reader: _Reader, kind: int, value: object) -> object:
@@ -176,21 +174,22 @@ def _read_object(reader: _Reader) -> object:
         return _register(reader, kind, _read_object(reader))
     if kind == CHARSXP:
         return _register(reader, kind, reader.text())
-    if kind in (LISTSXP, ATTRLISTSXP):
+    if kind in (LISTSXP, ATTRLISTSXP, LANGSXP):
         node: dict[str, object] = {}
-        _register(reader, kind, node)
         while True:
+            # A pairlist cell states its own attributes first, then its tag and
+            # its value; the cells carry no reference-table entry.
+            if flags & HAS_ATTR:
+                _attributes(reader)
             tag = _read_object(reader) if flags & HAS_TAG else None
             value = _read_object(reader)
             if isinstance(tag, str):
                 node[tag] = value
-            if flags & HAS_ATTR:
-                _attributes(reader)
             flags = reader.integer()
             sub = flags & 0xFF
             if sub == NILVALUE_SXP:
                 return node
-            if sub not in (LISTSXP, ATTRLISTSXP):
+            if sub not in (LISTSXP, ATTRLISTSXP, LANGSXP):
                 raise ValueError(f"unexpected pairlist node type {sub}")
     if kind in (LGLSXP, INTSXP):
         length = reader.integer()

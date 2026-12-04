@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "6f3840d6"
+ ],
+ "code": "B-201",
+ "created_time": "2026-12-04T03:08:11.246967Z",
+ "description": {
+  "message": "Fixed modules/rdata.py: the reference table now registers only a symbol (REGISTERED_KINDS = (SYMSXP,)), because R enters only a symbol, an environment, an external pointer, a weak reference or a persistent object; and a pairlist cell now reads its attributes before its tag and value, as R writes them. This corrects every rdata source's factor labels (progeny, dorothea, inweb, cellchatdb, italk, celltalkdb, talklr). Added the Progeny asset and the progeny_rows source relation (human file), the progeny_annotation and progeny_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 217 source relations, 520 derived relations, 221 bindings; ekatlas run 33,017,378 nodes / 36,455,803 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; PROGENY annotations +274,143. Differential unchanged (the rdata sources' symbols were already resolved through the other findings)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "21ecfc29",
+ "references": [],
+ "subject": "the R data reader and a signalling-pathway resource",
+ "title": "Fixed modules/rdata.py: the reference table now registers only a symbol (REGISTERED_KINDS = (SYMSXP,)), because R enters only a symbol, an environment, an external pointer, a weak reference or a persistent object; and a pairlist cell now reads its attributes before its tag and value, as R writes them. This corrects every rdata source's factor labels (progeny, dorothea, inweb, cellchatdb, italk, celltalkdb, talklr). Added the Progeny asset and the progeny_rows source relation (human file), the progeny_annotation and progeny_has_annotation bindings and the gene side in annotation_molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 217 source relations, 520 derived relations, 221 bindings; ekatlas run 33,017,378 nodes / 36,455,803 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; PROGENY annotations +274,143. Differential unchanged (the rdata sources' symbols were already resolved through the other findings)."
+}

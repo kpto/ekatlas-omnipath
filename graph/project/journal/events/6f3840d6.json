@@ -1,0 +1,19 @@
+{
+ "based_revision": "10b9a8d3",
+ "change": null,
+ "code": "P-199",
+ "created_time": "2026-12-04T03:08:10.885742Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "6f3840d6",
+ "rationale": "An R data file holds its shared objects in a table the reader resolves an index against, and R enters only a symbol, an environment, an external pointer, a weak reference or a persistent object in that table, and writes a pairlist cell's attributes before its tag. The graph's reader entered too many objects and read a pairlist the other way round, so a factor's levels resolved to the wrong name; correcting it reads the resource's pathway labels, and the pathway weights the resource states for a gene are read as annotations.",
+ "references": [],
+ "subject": "the rdata decoder's reference table and the progeny source",
+ "title": "Fix the R data reader and read a signalling-pathway resource"
+}
