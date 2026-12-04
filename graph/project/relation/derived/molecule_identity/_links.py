@@ -60,6 +60,9 @@ from project.relation.source.swissprot_full.cross_references import (
 )
 from project.relation.source.recon3d.genes import Recon3dGenes
 from project.relation.source.imm1415.genes import Imm1415Genes
+from project.relation.source.metanetx.cross_references import (
+    MetanetxCrossReferences,
+)
 
 
 diseases = DisgenetAssociations.row_source()
@@ -146,6 +149,7 @@ swissprot_name = swissprot_rows.where(
 )
 recon3d_genes = Recon3dGenes.row_source()
 imm1415_genes = Imm1415Genes.row_source()
+metanetx = MetanetxCrossReferences.row_source()
 
 
 class EntrezToSymbolRows(Stage(diseases)):
@@ -2013,6 +2017,34 @@ class Imm1415GeneToEntrezRows(Stage(imm1415_genes)):
     canonical_symbol = computed_field(
         value_expression("ENTREZ:").append(
             imm1415_genes.shape.value.alter_rows().drop_null()
+        ),
+        meaning=Omitted,
+    )
+
+
+class MetanetxToMnxRows(Stage(metanetx)):
+    options = StageOptions(
+        name="metanetx_to_mnx_rows",
+        definition=Definition(
+            grain="one row per source-system identifier and the hub identifier",
+            identity=("link_key",),
+        ),
+    )
+
+    link_key = computed_field(
+        metanetx.shape.external.alter_rows()
+        .drop_null()
+        .append("::mnx::")
+        .append(metanetx.shape.mnx.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    source_symbol = computed_field(
+        upper(metanetx.shape.external.alter_rows().drop_null()),
+        meaning=Omitted,
+    )
+    canonical_symbol = computed_field(
+        value_expression("MNX:").append(
+            metanetx.shape.mnx.alter_rows().drop_null()
         ),
         meaning=Omitted,
     )

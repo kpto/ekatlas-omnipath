@@ -1,0 +1,31 @@
+{
+ "code": "EV-188",
+ "created_time": "2026-12-04T02:05:19.409129Z",
+ "evaluated_revision": "dd8a911e",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "4ee54da9",
+ "references": [],
+ "result": {
+  "breadth": "215 source relations; 19 directories still listed unread, of which 5 are byte-duplicates",
+  "edges": 35782459,
+  "layer": "molecule identity, keyed CHEBI/HMDB/LIPIDMAPS identifier to MNX hub identifier, read into the identity lane",
+  "links": 407935,
+  "new_system": "MNX (a reconciliation hub system, 407,935 nodes)",
+  "nodes": 32552489,
+  "record_kinds": 7,
+  "revisits": "the earlier rejection of the MNX hub: the row states the source identifier and the hub identifier directly, so linking onto the hub is not a join",
+  "source": "metanetx, a metabolite reconciliation hub shipped as one 678MB table (3,445,804 rows; chebi/hmdb/lipidmaps kept)",
+  "source_relations": 215,
+  "why_no_differential_move": "identity links are their own edge kind"
+ },
+ "subject": "B-198",
+ "title": "A reconciliation hub's chemical cross-references: 407,935 hub links"
+}

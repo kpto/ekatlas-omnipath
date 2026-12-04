@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "0246fbe8"
+ ],
+ "code": "B-198",
+ "created_time": "2026-12-04T02:05:19.049970Z",
+ "description": {
+  "message": "Added the Metanetx asset (headered-text over chem_xref.tsv, header=false, skip=389 licence lines, all_varchar, a declared predicate keeping the chebi/hmdb/lipidmaps prefixes) and the metanetx_cross_references source relation, and one identity stage MetanetxToMnxRows in molecule_identity (the uppercased source-system identifier to the hub identifier) with its union. This revisits the earlier rejection: the row states the source identifier and the hub identifier directly, so no join enters the identity lane. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 215 source relations, 518 derived relations, 217 bindings; ekatlas run 32,552,489 nodes / 35,782,459 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MNX nodes 407,935. Differential unchanged. The suite was also changed to read the published graph rather than build a second copy, so pytest no longer rebuilds."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "dd8a911e",
+ "references": [],
+ "subject": "a reconciliation hub's chemical cross-references",
+ "title": "Added the Metanetx asset (headered-text over chem_xref.tsv, header=false, skip=389 licence lines, all_varchar, a declared predicate keeping the chebi/hmdb/lipidmaps prefixes) and the metanetx_cross_references source relation, and one identity stage MetanetxToMnxRows in molecule_identity (the uppercased source-system identifier to the hub identifier) with its union. This revisits the earlier rejection: the row states the source identifier and the hub identifier directly, so no join enters the identity lane. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 215 source relations, 518 derived relations, 217 bindings; ekatlas run 32,552,489 nodes / 35,782,459 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; MNX nodes 407,935. Differential unchanged. The suite was also changed to read the published graph rather than build a second copy, so pytest no longer rebuilds."
+}

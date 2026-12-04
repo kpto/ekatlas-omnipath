@@ -104,6 +104,7 @@ from project.relation.derived.molecule_identity._links import (
     SwissprotNameToAccessionRows,
     Recon3dGeneToEntrezRows,
     Imm1415GeneToEntrezRows,
+    MetanetxToMnxRows,
 )
 
 
@@ -326,6 +327,7 @@ links = (
     .union(cast(RowSource[EntrezToSymbolRows], SwissprotNameToAccessionRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], Recon3dGeneToEntrezRows.row_source()))
     .union(cast(RowSource[EntrezToSymbolRows], Imm1415GeneToEntrezRows.row_source()))
+    .union(cast(RowSource[EntrezToSymbolRows], MetanetxToMnxRows.row_source()))
 
     .union(
         cast(RowSource[EntrezToSymbolRows], IdmapSymbolToAccessionRows.row_source())

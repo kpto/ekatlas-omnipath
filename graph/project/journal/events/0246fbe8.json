@@ -1,0 +1,19 @@
+{
+ "based_revision": "74b8bb3f",
+ "change": null,
+ "code": "P-196",
+ "created_time": "2026-12-04T02:05:18.688592Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "0246fbe8",
+ "rationale": "A metabolite reconciliation hub ships one table, each row stating an identifier in a source system beside the hub's own identifier. The graph reads the rows for the systems it keys a molecule by and emits each as an identity link onto the hub.",
+ "references": [],
+ "subject": "the metanetx source and the identity links it adds",
+ "title": "Read a reconciliation hub's chemical cross-references"
+}
