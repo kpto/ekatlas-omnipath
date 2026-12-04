@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "81822132"
+ ],
+ "code": "B-200",
+ "created_time": "2026-12-04T02:48:01.746835Z",
+ "description": {
+  "message": "Added the UniprotPdb asset (the pdb_uniprot listing reader), the uniprot_pdb_pairs source relation, the uniprot_pdb_structure node binding (a chainless StructureNode keyed PDB:entry) and the uniprot_pdb_has_structure edge binding, and the UniprotPdbMemberRows stage unioned into the structure molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 216 source relations, 519 derived relations, 219 bindings; ekatlas run 32,741,815 nodes / 36,181,660 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HAS_STRUCTURE edges +399,201. Differential unchanged. The listing states no chain, so the record is chainless (a separate key space from the chained records the other source maps)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "10b9a8d3",
+ "references": [],
+ "subject": "a protein authority's PDB cross-references",
+ "title": "Added the UniprotPdb asset (the pdb_uniprot listing reader), the uniprot_pdb_pairs source relation, the uniprot_pdb_structure node binding (a chainless StructureNode keyed PDB:entry) and the uniprot_pdb_has_structure edge binding, and the UniprotPdbMemberRows stage unioned into the structure molecules. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 216 source relations, 519 derived relations, 219 bindings; ekatlas run 32,741,815 nodes / 36,181,660 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; HAS_STRUCTURE edges +399,201. Differential unchanged. The listing states no chain, so the record is chainless (a separate key space from the chained records the other source maps)."
+}

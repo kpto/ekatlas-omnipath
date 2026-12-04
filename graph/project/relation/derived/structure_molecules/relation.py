@@ -1,15 +1,22 @@
 """The proteins the structures name, one row each."""
 
+from typing import cast
+
 from ekatlas import (
     Claim, Contract, Definition, DerivedRelation, DerivedRelationOptions,
-    FieldDefinition, Limitation, Meaning, Omitted, Purpose, Selection, Shape,
-    computed_field,
+    FieldDefinition, Limitation, Meaning, Omitted, Purpose, RowSource, Selection,
+    Shape, computed_field,
 )
 
-from project.relation.derived.structure_molecules._members import StructureMemberRows
+from project.relation.derived.structure_molecules._members import (
+    StructureMemberRows,
+    UniprotPdbMemberRows,
+)
 
 
-member_rows = StructureMemberRows.row_source()
+member_rows = StructureMemberRows.row_source().union(
+    cast(RowSource[StructureMemberRows], UniprotPdbMemberRows.row_source())
+)
 
 
 class StructureMoleculeKey(Shape):

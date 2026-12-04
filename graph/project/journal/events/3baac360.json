@@ -1,0 +1,29 @@
+{
+ "code": "EV-190",
+ "created_time": "2026-12-04T02:48:02.106005Z",
+ "evaluated_revision": "10b9a8d3",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "3baac360",
+ "references": [],
+ "result": {
+  "breadth": "216 source relations; 18 directories still listed unread, of which 5 are byte-duplicates",
+  "edges": 36181660,
+  "layer": "structure, keyed UNIPROT accession to a chainless PDB entry",
+  "nodes": 32741815,
+  "record_kinds": 7,
+  "source": "uniprot_pdb, the authority PDB cross-reference listing (189,325 entries, 399,201 entry-accession pairs)",
+  "source_relations": 216,
+  "why_chainless": "the listing states an entry and no chain, so the structure record carries no chain and is a separate key space from the chained records the pdb_chains source maps",
+  "why_no_differential_move": "a structure link is a molecule-to-node edge"
+ },
+ "subject": "B-200",
+ "title": "A protein authority's PDB cross-references: 399,201 structure links"
+}
