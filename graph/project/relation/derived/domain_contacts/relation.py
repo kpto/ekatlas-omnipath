@@ -1,4 +1,4 @@
-"""The protein pairs a structure shows two domain families in contact between."""
+"""The protein pairs a structure shows two interface families in contact between."""
 
 from ekatlas import (
     Claim,
@@ -16,13 +16,13 @@ from ekatlas import (
     computed_field,
 )
 
-from project.relation.derived.ddi_pairs._resolve import DdiSecondRows
+from project.relation.derived.domain_contacts._resolve import ContactSecondRows
 
 
 # A pair whose two chains resolve to the same protein supplies no edge: the edge
 # is between two molecules, and a structure of one protein with itself states no
 # pair.
-rows = DdiSecondRows.row_source().where(
+rows = ContactSecondRows.row_source().where(
     lambda row: row.protein_a.alter_rows()
     .drop_null()
     .equals(row.protein_b.alter_rows().drop_null())
@@ -30,14 +30,14 @@ rows = DdiSecondRows.row_source().where(
 )
 
 
-class DdiPairKey(Shape):
+class ContactPairKey(Shape):
     pdb: Selection[str]
     protein_a: Selection[str]
     protein_b: Selection[str]
 
 
 pairs = rows.group_by(
-    keys=DdiPairKey,
+    keys=ContactPairKey,
     by=lambda row: {
         "pdb": row.pdb,
         "protein_a": row.protein_a,
@@ -48,9 +48,9 @@ pairs = rows.group_by(
 pair_key = pairs.shape.by
 
 
-class DdiPairs(DerivedRelation(pairs)):
+class DomainContacts(DerivedRelation(pairs)):
     options = DerivedRelationOptions(
-        name="ddi_pairs",
+        name="domain_contacts",
         contract=Contract(
             definition=Definition(
                 grain="one row per structure and the two proteins it maps to",
@@ -58,10 +58,11 @@ class DdiPairs(DerivedRelation(pairs)):
             ),
             meaning=Meaning(
                 purpose=Purpose(
-                    "Read the protein pairs a structure shows two domain families in "
-                    "contact between, with the two chains resolved to the proteins they "
-                    "map to, so a consumer can follow a molecule to another the same "
-                    "structure places with it.",
+                    "Read the protein pairs a structure shows two interface families "
+                    "in contact between, whether a domain and a domain or a domain and "
+                    "a motif, with the two chains resolved to the proteins they map to, "
+                    "so a consumer can follow a molecule to another the same structure "
+                    "places with it.",
                     limitations=(
                         Limitation(
                             "The pair is present only where both chains resolve through "
@@ -69,8 +70,9 @@ class DdiPairs(DerivedRelation(pairs)):
                             "than the resource's own instance count."
                         ),
                         Limitation(
-                            "The pair is the domain families' contact in one structure, "
-                            "not a claim that the proteins interact in any cell."
+                            "The pair is the interface families' contact in one "
+                            "structure, not a claim that the proteins interact in any "
+                            "cell."
                         ),
                     ),
                 ),

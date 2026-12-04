@@ -1,5 +1,7 @@
 """Resolve each structure instance's two chains to the proteins they map to."""
 
+from typing import cast
+
 from ekatlas import (
     Definition,
     Omitted,
@@ -7,12 +9,18 @@ from ekatlas import (
     StageOptions,
     computed_field,
 )
+from ekatlas.distribution.languages.data import RowSource
 
 from project.relation.source.pdb_chains.chains import PdbChainRows
 from project.relation.source.three_did_ddi.structures import DdiStructures
+from project.relation.source.three_did_dmi.structures import DmiStructures
 
 
-structures = DdiStructures.row_source()
+# A domain-domain and a domain-motif file state the same ten fields, so their
+# instances stack; the cast states that one shared read contract.
+structures = DdiStructures.row_source().union(
+    cast(RowSource[DdiStructures], DmiStructures.row_source())
+)
 chains = PdbChainRows.row_source()
 
 
@@ -31,9 +39,9 @@ first_join = structures.join(
 )
 
 
-class DdiFirstRows(Stage(first_join)):
+class ContactFirstRows(Stage(first_join)):
     options = StageOptions(
-        name="ddi_first_rows",
+        name="contact_first_rows",
         definition=Definition(
             grain="one row per instance and first-chain protein",
             identity=("pdb", "protein_a", "chain_b"),
@@ -51,7 +59,7 @@ class DdiFirstRows(Stage(first_join)):
     )
 
 
-second_join = DdiFirstRows.row_source().join(
+second_join = ContactFirstRows.row_source().join(
     chains,
     on=lambda row, chain: (
         row.pdb.alter_rows().drop_null().append(":").append(
@@ -65,9 +73,9 @@ second_join = DdiFirstRows.row_source().join(
 )
 
 
-class DdiSecondRows(Stage(second_join)):
+class ContactSecondRows(Stage(second_join)):
     options = StageOptions(
-        name="ddi_second_rows",
+        name="contact_second_rows",
         definition=Definition(
             grain="one row per instance and both proteins",
             identity=("pdb", "protein_a", "protein_b"),

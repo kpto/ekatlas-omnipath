@@ -1,0 +1,19 @@
+{
+ "based_revision": "c8dcaa24",
+ "change": null,
+ "code": "P-203",
+ "created_time": "2026-12-04T04:33:47.590271Z",
+ "event_type": "proposal.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas proposal create",
+   "type": "cli"
+  }
+ ],
+ "id": "aaf4d9fb",
+ "rationale": "A companion resource states domain-motif interactions extracted from structures in the same block format as the domain-domain resource, with the second side named in the third field of its identifier line. The graph reads both through one decoder and resolves each instance's chains to proteins, so a consumer sees a domain-motif contact as a protein pair alongside the domain-domain contacts.",
+ "references": [],
+ "subject": "the 3did_dmi source and the interactions it adds",
+ "title": "Read a structure-derived domain-motif resource alongside the domain-domain one"
+}

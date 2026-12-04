@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "aaf4d9fb"
+ ],
+ "code": "B-205",
+ "created_time": "2026-12-04T04:33:47.950919Z",
+ "description": {
+  "message": "Generalised the three_did decoder to a declared id kind (a domain-domain file names the second side in the identifier line's second field, a domain-motif file in its third) and a fixed ten-column table. Added the ThreeDidDmi asset and the dmi_structures source relation, gave DdiStructures the domain_a/domain_b fields so the two source relations share one shape, renamed the derived relation to domain_contacts (it now unions both instances and resolves each chain), and renamed its binding to three_did_interacts_with. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 221 source relations, 530 derived relations, 225 bindings; ekatlas run 33,017,496 nodes / 36,594,382 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 137,961 INTERACTS_WITH edges. Differential unchanged."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "104ffeb0",
+ "references": [],
+ "subject": "a structure-derived domain-motif resource and one shared contact relation",
+ "title": "Generalised the three_did decoder to a declared id kind (a domain-domain file names the second side in the identifier line's second field, a domain-motif file in its third) and a fixed ten-column table. Added the ThreeDidDmi asset and the dmi_structures source relation, gave DdiStructures the domain_a/domain_b fields so the two source relations share one shape, renamed the derived relation to domain_contacts (it now unions both instances and resolves each chain), and renamed its binding to three_did_interacts_with. Gates: pyright 0 errors; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 221 source relations, 530 derived relations, 225 bindings; ekatlas run 33,017,496 nodes / 36,594,382 edges, 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges; 137,961 INTERACTS_WITH edges. Differential unchanged."
+}

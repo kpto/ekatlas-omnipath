@@ -1,4 +1,4 @@
-"""Bind the resolved domain pair rows to the INTERACTS_WITH edge."""
+"""Bind the resolved structure-contact rows to the INTERACTS_WITH edge."""
 
 from ekatlas import (
     STR,
@@ -14,13 +14,13 @@ from ekatlas import (
 )
 
 from project.graph.molecule.interacts_with__molecule import InteractsWithEdge
-from project.relation.derived.ddi_pairs.relation import DdiPairs
+from project.relation.derived.domain_contacts.relation import DomainContacts
 
 
-rows = DdiPairs.row_source()
+rows = DomainContacts.row_source()
 
 
-ddi_interacts_with_binding = edge_binding(
+three_did_interacts_with_binding = edge_binding(
     target=InteractsWithEdge,
     rows=rows,
     bind=lambda row: EdgeValues(
@@ -42,15 +42,16 @@ ddi_interacts_with_binding = edge_binding(
             reference=row.pdb,
         ),
     ),
-    name="ddi_interacts_with",
+    name="three_did_interacts_with",
     options=BindingOptions(
         meaning=Meaning(
             purpose=Purpose(
-                "The ddi_pairs relation fulfils the INTERACTS_WITH use as the link "
-                "between two proteins a structure shows two domain families in contact "
-                "between: each row supplies one edge, keyed by the two accessions and "
-                "the structure, covering every pair whose two chains resolve and "
-                "carrying the structure as the reference.",
+                "The domain_contacts relation fulfils the INTERACTS_WITH use as the "
+                "link between two proteins a structure shows two interface families in "
+                "contact between, whether a domain and a domain or a domain and a "
+                "motif: each row supplies one edge, keyed by the two accessions and the "
+                "structure, covering every pair whose two chains resolve and carrying "
+                "the structure as the reference.",
                 limitations=(
                     Limitation(
                         "The edge states the structural contact and not a detection "

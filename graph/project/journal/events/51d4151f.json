@@ -1,0 +1,31 @@
+{
+ "code": "EV-195",
+ "created_time": "2026-12-04T04:33:48.311862Z",
+ "evaluated_revision": "104ffeb0",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "51d4151f",
+ "references": [],
+ "result": {
+  "breadth": "221 source relations; 13 directories still listed unread, of which 5 are byte-duplicates",
+  "decoder": "the three_did decoder takes a declared id kind so one parser reads both resources",
+  "edges": 36594382,
+  "edges_added": 5361,
+  "edges_total_3did": 137961,
+  "layer": "interaction, keyed UNIPROT accession to UNIPROT accession with the structure as the reference; one relation domain_contacts now unions the domain-domain and domain-motif instances",
+  "nodes": 33017496,
+  "record_kinds": 7,
+  "source": "3did_dmi, a domain-motif interaction resource shipped as the same block flat file (1,657 domain-motif pairs, 17,478 structure instances)",
+  "source_relations": 221,
+  "why_no_differential_move": "the export is curated signalling, mostly gene-symbol; the structural pairs are accession-keyed"
+ },
+ "subject": "B-205",
+ "title": "A structure-derived domain-motif resource: 5,361 more protein pairs, one shared contact relation"
+}

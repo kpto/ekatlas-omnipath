@@ -1,15 +1,14 @@
-HANDOFF STATE (after B-204)
-IN PROGRESS (next turn, nothing uncommitted): the next source after B-204. 14 dirs listed unread; 9 genuine.
-- GENUINE UNREAD now: metatlas, elm_depr, goslim_gen, kirouac2010, 3did_dmi, macdb, cpad, uniprot_basic,
-  pfam_up. (5 byte-dups: tfcensus, psimi, cellchat, rampdb, wikipw.)
-- 3did_dmi: SAME block decoder (three_did.py) reads it; the #=ID line is `<domain> (Pfam) <motif> (pub)` and
-  #=3D is `<pdb> <dom-range> <motif-range> <seq> <score>`. The two sides are a Pfam DOMAIN and an ELM MOTIF,
-  so it is a domain-MOTIF pair, not protein-protein; modelling it needs either a term-term edge or resolution
-  of both sides to proteins. The decoder will need a variant (different #=ID fields) or a shared parser.
-- elm_depr / macdb need a TERM-TO-TERM edge (none exists; graph/ontology has only a node). goslim_gen states
-  NO parents so it conflicts with go.obo in the OBO: lane. cpad's regulator is heterogeneous (drugs pass a
-  gene regex). metatlas/uniprot_basic/pfam_up/kirouac2010 have no fitting relation.
-- LAST VERIFIED: B-204 (220 source relations; diff symbol-expanded 71.0%).
+HANDOFF STATE (after B-205)
+IN PROGRESS (next turn, nothing uncommitted): the next source after B-205. 13 dirs listed unread; 8 genuine.
+- GENUINE UNREAD now: metatlas, elm_depr, goslim_gen, kirouac2010, macdb, cpad, uniprot_basic, pfam_up.
+  (5 byte-dups: tfcensus, psimi, cellchat, rampdb, wikipw.)
+- elm_depr (ELM motif rename map) and macdb (trait->EFO/MONDO) need a TERM-TO-TERM edge (none exists;
+  graph/ontology has only a node; and term-term edges need their endpoints to be published term nodes).
+- goslim_gen states NO parents so it conflicts with go.obo in the OBO: lane.
+- cpad's regulator is heterogeneous (drugs pass a gene-symbol regex); no molecule->pathway regulation edge.
+- metatlas (JSON repo index), uniprot_basic (deleted-accession + species lists), pfam_up (environmental seqs),
+  kirouac2010 (14-sheet xls supplement) have no fitting relation.
+- LAST VERIFIED: B-205 (221 source relations; diff symbol-expanded 71.0%).
 
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
@@ -52,8 +51,8 @@ DECLARATION TRAPS THAT EACH COST A BUILD CYCLE (check these FIRST):
  11. `default_to` requires a NULLABLE selection: it works on a source field and on a left join's right
      side, but NOT on a non-null expression such as `after_separator(...)`'s result
 
-CURRENT BUILD: 33,017,496 nodes / 36,589,021 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
-ekatlas check: Nodes (7), Edges (15), Source relations (220), Derived relations (530), Bindings (225).
+CURRENT BUILD: 33,017,496 nodes / 36,594,382 edges; 0 duplicate node keys, 0 duplicate edge keys, 0 orphan edges.
+ekatlas check: Nodes (7), Edges (15), Source relations (221), Derived relations (530), Bindings (225).
 DIFFERENTIAL (export re-fetched 2026-12-03; readings in finding F-47):
   interactions symbol any relation 28,124/83,952 (33.5%); consensus only 24.6%; symbol expanded 70.8%;
   accession any relation 20,368/84,556 (24.1%); accession expanded 24,201/60,681 (39.9%).
@@ -80,6 +79,17 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-205: 3did_dmi (structure-derived domain-motif) -> +1 relation, +5,361 INTERACTS_WITH edges; one shared relation.
+- GENERALISED modules/three_did.py: fixed 10-col HEADER + declared `id` kind ("dmi" reads the 2nd side from the
+  #=ID line's 3rd field). WIRE TRAP: the cache key is (location, id_kind); changing the emitted columns did NOT
+  change the key, so the OLD 8-col ddi cache was reused and the new domain_a/domain_b declaration would fail -
+  had to `rm -rf graph/.cache/three_did`. (Remember this if a decoder's emitted columns change.)
+- DdiStructures and DmiStructures now declare the SAME 10 fields, so the derived relation unions their row
+  sources. RENAMED the derived package ddi_pairs -> domain_contacts (class DomainContacts, name
+  domain_contacts) and its binding -> binding/molecule/domain_contacts_interacts_with.py.
+- 1,657 domain-motif pairs / 17,478 instances -> +5,361 edges (total 3did 137,961). Diff unchanged.
+- Ledger: proposal P-203, revision B-205, evaluation.
 
 B-204: 3did_ddi (structure-derived domain interactions) -> +1 relation, 132,600 INTERACTS_WITH edges.
 - NEW block-format decoder project/modules/three_did.py (#=ID domain-pair blocks; #=3D structure instances with
@@ -1089,7 +1099,7 @@ NEXT CANDIDATES (all materially different work, not template copies):
   whose file states no kinase (F-50): deepening MIMP is NOT tractable from the shipped tab, and
   PhosphoSite is a ProteomeScout-derived source, not a catalogue directory. So the enzsub symbol axis
   is near its ceiling for the sources available.
-- The remaining unread catalogue sources (220 source relations; 14 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
+- The remaining unread catalogue sources (221 source relations; 13 DIRECTORIES still listed unread, of which 5 are byte-duplicates of read directories: tfcensus, psimi, cellchat, rampdb, wikipw): a directory under sources/ that no asset
   under graph/project/asset/ names in its locator is unread. NOTE the source-relation count and the
   directory count differ: some sources have more than one source relation (acsn has two).
 - Many remaining files are heavyweight (compartments 345MB, hmdb 953MB, locate 668MB XML in a zip) or

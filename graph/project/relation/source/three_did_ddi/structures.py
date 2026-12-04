@@ -80,6 +80,20 @@ class DdiStructures(SourceRelation[ThreeDidDdi]):
         ),
         meaning=Omitted,
     )
+    domain_a: Field[str] = field(
+        definition=_text(
+            "The first domain family's name.",
+            "The row states no first domain.",
+        ),
+        meaning=Omitted,
+    )
+    domain_b: Field[str] = field(
+        definition=_text(
+            "The second domain family's name.",
+            "The row states no second domain.",
+        ),
+        meaning=Omitted,
+    )
     pfam_a: Field[str] = field(
         definition=_text(
             "The first domain family's accession.",
