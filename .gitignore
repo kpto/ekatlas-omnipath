@@ -10,5 +10,8 @@ __pycache__/
 # Generated build artifacts (the build is reproducible from the declarations)
 graph/build/
 
+# Decoder cache: decoded tables for unchanged inputs, keyed by input content
+graph/.cache/
+
 # Exported static viewer sites (generated; re-export to publish)
 graph/exports/

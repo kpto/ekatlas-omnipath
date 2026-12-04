@@ -43,6 +43,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 XML_KIND = InstructionKind("source_relation", "xml_attributes")
 XML_FORMAT = "xml_attributes"
 
@@ -265,43 +267,57 @@ class XmlAttributesExecutor:
             raise ValueError("an xml step requires an element")
 
         wildcard = any(mark in member for mark in "*?[")
-        if member:
-            extracts = _extracted_many(location, member)
-            if not extracts:
-                raise RuntimeError(
-                    f"the archive at '{location}' has no member matching "
-                    f"{member!r}"
-                )
-        else:
-            extracts = [("", location)]
-
-        rows: list[list[str]] = []
-        for basename, source in extracts:
-            rows.extend(
-                attribute_rows(
-                    source,
-                    element,
-                    attributes,
-                    tokens,
-                    source_file=basename if wildcard else "",
-                    context=context_element,
-                )
-            )
-        if not rows:
-            raise RuntimeError(
-                f"the document at '{location}' states no '{element}' element"
-            )
         header = (
             (["source_file"] if wildcard else [])
             + ([context_element] if context_element else [])
             + list(attributes)
             + [token.name for token in tokens]
         )
-        destination = Path(mkdtemp(prefix="ekatlas-xml-")) / "attributes.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(header)
-            writer.writerows(rows)
+        # The decode is cached by the input's version and the decode options, so a
+        # large document is extracted and parsed once, not on every build.
+        destination = cached_output(
+            "xml_attributes",
+            location,
+            member,
+            element,
+            context_element,
+            str(payload.get("children") or ""),
+            ",".join(attributes),
+            *columns,
+        )
+
+        def decode(target: Path) -> None:
+            if member:
+                extracts = _extracted_many(location, member)
+                if not extracts:
+                    raise RuntimeError(
+                        f"the archive at '{location}' has no member matching "
+                        f"{member!r}"
+                    )
+            else:
+                extracts = [("", location)]
+            rows: list[list[str]] = []
+            for basename, source in extracts:
+                rows.extend(
+                    attribute_rows(
+                        source,
+                        element,
+                        attributes,
+                        tokens,
+                        source_file=basename if wildcard else "",
+                        context=context_element,
+                    )
+                )
+            if not rows:
+                raise RuntimeError(
+                    f"the document at '{location}' states no '{element}' element"
+                )
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(header)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

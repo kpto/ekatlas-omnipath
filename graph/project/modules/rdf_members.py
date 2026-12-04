@@ -37,6 +37,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 RDF_MEMBERS_KIND = InstructionKind("source_relation", "rdf_members")
 RDF_MEMBERS_FORMAT = "rdf_members"
 
@@ -130,21 +132,32 @@ class RdfMembersExecutor:
         columns = [str(column) for column in declared]
         if len(columns) != 3:
             raise ValueError("an rdf-members step requires three declared columns")
-        rows = member_rows(
+        destination = cached_output(
+            "rdf_members",
             location,
             str(payload.get("suffix") or ""),
             str(payload.get("member_pattern") or ""),
             str(payload.get("name_pattern") or ""),
+            *columns,
         )
-        if not rows:
-            raise RuntimeError(
-                f"the archive at '{location}' states no member listing"
+
+        def decode(target: Path) -> None:
+            rows = member_rows(
+                location,
+                str(payload.get("suffix") or ""),
+                str(payload.get("member_pattern") or ""),
+                str(payload.get("name_pattern") or ""),
             )
-        destination = Path(mkdtemp(prefix="ekatlas-rdf-members-")) / "members.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(columns)
-            writer.writerows(rows)
+            if not rows:
+                raise RuntimeError(
+                    f"the archive at '{location}' states no member listing"
+                )
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

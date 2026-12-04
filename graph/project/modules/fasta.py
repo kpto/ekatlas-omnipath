@@ -37,6 +37,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 FASTA_KIND = InstructionKind("source_relation", "fasta")
 FASTA_FORMAT = "fasta"
 
@@ -103,15 +105,19 @@ class FastaExecutor:
             raise ValueError("a fasta step requires exactly one column")
         column = str(declared[0])
 
-        headers = _opened(location)
-        if not headers:
-            raise RuntimeError(f"the fasta file at '{location}' states no header")
-        destination = Path(mkdtemp(prefix="ekatlas-fasta-")) / "headers.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow([column])
-            for header in headers:
-                writer.writerow([header])
+        destination = cached_output("fasta", location, column)
+
+        def decode(target: Path) -> None:
+            headers = _opened(location)
+            if not headers:
+                raise RuntimeError(f"the fasta file at '{location}' states no header")
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow([column])
+                for header in headers:
+                    writer.writerow([header])
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

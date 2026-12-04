@@ -35,6 +35,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 HEADERED_TEXT_KIND = InstructionKind("source_relation", "headered_text")
 HEADERED_TEXT_FORMAT = "headered-text"
 MITAB_FORMAT = "mitab"
@@ -292,10 +294,9 @@ def _property(table: AssetTable, name: str) -> str:
 
 
 def _from_tar(archive: str, member: str) -> str:
-    """Copy one member of a tar archive to a scratch file and return its path."""
+    """Copy one member of a tar archive to a cached file and return its path."""
     from tarfile import open as open_tar
 
-    directory = Path(mkdtemp(prefix="ekatlas-decode-"))
     with open_tar(archive) as bundle:
         names = [entry.name for entry in bundle.getmembers() if entry.isfile()]
         chosen = member if member in names else next(
@@ -309,8 +310,14 @@ def _from_tar(archive: str, member: str) -> str:
         source = bundle.extractfile(chosen)
         if source is None:
             raise RuntimeError(f"the member {chosen!r} cannot be read")
-        target = directory / Path(chosen).name
-        target.write_bytes(source.read())
+        target = cached_output(
+            "headered_text", archive, chosen, suffix=Path(chosen).suffix or ".dat"
+        )
+
+        def copy(scratch: Path) -> None:
+            scratch.write_bytes(source.read())
+
+        materialise(target, copy)
     return str(target)
 
 
@@ -325,10 +332,10 @@ def _extracted(archive: str, member: str) -> str:
     """
     from fnmatch import fnmatch
 
-    directory = Path(mkdtemp(prefix="ekatlas-decode-"))
     with ZipFile(archive) as bundle:
         names = bundle.namelist()
         if "*" in member or "?" in member:
+            directory = Path(mkdtemp(prefix="ekatlas-decode-"))
             chosen = [
                 name
                 for name in names
@@ -353,11 +360,17 @@ def _extracted(archive: str, member: str) -> str:
                 f"the archive at '{archive}' has no member matching {member!r}; "
                 f"it holds {', '.join(sorted(map(repr, names)))}"
             )
-        target = directory / Path(chosen).name
-        # Stream the member: an exchange-format archive can hold a table larger
-        # than memory, and the copy is the adapter's own scratch step.
-        with bundle.open(chosen) as source, target.open("wb") as sink:
-            copyfileobj(source, sink, 1024 * 1024)
+        target = cached_output(
+            "headered_text", archive, chosen, suffix=Path(chosen).suffix or ".dat"
+        )
+
+        def copy(scratch: Path) -> None:
+            # Stream the member: an exchange-format archive can hold a table
+            # larger than memory, and the copy is the adapter's own scratch step.
+            with bundle.open(chosen) as source, scratch.open("wb") as sink:
+                copyfileobj(source, sink, 1024 * 1024)
+
+        materialise(target, copy)
     return str(target)
 
 

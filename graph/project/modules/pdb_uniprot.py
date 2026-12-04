@@ -38,6 +38,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 PDB_UNIPROT_KIND = InstructionKind("source_relation", "pdb_uniprot")
 PDB_UNIPROT_FORMAT = "pdb_uniprot"
 
@@ -128,14 +130,20 @@ class PdbUniprotExecutor:
         if not isinstance(declared, list):
             raise ValueError("a pdb-uniprot step requires a column list")
         columns = [str(column) for column in declared]
-        rows = pair_rows(location, str(payload.get("member") or ""))
-        if not rows:
-            raise RuntimeError(f"the listing at '{location}' states no pair")
-        destination = Path(mkdtemp(prefix="ekatlas-pdb-uniprot-")) / "pairs.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(columns)
-            writer.writerows(rows)
+        destination = cached_output(
+            "pdb_uniprot", location, str(payload.get("member") or ""), *columns
+        )
+
+        def decode(target: Path) -> None:
+            rows = pair_rows(location, str(payload.get("member") or ""))
+            if not rows:
+                raise RuntimeError(f"the listing at '{location}' states no pair")
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

@@ -1,4 +1,4 @@
-HANDOFF STATE (after B-198)
+HANDOFF STATE (after B-199)
 Repo /home/paul/Repos/ekatlas-omnipath — git, tree clean.
 Build: cd graph && uv run ekatlas run --project project (~2.5 min; clear /tmp/ekatlas-decode-*,
        /tmp/ekatlas-xml-*, /tmp/ekatlas-fasta-* when /tmp fills).
@@ -68,6 +68,18 @@ absence reads the element's TEXT, its presence an attribute; a legacy `Child:att
 a `context` element whose one-based occurrence becomes a column; and a `member` glob that reads every
 matching document of an archive and states the document each row came from. Three existing users
 (spike, spike_interactions, interpro_entries) are unchanged.
+
+B-199: decoder cache + non-rebuilding project test. NO graph change (same nodes/edges).
+- NEW project/modules/cache.py: `cached_output(component, source, member, *options, suffix)` +
+  `materialise(path, produce)`. Keyed by the input's VERSION (resolved path, size, mtime_ns) plus the decode
+  options; stored under `graph/.cache` (gitignored); atomic `.part`+`os.replace` publish. Clear with
+  `rm -rf graph/.cache`. Wired into: headered_text (extract), xml_attributes, uniprot_flatfile, sdf, gmt,
+  pdb_uniprot, archive_fields, quoted_records, json_records, rdf_members, obo, fasta, fasta_records, line_code.
+  NOT wired (small inputs, import removed): xls, xlsx, rdata; sqlite_query already caches.
+- tests/test_project.py now READS build/graph.jsonl (skips if absent) instead of building a second graph.
+- MEASURED: ekatlas run cold 11m29s -> warm 7m21s (~4 min saved); pytest ~14 min -> ~3:25 (reads the build).
+  Output identical both ways (32,552,489 / 35,782,459).
+- Ledger: proposal P-197, revision B-199, evaluation.
 
 B-198: metanetx (reconciliation hub cross-references) -> +1 relation, 407,935 identity links.
 - Reads chem_xref.tsv (678MB): skip=389 licence lines, all_varchar, where lower(split_part(external,':',1)) IN

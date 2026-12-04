@@ -39,6 +39,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 LINE_CODE_KIND = InstructionKind("source_relation", "line_code")
 LINE_CODE_FORMAT = "line_code"
 
@@ -153,21 +155,33 @@ class LineCodeExecutor:
         code_width = int(str(payload.get("code_width") or "2"))
         separator = str(payload.get("separator") or "; ")
 
-        rows = record_rows(
+        destination = cached_output(
+            "line_code",
             location,
-            columns,
-            record_end,
-            code_width,
-            separator,
             str(payload.get("member") or ""),
+            record_end,
+            str(code_width),
+            separator,
+            *columns,
         )
-        if not rows:
-            raise RuntimeError(f"the file at '{location}' states no record")
-        destination = Path(mkdtemp(prefix="ekatlas-line-code-")) / "records.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(columns)
-            writer.writerows(rows)
+
+        def decode(target: Path) -> None:
+            rows = record_rows(
+                location,
+                columns,
+                record_end,
+                code_width,
+                separator,
+                str(payload.get("member") or ""),
+            )
+            if not rows:
+                raise RuntimeError(f"the file at '{location}' states no record")
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

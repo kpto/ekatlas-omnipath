@@ -38,6 +38,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 OBO_KIND = InstructionKind("source_relation", "obo")
 OBO_FORMAT = "obo"
 
@@ -153,14 +155,20 @@ class OboExecutor:
             raise ValueError("an obo step requires a column list")
         columns = [str(column) for column in declared]
 
-        rows = term_rows(location, str(payload.get("member") or ""))
-        if not rows:
-            raise RuntimeError(f"the ontology at '{location}' holds no term")
-        destination = Path(mkdtemp(prefix="ekatlas-obo-")) / "terms.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(columns)
-            writer.writerows(rows)
+        destination = cached_output(
+            "obo", location, str(payload.get("member") or ""), *columns
+        )
+
+        def decode(target: Path) -> None:
+            rows = term_rows(location, str(payload.get("member") or ""))
+            if not rows:
+                raise RuntimeError(f"the ontology at '{location}' holds no term")
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

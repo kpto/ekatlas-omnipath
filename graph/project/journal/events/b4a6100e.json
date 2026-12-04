@@ -1,0 +1,22 @@
+{
+ "based_proposals": [
+  "5b9779e9"
+ ],
+ "code": "B-199",
+ "created_time": "2026-12-04T02:29:53.764378Z",
+ "description": {
+  "message": "Added project/modules/cache.py (cached_output + materialise; keyed by the input's resolved path, size and modification time plus the decode options; stored under graph/.cache, which git ignores; atomic publish) and wired it into the decoders that turn a large input into a table: headered_text (extract), xml_attributes, uniprot_flatfile, sdf, gmt, pdb_uniprot, archive_fields, quoted_records, json_records, rdf_members, obo, fasta, fasta_records and line_code. Changed tests/test_project.py so the structural test reads graph/build/graph.jsonl (skipping when absent) instead of rebuilding it. Gates: pyright 0; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 215 source relations, 518 derived relations, 217 bindings. The build output is unchanged (32,552,489 nodes / 35,782,459 edges)."
+ },
+ "event_type": "revision.created",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas revision record",
+   "type": "cli"
+  }
+ ],
+ "id": "b4a6100e",
+ "references": [],
+ "subject": "a decoder cache and a non-rebuilding project test",
+ "title": "Added project/modules/cache.py (cached_output + materialise; keyed by the input's resolved path, size and modification time plus the decode options; stored under graph/.cache, which git ignores; atomic publish) and wired it into the decoders that turn a large input into a table: headered_text (extract), xml_attributes, uniprot_flatfile, sdf, gmt, pdb_uniprot, archive_fields, quoted_records, json_records, rdf_members, obo, fasta, fasta_records and line_code. Changed tests/test_project.py so the structural test reads graph/build/graph.jsonl (skipping when absent) instead of rebuilding it. Gates: pyright 0; pytest 10 passed; ekatlas check 7 record kinds, 15 edges, 215 source relations, 518 derived relations, 217 bindings. The build output is unchanged (32,552,489 nodes / 35,782,459 edges)."
+}

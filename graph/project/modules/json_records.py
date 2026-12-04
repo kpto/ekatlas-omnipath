@@ -38,6 +38,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 JSON_RECORDS_KIND = InstructionKind("source_relation", "json_records")
 JSON_RECORDS_FORMAT = "json_records"
 
@@ -147,23 +149,35 @@ class JsonRecordsExecutor:
             for part in str(payload.get("systems") or "").split(",")
             if part.strip()
         ]
-        rows = record_rows(
+        destination = cached_output(
+            "json_records",
             location,
-            str(payload.get("record_key") or ""),
-            str(payload.get("id_key") or "id"),
-            str(payload.get("reference_key") or "annotation"),
-            systems,
             str(payload.get("member") or ""),
+            str(payload.get("record_key") or ""),
+            str(payload.get("reference_key") or "annotation"),
+            ",".join(systems),
+            *columns,
         )
-        if not rows:
-            raise RuntimeError(
-                f"the document at '{location}' states no cross-reference row"
+
+        def decode(target: Path) -> None:
+            rows = record_rows(
+                location,
+                str(payload.get("record_key") or ""),
+                str(payload.get("id_key") or "id"),
+                str(payload.get("reference_key") or "annotation"),
+                systems,
+                str(payload.get("member") or ""),
             )
-        destination = Path(mkdtemp(prefix="ekatlas-json-records-")) / "records.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(columns)
-            writer.writerows(rows)
+            if not rows:
+                raise RuntimeError(
+                    f"the document at '{location}' states no cross-reference row"
+                )
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

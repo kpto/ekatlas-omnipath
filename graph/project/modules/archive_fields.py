@@ -39,6 +39,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 ARCHIVE_FIELDS_KIND = InstructionKind("source_relation", "archive_fields")
 ARCHIVE_FIELDS_FORMAT = "archive_fields"
 
@@ -148,15 +150,25 @@ class ArchiveFieldsExecutor:
         if not isinstance(declared, list):
             raise ValueError("an archive-fields step requires a column list")
         columns = [str(column) for column in declared]
-        fields = _field_spec(str(payload.get("fields") or ""), columns[1:])
-        rows = field_rows(location, str(payload.get("suffix") or ""), fields)
-        if not rows:
-            raise RuntimeError(f"the archive at '{location}' states no member")
-        destination = Path(mkdtemp(prefix="ekatlas-archive-fields-")) / "fields.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(columns)
-            writer.writerows(rows)
+        destination = cached_output(
+            "archive_fields",
+            location,
+            str(payload.get("suffix") or ""),
+            str(payload.get("fields") or ""),
+            *columns,
+        )
+
+        def decode(target: Path) -> None:
+            fields = _field_spec(str(payload.get("fields") or ""), columns[1:])
+            rows = field_rows(location, str(payload.get("suffix") or ""), fields)
+            if not rows:
+                raise RuntimeError(f"the archive at '{location}' states no member")
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

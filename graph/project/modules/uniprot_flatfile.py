@@ -36,6 +36,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 UNIPROT_FLATFILE_KIND = InstructionKind("source_relation", "uniprot_flatfile")
 UNIPROT_FLATFILE_FORMAT = "uniprot_flatfile"
 
@@ -157,21 +159,32 @@ class UniprotFlatFileExecutor:
             for part in str(payload.get("systems") or "").split(",")
             if part.strip()
         ]
-        rows = cross_reference_rows(
+        destination = cached_output(
+            "uniprot_flatfile",
             location,
-            systems,
             str(payload.get("member") or ""),
+            *columns,
+            ",".join(systems),
             str(payload.get("name_system") or ""),
         )
-        if not rows:
-            raise RuntimeError(
-                f"the flat file at '{location}' states no cross-reference row"
+
+        def decode(target: Path) -> None:
+            rows = cross_reference_rows(
+                location,
+                systems,
+                str(payload.get("member") or ""),
+                str(payload.get("name_system") or ""),
             )
-        destination = Path(mkdtemp(prefix="ekatlas-uniprot-flatfile-")) / "xrefs.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(columns)
-            writer.writerows(rows)
+            if not rows:
+                raise RuntimeError(
+                    f"the flat file at '{location}' states no cross-reference row"
+                )
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

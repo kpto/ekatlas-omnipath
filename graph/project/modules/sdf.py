@@ -38,6 +38,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 SDF_KIND = InstructionKind("source_relation", "sdf")
 SDF_FORMAT = "sdf"
 _TERMINATOR = "$$$$"
@@ -165,20 +167,23 @@ class SdfExecutor:
         payload = instruction_payload(instruction)
         location = str(payload["location"])
         member = str(payload.get("member") or "").strip()
-        if member:
-            location = _extracted(location, member)
         declared = payload["columns"]
         if not isinstance(declared, list):
             raise ValueError("an sdf step requires a column list")
         columns = [str(column) for column in declared]
 
-        rows = record_rows(location, columns)
         header = [_normalised(column) for column in columns]
-        destination = Path(mkdtemp(prefix="ekatlas-sdf-")) / "records.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(header)
-            writer.writerows(rows)
+        destination = cached_output("sdf", location, member, *columns)
+
+        def decode(target: Path) -> None:
+            source = _extracted(location, member) if member else location
+            rows = record_rows(source, columns)
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(header)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

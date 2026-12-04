@@ -39,6 +39,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 QUOTED_RECORDS_KIND = InstructionKind("source_relation", "quoted_records")
 QUOTED_RECORDS_FORMAT = "quoted_records"
 
@@ -139,16 +141,27 @@ class QuotedRecordsExecutor:
         columns = [str(column) for column in declared]
 
         fields = _positions(str(payload.get("fields") or ""), columns)
-        rows = record_rows(location, fields, str(payload.get("member") or ""))
-        if not rows:
-            raise RuntimeError(
-                f"the file at '{location}' states no quoted record line"
-            )
-        destination = Path(mkdtemp(prefix="ekatlas-quoted-records-")) / "records.csv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink)
-            writer.writerow(columns)
-            writer.writerows(rows)
+        destination = cached_output(
+            "quoted_records",
+            location,
+            str(payload.get("member") or ""),
+            str(payload.get("fields") or ""),
+            *columns,
+        )
+
+        def decode(target: Path) -> None:
+            fields = _positions(str(payload.get("fields") or ""), columns)
+            rows = record_rows(location, fields, str(payload.get("member") or ""))
+            if not rows:
+                raise RuntimeError(
+                    f"the file at '{location}' states no quoted record line"
+                )
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink)
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

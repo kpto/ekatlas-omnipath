@@ -38,6 +38,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 RECORDS_KIND = InstructionKind("source_relation", "fasta_records")
 RECORDS_FORMAT = "fasta_records"
 
@@ -128,14 +130,22 @@ class FastaRecordsExecutor:
             )
         columns = [str(column) for column in declared]
 
-        rows = record_rows(location, marker, delimiter, len(columns) - 1)
-        if not rows:
-            raise RuntimeError(f"the record file at '{location}' states no body row")
-        destination = Path(mkdtemp(prefix="ekatlas-records-")) / "records.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(columns)
-            writer.writerows(rows)
+        destination = cached_output(
+            "fasta_records", location, marker, delimiter, *columns
+        )
+
+        def decode(target: Path) -> None:
+            rows = record_rows(location, marker, delimiter, len(columns) - 1)
+            if not rows:
+                raise RuntimeError(
+                    f"the record file at '{location}' states no body row"
+                )
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")

@@ -1,0 +1,30 @@
+{
+ "code": "EV-189",
+ "created_time": "2026-12-04T02:29:54.122115Z",
+ "evaluated_revision": "b4a6100e",
+ "evaluation": "020f50fe",
+ "event_type": "evaluation.run",
+ "external_references": [
+  {
+   "detail": null,
+   "name": "ekatlas evaluation run",
+   "type": "cli"
+  }
+ ],
+ "id": "c57a553d",
+ "references": [],
+ "result": {
+  "build_cold": "11m29s (cache miss: decode + compose)",
+  "build_warm": "7m21s (decode skipped for unchanged sources)",
+  "cache_size": "12G",
+  "change": "a project-local decoder cache (graph/.cache, gitignored) keyed by input version (path, size, mtime_ns) plus decode options; and a project test that reads the published graph instead of rebuilding",
+  "how_to_clear": "rm -rf graph/.cache",
+  "output_unchanged": "32,552,489 nodes / 35,782,459 edges both ways",
+  "record_kinds": 7,
+  "saving": "~4 min per build",
+  "source_relations": 215,
+  "test": "pytest dropped from ~14 min (full rebuild) to ~3:25 (reads build/graph.jsonl)"
+ },
+ "subject": "B-199",
+ "title": "Decoder cache and non-rebuilding test: ~4min per build, ~10min per turn"
+}

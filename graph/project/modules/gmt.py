@@ -37,6 +37,8 @@ from ekatlas.kernel import (
     StepOutcome,
 )
 
+from project.modules.cache import cached_output, materialise
+
 GMT_KIND = InstructionKind("source_relation", "gmt")
 GMT_FORMAT = "gmt"
 
@@ -128,14 +130,20 @@ class GmtExecutor:
             raise ValueError("a gmt step requires a column list")
         columns = [str(column) for column in declared]
 
-        rows = set_rows(location, str(payload.get("member") or ""))
-        if not rows:
-            raise RuntimeError(f"the gene-set file at '{location}' holds no set")
-        destination = Path(mkdtemp(prefix="ekatlas-gmt-")) / "sets.tsv"
-        with destination.open("w", newline="", encoding="utf-8") as sink:
-            writer = csv.writer(sink, delimiter="\t")
-            writer.writerow(columns)
-            writer.writerows(rows)
+        destination = cached_output(
+            "gmt", location, str(payload.get("member") or ""), *columns
+        )
+
+        def decode(target: Path) -> None:
+            rows = set_rows(location, str(payload.get("member") or ""))
+            if not rows:
+                raise RuntimeError(f"the gene-set file at '{location}' holds no set")
+            with target.open("w", newline="", encoding="utf-8") as sink:
+                writer = csv.writer(sink, delimiter="\t")
+                writer.writerow(columns)
+                writer.writerows(rows)
+
+        materialise(destination, decode)
 
         relations = context.resources.get(DuckDbService).relations
         escaped = str(destination).replace("'", "''")
